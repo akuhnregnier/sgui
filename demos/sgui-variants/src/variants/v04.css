@@ -1,0 +1,12 @@
+.body.v04 { grid-template-columns: 240px 1fr 280px; }
+.v04 .stage canvas.hulls, .v04 .stage canvas.hull-labels { pointer-events: none; cursor: default; }
+.v04 .stage canvas.hulls { opacity: .16; }
+:root[data-theme="dark"] .v04 .stage canvas.hulls { opacity: .26; }
+.v04 .legend { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); max-width: 220px; }
+.v04 .legend h4 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.v04 .legend button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: transparent; padding: 3px 4px; text-align: left; border-radius: 4px; }
+.v04 .legend button:hover { background: var(--bg); }
+.v04 .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.v04 .legend button.off { opacity: .45; }
+.v04 .legend button.off .sw { background: transparent !important; border: 2px solid var(--muted); }
+.v04 .legend .n { margin-left: auto; color: var(--muted); }
