@@ -15,6 +15,7 @@ struct GraphEntry {
     id: String,
     name: String,
     url: String,
+    notes: String,
 }
 
 fn demo_get(field: &str) -> Option<String> {
@@ -58,6 +59,7 @@ fn parse_manifest(text: &str) -> Option<Vec<GraphEntry>> {
                 id,
                 name,
                 url: format!("/example-graphs/{base}"),
+                notes: get(e, &["notes"]).unwrap_or_default(),
             })
         })
         .collect();
@@ -133,6 +135,15 @@ pub fn App() -> impl IntoView {
         });
     });
 
+    let graph_notes = move || {
+        let id = graph_id.get();
+        graphs
+            .get()
+            .into_iter()
+            .find(|g| g.id == id)
+            .map(|g| g.notes)
+            .unwrap_or_default()
+    };
     let step = move |d: isize| variant.update(|v| *v = (*v as isize + d).rem_euclid(n as isize) as usize);
     view! {
         <div class="app" data-testid="app" data-variant=move || ids[variant.get()] data-graph=move || graph_id.get()>
@@ -144,9 +155,10 @@ pub fn App() -> impl IntoView {
                 <select data-testid="graph-select" prop:value=move || graph_id.get()
                     on:change=move |ev| graph_id.set(event_target_value(&ev))>
                     {move || graphs.get().into_iter().map(|g| view! {
-                        <option value=g.id.clone() selected=move || g.id == graph_id.get()>{g.name.clone()}</option>
+                        <option value=g.id.clone() title=g.notes.clone() selected=move || g.id == graph_id.get()>{g.name.clone()}</option>
                     }).collect_view()}
                 </select>
+                <span class="notes" style="max-width:32ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px" data-testid="graph-notes" title=graph_notes>{graph_notes}</span>
                 <span class="err">{move || load_error.get()}</span>
                 <span class="grow"></span>
                 <StatusControls/>

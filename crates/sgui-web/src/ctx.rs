@@ -2,7 +2,7 @@
 use crate::api::Setting;
 use leptos::prelude::*;
 use serde_json::Value;
-use sgui_core::{load, Filter, Graph, Layout, Mapping, Params};
+use sgui_core::{load, Filter, Graph, Layout, Mapping, Origin, Params};
 use std::collections::BTreeSet;
 
 #[derive(Clone, Copy, PartialEq)]
@@ -40,6 +40,18 @@ pub fn degree_metric(g: &Graph) -> Vec<f64> {
     }
     let m = d.iter().cloned().fold(1.0, f64::max);
     d.iter().map(|x| x / m).collect()
+}
+
+/// One constraint on a node, with provenance (`origin`: own | direct | inherited | layer | direct+layer).
+#[derive(Clone, Debug)]
+pub struct ConstraintView {
+    pub label: String,
+    pub source: String,
+    pub path: Vec<String>,
+    pub inherited: bool,
+    pub origin: &'static str,
+    pub layer: Option<String>,
+    pub distance: usize,
 }
 
 pub type Ctx2d = web_sys::CanvasRenderingContext2d;
@@ -311,8 +323,8 @@ impl Ctx {
         Ok(())
     }
 
-    /// Constraints on node `id` as `(label, source id, path ids, inherited)`; for the UI to render.
-    pub fn constraints_of(&self, id: &str) -> Vec<(String, String, Vec<String>, bool)> {
+    /// Constraints on node `id`, resolved to ids/labels for the UI.
+    pub fn constraints_of(&self, id: &str) -> Vec<ConstraintView> {
         self.sim.with_value(|s| {
             let g = &s.graph;
             let Some(i) = g.index_of(id) else { return vec![] };
@@ -320,9 +332,22 @@ impl Ctx {
                 .into_iter()
                 .map(|c| {
                     let src = &g.nodes[c.source];
-                    let label = c.text.unwrap_or_else(|| src.label.clone());
-                    let path = c.path.iter().map(|&p| g.nodes[p].id.clone()).collect();
-                    (label, src.id.clone(), path, c.inherited)
+                    let origin = match (c.text.is_some(), c.origin, c.inherited) {
+                        (true, _, _) => "own",
+                        (_, Origin::Layer, _) => "layer",
+                        (_, Origin::DirectAndLayer, _) => "direct+layer",
+                        (_, _, true) => "inherited",
+                        _ => "direct",
+                    };
+                    ConstraintView {
+                        label: c.text.unwrap_or_else(|| src.label.clone()),
+                        source: src.id.clone(),
+                        path: c.path.iter().map(|&p| g.nodes[p].id.clone()).collect(),
+                        inherited: c.inherited,
+                        origin,
+                        layer: c.via_layer.map(|l| g.nodes[l].id.clone()),
+                        distance: c.distance,
+                    }
                 })
                 .collect()
         })

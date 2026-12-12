@@ -21,14 +21,26 @@ export class App {
     await this.waitStable();
   }
   /** Switch to the first example graph whose manifest `hasConstraints` equals `has`; returns its id. */
-  async useGraph(has: boolean): Promise<string> {
+  async useGraph(has: boolean | string): Promise<string> {
     const m = await (await this.page.request.get('/example-graphs/manifest.json')).json();
-    const e = (Array.isArray(m) ? m : m.graphs).find((g: any) => !!g.hasConstraints === has);
-    expect(e, `a graph with hasConstraints=${has}`).toBeTruthy();
+    const e = (Array.isArray(m) ? m : m.graphs).find((g: any) => (typeof has === 'string' ? g.id.startsWith(has) : !!g.hasConstraints === has));
+    expect(e, `graph ${has}`).toBeTruthy();
     await this.tid('graph-select').selectOption(e.id);
     await expect(this.tid('app')).toHaveAttribute('data-graph', e.id);
     await this.waitStable();
     return e.id;
+  }
+  /** Click visible nodes (fresh positions each time) until `sel` matches something in the panel; returns the node id. */
+  async findNodeWith(sel: string): Promise<string | null> {
+    const box = (await this.tid('canvas').boundingBox())!;
+    const inside = (n: SNode) => n.visible && n.sx > box.x + 40 && n.sx < box.x + box.width - 40 && n.sy > box.y + 30 && n.sy < box.y + box.height - 30;
+    for (const id of (await this.snap()).nodes.filter(inside).map((n) => n.id)) {
+      const n = (await this.snap()).nodes.find((x) => x.id === id)!;
+      if (!inside(n)) continue;
+      await this.page.mouse.click(n.sx, n.sy);
+      if ((await this.snap()).selected === id && (await this.page.locator(sel).count())) return id;
+    }
+    return null;
   }
   async snap(): Promise<Snap> {
     return this.page.evaluate(() => (window as any).__sgui.snapshot());

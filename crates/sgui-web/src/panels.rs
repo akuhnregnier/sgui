@@ -234,14 +234,22 @@ pub fn ConstraintsPanel() -> impl IntoView {
             } else if items.is_empty() {
                 view! { <div class="muted" data-testid="constraints-empty">"No constraints on this node"</div> }.into_any()
             } else {
-                items.into_iter().map(|(label, src, path, inherited)| {
+                items.into_iter().map(|c| {
+                    let (label, src, inherited) = (c.label, c.source, c.inherited);
                     let (src2, src3) = (src.clone(), src.clone());
-                    let route = (path.len() > 1).then(|| path.join(" \u{2192} "));
+                    let route = (c.path.len() > 1).then(|| c.path.join(" \u{2192} "));
+                    let (origin, layer) = (c.origin, c.layer.unwrap_or_default());
+                    let how = match origin {
+                        "inherited" => "inherited from ".to_string(),
+                        "layer" => format!("via layer {layer} (distance {}) from ", c.distance),
+                        "direct+layer" => format!("direct and via layer {layer} from "),
+                        _ => "from ".to_string(),
+                    };
                     view! {
-                        <div class="constraint" data-testid="constraint-item" data-inherited=inherited.to_string() data-source=src3>
+                        <div class="constraint" data-testid="constraint-item" data-inherited=inherited.to_string() data-origin=origin data-layer=layer data-source=src3>
                             <div>{label}</div>
                             <div class="muted">
-                                {if inherited { "inherited from " } else { "from " }}
+                                {how}
                                 <button data-testid="constraint-source" on:click=move |_| select_id(&src2)>{src}</button>
                             </div>
                             {route.map(|r| view! { <div class="muted" data-testid="constraint-path">{r}</div> })}

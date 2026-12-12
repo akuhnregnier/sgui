@@ -176,6 +176,17 @@ for (const [idx, v] of VARIANTS.entries()) {
       await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThan(total);
     });
 
+    test('constraints: layer-sourced origin on graph 03, manifest notes shown', async ({ app }) => {
+      await app.useGraph('03');
+      await expect(app.tid('graph-notes')).not.toHaveText('');
+      const id = await app.findNodeWith('[data-testid=constraint-item][data-origin=layer]');
+      expect(id, 'a node with a layer-sourced constraint').toBeTruthy();
+      const item = app.tid('constraint-item').and(app.page.locator('[data-origin=layer]')).first();
+      await expect(item).toHaveAttribute('data-layer', /.+/);
+      await expect(item).toContainText('via layer');
+      await expect(item.getByTestId('constraint-path')).toBeVisible();
+    });
+
     test('LLM filter (mocked /api/llm)', async ({ app, mockLlm }) => {
       const s = await app.snap();
       const ty = s.nodes[0].type;
