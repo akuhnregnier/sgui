@@ -13,7 +13,7 @@ gloo-net = { version = "0.8", default-features = false, features = ["http", "jso
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 web-sys = { version = "0.3", features = [
-  "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "CanvasRenderingContext2d",
+  "Window", "Performance", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "CanvasRenderingContext2d",
   "PointerEvent", "MouseEvent", "WheelEvent", "MediaQueryList", "MediaQueryListEvent",
   "Location", "DomRect", "Event", "EventTarget", "File", "FileList", "HtmlInputElement",
 ] }

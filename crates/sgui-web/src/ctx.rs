@@ -122,13 +122,26 @@ pub struct Sim {
     pub needs_fit: bool,
     pub press: Option<Press>,
     pub canvas: Option<web_sys::HtmlCanvasElement>,
+    /// Per-node index into `styles` (distinct type styles), cached.
+    pub styles: Vec<sgui_core::TypeStyle>,
+    pub node_style: Vec<u16>,
+    /// Keep the view fitted while the layout settles (until the user pans, zooms or drags).
+    pub auto_fit: bool,
+    /// Only the live (locally simulated) region changed.
+    pub dirty_live: bool,
+    /// Smoothed draw time (ms), used to size the simulation slice.
+    pub draw_ms: f64,
+    /// Offscreen copy of the frozen part of the scene while dragging.
+    pub cache: Option<(web_sys::HtmlCanvasElement, Ctx2d)>,
+    pub cache_ok: bool,
+    pub cache_epoch: u64,
 }
 
 impl Sim {
     pub fn new(graph: Graph, mapping: Mapping, params: Params) -> Self {
-        let mut layout = Layout::new(&graph, params);
-        layout.settle(300);
-        Sim {
+        // The layout settles incrementally in the frame loop (time-sliced), so loading never blocks the page.
+        let layout = Layout::new(&graph, params);
+        let mut sim = Sim {
             mask: vec![true; graph.nodes.len()],
             graph,
             mapping,
@@ -149,6 +162,43 @@ impl Sim {
             needs_fit: true,
             press: None,
             canvas: None,
+            styles: vec![],
+            node_style: vec![],
+            auto_fit: true,
+            dirty_live: false,
+            draw_ms: 0.0,
+            cache: None,
+            cache_ok: false,
+            cache_epoch: 0,
+        };
+        sim.refresh_styles();
+        sim
+    }
+    /// Cache per-node type styles (avoids per-frame lookups/allocations in the renderer).
+    pub fn refresh_styles(&mut self) {
+        let mut styles: Vec<sgui_core::TypeStyle> = vec![];
+        let mut names: Vec<&str> = vec![];
+        let mut idx = Vec::with_capacity(self.graph.nodes.len());
+        for n in &self.graph.nodes {
+            let t = match names.iter().position(|&x| x == n.ty) {
+                Some(t) => t,
+                None => {
+                    names.push(&n.ty);
+                    styles.push(self.mapping.style(&n.ty));
+                    names.len() - 1
+                }
+            };
+            idx.push(t as u16);
+        }
+        self.styles = styles;
+        self.node_style = idx;
+    }
+    /// The layout moved: redraw only the live region while a local simulation runs, else everything.
+    pub fn mark_moved(&mut self) {
+        if self.layout.live().is_empty() {
+            self.dirty = true;
+        } else {
+            self.dirty_live = true;
         }
     }
     pub fn to_screen(&self, p: [f64; 2]) -> (f64, f64) {
@@ -168,6 +218,7 @@ impl Sim {
     /// Recompute the cached metric from `style.metric` (call after the graph or style changed).
     pub fn refresh_metric(&mut self) {
         self.metric = self.style.metric.map(|f| f(&self.graph)).unwrap_or_default();
+        self.refresh_styles();
         self.dirty = true;
     }
     /// Topmost visible node under canvas-relative pixel (x, y).
@@ -413,6 +464,7 @@ impl Ctx {
             Ok(f) => {
                 let n = self.sim.try_update_value(|s| {
                     s.mask = f.eval(&s.graph);
+                    s.layout.set_visible(&s.mask);
                     if s.selected.is_some_and(|i| !s.mask[i]) {
                         s.selected = None;
                     }
