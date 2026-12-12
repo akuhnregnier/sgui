@@ -1,0 +1,165 @@
+//! Mapping config: tells the loader where ids/labels/types/links live and how types are styled.
+use crate::model::{Edge, Graph, Node};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::{BTreeMap, HashMap};
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct TypeStyle {
+    pub color: String,
+    #[serde(default)]
+    pub shape: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Mapping {
+    /// Node field holding the id / label / type. Label falls back to the id.
+    pub id_field: String,
+    pub label_field: String,
+    pub type_field: String,
+    /// Node field holding `{ edge_type: [target ids] }` (specgraph style). Empty = unused.
+    pub links_field: String,
+    /// Generic style top-level edge list: array under `edges_field` of `{source,target,type}`.
+    pub edges_field: String,
+    pub source_field: String,
+    pub target_field: String,
+    pub edge_type_field: String,
+    pub styles: BTreeMap<String, TypeStyle>,
+}
+
+impl Default for Mapping {
+    fn default() -> Self {
+        Self::specgraph()
+    }
+}
+
+impl Mapping {
+    pub fn specgraph() -> Self {
+        let s = |c: &str, sh: &str| TypeStyle {
+            color: c.into(),
+            shape: sh.into(),
+        };
+        let styles = [
+            ("feature", s("#4e79a7", "hexagon")),
+            ("layer", s("#76b7b2", "hexagon")),
+            ("behavior", s("#59a14f", "circle")),
+            ("decision", s("#f28e2b", "diamond")),
+            ("domain", s("#b07aa1", "circle")),
+            ("policy", s("#e15759", "square")),
+            ("foundation", s("#9c755f", "square")),
+        ]
+        .into_iter()
+        .map(|(k, v)| (k.to_string(), v))
+        .collect();
+        Mapping {
+            id_field: "id".into(),
+            label_field: "title".into(),
+            type_field: "type".into(),
+            links_field: "links".into(),
+            edges_field: String::new(),
+            source_field: "source".into(),
+            target_field: "target".into(),
+            edge_type_field: "type".into(),
+            styles,
+        }
+    }
+    /// `{ "nodes": [..], "edges": [{source,target,type}] }`
+    pub fn generic() -> Self {
+        Mapping {
+            label_field: "label".into(),
+            links_field: String::new(),
+            edges_field: "edges".into(),
+            styles: BTreeMap::new(),
+            ..Self::specgraph()
+        }
+    }
+    /// Style for a type; unknown types get a stable palette colour.
+    pub fn style(&self, ty: &str) -> TypeStyle {
+        self.styles.get(ty).cloned().unwrap_or_else(|| {
+            const PAL: [&str; 8] = [
+                "#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1", "#9c755f",
+            ];
+            let h = ty
+                .bytes()
+                .fold(7usize, |a, b| a.wrapping_mul(31).wrapping_add(b as usize));
+            TypeStyle {
+                color: PAL[h % PAL.len()].into(),
+                shape: "circle".into(),
+            }
+        })
+    }
+}
+
+fn str_of(v: &Value, field: &str) -> Option<String> {
+    v.get(field).and_then(Value::as_str).map(str::to_owned)
+}
+
+fn make_node(raw: &Value, m: &Mapping, id: String) -> Node {
+    Node {
+        label: str_of(raw, &m.label_field).unwrap_or_else(|| id.clone()),
+        ty: str_of(raw, &m.type_field).unwrap_or_else(|| "node".into()),
+        id,
+        data: raw.clone(),
+    }
+}
+
+/// Load a graph. Accepts the flattened bundle `{ "graph": {nodes:[{id}]}, "nodes": { ID: node } }`
+/// or the generic `{ "nodes": [...], "edges": [...] }` form (nodes may also carry `links_field`).
+pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
+    let mut nodes: Vec<Node> = Vec::new();
+    match (input.get("graph"), input.get("nodes")) {
+        (Some(g), Some(Value::Object(map))) => {
+            let list = g.get("nodes").and_then(Value::as_array).ok_or("graph.nodes missing")?;
+            for entry in list {
+                let id = str_of(entry, "id").ok_or("graph.nodes entry without id")?;
+                let raw = map.get(&id).ok_or_else(|| format!("node {id} missing from bundle"))?;
+                nodes.push(make_node(raw, m, id));
+            }
+        }
+        (None, Some(Value::Array(list))) => {
+            for raw in list {
+                let id = str_of(raw, &m.id_field).ok_or("node without id")?;
+                nodes.push(make_node(raw, m, id));
+            }
+        }
+        _ => return Err("unrecognised graph input".into()),
+    }
+    let index: HashMap<&str, usize> = nodes.iter().enumerate().map(|(i, n)| (n.id.as_str(), i)).collect();
+    let mut edges = Vec::new();
+    if !m.links_field.is_empty() {
+        for (i, n) in nodes.iter().enumerate() {
+            if let Some(Value::Object(links)) = n.data.get(&m.links_field) {
+                for (ty, targets) in links {
+                    for t in targets.as_array().into_iter().flatten().filter_map(Value::as_str) {
+                        if let Some(&j) = index.get(t) {
+                            edges.push(Edge {
+                                from: i,
+                                to: j,
+                                ty: ty.clone(),
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if !m.edges_field.is_empty() {
+        for e in input
+            .get(&m.edges_field)
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+        {
+            let (Some(s), Some(t)) = (str_of(e, &m.source_field), str_of(e, &m.target_field)) else {
+                continue;
+            };
+            if let (Some(&a), Some(&b)) = (index.get(s.as_str()), index.get(t.as_str())) {
+                let ty = str_of(e, &m.edge_type_field).unwrap_or_else(|| "edge".into());
+                edges.push(Edge { from: a, to: b, ty });
+            }
+        }
+    }
+    drop(index);
+    Ok(Graph::new(nodes, edges))
+}
