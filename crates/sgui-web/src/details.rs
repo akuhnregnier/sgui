@@ -1,0 +1,127 @@
+//! Right sidebar: details of the selected node (fields, links in/out, clickable). Schema and raw JSON are hidden.
+use crate::{
+    ctx::Ctx,
+    look::{Glyph, Look},
+    ui::Panel,
+};
+use leptos::prelude::*;
+use serde_json::Value;
+
+fn scalar(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        other => other.to_string(),
+    }
+}
+
+/// (neighbour index, edge type, neighbour label, look, visible)
+type Link = (usize, String, String, Look, bool);
+
+fn links(ctx: Ctx, incoming: bool) -> Vec<Link> {
+    ctx.sim.with_value(|s| {
+        let Some(sel) = s.selected else { return vec![] };
+        s.graph
+            .edges
+            .iter()
+            .filter(|e| e.from != e.to && if incoming { e.to == sel } else { e.from == sel })
+            .map(|e| {
+                let j = if incoming { e.from } else { e.to };
+                let n = &s.graph.nodes[j];
+                (
+                    j,
+                    e.ty.clone(),
+                    n.label.clone(),
+                    s.looks[s.node_style[j] as usize].clone(),
+                    s.filter_mask[j] && s.search_mask.as_ref().is_none_or(|m| m[j]),
+                )
+            })
+            .collect()
+    })
+}
+
+fn link_list(title: &'static str, tid: &'static str, ctx: Ctx, incoming: bool) -> impl IntoView {
+    move || {
+        ctx.selected.track();
+        let ls = links(ctx, incoming);
+        (!ls.is_empty()).then(|| {
+            let items = ls
+                .into_iter()
+                .map(|(j, et, label, look, vis)| {
+                    let id = ctx.sim.with_value(|s| s.graph.nodes[j].id.clone());
+                    let shape = look.shape;
+                    view! { <li><button data-testid="link-item" data-id=id disabled=!vis on:click=move |_| { ctx.select(Some(j)); ctx.centre_on(j); }>
+                        <Glyph shape=shape color=Signal::derive(move || look.color(ctx.dark()))/>
+                        <span class="et">{et}</span><span>{label}</span></button></li> }
+                })
+                .collect_view();
+            view! { <div data-testid=tid><h4>{title}</h4><ul class="links">{items}</ul></div> }
+        })
+    }
+}
+
+#[component]
+pub fn Details() -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let node = move || {
+        ctx.selected.track();
+        ctx.sim.with_value(|s| {
+            s.selected.map(|i| {
+                let n = &s.graph.nodes[i];
+                let skip = [
+                    s.mapping.id_field.clone(),
+                    s.mapping.type_field.clone(),
+                    s.mapping.label_field.clone(),
+                    s.mapping.links_field.clone(),
+                ];
+                (
+                    n.label.clone(),
+                    n.ty.clone(),
+                    s.looks[s.node_style[i] as usize].clone(),
+                    n.data.clone(),
+                    skip,
+                )
+            })
+        })
+    };
+    let head = move || match node() {
+        Some((label, ty, look, _, _)) => {
+            let shape = look.shape;
+            view! {
+                <div class="chip" data-testid="selected-type">
+                    <Glyph shape=shape color=Signal::derive(move || look.color(ctx.dark()))/>{ty}</div>
+                <div class="insp-title" data-testid="selected-title">{label}</div>
+            }
+            .into_any()
+        }
+        None => view! { <div class="empty" data-testid="details-empty">"Select a node to see its details."</div> }
+            .into_any(),
+    };
+    let fields = move || match node() {
+        Some((_, _, _, Value::Object(m), skip)) => m
+            .into_iter()
+            .filter(|(k, _)| !k.starts_with('$') && !skip.contains(k))
+            .map(|(k, v)| {
+                let val = match v {
+                    Value::Array(_) | Value::Object(_) => {
+                        view! { <pre>{serde_json::to_string(&v).unwrap_or_default()}</pre> }.into_any()
+                    }
+                    _ => view! { {scalar(&v)} }.into_any(),
+                };
+                view! { <dt>{k}</dt><dd>{val}</dd> }
+            })
+            .collect_view()
+            .into_any(),
+        _ => ().into_any(),
+    };
+    view! {
+        <Panel id="details" title="Node details">
+            <div class="insp-head">
+                {head}
+                <div class="insp-id" data-testid="selected-node">{move || ctx.selected.get()}</div>
+            </div>
+            <dl data-testid="selected-fields">{fields}</dl>
+            {link_list("Links out", "links-out", ctx, false)}
+            {link_list("Links in", "links-in", ctx, true)}
+        </Panel>
+    }
+}
