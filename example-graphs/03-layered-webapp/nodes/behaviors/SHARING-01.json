@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHARING-01",
+  "type": "behavior",
+  "title": "Create Share Link",
+  "expectation": "When a cook enables sharing, the system produces an unguessable read-only link to the recipe.",
+  "verification": "npm test -- --grep SHARING-01",
+  "links": {
+    "depends_on": [
+      "RECIPES-02"
+    ]
+  }
+}

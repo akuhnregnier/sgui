@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-CONNECT-02",
+  "type": "domain",
+  "title": "Sync Job",
+  "statement": "A sync job belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Integrations capability.",
+  "constraints": [
+    "A sync job is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-CONNECT-02"
+  ],
+  "links": {
+    "constrains": [
+      "CONNECT"
+    ]
+  }
+}

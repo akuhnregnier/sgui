@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-09",
+  "type": "behavior",
+  "title": "Paginate Stock Transfer List",
+  "expectation": "When a user scrolls to the end of the stock transfer list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep INVENTORY-09",
+  "links": {
+    "depends_on": [
+      "INVENTORY-03",
+      "CART-08",
+      "CHECKOUT-09"
+    ],
+    "implements": [
+      "DOM-INVENTORY-03",
+      "API-INVENTORY-01"
+    ]
+  }
+}

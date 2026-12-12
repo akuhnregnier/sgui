@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-05",
+  "type": "behavior",
+  "title": "Tag Account Code",
+  "expectation": "When a user adds a tag to the account code, the account code appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep FINANCE-05",
+  "links": {
+    "depends_on": [
+      "FINANCE-02",
+      "CONNECT-01",
+      "HELP-03"
+    ],
+    "implements": [
+      "DOM-FINANCE-02"
+    ]
+  }
+}

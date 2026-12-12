@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LINEAGE-07",
+  "type": "behavior",
+  "title": "Duplicate Dataset",
+  "expectation": "When a user duplicates the dataset, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep LINEAGE-07",
+  "links": {
+    "depends_on": [
+      "LINEAGE-01"
+    ]
+  }
+}

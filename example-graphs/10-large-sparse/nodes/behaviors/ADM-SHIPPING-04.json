@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-04",
+  "type": "behavior",
+  "title": "Authorise Carrier Changes",
+  "expectation": "When a user without the required role modifies the carrier, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-SHIPPING-04",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-01",
+      "ADM-SHIPPING-03"
+    ]
+  }
+}

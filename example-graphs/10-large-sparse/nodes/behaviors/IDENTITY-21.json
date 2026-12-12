@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-21",
+  "type": "behavior",
+  "title": "View Api Key Details",
+  "expectation": "When a user opens the api key, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep IDENTITY-21",
+  "links": {
+    "depends_on": [
+      "IDENTITY-03"
+    ],
+    "implements": [
+      "API-IDENTITY-01"
+    ]
+  }
+}

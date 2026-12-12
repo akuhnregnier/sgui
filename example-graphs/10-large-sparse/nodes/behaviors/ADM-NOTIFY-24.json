@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-24",
+  "type": "behavior",
+  "title": "Rate Limit Channel Writes",
+  "expectation": "When a client exceeds 60 channel writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-NOTIFY-24",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-03"
+    ],
+    "implements": [
+      "DOM-ADM-NOTIFY-03"
+    ]
+  }
+}

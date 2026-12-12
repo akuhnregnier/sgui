@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-08",
+  "type": "behavior",
+  "title": "Paginate Funnel List",
+  "expectation": "When a user scrolls to the end of the funnel list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-08",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-02"
+    ]
+  }
+}

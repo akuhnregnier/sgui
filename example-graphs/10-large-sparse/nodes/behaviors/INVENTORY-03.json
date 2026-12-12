@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-03",
+  "type": "behavior",
+  "title": "Create Stock Transfer",
+  "expectation": "When a user submits the new stock transfer form with valid data, the system stores the stock transfer and shows it in the list.",
+  "verification": "npm test -- --grep INVENTORY-03",
+  "links": {
+    "depends_on": [
+      "DEC-INVENTORY-01"
+    ]
+  }
+}

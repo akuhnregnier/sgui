@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-15",
+  "type": "behavior",
+  "title": "Import Mention Data",
+  "expectation": "When a user uploads a CSV of mention records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ADM-COMMENTS-15",
+  "links": {
+    "depends_on": [
+      "ADM-COMMENTS-03"
+    ],
+    "implements": [
+      "DOM-ADM-COMMENTS-03"
+    ]
+  }
+}

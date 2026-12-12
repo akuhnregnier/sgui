@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-04",
+  "type": "behavior",
+  "title": "Sort Alert Rule List",
+  "expectation": "When a user clicks a column header in the alert rule list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ALERTS-04",
+  "links": {
+    "depends_on": [
+      "ALERTS-01"
+    ],
+    "implements": [
+      "DOM-ALERTS-01"
+    ]
+  }
+}

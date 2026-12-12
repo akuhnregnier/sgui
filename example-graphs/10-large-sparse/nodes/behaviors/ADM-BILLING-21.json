@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING-21",
+  "type": "behavior",
+  "title": "Archive Invoice",
+  "expectation": "When a user archives the invoice, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-BILLING-21",
+  "links": {
+    "depends_on": [
+      "ADM-BILLING-01"
+    ]
+  }
+}

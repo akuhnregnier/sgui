@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-MONEY-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Integer Minor Units",
+  "statement": "Money amounts are stored as 64-bit integers of minor currency units plus an ISO 4217 code.",
+  "verification": [
+    "npm test -- --grep DEC-MONEY-01"
+  ],
+  "metadata": {
+    "rationale": "Floating point rounding caused reconciliation breaks in the legacy system."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER",
+      "INGEST",
+      "REPORTING"
+    ]
+  }
+}

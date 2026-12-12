@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-04",
+  "type": "behavior",
+  "title": "Sort Comment List",
+  "expectation": "When a user clicks a column header in the comment list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep COMMENTS-04",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01",
+      "COMMENTS-03",
+      "IDENTITY-08",
+      "PAYROLL-10"
+    ],
+    "implements": [
+      "DOM-COMMENTS-01"
+    ]
+  }
+}

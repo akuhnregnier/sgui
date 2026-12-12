@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-15",
+  "type": "behavior",
+  "title": "Reorder Tax Quote",
+  "expectation": "When a user drags the tax quote to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep CHECKOUT-15",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-03",
+      "CHECKOUT-14"
+    ]
+  }
+}

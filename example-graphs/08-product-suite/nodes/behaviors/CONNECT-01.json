@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-01",
+  "type": "behavior",
+  "title": "Create Connector",
+  "expectation": "When a user submits the new connector form with valid data, the system stores the connector and shows it in the list.",
+  "verification": "npm test -- --grep CONNECT-01",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-04"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

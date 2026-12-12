@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT",
+  "type": "feature",
+  "title": "Checkout",
+  "description": "Checkout capability: order, shipping address, tax quote.",
+  "links": {
+    "depends_on": [
+      "PLATFORM"
+    ],
+    "contains": [
+      "CHECKOUT-01",
+      "CHECKOUT-02",
+      "CHECKOUT-03",
+      "CHECKOUT-04",
+      "CHECKOUT-05",
+      "CHECKOUT-06",
+      "CHECKOUT-07",
+      "CHECKOUT-08",
+      "CHECKOUT-09"
+    ]
+  }
+}

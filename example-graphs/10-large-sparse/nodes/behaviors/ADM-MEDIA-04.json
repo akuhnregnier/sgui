@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-04",
+  "type": "behavior",
+  "title": "View Image Details",
+  "expectation": "When a user opens the image, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-MEDIA-04",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-01"
+    ],
+    "implements": [
+      "API-ADM-MEDIA-01"
+    ]
+  }
+}

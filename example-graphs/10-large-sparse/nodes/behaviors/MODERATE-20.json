@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-20",
+  "type": "behavior",
+  "title": "Tag Case",
+  "expectation": "When a user adds a tag to the case, the case appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep MODERATE-20",
+  "links": {
+    "depends_on": [
+      "MODERATE-02"
+    ]
+  }
+}

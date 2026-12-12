@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-03",
+  "type": "behavior",
+  "title": "Create Tracking Event",
+  "expectation": "When a user submits the new tracking event form with valid data, the system stores the tracking event and shows it in the list.",
+  "verification": "npm test -- --grep SHIPPING-03",
+  "links": {
+    "depends_on": [
+      "MEDIA-03",
+      "CONNECT-06"
+    ],
+    "implements": [
+      "DOM-SHIPPING-03"
+    ]
+  }
+}

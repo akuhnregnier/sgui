@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-15",
+  "type": "behavior",
+  "title": "Search Transcode Job",
+  "expectation": "When a user types in the transcode job search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep MEDIA-15",
+  "links": {
+    "depends_on": [
+      "MEDIA-03"
+    ]
+  }
+}

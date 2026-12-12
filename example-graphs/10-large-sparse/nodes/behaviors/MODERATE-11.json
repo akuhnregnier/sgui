@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-11",
+  "type": "behavior",
+  "title": "Share Case",
+  "expectation": "When a user shares the case with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep MODERATE-11",
+  "links": {
+    "depends_on": [
+      "MODERATE-02"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

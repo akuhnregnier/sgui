@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-15",
+  "type": "behavior",
+  "title": "Import Stock Transfer Data",
+  "expectation": "When a user uploads a CSV of stock transfer records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep INVENTORY-15",
+  "links": {
+    "depends_on": [
+      "INVENTORY-03",
+      "DEC-INVENTORY-01"
+    ],
+    "implements": [
+      "API-INVENTORY-01"
+    ]
+  }
+}

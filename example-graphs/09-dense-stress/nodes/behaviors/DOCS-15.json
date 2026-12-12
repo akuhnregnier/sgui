@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-15",
+  "type": "behavior",
+  "title": "Validate Folder Input",
+  "expectation": "When the folder form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep DOCS-15",
+  "links": {
+    "depends_on": [
+      "DOCS-03",
+      "PROJECTS-15",
+      "PROJECTS-07"
+    ],
+    "implements": [
+      "DOM-DOCS-03",
+      "API-DOCS-01"
+    ]
+  }
+}

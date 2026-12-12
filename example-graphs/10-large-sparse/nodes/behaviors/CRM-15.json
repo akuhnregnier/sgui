@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-15",
+  "type": "behavior",
+  "title": "Reorder Pipeline Stage",
+  "expectation": "When a user drags the pipeline stage to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep CRM-15",
+  "links": {
+    "depends_on": [
+      "CRM-03"
+    ]
+  }
+}

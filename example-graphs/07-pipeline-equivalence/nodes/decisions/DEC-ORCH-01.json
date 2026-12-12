@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ORCH-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "Airflow For Orchestration",
+  "statement": "Pipelines are Airflow DAGs defined in code and deployed with the platform.",
+  "verification": [
+    "npm test -- --grep DEC-ORCH-01"
+  ],
+  "metadata": {
+    "rationale": "The team already runs Airflow."
+  },
+  "links": {
+    "constrains": [
+      "ORCH"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-HELP-05",
+  "type": "behavior",
+  "title": "Tag Collection",
+  "expectation": "When a user adds a tag to the collection, the collection appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-HELP-05",
+  "links": {
+    "depends_on": [
+      "ADM-HELP-02"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

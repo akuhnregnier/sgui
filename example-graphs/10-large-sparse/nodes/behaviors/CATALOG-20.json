@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-20",
+  "type": "behavior",
+  "title": "Comment On Price List",
+  "expectation": "When a user posts a comment on the price list, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep CATALOG-20",
+  "links": {
+    "depends_on": [
+      "CATALOG-04",
+      "BILLING-14"
+    ]
+  }
+}

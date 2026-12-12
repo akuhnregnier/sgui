@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT",
+  "type": "feature",
+  "title": "Support Desk",
+  "description": "Support Desk capability: ticket, macro, satisfaction survey.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "SUPPORT-01",
+      "SUPPORT-02",
+      "SUPPORT-03",
+      "SUPPORT-04",
+      "SUPPORT-05",
+      "SUPPORT-06",
+      "SUPPORT-07",
+      "SUPPORT-08",
+      "SUPPORT-09",
+      "SUPPORT-10",
+      "SUPPORT-11",
+      "SUPPORT-12",
+      "SUPPORT-13",
+      "SUPPORT-14",
+      "SUPPORT-15",
+      "SUPPORT-16",
+      "SUPPORT-17",
+      "SUPPORT-18",
+      "SUPPORT-19",
+      "SUPPORT-20",
+      "SUPPORT-21",
+      "SUPPORT-22",
+      "SUPPORT-23",
+      "SUPPORT-24",
+      "SUPPORT-25",
+      "SUPPORT-26",
+      "SUPPORT-27"
+    ]
+  }
+}

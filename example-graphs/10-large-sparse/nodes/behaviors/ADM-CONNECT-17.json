@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CONNECT-17",
+  "type": "behavior",
+  "title": "Archive Sync Job",
+  "expectation": "When a user archives the sync job, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-CONNECT-17",
+  "links": {
+    "depends_on": [
+      "ADM-CONNECT-02"
+    ]
+  }
+}

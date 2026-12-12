@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-25",
+  "type": "behavior",
+  "title": "Export Employee Data",
+  "expectation": "When a user requests an export of employee data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep PEOPLE-25",
+  "links": {
+    "depends_on": [
+      "PEOPLE-01"
+    ]
+  }
+}

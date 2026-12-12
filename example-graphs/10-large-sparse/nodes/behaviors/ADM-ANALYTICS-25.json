@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-25",
+  "type": "behavior",
+  "title": "Share Metric",
+  "expectation": "When a user shares the metric with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-25",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-01"
+    ]
+  }
+}

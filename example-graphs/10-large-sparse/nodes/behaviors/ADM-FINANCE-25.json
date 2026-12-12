@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FINANCE-25",
+  "type": "behavior",
+  "title": "Cache Journal Entry Lookups",
+  "expectation": "When the journal entry is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-FINANCE-25",
+  "links": {
+    "depends_on": [
+      "ADM-FINANCE-01"
+    ]
+  }
+}

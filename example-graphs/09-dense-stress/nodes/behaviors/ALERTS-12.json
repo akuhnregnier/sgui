@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-12",
+  "type": "behavior",
+  "title": "Export On-Call Schedule Data",
+  "expectation": "When a user requests an export of on-call schedule data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ALERTS-12",
+  "links": {
+    "depends_on": [
+      "ALERTS-03",
+      "MEDIA-06",
+      "PROJECTS-02"
+    ],
+    "implements": [
+      "DOM-ALERTS-03"
+    ]
+  }
+}

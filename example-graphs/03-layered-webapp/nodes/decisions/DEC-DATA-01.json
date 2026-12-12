@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-DATA-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "SQLite With WAL",
+  "statement": "All persistent data lives in a single SQLite database in WAL mode.",
+  "constraints": [
+    "Foreign keys are enabled on every connection"
+  ],
+  "verification": [
+    "npm test -- --grep DEC-DATA-01"
+  ],
+  "metadata": {
+    "rationale": "The expected load is far below SQLite limits and backups become a file copy."
+  },
+  "links": {
+    "constrains": [
+      "DATA"
+    ]
+  }
+}

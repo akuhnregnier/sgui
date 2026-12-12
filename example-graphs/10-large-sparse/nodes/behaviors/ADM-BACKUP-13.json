@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-13",
+  "type": "behavior",
+  "title": "Comment On Snapshot",
+  "expectation": "When a user posts a comment on the snapshot, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADM-BACKUP-13",
+  "links": {
+    "depends_on": [
+      "ADM-BACKUP-01",
+      "DEC-ADM-BACKUP-01"
+    ],
+    "implements": [
+      "API-ADM-BACKUP-01"
+    ]
+  }
+}

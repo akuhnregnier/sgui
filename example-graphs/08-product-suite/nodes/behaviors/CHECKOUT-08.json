@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-08",
+  "type": "behavior",
+  "title": "Rate Limit Shipping Address Writes",
+  "expectation": "When a client exceeds 60 shipping address writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep CHECKOUT-08",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-02",
+      "CHECKOUT-07",
+      "CART-09",
+      "DEC-CHECKOUT-01"
+    ],
+    "implements": [
+      "DOM-CHECKOUT-02"
+    ]
+  }
+}

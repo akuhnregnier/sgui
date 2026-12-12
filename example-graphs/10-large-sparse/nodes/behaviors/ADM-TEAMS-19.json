@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-19",
+  "type": "behavior",
+  "title": "Authorise Team Changes",
+  "expectation": "When a user without the required role modifies the team, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-TEAMS-19",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-01",
+      "ADM-ANALYTICS-10"
+    ],
+    "implements": [
+      "DOM-ADM-TEAMS-01"
+    ]
+  }
+}

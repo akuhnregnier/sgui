@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-FILES-01",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Admin File Storage Runs As A Service",
+  "statement": "The Admin File Storage capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-FILES-01"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "ADM-FILES",
+      "ADM-FILES-05"
+    ]
+  }
+}

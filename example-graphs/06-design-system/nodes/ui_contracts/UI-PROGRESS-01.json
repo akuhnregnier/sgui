@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-PROGRESS-01",
+  "type": "ui_contract",
+  "title": "Progress Bar Contract",
+  "statement": "Progress bars show determinate or indeterminate progress with an accessible value.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Progress Bar stories render all states without console errors"
+    },
+    "npm run test:a11y -- progress"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

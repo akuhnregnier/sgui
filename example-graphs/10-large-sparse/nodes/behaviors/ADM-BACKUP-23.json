@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-23",
+  "type": "behavior",
+  "title": "Watch Restore Job",
+  "expectation": "When a user watches the restore job, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-BACKUP-23",
+  "links": {
+    "depends_on": [
+      "ADM-BACKUP-02"
+    ]
+  }
+}

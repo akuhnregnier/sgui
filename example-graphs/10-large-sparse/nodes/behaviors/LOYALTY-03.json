@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-03",
+  "type": "behavior",
+  "title": "Create Tier",
+  "expectation": "When a user submits the new tier form with valid data, the system stores the tier and shows it in the list.",
+  "verification": "npm test -- --grep LOYALTY-03"
+}

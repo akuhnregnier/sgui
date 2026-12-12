@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-18",
+  "type": "behavior",
+  "title": "Bulk Update Audit Entry",
+  "expectation": "When a user selects several audit entry entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADMIN-18",
+  "links": {
+    "depends_on": [
+      "ADMIN-03"
+    ]
+  }
+}

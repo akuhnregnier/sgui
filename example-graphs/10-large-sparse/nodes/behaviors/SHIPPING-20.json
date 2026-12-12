@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-20",
+  "type": "behavior",
+  "title": "View Label Details",
+  "expectation": "When a user opens the label, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep SHIPPING-20",
+  "links": {
+    "depends_on": [
+      "SHIPPING-02",
+      "SHIPPING-19"
+    ]
+  }
+}

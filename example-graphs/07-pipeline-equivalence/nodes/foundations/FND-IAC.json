@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-IAC",
+  "type": "foundation",
+  "title": "Infrastructure As Code",
+  "statement": "infra/ contains Terraform modules for each environment.",
+  "verification": [
+    "test -d infra/modules",
+    "terraform -chdir=infra validate"
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-ENV-01"
+    ]
+  }
+}

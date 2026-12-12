@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-04",
+  "type": "behavior",
+  "title": "Record Payment",
+  "expectation": "When a payment is recorded against an invoice, the open balance is reduced and a paid event is emitted at zero.",
+  "verification": "npm test -- --grep BILLING-04",
+  "links": {
+    "implements": [
+      "API-PAYMENT"
+    ],
+    "depends_on": [
+      "BILLING-01"
+    ]
+  }
+}

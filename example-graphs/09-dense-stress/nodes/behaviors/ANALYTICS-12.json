@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-12",
+  "type": "behavior",
+  "title": "Export Cohort Data",
+  "expectation": "When a user requests an export of cohort data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ANALYTICS-12",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-03",
+      "ANALYTICS-11",
+      "FILES-06",
+      "DOCS-09"
+    ],
+    "implements": [
+      "DOM-ANALYTICS-03"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

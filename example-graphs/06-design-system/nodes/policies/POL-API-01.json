@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-API-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Stable Component Props",
+  "statement": "Prop names and variants only change in major releases.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:api-surface"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DS-INPUT"
+    ]
+  }
+}

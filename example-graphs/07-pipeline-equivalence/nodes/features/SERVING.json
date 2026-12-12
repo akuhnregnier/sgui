@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SERVING",
+  "type": "feature",
+  "title": "Serving",
+  "description": "Exposing curated data to consumers.",
+  "links": {
+    "depends_on": [
+      "BUILD",
+      "LINEAGE"
+    ],
+    "contains": [
+      "SERVING-01",
+      "SERVING-02",
+      "SERVING-03",
+      "SERVING-04",
+      "SERVING-05",
+      "SERVING-06",
+      "SERVING-07",
+      "SERVING-08",
+      "SERVING-09"
+    ]
+  }
+}

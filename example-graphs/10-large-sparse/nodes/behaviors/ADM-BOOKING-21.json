@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BOOKING-21",
+  "type": "behavior",
+  "title": "View Waitlist Entry Details",
+  "expectation": "When a user opens the waitlist entry, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-BOOKING-21",
+  "links": {
+    "depends_on": [
+      "ADM-BOOKING-03",
+      "DEC-ADM-BOOKING-01"
+    ],
+    "implements": [
+      "API-ADM-BOOKING-01"
+    ]
+  }
+}

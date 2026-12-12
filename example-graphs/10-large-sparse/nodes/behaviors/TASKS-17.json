@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-17",
+  "type": "behavior",
+  "title": "Archive Label",
+  "expectation": "When a user archives the label, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep TASKS-17",
+  "links": {
+    "depends_on": [
+      "TASKS-02"
+    ]
+  }
+}

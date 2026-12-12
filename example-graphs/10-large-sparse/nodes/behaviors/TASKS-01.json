@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-01",
+  "type": "behavior",
+  "title": "Create Task",
+  "expectation": "When a user submits the new task form with valid data, the system stores the task and shows it in the list.",
+  "verification": "npm test -- --grep TASKS-01",
+  "links": {
+    "implements": [
+      "DOM-TASKS-01"
+    ]
+  }
+}

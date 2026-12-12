@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-07",
+  "type": "behavior",
+  "title": "Watch Notification",
+  "expectation": "When a user watches the notification, they are notified about every later change to it.",
+  "verification": "npm test -- --grep NOTIFY-07",
+  "links": {
+    "depends_on": [
+      "NOTIFY-01",
+      "NOTIFY-06",
+      "CHECKOUT-06",
+      "SEARCH-11"
+    ],
+    "implements": [
+      "DOM-NOTIFY-01"
+    ]
+  }
+}

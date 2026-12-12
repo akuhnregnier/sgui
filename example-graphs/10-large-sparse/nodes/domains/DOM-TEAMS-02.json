@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-TEAMS-02",
+  "type": "domain",
+  "title": "Invitation",
+  "statement": "A invitation belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Teams capability.",
+  "constraints": [
+    "A invitation is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-TEAMS-02"
+  ],
+  "links": {
+    "constrains": [
+      "TEAMS"
+    ]
+  }
+}

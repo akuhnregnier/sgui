@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-21",
+  "type": "behavior",
+  "title": "Restore Deduction",
+  "expectation": "When a user restores an archived deduction, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep PAYROLL-21",
+  "links": {
+    "depends_on": [
+      "PAYROLL-03"
+    ]
+  }
+}

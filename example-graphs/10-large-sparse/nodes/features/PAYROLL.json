@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL",
+  "type": "feature",
+  "title": "Payroll",
+  "description": "Payroll capability: pay run, pay slip, deduction.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "PAYROLL-01",
+      "PAYROLL-02",
+      "PAYROLL-03",
+      "PAYROLL-04",
+      "PAYROLL-05",
+      "PAYROLL-06",
+      "PAYROLL-07",
+      "PAYROLL-08",
+      "PAYROLL-09",
+      "PAYROLL-10",
+      "PAYROLL-11",
+      "PAYROLL-12",
+      "PAYROLL-13",
+      "PAYROLL-14",
+      "PAYROLL-15",
+      "PAYROLL-16",
+      "PAYROLL-17",
+      "PAYROLL-18",
+      "PAYROLL-19",
+      "PAYROLL-20",
+      "PAYROLL-21",
+      "PAYROLL-22",
+      "PAYROLL-23",
+      "PAYROLL-24",
+      "PAYROLL-25",
+      "PAYROLL-26",
+      "PAYROLL-27"
+    ]
+  }
+}

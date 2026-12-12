@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TASKS",
+  "type": "feature",
+  "title": "Admin Tasks",
+  "description": "Admin Tasks capability: task, label, checklist item.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-TASKS-01",
+      "ADM-TASKS-02",
+      "ADM-TASKS-03",
+      "ADM-TASKS-04",
+      "ADM-TASKS-05",
+      "ADM-TASKS-06",
+      "ADM-TASKS-07",
+      "ADM-TASKS-08",
+      "ADM-TASKS-09",
+      "ADM-TASKS-10",
+      "ADM-TASKS-11",
+      "ADM-TASKS-12",
+      "ADM-TASKS-13",
+      "ADM-TASKS-14",
+      "ADM-TASKS-15",
+      "ADM-TASKS-16",
+      "ADM-TASKS-17",
+      "ADM-TASKS-18",
+      "ADM-TASKS-19",
+      "ADM-TASKS-20",
+      "ADM-TASKS-21",
+      "ADM-TASKS-22",
+      "ADM-TASKS-23",
+      "ADM-TASKS-24",
+      "ADM-TASKS-25",
+      "ADM-TASKS-26",
+      "ADM-TASKS-27"
+    ]
+  }
+}

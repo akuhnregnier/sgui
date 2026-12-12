@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-DASH",
+  "type": "artifact",
+  "title": "Dashboard Definitions (Pinned)",
+  "statement": "Pinned input: dashboard definitions.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-DASH"
+  ],
+  "artifact": {
+    "sha256": "744e8da2825ace6110b6de5b3df5d39c99b77a09202650c1e071f3c991d2f4bf",
+    "source": "ops/dashboards.json",
+    "format": "json"
+  }
+}

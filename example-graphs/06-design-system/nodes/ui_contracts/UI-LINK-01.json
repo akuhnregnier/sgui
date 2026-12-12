@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-LINK-01",
+  "type": "ui_contract",
+  "title": "Link Contract",
+  "statement": "Links are underlined by default and mark external destinations with an icon.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Link stories render all states without console errors"
+    },
+    "npm run test:a11y -- link"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

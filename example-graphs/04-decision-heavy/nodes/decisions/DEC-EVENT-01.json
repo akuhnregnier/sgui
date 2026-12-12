@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-EVENT-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Events Over Polling",
+  "statement": "Services exchange facts as immutable domain events rather than polling each other.",
+  "verification": [
+    "npm test -- --grep DEC-EVENT-01"
+  ],
+  "metadata": {
+    "rationale": "Polling made ingestion latency depend on the slowest consumer."
+  },
+  "links": {
+    "constrains": [
+      "INGEST",
+      "LEDGER"
+    ]
+  }
+}

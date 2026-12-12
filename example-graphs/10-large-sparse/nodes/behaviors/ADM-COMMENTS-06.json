@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-06",
+  "type": "behavior",
+  "title": "Sort Mention List",
+  "expectation": "When a user clicks a column header in the mention list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-COMMENTS-06",
+  "links": {
+    "depends_on": [
+      "ADM-COMMENTS-03"
+    ],
+    "implements": [
+      "DOM-ADM-COMMENTS-03",
+      "API-ADM-COMMENTS-01"
+    ]
+  }
+}

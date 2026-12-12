@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-25",
+  "type": "behavior",
+  "title": "Delete Order",
+  "expectation": "When a user confirms deletion of the order, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-25",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-01"
+    ],
+    "implements": [
+      "API-ADM-CHECKOUT-01"
+    ]
+  }
+}

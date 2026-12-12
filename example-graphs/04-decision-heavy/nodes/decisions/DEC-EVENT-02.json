@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-EVENT-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Transactional Outbox",
+  "statement": "Events are written to an outbox table in the same transaction as the state change and relayed to the broker afterwards.",
+  "verification": [
+    "npm test -- --grep DEC-EVENT-02"
+  ],
+  "metadata": {
+    "rationale": "Dual writes lost events during broker outages."
+  },
+  "links": {
+    "constrains": [
+      "INGEST",
+      "LEDGER"
+    ],
+    "depends_on": [
+      "DEC-EVENT-01"
+    ]
+  }
+}

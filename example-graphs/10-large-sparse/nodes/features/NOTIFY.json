@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY",
+  "type": "feature",
+  "title": "Notifications",
+  "description": "Notifications capability: notification, template, channel.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "NOTIFY-01",
+      "NOTIFY-02",
+      "NOTIFY-03",
+      "NOTIFY-04",
+      "NOTIFY-05",
+      "NOTIFY-06",
+      "NOTIFY-07",
+      "NOTIFY-08",
+      "NOTIFY-09",
+      "NOTIFY-10",
+      "NOTIFY-11",
+      "NOTIFY-12",
+      "NOTIFY-13",
+      "NOTIFY-14",
+      "NOTIFY-15",
+      "NOTIFY-16",
+      "NOTIFY-17",
+      "NOTIFY-18",
+      "NOTIFY-19",
+      "NOTIFY-20",
+      "NOTIFY-21",
+      "NOTIFY-22",
+      "NOTIFY-23",
+      "NOTIFY-24",
+      "NOTIFY-25",
+      "NOTIFY-26",
+      "NOTIFY-27"
+    ]
+  }
+}

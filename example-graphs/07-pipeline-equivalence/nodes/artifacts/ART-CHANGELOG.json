@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-CHANGELOG",
+  "type": "artifact",
+  "title": "Changelog Baseline (Pinned)",
+  "statement": "Pinned input: changelog baseline.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-CHANGELOG"
+  ],
+  "artifact": {
+    "sha256": "48f64548d413a3d5a9b185f44156737bacebd11b37670a4535aa8febacc713d2",
+    "source": "CHANGELOG.md",
+    "format": "markdown"
+  }
+}

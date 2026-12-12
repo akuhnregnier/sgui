@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-09",
+  "type": "behavior",
+  "title": "Paginate Mention List",
+  "expectation": "When a user scrolls to the end of the mention list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep COMMENTS-09",
+  "links": {
+    "depends_on": [
+      "COMMENTS-03"
+    ]
+  }
+}

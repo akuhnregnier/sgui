@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-23",
+  "type": "behavior",
+  "title": "Paginate Album List",
+  "expectation": "When a user scrolls to the end of the album list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-MEDIA-23",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-02"
+    ]
+  }
+}

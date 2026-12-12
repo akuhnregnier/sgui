@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-20",
+  "type": "behavior",
+  "title": "Restore Funnel",
+  "expectation": "When a user restores an archived funnel, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ANALYTICS-20",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-02"
+    ]
+  }
+}

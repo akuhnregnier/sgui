@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-11",
+  "type": "behavior",
+  "title": "Delete Milestone",
+  "expectation": "When a user confirms deletion of the milestone, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep PROJECTS-11",
+  "links": {
+    "depends_on": [
+      "PROJECTS-02"
+    ]
+  }
+}

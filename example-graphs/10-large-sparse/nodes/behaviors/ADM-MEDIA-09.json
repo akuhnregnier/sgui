@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-09",
+  "type": "behavior",
+  "title": "Edit Transcode Job",
+  "expectation": "When a user saves changes to the transcode job, the system validates the input and updates the stored transcode job.",
+  "verification": "npm test -- --grep ADM-MEDIA-09",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-03",
+      "ADM-SUPPORT-07"
+    ],
+    "implements": [
+      "DOM-ADM-MEDIA-03"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-17",
+  "type": "behavior",
+  "title": "Merge Deal",
+  "expectation": "When a user merges two deal entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-CRM-17",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-02"
+    ]
+  }
+}

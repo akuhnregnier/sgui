@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-22",
+  "type": "behavior",
+  "title": "Rate Limit Notification Writes",
+  "expectation": "When a client exceeds 60 notification writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep NOTIFY-22",
+  "links": {
+    "depends_on": [
+      "NOTIFY-01"
+    ]
+  }
+}

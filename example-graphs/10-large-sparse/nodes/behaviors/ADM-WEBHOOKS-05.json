@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS-05",
+  "type": "behavior",
+  "title": "View Delivery Details",
+  "expectation": "When a user opens the delivery, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-WEBHOOKS-05",
+  "links": {
+    "depends_on": [
+      "ADM-WEBHOOKS-02"
+    ]
+  }
+}

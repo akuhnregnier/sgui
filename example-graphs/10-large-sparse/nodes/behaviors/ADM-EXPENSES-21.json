@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-21",
+  "type": "behavior",
+  "title": "Tag Approval",
+  "expectation": "When a user adds a tag to the approval, the approval appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-EXPENSES-21",
+  "links": {
+    "depends_on": [
+      "ADM-EXPENSES-03",
+      "DEC-ADM-EXPENSES-01"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

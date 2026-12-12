@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING",
+  "type": "feature",
+  "title": "Billing",
+  "description": "Billing capability: invoice, payment method, subscription, refund.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "ACCOUNTS"
+    ],
+    "contains": [
+      "BILLING-01",
+      "BILLING-02",
+      "BILLING-03",
+      "BILLING-04",
+      "BILLING-05",
+      "BILLING-06",
+      "BILLING-07",
+      "BILLING-08",
+      "BILLING-09"
+    ]
+  }
+}

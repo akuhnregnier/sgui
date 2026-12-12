@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS-11",
+  "type": "behavior",
+  "title": "Delete Profile",
+  "expectation": "When a user confirms deletion of the profile, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-ACCOUNTS-11",
+  "links": {
+    "depends_on": [
+      "ADM-ACCOUNTS-02"
+    ]
+  }
+}

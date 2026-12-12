@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY",
+  "type": "feature",
+  "title": "Identity",
+  "description": "Identity capability: identity provider, session, api key.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "CHECKOUT"
+    ],
+    "contains": [
+      "IDENTITY-01",
+      "IDENTITY-02",
+      "IDENTITY-03",
+      "IDENTITY-04",
+      "IDENTITY-05",
+      "IDENTITY-06",
+      "IDENTITY-07",
+      "IDENTITY-08"
+    ]
+  }
+}

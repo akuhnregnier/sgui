@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-12",
+  "type": "behavior",
+  "title": "Duplicate Price List",
+  "expectation": "When a user duplicates the price list, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep CATALOG-12",
+  "links": {
+    "depends_on": [
+      "CATALOG-04"
+    ]
+  }
+}

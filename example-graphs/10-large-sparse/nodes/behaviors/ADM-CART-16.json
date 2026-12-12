@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-16",
+  "type": "behavior",
+  "title": "Audit Cart Item History",
+  "expectation": "When an administrator opens the cart item history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep ADM-CART-16",
+  "links": {
+    "depends_on": [
+      "ADM-CART-01"
+    ],
+    "implements": [
+      "DOM-ADM-CART-01"
+    ]
+  }
+}

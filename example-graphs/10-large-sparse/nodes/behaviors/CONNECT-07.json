@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-07",
+  "type": "behavior",
+  "title": "Paginate Connector List",
+  "expectation": "When a user scrolls to the end of the connector list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep CONNECT-07",
+  "links": {
+    "depends_on": [
+      "CONNECT-01"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

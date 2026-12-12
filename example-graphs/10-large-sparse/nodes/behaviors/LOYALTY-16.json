@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-16",
+  "type": "behavior",
+  "title": "Audit Reward History",
+  "expectation": "When an administrator opens the reward history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep LOYALTY-16",
+  "links": {
+    "depends_on": [
+      "LOYALTY-01"
+    ]
+  }
+}

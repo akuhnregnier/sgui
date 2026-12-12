@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-21",
+  "type": "behavior",
+  "title": "Authorise Feedback Entry Changes",
+  "expectation": "When a user without the required role modifies the feedback entry, the system rejects the request with 403.",
+  "verification": "npm test -- --grep HELP-21",
+  "links": {
+    "depends_on": [
+      "HELP-03",
+      "SUPPORT-07"
+    ],
+    "implements": [
+      "DOM-HELP-03"
+    ]
+  }
+}

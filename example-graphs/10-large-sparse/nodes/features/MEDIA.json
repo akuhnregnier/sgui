@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA",
+  "type": "feature",
+  "title": "Media Library",
+  "description": "Media Library capability: image, album, transcode job.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT"
+    ],
+    "contains": [
+      "MEDIA-01",
+      "MEDIA-02",
+      "MEDIA-03",
+      "MEDIA-04",
+      "MEDIA-05",
+      "MEDIA-06",
+      "MEDIA-07",
+      "MEDIA-08",
+      "MEDIA-09",
+      "MEDIA-10",
+      "MEDIA-11",
+      "MEDIA-12",
+      "MEDIA-13",
+      "MEDIA-14",
+      "MEDIA-15",
+      "MEDIA-16",
+      "MEDIA-17",
+      "MEDIA-18",
+      "MEDIA-19",
+      "MEDIA-20",
+      "MEDIA-21",
+      "MEDIA-22",
+      "MEDIA-23",
+      "MEDIA-24",
+      "MEDIA-25",
+      "MEDIA-26",
+      "MEDIA-27"
+    ]
+  }
+}

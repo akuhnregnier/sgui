@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE",
+  "type": "feature",
+  "title": "Finance",
+  "description": "Finance capability: journal entry, account code, reconciliation.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "ANALYTICS",
+      "CHECKOUT"
+    ],
+    "contains": [
+      "FINANCE-01",
+      "FINANCE-02",
+      "FINANCE-03",
+      "FINANCE-04",
+      "FINANCE-05",
+      "FINANCE-06",
+      "FINANCE-07",
+      "FINANCE-08",
+      "FINANCE-09",
+      "FINANCE-10",
+      "FINANCE-11",
+      "FINANCE-12",
+      "FINANCE-13",
+      "FINANCE-14",
+      "FINANCE-15"
+    ]
+  }
+}

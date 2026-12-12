@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-01",
+  "type": "behavior",
+  "title": "Create Contact",
+  "expectation": "When a user submits the new contact form with valid data, the system stores the contact and shows it in the list.",
+  "verification": "npm test -- --grep ADM-CRM-01",
+  "links": {
+    "implements": [
+      "API-ADM-CRM-01"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS",
+  "type": "feature",
+  "title": "Admin Comments",
+  "description": "Admin Comments capability: comment, reaction, mention.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-COMMENTS-01",
+      "ADM-COMMENTS-02",
+      "ADM-COMMENTS-03",
+      "ADM-COMMENTS-04",
+      "ADM-COMMENTS-05",
+      "ADM-COMMENTS-06",
+      "ADM-COMMENTS-07",
+      "ADM-COMMENTS-08",
+      "ADM-COMMENTS-09",
+      "ADM-COMMENTS-10",
+      "ADM-COMMENTS-11",
+      "ADM-COMMENTS-12",
+      "ADM-COMMENTS-13",
+      "ADM-COMMENTS-14",
+      "ADM-COMMENTS-15",
+      "ADM-COMMENTS-16",
+      "ADM-COMMENTS-17",
+      "ADM-COMMENTS-18",
+      "ADM-COMMENTS-19",
+      "ADM-COMMENTS-20",
+      "ADM-COMMENTS-21",
+      "ADM-COMMENTS-22",
+      "ADM-COMMENTS-23",
+      "ADM-COMMENTS-24",
+      "ADM-COMMENTS-25",
+      "ADM-COMMENTS-26"
+    ]
+  }
+}

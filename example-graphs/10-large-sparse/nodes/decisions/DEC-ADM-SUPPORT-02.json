@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-SUPPORT-02",
+  "type": "decision",
+  "category": "interface",
+  "title": "Admin Support Desk REST Interface",
+  "statement": "Admin Support Desk exposes REST and JSON endpoints under a versioned path prefix.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-SUPPORT-02"
+  ],
+  "metadata": {
+    "rationale": "Clients already speak REST."
+  },
+  "links": {
+    "constrains": [
+      "ADM-SUPPORT",
+      "ADM-SUPPORT-20"
+    ],
+    "supersedes": [
+      "DEC-ADM-SUPPORT-01"
+    ]
+  }
+}

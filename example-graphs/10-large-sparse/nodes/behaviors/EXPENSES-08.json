@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-08",
+  "type": "behavior",
+  "title": "Duplicate Receipt",
+  "expectation": "When a user duplicates the receipt, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep EXPENSES-08",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02"
+    ],
+    "implements": [
+      "DOM-EXPENSES-02",
+      "API-EXPENSES-01"
+    ]
+  }
+}

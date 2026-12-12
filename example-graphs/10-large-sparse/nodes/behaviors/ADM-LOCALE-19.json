@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-19",
+  "type": "behavior",
+  "title": "Authorise Translation Changes",
+  "expectation": "When a user without the required role modifies the translation, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-LOCALE-19",
+  "links": {
+    "depends_on": [
+      "ADM-LOCALE-01",
+      "ADM-LOCALE-18",
+      "ADM-CONNECT-11"
+    ]
+  }
+}

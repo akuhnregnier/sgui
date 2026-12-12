@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-12",
+  "type": "behavior",
+  "title": "Delete Event Type",
+  "expectation": "When a user confirms deletion of the event type, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep WEBHOOKS-12",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-03",
+      "ADMIN-05",
+      "TASKS-06"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-03",
+      "API-WEBHOOKS-01"
+    ]
+  }
+}

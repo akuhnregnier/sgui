@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-17",
+  "type": "behavior",
+  "title": "Archive Incident",
+  "expectation": "When a user archives the incident, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-ALERTS-17",
+  "links": {
+    "depends_on": [
+      "ADM-ALERTS-02",
+      "ADM-ALERTS-16"
+    ]
+  }
+}

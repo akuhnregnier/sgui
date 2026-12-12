@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-SELECT-01",
+  "type": "ui_contract",
+  "title": "Select Contract",
+  "statement": "Selects open a listbox, support type-ahead and close on Escape.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Select stories render all states without console errors"
+    },
+    "npm run test:a11y -- select"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-INPUT-01",
+      "TOKENS"
+    ]
+  }
+}

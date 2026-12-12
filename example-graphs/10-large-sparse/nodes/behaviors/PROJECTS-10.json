@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-10",
+  "type": "behavior",
+  "title": "Delete Project",
+  "expectation": "When a user confirms deletion of the project, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep PROJECTS-10",
+  "links": {
+    "depends_on": [
+      "PROJECTS-01",
+      "MESSAGING-15"
+    ],
+    "implements": [
+      "DOM-PROJECTS-01"
+    ]
+  }
+}

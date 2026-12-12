@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-PHI-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "PHI Encrypted At Rest",
+  "statement": "Columns holding protected health information are encrypted with per-tenant keys.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-PHI-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DATA"
+    ]
+  }
+}

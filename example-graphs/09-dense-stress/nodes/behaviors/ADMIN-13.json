@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-13",
+  "type": "behavior",
+  "title": "Comment On User Role",
+  "expectation": "When a user posts a comment on the user role, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADMIN-13",
+  "links": {
+    "depends_on": [
+      "ADMIN-01",
+      "ADMIN-12",
+      "REPORTS-05",
+      "FILES-01",
+      "DEC-ADMIN-01"
+    ],
+    "implements": [
+      "DOM-ADMIN-01",
+      "API-ADMIN-01"
+    ]
+  }
+}

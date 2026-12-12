@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-25",
+  "type": "behavior",
+  "title": "Export Order Data",
+  "expectation": "When a user requests an export of order data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ORDERS-25",
+  "links": {
+    "depends_on": [
+      "ORDERS-01"
+    ]
+  }
+}

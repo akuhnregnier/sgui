@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS",
+  "type": "feature",
+  "title": "Order Management",
+  "description": "Order Management capability: order, return, shipment.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ORDERS-01",
+      "ORDERS-02",
+      "ORDERS-03",
+      "ORDERS-04",
+      "ORDERS-05",
+      "ORDERS-06",
+      "ORDERS-07",
+      "ORDERS-08",
+      "ORDERS-09"
+    ]
+  }
+}

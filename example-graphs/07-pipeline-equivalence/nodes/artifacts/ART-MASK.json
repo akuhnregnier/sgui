@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-MASK",
+  "type": "artifact",
+  "title": "PII Masking Rules (Pinned)",
+  "statement": "Pinned input: pii masking rules.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-MASK"
+  ],
+  "artifact": {
+    "sha256": "b49e85f29840c2226193482aa178e2464e64295935e40694e0778b2f78660a4b",
+    "source": "policy/masking.yaml",
+    "format": "yaml"
+  }
+}

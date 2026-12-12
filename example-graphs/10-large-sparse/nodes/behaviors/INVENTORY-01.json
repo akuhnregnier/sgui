@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-01",
+  "type": "behavior",
+  "title": "Create Stock Item",
+  "expectation": "When a user submits the new stock item form with valid data, the system stores the stock item and shows it in the list.",
+  "verification": "npm test -- --grep INVENTORY-01"
+}

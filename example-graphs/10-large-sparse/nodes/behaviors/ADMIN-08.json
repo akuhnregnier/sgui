@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-08",
+  "type": "behavior",
+  "title": "Duplicate Feature Flag",
+  "expectation": "When a user duplicates the feature flag, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADMIN-08",
+  "links": {
+    "depends_on": [
+      "ADMIN-02"
+    ],
+    "implements": [
+      "DOM-ADMIN-02"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-11",
+  "type": "behavior",
+  "title": "Cache Shipping Address Lookups",
+  "expectation": "When the shipping address is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep CHECKOUT-11",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-02",
+      "CHECKOUT-10",
+      "CATALOG-09",
+      "BILLING-13"
+    ],
+    "implements": [
+      "DOM-CHECKOUT-02",
+      "DOM-TASKS-01"
+    ]
+  }
+}

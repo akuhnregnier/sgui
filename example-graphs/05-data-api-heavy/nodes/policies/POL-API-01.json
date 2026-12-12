@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-API-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Backward Compatible Changes",
+  "statement": "Published API contracts change only additively within a major version.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-API-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "SCHED",
+      "RECORDS",
+      "BILLING",
+      "PORTAL"
+    ]
+  }
+}

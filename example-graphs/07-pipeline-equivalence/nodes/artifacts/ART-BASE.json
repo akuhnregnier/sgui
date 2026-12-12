@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-BASE",
+  "type": "artifact",
+  "title": "Base Image Digest (Pinned)",
+  "statement": "Pinned input: base image digest.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-BASE"
+  ],
+  "artifact": {
+    "sha256": "1b75f898b620ddcb348d8330e6ce155cef957c2fcc9b05afad8c4a84ee7661d8",
+    "source": "registry.example.com/base@sha256",
+    "format": "oci-digest"
+  }
+}

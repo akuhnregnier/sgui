@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-AUTHN-01",
+  "type": "decision",
+  "category": "interface",
+  "title": "OIDC For Users",
+  "statement": "Users authenticate through OpenID Connect against the corporate identity provider.",
+  "verification": [
+    "npm test -- --grep DEC-AUTHN-01"
+  ],
+  "metadata": {
+    "rationale": "Single sign-on and central offboarding."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER",
+      "REPORTING"
+    ]
+  }
+}

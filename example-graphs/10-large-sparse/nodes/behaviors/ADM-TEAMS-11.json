@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-11",
+  "type": "behavior",
+  "title": "Notify On Invitation Change",
+  "expectation": "When the invitation changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-TEAMS-11",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-02"
+    ]
+  }
+}

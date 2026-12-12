@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PAYROLL-17",
+  "type": "behavior",
+  "title": "Archive Pay Slip",
+  "expectation": "When a user archives the pay slip, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-PAYROLL-17",
+  "links": {
+    "depends_on": [
+      "ADM-PAYROLL-02"
+    ]
+  }
+}

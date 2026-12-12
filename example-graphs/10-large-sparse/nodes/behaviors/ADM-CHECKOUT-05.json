@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-05",
+  "type": "behavior",
+  "title": "Authorise Shipping Address Changes",
+  "expectation": "When a user without the required role modifies the shipping address, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-05",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-02"
+    ]
+  }
+}

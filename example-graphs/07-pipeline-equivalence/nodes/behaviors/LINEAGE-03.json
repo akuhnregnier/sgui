@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LINEAGE-03",
+  "type": "behavior",
+  "title": "Create Lineage Edge",
+  "expectation": "When a user submits the new lineage edge form with valid data, the system stores the lineage edge and shows it in the list.",
+  "verification": "npm test -- --grep LINEAGE-03"
+}

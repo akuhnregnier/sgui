@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-08",
+  "type": "behavior",
+  "title": "Edit Profile",
+  "expectation": "When a user saves changes to the profile, the system validates the input and updates the stored profile.",
+  "verification": "npm test -- --grep ACCOUNTS-08",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-02"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-02"
+    ]
+  }
+}

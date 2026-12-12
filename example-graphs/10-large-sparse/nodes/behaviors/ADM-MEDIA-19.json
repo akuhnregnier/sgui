@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-19",
+  "type": "behavior",
+  "title": "Sort Image List",
+  "expectation": "When a user clicks a column header in the image list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-MEDIA-19",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-01"
+    ]
+  }
+}

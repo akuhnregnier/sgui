@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-11",
+  "type": "behavior",
+  "title": "Share Restore Job",
+  "expectation": "When a user shares the restore job with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep BACKUP-11",
+  "links": {
+    "depends_on": [
+      "BACKUP-02"
+    ]
+  }
+}

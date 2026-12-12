@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CALENDAR-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Calendar Uses Optimistic Concurrency",
+  "statement": "Calendar updates carry a version number; stale writes are rejected with 409.",
+  "verification": [
+    "npm test -- --grep DEC-CALENDAR-02"
+  ],
+  "metadata": {
+    "rationale": "Users edit concurrently and silent overwrites are unacceptable."
+  },
+  "links": {
+    "constrains": [
+      "CALENDAR",
+      "CALENDAR-06"
+    ]
+  }
+}

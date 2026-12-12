@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-22",
+  "type": "behavior",
+  "title": "Edit Order",
+  "expectation": "When a user saves changes to the order, the system validates the input and updates the stored order.",
+  "verification": "npm test -- --grep CHECKOUT-22",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-01"
+    ]
+  }
+}

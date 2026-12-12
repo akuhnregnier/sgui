@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-05",
+  "type": "behavior",
+  "title": "Restore Receipt",
+  "expectation": "When a user restores an archived receipt, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep EXPENSES-05",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02",
+      "PEOPLE-09",
+      "CRM-06"
+    ],
+    "implements": [
+      "DOM-EXPENSES-02"
+    ]
+  }
+}

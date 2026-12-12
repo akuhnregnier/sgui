@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-01",
+  "type": "behavior",
+  "title": "Text Search",
+  "expectation": "When a cook enters words in the search box, recipes whose title or ingredients match are listed by relevance.",
+  "verification": "npm test -- --grep SEARCH-01",
+  "links": {
+    "depends_on": [
+      "RECIPES-01"
+    ]
+  }
+}

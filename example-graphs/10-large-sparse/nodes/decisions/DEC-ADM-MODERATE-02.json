@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-MODERATE-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Admin Moderation Emits Domain Events",
+  "statement": "Admin Moderation state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-MODERATE-02"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "ADM-MODERATE",
+      "ADM-MODERATE-22"
+    ]
+  }
+}

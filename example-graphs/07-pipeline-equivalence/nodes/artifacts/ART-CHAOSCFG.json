@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-CHAOSCFG",
+  "type": "artifact",
+  "title": "Chaos Experiment Set (Pinned)",
+  "statement": "Pinned input: chaos experiment set.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-CHAOSCFG"
+  ],
+  "artifact": {
+    "sha256": "080d4740939094aead9b541d1d6312d75d33bc3a026ebe82cbbcb49521641b7e",
+    "source": "chaos/experiments.yaml",
+    "format": "yaml"
+  }
+}

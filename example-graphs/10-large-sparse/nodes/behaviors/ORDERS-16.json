@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-16",
+  "type": "behavior",
+  "title": "Filter Order List",
+  "expectation": "When a user applies a filter to the order list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ORDERS-16",
+  "links": {
+    "depends_on": [
+      "ORDERS-01"
+    ]
+  }
+}

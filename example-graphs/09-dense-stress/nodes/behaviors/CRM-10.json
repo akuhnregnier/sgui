@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-10",
+  "type": "behavior",
+  "title": "Cache Contact Lookups",
+  "expectation": "When the contact is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep CRM-10",
+  "links": {
+    "depends_on": [
+      "CRM-01",
+      "CRM-09",
+      "TASKS-03",
+      "TEAMS-13",
+      "CONNECT-12"
+    ],
+    "implements": [
+      "DOM-CRM-01"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

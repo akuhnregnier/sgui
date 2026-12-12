@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-03",
+  "type": "behavior",
+  "title": "Create Sample Dataset",
+  "expectation": "When a user submits the new sample dataset form with valid data, the system stores the sample dataset and shows it in the list.",
+  "verification": "npm test -- --grep ONBOARD-03",
+  "links": {
+    "depends_on": [
+      "LOCALE-12",
+      "ALERTS-03"
+    ],
+    "implements": [
+      "DOM-ONBOARD-03",
+      "DOM-NOTIFY-01"
+    ]
+  }
+}

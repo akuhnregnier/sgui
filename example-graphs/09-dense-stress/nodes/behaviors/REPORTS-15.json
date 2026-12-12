@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-15",
+  "type": "behavior",
+  "title": "Search Scheduled Report",
+  "expectation": "When a user types in the scheduled report search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep REPORTS-15",
+  "links": {
+    "depends_on": [
+      "REPORTS-03",
+      "REPORTS-14",
+      "FILES-10",
+      "PROJECTS-01"
+    ],
+    "implements": [
+      "DOM-REPORTS-03",
+      "API-REPORTS-01"
+    ]
+  }
+}

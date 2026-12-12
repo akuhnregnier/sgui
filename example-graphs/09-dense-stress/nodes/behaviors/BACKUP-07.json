@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-07",
+  "type": "behavior",
+  "title": "Duplicate Snapshot",
+  "expectation": "When a user duplicates the snapshot, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep BACKUP-07",
+  "links": {
+    "depends_on": [
+      "BACKUP-01",
+      "PAYROLL-07",
+      "BOOKING-09"
+    ],
+    "implements": [
+      "DOM-BACKUP-01"
+    ]
+  }
+}

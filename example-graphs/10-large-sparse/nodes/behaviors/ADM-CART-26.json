@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-26",
+  "type": "behavior",
+  "title": "Cache Coupon Lookups",
+  "expectation": "When the coupon is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-CART-26",
+  "links": {
+    "depends_on": [
+      "ADM-CART-02"
+    ]
+  }
+}

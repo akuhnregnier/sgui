@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-18",
+  "type": "behavior",
+  "title": "Bulk Update Retention Rule",
+  "expectation": "When a user selects several retention rule entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-BACKUP-18",
+  "links": {
+    "depends_on": [
+      "ADM-BACKUP-03",
+      "SEARCH-02"
+    ]
+  }
+}

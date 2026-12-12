@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-09",
+  "type": "behavior",
+  "title": "Duplicate Suggestion",
+  "expectation": "When a user duplicates the suggestion, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep SEARCH-09",
+  "links": {
+    "depends_on": [
+      "SEARCH-03"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORCH-04",
+  "type": "behavior",
+  "title": "View Dag Details",
+  "expectation": "When a user opens the dag, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ORCH-04",
+  "links": {
+    "depends_on": [
+      "ORCH-01"
+    ]
+  }
+}

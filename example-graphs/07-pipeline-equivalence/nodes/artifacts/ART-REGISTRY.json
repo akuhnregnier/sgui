@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-REGISTRY",
+  "type": "artifact",
+  "title": "Schema Registry Export (Pinned)",
+  "statement": "Pinned input: schema registry export.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-REGISTRY"
+  ],
+  "artifact": {
+    "sha256": "94fd6b23834e53f668a9e2320d224546e6e7d538a59d9d1979cfa3f090ad5cd5",
+    "source": "s3://data/registry-export.json",
+    "format": "json"
+  }
+}

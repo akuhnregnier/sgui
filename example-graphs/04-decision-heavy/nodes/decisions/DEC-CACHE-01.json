@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CACHE-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "No Cache On Balances",
+  "statement": "Account balances are always computed from the ledger or its read model, never cached in application memory.",
+  "verification": [
+    "npm test -- --grep DEC-CACHE-01"
+  ],
+  "metadata": {
+    "rationale": "Stale balances caused customer-visible errors."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER",
+      "REPORTING"
+    ]
+  }
+}

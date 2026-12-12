@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SCHED-06",
+  "type": "behavior",
+  "title": "Send Appointment Reminder",
+  "expectation": "When an appointment is 24 hours away, the patient receives a reminder through their preferred channel.",
+  "verification": "npm test -- --grep SCHED-06",
+  "links": {
+    "implements": [
+      "API-EVT-APPOINTMENT-BOOKED"
+    ],
+    "depends_on": [
+      "SCHED-02"
+    ]
+  }
+}

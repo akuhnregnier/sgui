@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-14",
+  "type": "behavior",
+  "title": "Search Milestone",
+  "expectation": "When a user types in the milestone search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ADM-PROJECTS-14",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-02"
+    ],
+    "implements": [
+      "DOM-ADM-PROJECTS-02"
+    ]
+  }
+}

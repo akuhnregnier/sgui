@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-19",
+  "type": "behavior",
+  "title": "Tag User Role",
+  "expectation": "When a user adds a tag to the user role, the user role appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-ADMIN-19",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-01",
+      "ADM-PROJECTS-21"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-09",
+  "type": "behavior",
+  "title": "Paginate Field Mapping List",
+  "expectation": "When a user scrolls to the end of the field mapping list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep CONNECT-09",
+  "links": {
+    "depends_on": [
+      "CONNECT-03"
+    ]
+  }
+}

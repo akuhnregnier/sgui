@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-22",
+  "type": "behavior",
+  "title": "Duplicate Stock Item",
+  "expectation": "When a user duplicates the stock item, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep INVENTORY-22",
+  "links": {
+    "depends_on": [
+      "INVENTORY-01"
+    ]
+  }
+}

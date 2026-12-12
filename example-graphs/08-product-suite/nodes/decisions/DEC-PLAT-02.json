@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-PLAT-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Transactional Outbox Events",
+  "statement": "State changes publish domain events through a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-PLAT-02"
+  ],
+  "metadata": {
+    "rationale": "Avoids lost events between database and broker."
+  },
+  "links": {
+    "constrains": [
+      "PLATFORM"
+    ]
+  }
+}

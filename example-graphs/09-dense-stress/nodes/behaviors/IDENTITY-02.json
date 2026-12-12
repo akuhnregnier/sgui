@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-02",
+  "type": "behavior",
+  "title": "Create Session",
+  "expectation": "When a user submits the new session form with valid data, the system stores the session and shows it in the list.",
+  "verification": "npm test -- --grep IDENTITY-02",
+  "links": {
+    "depends_on": [
+      "TEAMS-10",
+      "ADMIN-15"
+    ],
+    "implements": [
+      "DOM-IDENTITY-02"
+    ]
+  }
+}

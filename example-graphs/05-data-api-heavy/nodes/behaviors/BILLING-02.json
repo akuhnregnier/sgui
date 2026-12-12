@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-02",
+  "type": "behavior",
+  "title": "Apply Coverage",
+  "expectation": "When a patient has valid coverage on the appointment date, the insured portion is moved to an insurance claim.",
+  "verification": "npm test -- --grep BILLING-02",
+  "links": {
+    "implements": [
+      "API-COVERAGE",
+      "DOM-CLAIM-01"
+    ],
+    "depends_on": [
+      "BILLING-01"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-08",
+  "type": "behavior",
+  "title": "Edit Album",
+  "expectation": "When a user saves changes to the album, the system validates the input and updates the stored album.",
+  "verification": "npm test -- --grep ADM-MEDIA-08",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-02",
+      "DEC-ADM-MEDIA-01"
+    ]
+  }
+}

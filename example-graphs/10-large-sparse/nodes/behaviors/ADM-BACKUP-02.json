@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-02",
+  "type": "behavior",
+  "title": "Create Restore Job",
+  "expectation": "When a user submits the new restore job form with valid data, the system stores the restore job and shows it in the list.",
+  "verification": "npm test -- --grep ADM-BACKUP-02"
+}

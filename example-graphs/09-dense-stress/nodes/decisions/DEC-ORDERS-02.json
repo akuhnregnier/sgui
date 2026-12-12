@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ORDERS-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Order Management Runs As A Service",
+  "statement": "The Order Management capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-ORDERS-02"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "ORDERS",
+      "ORDERS-05"
+    ],
+    "supersedes": [
+      "DEC-ORDERS-01"
+    ]
+  }
+}

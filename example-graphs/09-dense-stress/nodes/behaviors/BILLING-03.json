@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-03",
+  "type": "behavior",
+  "title": "Create Subscription",
+  "expectation": "When a user submits the new subscription form with valid data, the system stores the subscription and shows it in the list.",
+  "verification": "npm test -- --grep BILLING-03",
+  "links": {
+    "depends_on": [
+      "BILLING-02",
+      "ACCOUNTS-03",
+      "ACCOUNTS-09",
+      "DEC-BILLING-01"
+    ],
+    "implements": [
+      "DOM-BILLING-03"
+    ]
+  }
+}

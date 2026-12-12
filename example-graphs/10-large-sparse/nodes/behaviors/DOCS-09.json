@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-09",
+  "type": "behavior",
+  "title": "Watch Folder",
+  "expectation": "When a user watches the folder, they are notified about every later change to it.",
+  "verification": "npm test -- --grep DOCS-09",
+  "links": {
+    "depends_on": [
+      "DOCS-03"
+    ]
+  }
+}

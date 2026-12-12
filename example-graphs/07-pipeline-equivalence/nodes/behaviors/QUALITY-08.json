@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "QUALITY-08",
+  "type": "behavior",
+  "title": "Paginate Check Run List",
+  "expectation": "When a user scrolls to the end of the check run list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep QUALITY-08",
+  "links": {
+    "depends_on": [
+      "QUALITY-02",
+      "QUALITY-07",
+      "ORCH-04"
+    ],
+    "verified_by": [
+      "PIPE-GOLDEN"
+    ]
+  }
+}

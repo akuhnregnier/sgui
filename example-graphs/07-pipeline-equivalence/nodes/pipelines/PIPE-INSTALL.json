@@ -1,0 +1,32 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-INSTALL",
+  "type": "pipeline",
+  "title": "Install Dependencies",
+  "statement": "The install dependencies stage runs after checkout and fails the pipeline on any error.",
+  "constraints": [
+    "Stage output is stored as an immutable run artifact",
+    "Retries are limited to two and recorded"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make stage-install",
+      "timeoutSeconds": 1800
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-LOCK",
+      "sha256": "de49c093a50334c2fecbd616b82219457b740c670117a721621433e178fd1c6e"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "PIPE-CHECKOUT"
+    ],
+    "derived_from": [
+      "ART-LOCK"
+    ]
+  }
+}

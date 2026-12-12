@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-03",
+  "type": "behavior",
+  "title": "Create Timesheet",
+  "expectation": "When a user submits the new timesheet form with valid data, the system stores the timesheet and shows it in the list.",
+  "verification": "npm test -- --grep PEOPLE-03",
+  "links": {
+    "implements": [
+      "DOM-PEOPLE-03"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FINANCE",
+  "type": "feature",
+  "title": "Admin Finance",
+  "description": "Admin Finance capability: journal entry, account code, reconciliation.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-FINANCE-01",
+      "ADM-FINANCE-02",
+      "ADM-FINANCE-03",
+      "ADM-FINANCE-04",
+      "ADM-FINANCE-05",
+      "ADM-FINANCE-06",
+      "ADM-FINANCE-07",
+      "ADM-FINANCE-08",
+      "ADM-FINANCE-09",
+      "ADM-FINANCE-10",
+      "ADM-FINANCE-11",
+      "ADM-FINANCE-12",
+      "ADM-FINANCE-13",
+      "ADM-FINANCE-14",
+      "ADM-FINANCE-15",
+      "ADM-FINANCE-16",
+      "ADM-FINANCE-17",
+      "ADM-FINANCE-18",
+      "ADM-FINANCE-19",
+      "ADM-FINANCE-20",
+      "ADM-FINANCE-21",
+      "ADM-FINANCE-22",
+      "ADM-FINANCE-23",
+      "ADM-FINANCE-24",
+      "ADM-FINANCE-25",
+      "ADM-FINANCE-26"
+    ]
+  }
+}

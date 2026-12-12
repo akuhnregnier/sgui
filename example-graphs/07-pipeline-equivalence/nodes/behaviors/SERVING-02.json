@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SERVING-02",
+  "type": "behavior",
+  "title": "Create Materialised View",
+  "expectation": "When a user submits the new materialised view form with valid data, the system stores the materialised view and shows it in the list.",
+  "verification": "npm test -- --grep SERVING-02"
+}

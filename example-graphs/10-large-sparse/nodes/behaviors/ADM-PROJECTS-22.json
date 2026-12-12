@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-22",
+  "type": "behavior",
+  "title": "Paginate Project List",
+  "expectation": "When a user scrolls to the end of the project list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-PROJECTS-22",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-01",
+      "ADM-CART-22"
+    ]
+  }
+}

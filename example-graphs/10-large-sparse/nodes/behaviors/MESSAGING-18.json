@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-18",
+  "type": "behavior",
+  "title": "Merge Attachment",
+  "expectation": "When a user merges two attachment entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep MESSAGING-18",
+  "links": {
+    "depends_on": [
+      "MESSAGING-03",
+      "MESSAGING-17"
+    ],
+    "implements": [
+      "DOM-MESSAGING-03"
+    ]
+  }
+}

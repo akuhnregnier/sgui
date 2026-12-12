@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "API-EVT-PRESCRIPTION-ISSUED",
+  "type": "api_contract",
+  "title": "Prescription Issued Event",
+  "statement": "The prescription issued event is published as JSON with fields id, tenant_id, occurred_at and the prescription id.",
+  "constraints": [
+    "Events are delivered at least once",
+    "Payloads never include free-text clinical content"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:contract -- prescription-issued"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "DM-PRESCRIPTION"
+    ]
+  }
+}

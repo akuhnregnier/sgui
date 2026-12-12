@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-PII-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "No Raw PII In Logs",
+  "statement": "Pipeline logs never contain raw personal data.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-PII-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "BUILD",
+      "RELEASE"
+    ]
+  }
+}

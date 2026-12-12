@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-10",
+  "type": "behavior",
+  "title": "Share Snapshot",
+  "expectation": "When a user shares the snapshot with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep BACKUP-10",
+  "links": {
+    "depends_on": [
+      "BACKUP-01",
+      "ALERTS-08",
+      "DEVICES-06"
+    ],
+    "implements": [
+      "DOM-BACKUP-01"
+    ]
+  }
+}

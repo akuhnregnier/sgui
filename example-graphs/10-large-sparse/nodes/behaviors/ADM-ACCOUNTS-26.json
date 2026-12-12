@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS-26",
+  "type": "behavior",
+  "title": "Export Profile Data",
+  "expectation": "When a user requests an export of profile data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-ACCOUNTS-26",
+  "links": {
+    "depends_on": [
+      "ADM-ACCOUNTS-02"
+    ]
+  }
+}

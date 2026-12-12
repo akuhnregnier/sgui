@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-07",
+  "type": "behavior",
+  "title": "Watch Translation",
+  "expectation": "When a user watches the translation, they are notified about every later change to it.",
+  "verification": "npm test -- --grep LOCALE-07",
+  "links": {
+    "depends_on": [
+      "LOCALE-01",
+      "LOCALE-06",
+      "BACKUP-10"
+    ]
+  }
+}

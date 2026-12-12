@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-18",
+  "type": "behavior",
+  "title": "Bulk Update Approval",
+  "expectation": "When a user selects several approval entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-EXPENSES-18",
+  "links": {
+    "depends_on": [
+      "ADM-EXPENSES-03"
+    ]
+  }
+}

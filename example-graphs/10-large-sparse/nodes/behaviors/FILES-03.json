@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-03",
+  "type": "behavior",
+  "title": "Create Share Link",
+  "expectation": "When a user submits the new share link form with valid data, the system stores the share link and shows it in the list.",
+  "verification": "npm test -- --grep FILES-03"
+}

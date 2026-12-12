@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-DRILL-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Quarterly Drills",
+  "statement": "Rollback and restore drills run at least once per quarter.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-DRILL-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "RELMGT"
+    ]
+  }
+}

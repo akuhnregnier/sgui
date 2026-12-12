@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-13",
+  "type": "behavior",
+  "title": "Import Comment Data",
+  "expectation": "When a user uploads a CSV of comment records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep COMMENTS-13",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01",
+      "COMMENTS-12",
+      "MEDIA-03",
+      "EXPENSES-15"
+    ],
+    "implements": [
+      "DOM-COMMENTS-01",
+      "API-COMMENTS-01"
+    ]
+  }
+}

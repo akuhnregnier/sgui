@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORCH",
+  "type": "feature",
+  "title": "Orchestration",
+  "description": "Scheduling and running data pipelines.",
+  "links": {
+    "depends_on": [
+      "BUILD"
+    ],
+    "contains": [
+      "ORCH-01",
+      "ORCH-02",
+      "ORCH-03",
+      "ORCH-04",
+      "ORCH-05",
+      "ORCH-06",
+      "ORCH-07",
+      "ORCH-08",
+      "ORCH-09"
+    ]
+  }
+}

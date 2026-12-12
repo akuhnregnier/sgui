@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SUPPORT-02",
+  "type": "behavior",
+  "title": "Create Macro",
+  "expectation": "When a user submits the new macro form with valid data, the system stores the macro and shows it in the list.",
+  "verification": "npm test -- --grep ADM-SUPPORT-02",
+  "links": {
+    "implements": [
+      "DOM-ADM-SUPPORT-02"
+    ]
+  }
+}

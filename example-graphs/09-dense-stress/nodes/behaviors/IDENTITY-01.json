@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-01",
+  "type": "behavior",
+  "title": "Create Identity Provider",
+  "expectation": "When a user submits the new identity provider form with valid data, the system stores the identity provider and shows it in the list.",
+  "verification": "npm test -- --grep IDENTITY-01",
+  "links": {
+    "depends_on": [
+      "ADMIN-14",
+      "TASKS-15",
+      "CALENDAR-09"
+    ],
+    "implements": [
+      "DOM-IDENTITY-01"
+    ]
+  }
+}

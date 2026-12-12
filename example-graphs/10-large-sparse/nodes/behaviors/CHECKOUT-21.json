@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-21",
+  "type": "behavior",
+  "title": "View Tax Quote Details",
+  "expectation": "When a user opens the tax quote, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep CHECKOUT-21",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-03"
+    ]
+  }
+}

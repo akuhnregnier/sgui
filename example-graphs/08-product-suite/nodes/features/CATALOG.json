@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG",
+  "type": "feature",
+  "title": "Catalog",
+  "description": "Catalog capability: product, category, variant, price list.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "CATALOG-01",
+      "CATALOG-02",
+      "CATALOG-03",
+      "CATALOG-04",
+      "CATALOG-05",
+      "CATALOG-06",
+      "CATALOG-07",
+      "CATALOG-08",
+      "CATALOG-09"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING-16",
+  "type": "behavior",
+  "title": "Export Refund Data",
+  "expectation": "When a user requests an export of refund data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-BILLING-16",
+  "links": {
+    "depends_on": [
+      "ADM-BILLING-04"
+    ],
+    "implements": [
+      "DOM-ADM-BILLING-04"
+    ]
+  }
+}

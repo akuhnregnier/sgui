@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-21",
+  "type": "behavior",
+  "title": "Restore Stock Transfer",
+  "expectation": "When a user restores an archived stock transfer, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep INVENTORY-21",
+  "links": {
+    "depends_on": [
+      "INVENTORY-03",
+      "ORDERS-22"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-12",
+  "type": "behavior",
+  "title": "Export Stock Transfer Data",
+  "expectation": "When a user requests an export of stock transfer data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep INVENTORY-12",
+  "links": {
+    "depends_on": [
+      "INVENTORY-03",
+      "ORDERS-05",
+      "CART-10"
+    ],
+    "implements": [
+      "DOM-INVENTORY-03",
+      "API-INVENTORY-01"
+    ]
+  }
+}

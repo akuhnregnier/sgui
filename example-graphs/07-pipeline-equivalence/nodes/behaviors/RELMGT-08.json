@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RELMGT-08",
+  "type": "behavior",
+  "title": "Edit Environment",
+  "expectation": "When a user saves changes to the environment, the system validates the input and updates the stored environment.",
+  "verification": "npm test -- --grep RELMGT-08",
+  "links": {
+    "depends_on": [
+      "RELMGT-02"
+    ],
+    "verified_by": [
+      "PIPE-SMOKE"
+    ]
+  }
+}

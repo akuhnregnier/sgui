@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CALENDAR-08",
+  "type": "behavior",
+  "title": "Duplicate Reminder",
+  "expectation": "When a user duplicates the reminder, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep CALENDAR-08",
+  "links": {
+    "depends_on": [
+      "CALENDAR-02",
+      "CALENDAR-07",
+      "TASKS-07",
+      "PROJECTS-08"
+    ],
+    "implements": [
+      "DOM-CALENDAR-02"
+    ]
+  }
+}

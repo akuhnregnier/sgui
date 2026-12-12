@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-03",
+  "type": "behavior",
+  "title": "Create Approval",
+  "expectation": "When a user submits the new approval form with valid data, the system stores the approval and shows it in the list.",
+  "verification": "npm test -- --grep EXPENSES-03",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02",
+      "CRM-11",
+      "IDENTITY-03",
+      "SEARCH-04"
+    ],
+    "implements": [
+      "DOM-EXPENSES-03"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TASKS-22",
+  "type": "behavior",
+  "title": "Duplicate Task",
+  "expectation": "When a user duplicates the task, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-TASKS-22",
+  "links": {
+    "depends_on": [
+      "ADM-TASKS-01",
+      "ONBOARD-10",
+      "DEC-ADM-TASKS-01"
+    ]
+  }
+}

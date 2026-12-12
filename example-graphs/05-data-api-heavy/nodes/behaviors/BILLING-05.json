@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-05",
+  "type": "behavior",
+  "title": "Refund Payment",
+  "expectation": "When an administrator refunds a payment, a negative payment is recorded and the invoice reopens.",
+  "verification": "npm test -- --grep BILLING-05",
+  "links": {
+    "implements": [
+      "API-PAYMENT"
+    ],
+    "depends_on": [
+      "BILLING-04"
+    ]
+  }
+}

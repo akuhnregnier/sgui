@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-DEP-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Blue-Green For The Ledger",
+  "statement": "The ledger service is released blue-green with a manual promotion gate.",
+  "verification": [
+    "npm test -- --grep DEC-DEP-02"
+  ],
+  "metadata": {
+    "rationale": "Ledger regressions are costly; rollback must be a traffic switch."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER"
+    ],
+    "depends_on": [
+      "DEC-DEP-01"
+    ]
+  }
+}

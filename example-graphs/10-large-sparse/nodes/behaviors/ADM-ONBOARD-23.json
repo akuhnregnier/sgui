@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ONBOARD-23",
+  "type": "behavior",
+  "title": "Edit Tour Step",
+  "expectation": "When a user saves changes to the tour step, the system validates the input and updates the stored tour step.",
+  "verification": "npm test -- --grep ADM-ONBOARD-23",
+  "links": {
+    "depends_on": [
+      "ADM-ONBOARD-02"
+    ]
+  }
+}

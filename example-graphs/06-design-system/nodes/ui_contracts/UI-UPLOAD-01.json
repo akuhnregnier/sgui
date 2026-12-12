@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-UPLOAD-01",
+  "type": "ui_contract",
+  "title": "File Upload Contract",
+  "statement": "File uploads accept drag and drop and show per-file progress.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "File Upload stories render all states without console errors"
+    },
+    "npm run test:a11y -- upload"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-BUTTON-01",
+      "UI-PROGRESS-01",
+      "TOKENS"
+    ]
+  }
+}

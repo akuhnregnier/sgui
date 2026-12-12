@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LINEAGE",
+  "type": "feature",
+  "title": "Lineage",
+  "description": "Tracking where data comes from.",
+  "links": {
+    "depends_on": [
+      "BUILD",
+      "QUALITY"
+    ],
+    "contains": [
+      "LINEAGE-01",
+      "LINEAGE-02",
+      "LINEAGE-03",
+      "LINEAGE-04",
+      "LINEAGE-05",
+      "LINEAGE-06",
+      "LINEAGE-07",
+      "LINEAGE-08",
+      "LINEAGE-09"
+    ]
+  }
+}

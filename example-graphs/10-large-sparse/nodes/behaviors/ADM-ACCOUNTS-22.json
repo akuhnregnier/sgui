@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS-22",
+  "type": "behavior",
+  "title": "Paginate Account List",
+  "expectation": "When a user scrolls to the end of the account list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-ACCOUNTS-22",
+  "links": {
+    "depends_on": [
+      "ADM-ACCOUNTS-01",
+      "COMMENTS-10"
+    ],
+    "implements": [
+      "DOM-ADM-ACCOUNTS-01"
+    ]
+  }
+}

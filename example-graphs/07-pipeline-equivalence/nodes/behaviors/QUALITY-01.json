@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "QUALITY-01",
+  "type": "behavior",
+  "title": "Create Expectation",
+  "expectation": "When a user submits the new expectation form with valid data, the system stores the expectation and shows it in the list.",
+  "verification": "npm test -- --grep QUALITY-01",
+  "links": {
+    "depends_on": [
+      "ORCH-03"
+    ]
+  }
+}

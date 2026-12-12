@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART-17",
+  "type": "behavior",
+  "title": "Audit Coupon History",
+  "expectation": "When an administrator opens the coupon history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep CART-17",
+  "links": {
+    "depends_on": [
+      "CART-02"
+    ]
+  }
+}

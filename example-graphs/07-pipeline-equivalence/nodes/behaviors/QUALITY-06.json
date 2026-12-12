@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "QUALITY-06",
+  "type": "behavior",
+  "title": "Sort Anomaly List",
+  "expectation": "When a user clicks a column header in the anomaly list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep QUALITY-06",
+  "links": {
+    "depends_on": [
+      "QUALITY-03"
+    ],
+    "verified_by": [
+      "PIPE-GOLDEN"
+    ]
+  }
+}

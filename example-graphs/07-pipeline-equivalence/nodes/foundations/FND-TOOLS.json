@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-TOOLS",
+  "type": "foundation",
+  "title": "Toolchain Manifest",
+  "statement": ".tool-versions pins the versions of all build tools.",
+  "verification": [
+    "test -f .tool-versions"
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-DBT-01"
+    ]
+  }
+}

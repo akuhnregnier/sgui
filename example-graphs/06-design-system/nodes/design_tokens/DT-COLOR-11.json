@@ -1,0 +1,27 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-COLOR-11",
+  "type": "design_token",
+  "title": "Dark Theme Mapping",
+  "statement": "Dark theme inverts neutral steps and lowers brand-500 luminance by 10 percent.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating dark theme mapping"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-FIGMA-01",
+      "sha256": "c79c99e135a16ae2df4cb20aa1c8add3b69d59b60a5232bb80c118632e03f050"
+    }
+  ],
+  "links": {
+    "derived_from": [
+      "ART-FIGMA-01"
+    ]
+  }
+}

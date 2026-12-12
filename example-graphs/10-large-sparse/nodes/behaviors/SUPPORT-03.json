@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-03",
+  "type": "behavior",
+  "title": "Create Satisfaction Survey",
+  "expectation": "When a user submits the new satisfaction survey form with valid data, the system stores the satisfaction survey and shows it in the list.",
+  "verification": "npm test -- --grep SUPPORT-03"
+}

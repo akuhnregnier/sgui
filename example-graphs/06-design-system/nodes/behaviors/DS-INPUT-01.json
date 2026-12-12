@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DS-INPUT-01",
+  "type": "behavior",
+  "title": "Focus Ring Visible",
+  "expectation": "When any form control receives keyboard focus, the focus ring token is rendered around it.",
+  "verification": "npm test -- --grep DS-INPUT-01",
+  "links": {
+    "implements": [
+      "UI-INPUT-01",
+      "UI-BUTTON-01"
+    ]
+  }
+}

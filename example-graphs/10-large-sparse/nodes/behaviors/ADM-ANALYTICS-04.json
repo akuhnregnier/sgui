@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-04",
+  "type": "behavior",
+  "title": "Sort Metric List",
+  "expectation": "When a user clicks a column header in the metric list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-04",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-01",
+      "ADM-ANALYTICS-03"
+    ]
+  }
+}

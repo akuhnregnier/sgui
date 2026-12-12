@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-ONBOARD-02",
+  "type": "domain",
+  "title": "Tour Step",
+  "statement": "A tour step belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Onboarding capability.",
+  "constraints": [
+    "A tour step is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-ONBOARD-02"
+  ],
+  "links": {
+    "constrains": [
+      "ONBOARD"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FINANCE-14",
+  "type": "behavior",
+  "title": "Validate Account Code Input",
+  "expectation": "When the account code form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep ADM-FINANCE-14",
+  "links": {
+    "depends_on": [
+      "ADM-FINANCE-02",
+      "SHIPPING-05"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ARCH-03",
+  "type": "decision",
+  "category": "architecture",
+  "title": "CQRS For Reporting",
+  "statement": "Reporting reads from denormalised read models, never from ledger tables.",
+  "verification": [
+    "npm test -- --grep DEC-ARCH-03"
+  ],
+  "metadata": {
+    "rationale": "Heavy report queries must not contend with postings."
+  },
+  "links": {
+    "constrains": [
+      "REPORTING"
+    ],
+    "depends_on": [
+      "DEC-ARCH-01",
+      "DEC-ARCH-02"
+    ]
+  }
+}

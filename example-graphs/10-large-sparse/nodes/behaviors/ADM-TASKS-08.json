@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TASKS-08",
+  "type": "behavior",
+  "title": "Paginate Label List",
+  "expectation": "When a user scrolls to the end of the label list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-TASKS-08",
+  "links": {
+    "depends_on": [
+      "ADM-TASKS-02"
+    ]
+  }
+}

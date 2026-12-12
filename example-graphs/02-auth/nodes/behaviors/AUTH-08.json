@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "AUTH-08",
+  "type": "behavior",
+  "title": "Request Password Reset",
+  "expectation": "When a user submits their email on the reset form, the system sends a single-use reset link if the account exists.",
+  "constraints": [
+    "The response is identical whether or not the account exists"
+  ],
+  "verification": "npm test -- --grep AUTH-08",
+  "links": {
+    "depends_on": [
+      "AUTH-02"
+    ],
+    "implements": [
+      "DOM-USER-01"
+    ]
+  }
+}

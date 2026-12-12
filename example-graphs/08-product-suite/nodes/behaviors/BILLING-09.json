@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-09",
+  "type": "behavior",
+  "title": "Paginate Invoice List",
+  "expectation": "When a user scrolls to the end of the invoice list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep BILLING-09",
+  "links": {
+    "depends_on": [
+      "BILLING-01",
+      "BILLING-08"
+    ],
+    "implements": [
+      "DOM-BILLING-01"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CATALOG",
+  "type": "feature",
+  "title": "Admin Catalog",
+  "description": "Admin Catalog capability: product, category, variant, price list.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-CATALOG-01",
+      "ADM-CATALOG-02",
+      "ADM-CATALOG-03",
+      "ADM-CATALOG-04",
+      "ADM-CATALOG-05",
+      "ADM-CATALOG-06",
+      "ADM-CATALOG-07",
+      "ADM-CATALOG-08",
+      "ADM-CATALOG-09",
+      "ADM-CATALOG-10",
+      "ADM-CATALOG-11",
+      "ADM-CATALOG-12",
+      "ADM-CATALOG-13",
+      "ADM-CATALOG-14",
+      "ADM-CATALOG-15",
+      "ADM-CATALOG-16",
+      "ADM-CATALOG-17",
+      "ADM-CATALOG-18",
+      "ADM-CATALOG-19",
+      "ADM-CATALOG-20",
+      "ADM-CATALOG-21",
+      "ADM-CATALOG-22",
+      "ADM-CATALOG-23",
+      "ADM-CATALOG-24",
+      "ADM-CATALOG-25",
+      "ADM-CATALOG-26",
+      "ADM-CATALOG-27"
+    ]
+  }
+}

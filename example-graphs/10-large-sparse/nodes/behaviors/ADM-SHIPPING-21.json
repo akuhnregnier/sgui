@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-21",
+  "type": "behavior",
+  "title": "View Tracking Event Details",
+  "expectation": "When a user opens the tracking event, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-SHIPPING-21",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-03"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-03"
+    ]
+  }
+}

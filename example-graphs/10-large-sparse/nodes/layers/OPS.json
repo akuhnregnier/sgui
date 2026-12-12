@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "OPS",
+  "type": "layer",
+  "title": "Delivery And Operations",
+  "description": "Build, release and verification machinery.",
+  "links": {
+    "contains": [
+      "FND-CI-01",
+      "PIPE-LINT-01",
+      "PIPE-UNIT-01",
+      "PIPE-BUILD-01",
+      "PIPE-E2E-01",
+      "PIPE-STAGING-01",
+      "PIPE-PROD-01"
+    ],
+    "depends_on": [
+      "FND-CI-01",
+      "PLATFORM"
+    ]
+  }
+}

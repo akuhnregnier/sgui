@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART",
+  "type": "feature",
+  "title": "Shopping Cart",
+  "description": "Shopping Cart capability: cart item, coupon, saved cart.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "CATALOG"
+    ],
+    "contains": [
+      "CART-01",
+      "CART-02",
+      "CART-03",
+      "CART-04",
+      "CART-05",
+      "CART-06",
+      "CART-07",
+      "CART-08",
+      "CART-09"
+    ]
+  }
+}

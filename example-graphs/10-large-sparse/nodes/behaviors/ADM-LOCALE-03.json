@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-03",
+  "type": "behavior",
+  "title": "Create Currency Rate",
+  "expectation": "When a user submits the new currency rate form with valid data, the system stores the currency rate and shows it in the list.",
+  "verification": "npm test -- --grep ADM-LOCALE-03",
+  "links": {
+    "implements": [
+      "DOM-ADM-LOCALE-03"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

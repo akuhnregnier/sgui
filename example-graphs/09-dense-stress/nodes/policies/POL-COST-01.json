@@ -1,0 +1,29 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-COST-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Cost Tagging",
+  "statement": "Every cloud resource carries tenant and service cost tags.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make check-tags"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "ORDERS",
+      "MODERATE",
+      "WEBHOOKS",
+      "ALERTS",
+      "CALENDAR",
+      "MEDIA",
+      "LOCALE",
+      "SHIPPING",
+      "SEARCH",
+      "TASKS",
+      "MESSAGING"
+    ]
+  }
+}

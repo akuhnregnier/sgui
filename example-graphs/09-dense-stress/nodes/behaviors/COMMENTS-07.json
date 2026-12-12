@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-07",
+  "type": "behavior",
+  "title": "Paginate Comment List",
+  "expectation": "When a user scrolls to the end of the comment list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep COMMENTS-07",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01",
+      "COMMENTS-06",
+      "MEDIA-07",
+      "NOTIFY-13"
+    ],
+    "implements": [
+      "DOM-COMMENTS-01"
+    ]
+  }
+}

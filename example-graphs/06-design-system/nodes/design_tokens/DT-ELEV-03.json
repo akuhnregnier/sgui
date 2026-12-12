@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-ELEV-03",
+  "type": "design_token",
+  "title": "Shadow High",
+  "statement": "High shadow is 0 12px 32px rgba(0,0,0,0.18).",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating shadow high"
+    }
+  ]
+}

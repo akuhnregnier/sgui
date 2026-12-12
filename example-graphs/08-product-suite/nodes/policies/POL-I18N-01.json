@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-I18N-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "No Hard-Coded Strings",
+  "statement": "User-visible text is read from translation catalogs, never inlined.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run lint:i18n"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "CATALOG",
+      "FILES",
+      "PROJECTS",
+      "ACCOUNTS",
+      "BILLING",
+      "INVENTORY",
+      "ORDERS"
+    ]
+  }
+}

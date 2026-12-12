@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-26",
+  "type": "behavior",
+  "title": "Notify On Feature Flag Change",
+  "expectation": "When the feature flag changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-ADMIN-26",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-02"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-07",
+  "type": "behavior",
+  "title": "Rate Limit Contact Writes",
+  "expectation": "When a client exceeds 60 contact writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-CRM-07",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-01"
+    ]
+  }
+}

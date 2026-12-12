@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-NOTIFY-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "Admin Notifications Persistence On PostgreSQL",
+  "statement": "Admin Notifications data is stored in PostgreSQL accessed through a typed query layer.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-NOTIFY-01"
+  ],
+  "metadata": {
+    "rationale": "PostgreSQL is already operated by the team."
+  },
+  "links": {
+    "constrains": [
+      "ADM-NOTIFY",
+      "ADM-NOTIFY-03"
+    ]
+  }
+}

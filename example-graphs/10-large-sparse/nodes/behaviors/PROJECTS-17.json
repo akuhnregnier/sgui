@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-17",
+  "type": "behavior",
+  "title": "Filter Milestone List",
+  "expectation": "When a user applies a filter to the milestone list, only matching entries remain visible.",
+  "verification": "npm test -- --grep PROJECTS-17",
+  "links": {
+    "depends_on": [
+      "PROJECTS-02",
+      "NOTIFY-05"
+    ]
+  }
+}

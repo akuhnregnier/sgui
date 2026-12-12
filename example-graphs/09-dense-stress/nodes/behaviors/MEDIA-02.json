@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-02",
+  "type": "behavior",
+  "title": "Create Album",
+  "expectation": "When a user submits the new album form with valid data, the system stores the album and shows it in the list.",
+  "verification": "npm test -- --grep MEDIA-02",
+  "links": {
+    "depends_on": [
+      "MEDIA-01",
+      "PEOPLE-11",
+      "PEOPLE-04"
+    ],
+    "implements": [
+      "DOM-MEDIA-02"
+    ]
+  }
+}

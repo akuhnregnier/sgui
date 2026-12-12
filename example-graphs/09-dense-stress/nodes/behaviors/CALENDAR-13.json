@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CALENDAR-13",
+  "type": "behavior",
+  "title": "Comment On Event",
+  "expectation": "When a user posts a comment on the event, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep CALENDAR-13",
+  "links": {
+    "depends_on": [
+      "CALENDAR-01",
+      "CALENDAR-12",
+      "MESSAGING-03",
+      "TASKS-08"
+    ],
+    "implements": [
+      "DOM-CALENDAR-01"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-04",
+  "type": "behavior",
+  "title": "Authorise Contact Changes",
+  "expectation": "When a user without the required role modifies the contact, the system rejects the request with 403.",
+  "verification": "npm test -- --grep CRM-04",
+  "links": {
+    "depends_on": [
+      "CRM-01",
+      "CRM-03"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-IDENTITY-10",
+  "type": "behavior",
+  "title": "Cache Identity Provider Lookups",
+  "expectation": "When the identity provider is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-IDENTITY-10",
+  "links": {
+    "depends_on": [
+      "ADM-IDENTITY-01"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

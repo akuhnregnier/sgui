@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-03",
+  "type": "behavior",
+  "title": "Create Variant",
+  "expectation": "When a user submits the new variant form with valid data, the system stores the variant and shows it in the list.",
+  "verification": "npm test -- --grep CATALOG-03",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-19"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

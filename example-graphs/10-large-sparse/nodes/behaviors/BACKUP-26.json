@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-26",
+  "type": "behavior",
+  "title": "Notify On Restore Job Change",
+  "expectation": "When the restore job changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep BACKUP-26",
+  "links": {
+    "depends_on": [
+      "BACKUP-02"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CATALOG-24",
+  "type": "behavior",
+  "title": "Bulk Update Price List",
+  "expectation": "When a user selects several price list entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-CATALOG-24",
+  "links": {
+    "depends_on": [
+      "ADM-CATALOG-04",
+      "DEC-ADM-CATALOG-01"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

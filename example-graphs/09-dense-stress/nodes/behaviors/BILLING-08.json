@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-08",
+  "type": "behavior",
+  "title": "Sort Refund List",
+  "expectation": "When a user clicks a column header in the refund list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep BILLING-08",
+  "links": {
+    "depends_on": [
+      "BILLING-04",
+      "ACCOUNTS-06",
+      "ACCOUNTS-10"
+    ],
+    "implements": [
+      "DOM-BILLING-04"
+    ]
+  }
+}

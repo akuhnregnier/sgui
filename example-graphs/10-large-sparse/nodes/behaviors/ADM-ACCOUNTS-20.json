@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS-20",
+  "type": "behavior",
+  "title": "Sort Profile List",
+  "expectation": "When a user clicks a column header in the profile list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-ACCOUNTS-20",
+  "links": {
+    "depends_on": [
+      "ADM-ACCOUNTS-02"
+    ]
+  }
+}

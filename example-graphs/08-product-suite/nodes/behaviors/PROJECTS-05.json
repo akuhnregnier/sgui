@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-05",
+  "type": "behavior",
+  "title": "View Milestone Details",
+  "expectation": "When a user opens the milestone, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep PROJECTS-05",
+  "links": {
+    "depends_on": [
+      "PROJECTS-02"
+    ],
+    "implements": [
+      "DOM-PROJECTS-02"
+    ]
+  }
+}

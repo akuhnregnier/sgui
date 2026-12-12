@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-11",
+  "type": "behavior",
+  "title": "Notify On Collection Change",
+  "expectation": "When the collection changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep HELP-11",
+  "links": {
+    "depends_on": [
+      "HELP-02",
+      "CONNECT-09"
+    ],
+    "implements": [
+      "DOM-HELP-02"
+    ]
+  }
+}

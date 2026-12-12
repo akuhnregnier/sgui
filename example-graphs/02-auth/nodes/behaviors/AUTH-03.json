@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "AUTH-03",
+  "type": "behavior",
+  "title": "Successful Login",
+  "expectation": "When a verified user submits valid credentials, the system creates a session and redirects to the dashboard.",
+  "constraints": [
+    "A secure, HttpOnly session cookie is set before the redirect"
+  ],
+  "verification": "npm test -- --grep AUTH-03",
+  "links": {
+    "depends_on": [
+      "AUTH-02",
+      "DEC-AUTH-02"
+    ],
+    "implements": [
+      "DOM-USER-01"
+    ]
+  }
+}

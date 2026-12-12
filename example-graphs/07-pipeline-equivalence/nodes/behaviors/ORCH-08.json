@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORCH-08",
+  "type": "behavior",
+  "title": "Edit Task Run",
+  "expectation": "When a user saves changes to the task run, the system validates the input and updates the stored task run.",
+  "verification": "npm test -- --grep ORCH-08",
+  "links": {
+    "depends_on": [
+      "ORCH-02"
+    ],
+    "verified_by": [
+      "PIPE-LOAD"
+    ]
+  }
+}

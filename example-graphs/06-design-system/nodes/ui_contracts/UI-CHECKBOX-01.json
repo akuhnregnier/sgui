@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-CHECKBOX-01",
+  "type": "ui_contract",
+  "title": "Checkbox Contract",
+  "statement": "Checkboxes support checked, unchecked and indeterminate states with a 24 px hit area.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Checkbox stories render all states without console errors"
+    },
+    "npm run test:a11y -- checkbox"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

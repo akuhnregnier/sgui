@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-18",
+  "type": "behavior",
+  "title": "Merge Share Link",
+  "expectation": "When a user merges two share link entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep FILES-18",
+  "links": {
+    "depends_on": [
+      "FILES-03"
+    ]
+  }
+}

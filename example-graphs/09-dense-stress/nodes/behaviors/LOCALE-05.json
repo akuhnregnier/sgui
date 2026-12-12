@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-05",
+  "type": "behavior",
+  "title": "Tag Locale",
+  "expectation": "When a user adds a tag to the locale, the locale appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep LOCALE-05",
+  "links": {
+    "depends_on": [
+      "LOCALE-02",
+      "LOCALE-04",
+      "BACKUP-02",
+      "DEVICES-15"
+    ],
+    "implements": [
+      "DOM-LOCALE-02"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

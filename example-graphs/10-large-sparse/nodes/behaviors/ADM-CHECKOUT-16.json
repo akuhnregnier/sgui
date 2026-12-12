@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-16",
+  "type": "behavior",
+  "title": "Merge Order",
+  "expectation": "When a user merges two order entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-16",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-01",
+      "DEC-ADM-CHECKOUT-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-25",
+  "type": "behavior",
+  "title": "Export Webhook Endpoint Data",
+  "expectation": "When a user requests an export of webhook endpoint data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep WEBHOOKS-25",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-01"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-01"
+    ]
+  }
+}

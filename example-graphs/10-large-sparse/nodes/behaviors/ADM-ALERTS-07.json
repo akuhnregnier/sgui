@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-07",
+  "type": "behavior",
+  "title": "Paginate Alert Rule List",
+  "expectation": "When a user scrolls to the end of the alert rule list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-ALERTS-07",
+  "links": {
+    "depends_on": [
+      "ADM-ALERTS-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-14",
+  "type": "behavior",
+  "title": "Comment On Feature Flag",
+  "expectation": "When a user posts a comment on the feature flag, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADMIN-14",
+  "links": {
+    "depends_on": [
+      "ADMIN-02"
+    ],
+    "implements": [
+      "DOM-ADMIN-02"
+    ]
+  }
+}

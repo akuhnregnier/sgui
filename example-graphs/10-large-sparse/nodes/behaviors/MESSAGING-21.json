@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-21",
+  "type": "behavior",
+  "title": "View Attachment Details",
+  "expectation": "When a user opens the attachment, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep MESSAGING-21",
+  "links": {
+    "depends_on": [
+      "MESSAGING-03"
+    ],
+    "implements": [
+      "DOM-MESSAGING-03"
+    ]
+  }
+}

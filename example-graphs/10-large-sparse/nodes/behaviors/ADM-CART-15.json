@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-15",
+  "type": "behavior",
+  "title": "Validate Saved Cart Input",
+  "expectation": "When the saved cart form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep ADM-CART-15",
+  "links": {
+    "depends_on": [
+      "ADM-CART-03"
+    ]
+  }
+}

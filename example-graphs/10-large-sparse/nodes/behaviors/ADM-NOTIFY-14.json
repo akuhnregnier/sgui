@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-14",
+  "type": "behavior",
+  "title": "Validate Template Input",
+  "expectation": "When the template form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep ADM-NOTIFY-14",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-02",
+      "LOCALE-18"
+    ]
+  }
+}

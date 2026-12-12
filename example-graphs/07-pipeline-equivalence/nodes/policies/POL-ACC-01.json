@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-ACC-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Access Reviews",
+  "statement": "Access grants are reviewed every quarter and unused grants are revoked.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-ACC-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DGOV"
+    ]
+  }
+}

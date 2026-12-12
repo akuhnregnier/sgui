@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-REPORTS-01",
+  "type": "behavior",
+  "title": "Create Report",
+  "expectation": "When a user submits the new report form with valid data, the system stores the report and shows it in the list.",
+  "verification": "npm test -- --grep ADM-REPORTS-01"
+}

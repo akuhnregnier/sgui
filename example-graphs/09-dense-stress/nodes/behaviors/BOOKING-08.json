@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-08",
+  "type": "behavior",
+  "title": "Rate Limit Resource Writes",
+  "expectation": "When a client exceeds 60 resource writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep BOOKING-08",
+  "links": {
+    "depends_on": [
+      "BOOKING-02",
+      "BOOKING-07",
+      "EXPENSES-13",
+      "CRM-07",
+      "PEOPLE-01"
+    ],
+    "implements": [
+      "DOM-BOOKING-02"
+    ]
+  }
+}

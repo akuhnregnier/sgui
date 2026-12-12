@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-14",
+  "type": "behavior",
+  "title": "Comment On Restore Job",
+  "expectation": "When a user posts a comment on the restore job, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep BACKUP-14",
+  "links": {
+    "depends_on": [
+      "BACKUP-02",
+      "PAYROLL-05",
+      "HELP-13",
+      "DEVICES-08"
+    ],
+    "implements": [
+      "DOM-BACKUP-02"
+    ]
+  }
+}

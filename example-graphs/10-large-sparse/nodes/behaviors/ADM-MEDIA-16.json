@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-16",
+  "type": "behavior",
+  "title": "Filter Image List",
+  "expectation": "When a user applies a filter to the image list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ADM-MEDIA-16",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-01"
+    ]
+  }
+}

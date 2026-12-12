@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-04",
+  "type": "behavior",
+  "title": "Create Price List",
+  "expectation": "When a user submits the new price list form with valid data, the system stores the price list and shows it in the list.",
+  "verification": "npm test -- --grep CATALOG-04",
+  "links": {
+    "depends_on": [
+      "CATALOG-03"
+    ],
+    "implements": [
+      "DOM-CATALOG-04"
+    ]
+  }
+}

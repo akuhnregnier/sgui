@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RECIPES",
+  "type": "feature",
+  "title": "Recipes",
+  "description": "Create, organise and view recipes.",
+  "links": {
+    "contains": [
+      "RECIPES-01",
+      "RECIPES-02",
+      "RECIPES-03",
+      "RECIPES-04",
+      "RECIPES-05",
+      "RECIPES-06"
+    ],
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ]
+  }
+}

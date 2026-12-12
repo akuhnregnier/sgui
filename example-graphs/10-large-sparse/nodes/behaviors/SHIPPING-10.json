@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-10",
+  "type": "behavior",
+  "title": "Cache Carrier Lookups",
+  "expectation": "When the carrier is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep SHIPPING-10",
+  "links": {
+    "depends_on": [
+      "SHIPPING-01"
+    ]
+  }
+}

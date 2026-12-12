@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING",
+  "type": "feature",
+  "title": "Admin Billing",
+  "description": "Admin Billing capability: invoice, payment method, subscription, refund.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-BILLING-01",
+      "ADM-BILLING-02",
+      "ADM-BILLING-03",
+      "ADM-BILLING-04",
+      "ADM-BILLING-05",
+      "ADM-BILLING-06",
+      "ADM-BILLING-07",
+      "ADM-BILLING-08",
+      "ADM-BILLING-09",
+      "ADM-BILLING-10",
+      "ADM-BILLING-11",
+      "ADM-BILLING-12",
+      "ADM-BILLING-13",
+      "ADM-BILLING-14",
+      "ADM-BILLING-15",
+      "ADM-BILLING-16",
+      "ADM-BILLING-17",
+      "ADM-BILLING-18",
+      "ADM-BILLING-19",
+      "ADM-BILLING-20",
+      "ADM-BILLING-21",
+      "ADM-BILLING-22",
+      "ADM-BILLING-23",
+      "ADM-BILLING-24",
+      "ADM-BILLING-25",
+      "ADM-BILLING-26",
+      "ADM-BILLING-27"
+    ]
+  }
+}

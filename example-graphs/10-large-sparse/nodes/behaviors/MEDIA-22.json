@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-22",
+  "type": "behavior",
+  "title": "Paginate Image List",
+  "expectation": "When a user scrolls to the end of the image list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep MEDIA-22",
+  "links": {
+    "depends_on": [
+      "MEDIA-01"
+    ],
+    "implements": [
+      "DOM-MEDIA-01"
+    ]
+  }
+}

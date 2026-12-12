@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-25",
+  "type": "behavior",
+  "title": "Delete Message",
+  "expectation": "When a user confirms deletion of the message, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep MESSAGING-25",
+  "links": {
+    "depends_on": [
+      "MESSAGING-01",
+      "MESSAGING-24"
+    ]
+  }
+}

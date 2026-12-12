@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-INVENTORY-13",
+  "type": "behavior",
+  "title": "Import Stock Item Data",
+  "expectation": "When a user uploads a CSV of stock item records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ADM-INVENTORY-13",
+  "links": {
+    "depends_on": [
+      "ADM-INVENTORY-01"
+    ],
+    "implements": [
+      "DOM-ADM-INVENTORY-01"
+    ]
+  }
+}

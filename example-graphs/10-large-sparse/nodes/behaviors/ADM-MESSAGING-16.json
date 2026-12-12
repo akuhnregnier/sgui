@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-16",
+  "type": "behavior",
+  "title": "Merge Message",
+  "expectation": "When a user merges two message entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-MESSAGING-16",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-01",
+      "ADM-NOTIFY-26",
+      "DEC-ADM-MESSAGING-01"
+    ],
+    "implements": [
+      "DOM-ADM-MESSAGING-01"
+    ]
+  }
+}

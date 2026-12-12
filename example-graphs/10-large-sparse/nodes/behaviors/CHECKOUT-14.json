@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-14",
+  "type": "behavior",
+  "title": "Reorder Shipping Address",
+  "expectation": "When a user drags the shipping address to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep CHECKOUT-14",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-02"
+    ],
+    "implements": [
+      "DOM-CHECKOUT-02",
+      "API-CHECKOUT-01"
+    ]
+  }
+}

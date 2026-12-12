@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-SKELETON-01",
+  "type": "ui_contract",
+  "title": "Skeleton Contract",
+  "statement": "Skeletons mirror the layout of the content they replace.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Skeleton stories render all states without console errors"
+    },
+    "npm run test:a11y -- skeleton"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

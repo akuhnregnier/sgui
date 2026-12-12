@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-18",
+  "type": "behavior",
+  "title": "Archive Cohort",
+  "expectation": "When a user archives the cohort, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-18",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-03"
+    ]
+  }
+}

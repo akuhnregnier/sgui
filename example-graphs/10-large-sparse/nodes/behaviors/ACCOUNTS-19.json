@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-19",
+  "type": "behavior",
+  "title": "Sort Account List",
+  "expectation": "When a user clicks a column header in the account list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ACCOUNTS-19",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-01"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-01"
+    ]
+  }
+}

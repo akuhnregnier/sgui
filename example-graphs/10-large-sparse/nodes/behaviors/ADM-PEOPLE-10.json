@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PEOPLE-10",
+  "type": "behavior",
+  "title": "Delete Employee",
+  "expectation": "When a user confirms deletion of the employee, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-PEOPLE-10",
+  "links": {
+    "depends_on": [
+      "ADM-PEOPLE-01"
+    ],
+    "implements": [
+      "DOM-ADM-PEOPLE-01"
+    ]
+  }
+}

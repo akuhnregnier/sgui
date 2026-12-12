@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-10",
+  "type": "behavior",
+  "title": "Delete Report",
+  "expectation": "When a user confirms deletion of the report, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep REPORTS-10",
+  "links": {
+    "depends_on": [
+      "REPORTS-01",
+      "REPORTS-09"
+    ]
+  }
+}

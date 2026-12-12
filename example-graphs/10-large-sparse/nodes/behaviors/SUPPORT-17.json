@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-17",
+  "type": "behavior",
+  "title": "Bulk Update Macro",
+  "expectation": "When a user selects several macro entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep SUPPORT-17",
+  "links": {
+    "depends_on": [
+      "SUPPORT-02"
+    ]
+  }
+}

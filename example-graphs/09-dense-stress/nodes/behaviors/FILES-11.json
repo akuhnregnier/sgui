@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-11",
+  "type": "behavior",
+  "title": "Cache Upload Lookups",
+  "expectation": "When the upload is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep FILES-11",
+  "links": {
+    "depends_on": [
+      "FILES-02",
+      "MESSAGING-02",
+      "CALENDAR-14"
+    ],
+    "implements": [
+      "DOM-FILES-02"
+    ]
+  }
+}

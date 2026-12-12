@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-12",
+  "type": "behavior",
+  "title": "Share Retention Rule",
+  "expectation": "When a user shares the retention rule with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep BACKUP-12",
+  "links": {
+    "depends_on": [
+      "BACKUP-03",
+      "BACKUP-11",
+      "LOYALTY-03",
+      "WEBHOOKS-12",
+      "DEC-BACKUP-01"
+    ],
+    "implements": [
+      "DOM-BACKUP-03",
+      "API-BACKUP-01"
+    ]
+  }
+}

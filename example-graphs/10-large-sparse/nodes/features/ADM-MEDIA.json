@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA",
+  "type": "feature",
+  "title": "Admin Media Library",
+  "description": "Admin Media Library capability: image, album, transcode job.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "ADM-TASKS"
+    ],
+    "contains": [
+      "ADM-MEDIA-01",
+      "ADM-MEDIA-02",
+      "ADM-MEDIA-03",
+      "ADM-MEDIA-04",
+      "ADM-MEDIA-05",
+      "ADM-MEDIA-06",
+      "ADM-MEDIA-07",
+      "ADM-MEDIA-08",
+      "ADM-MEDIA-09",
+      "ADM-MEDIA-10",
+      "ADM-MEDIA-11",
+      "ADM-MEDIA-12",
+      "ADM-MEDIA-13",
+      "ADM-MEDIA-14",
+      "ADM-MEDIA-15",
+      "ADM-MEDIA-16",
+      "ADM-MEDIA-17",
+      "ADM-MEDIA-18",
+      "ADM-MEDIA-19",
+      "ADM-MEDIA-20",
+      "ADM-MEDIA-21",
+      "ADM-MEDIA-22",
+      "ADM-MEDIA-23",
+      "ADM-MEDIA-24",
+      "ADM-MEDIA-25",
+      "ADM-MEDIA-26"
+    ]
+  }
+}

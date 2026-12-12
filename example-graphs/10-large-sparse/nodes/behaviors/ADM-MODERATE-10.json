@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MODERATE-10",
+  "type": "behavior",
+  "title": "Share Report",
+  "expectation": "When a user shares the report with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADM-MODERATE-10",
+  "links": {
+    "depends_on": [
+      "ADM-MODERATE-01"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

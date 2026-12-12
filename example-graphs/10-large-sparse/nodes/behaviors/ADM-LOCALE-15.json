@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-15",
+  "type": "behavior",
+  "title": "Validate Currency Rate Input",
+  "expectation": "When the currency rate form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep ADM-LOCALE-15",
+  "links": {
+    "depends_on": [
+      "ADM-LOCALE-03"
+    ],
+    "implements": [
+      "DOM-ADM-LOCALE-03"
+    ]
+  }
+}

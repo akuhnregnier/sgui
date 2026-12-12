@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-18",
+  "type": "behavior",
+  "title": "Archive On-Call Schedule",
+  "expectation": "When a user archives the on-call schedule, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ALERTS-18",
+  "links": {
+    "depends_on": [
+      "ALERTS-03"
+    ],
+    "implements": [
+      "DOM-ALERTS-03",
+      "API-ALERTS-01"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP",
+  "type": "feature",
+  "title": "Knowledge Base",
+  "description": "Knowledge Base capability: article, collection, feedback entry.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "ANALYTICS",
+      "PROJECTS"
+    ],
+    "contains": [
+      "HELP-01",
+      "HELP-02",
+      "HELP-03",
+      "HELP-04",
+      "HELP-05",
+      "HELP-06",
+      "HELP-07",
+      "HELP-08",
+      "HELP-09",
+      "HELP-10",
+      "HELP-11",
+      "HELP-12",
+      "HELP-13",
+      "HELP-14",
+      "HELP-15"
+    ]
+  }
+}

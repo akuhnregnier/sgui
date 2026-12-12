@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-09",
+  "type": "behavior",
+  "title": "Rate Limit Pipeline Stage Writes",
+  "expectation": "When a client exceeds 60 pipeline stage writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep CRM-09",
+  "links": {
+    "depends_on": [
+      "CRM-03",
+      "WEBHOOKS-02",
+      "MESSAGING-09",
+      "ADMIN-11"
+    ],
+    "implements": [
+      "DOM-CRM-03",
+      "API-CRM-01"
+    ]
+  }
+}

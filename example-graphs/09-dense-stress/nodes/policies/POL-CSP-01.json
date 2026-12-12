@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-CSP-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Content Security Policy",
+  "statement": "Pages ship a strict CSP without unsafe-inline scripts.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:csp"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "CRM",
+      "PAYROLL",
+      "ORDERS",
+      "CONNECT"
+    ]
+  }
+}

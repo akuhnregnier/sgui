@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-01",
+  "type": "behavior",
+  "title": "Create Message",
+  "expectation": "When a user submits the new message form with valid data, the system stores the message and shows it in the list.",
+  "verification": "npm test -- --grep ADM-MESSAGING-01",
+  "links": {
+    "implements": [
+      "DOM-ADM-MESSAGING-01"
+    ]
+  }
+}

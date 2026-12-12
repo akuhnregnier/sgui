@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-13",
+  "type": "behavior",
+  "title": "Reorder File",
+  "expectation": "When a user drags the file to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep FILES-13",
+  "links": {
+    "depends_on": [
+      "FILES-01"
+    ]
+  }
+}

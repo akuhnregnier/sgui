@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SCHED-05",
+  "type": "behavior",
+  "title": "List Provider Availability",
+  "expectation": "When a user opens a provider calendar, free slots for the next 14 days are listed.",
+  "verification": "npm test -- --grep SCHED-05",
+  "links": {
+    "implements": [
+      "API-PROVIDER",
+      "DOM-SLOT-01"
+    ]
+  }
+}

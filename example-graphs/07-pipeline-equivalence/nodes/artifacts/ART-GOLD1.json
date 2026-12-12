@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-GOLD1",
+  "type": "artifact",
+  "title": "Golden Dataset Orders (Pinned)",
+  "statement": "Pinned input: golden dataset orders.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-GOLD1"
+  ],
+  "artifact": {
+    "sha256": "e9ccb79dbaef3a6bd174b6be397e747a035a6dbc017d656be8d5183da913ca85",
+    "source": "s3://golden/orders-v4.parquet",
+    "format": "parquet"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-20",
+  "type": "behavior",
+  "title": "Authorise Template Changes",
+  "expectation": "When a user without the required role modifies the template, the system rejects the request with 403.",
+  "verification": "npm test -- --grep NOTIFY-20",
+  "links": {
+    "depends_on": [
+      "NOTIFY-02",
+      "ORDERS-03"
+    ]
+  }
+}

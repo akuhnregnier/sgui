@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS",
+  "type": "feature",
+  "title": "Admin Alerting",
+  "description": "Admin Alerting capability: alert rule, incident, on-call schedule.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-ALERTS-01",
+      "ADM-ALERTS-02",
+      "ADM-ALERTS-03",
+      "ADM-ALERTS-04",
+      "ADM-ALERTS-05",
+      "ADM-ALERTS-06",
+      "ADM-ALERTS-07",
+      "ADM-ALERTS-08",
+      "ADM-ALERTS-09",
+      "ADM-ALERTS-10",
+      "ADM-ALERTS-11",
+      "ADM-ALERTS-12",
+      "ADM-ALERTS-13",
+      "ADM-ALERTS-14",
+      "ADM-ALERTS-15",
+      "ADM-ALERTS-16",
+      "ADM-ALERTS-17",
+      "ADM-ALERTS-18",
+      "ADM-ALERTS-19",
+      "ADM-ALERTS-20",
+      "ADM-ALERTS-21",
+      "ADM-ALERTS-22",
+      "ADM-ALERTS-23",
+      "ADM-ALERTS-24",
+      "ADM-ALERTS-25",
+      "ADM-ALERTS-26"
+    ]
+  }
+}

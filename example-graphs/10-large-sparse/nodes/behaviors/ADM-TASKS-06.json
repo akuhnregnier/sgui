@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TASKS-06",
+  "type": "behavior",
+  "title": "Sort Checklist Item List",
+  "expectation": "When a user clicks a column header in the checklist item list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-TASKS-06",
+  "links": {
+    "depends_on": [
+      "ADM-TASKS-03",
+      "ADM-TASKS-05"
+    ],
+    "implements": [
+      "DOM-ADM-TASKS-03"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-16",
+  "type": "behavior",
+  "title": "Archive Alert Rule",
+  "expectation": "When a user archives the alert rule, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ALERTS-16",
+  "links": {
+    "depends_on": [
+      "ALERTS-01"
+    ],
+    "implements": [
+      "DOM-ALERTS-01"
+    ]
+  }
+}

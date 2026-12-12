@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-04",
+  "type": "behavior",
+  "title": "View Order Details",
+  "expectation": "When a user opens the order, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ORDERS-04",
+  "links": {
+    "depends_on": [
+      "ORDERS-01",
+      "CHECKOUT-05",
+      "DEC-ORDERS-01"
+    ],
+    "implements": [
+      "DOM-ORDERS-01"
+    ]
+  }
+}

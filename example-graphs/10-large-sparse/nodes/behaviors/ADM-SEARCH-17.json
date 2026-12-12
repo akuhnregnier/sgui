@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-17",
+  "type": "behavior",
+  "title": "Bulk Update Search Index",
+  "expectation": "When a user selects several search index entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-SEARCH-17",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-02",
+      "DEC-ADM-SEARCH-01"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-CI-01",
+  "type": "foundation",
+  "title": "CI Workflow",
+  "statement": "A CI workflow file runs lint, test and build on every push.",
+  "verification": [
+    "test -f .github/workflows/ci.yml"
+  ],
+  "metadata": {
+    "rationale": "Agents need stable scaffolding to anchor generated code."
+  },
+  "links": {
+    "depends_on": [
+      "DEC-PLAT-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-11",
+  "type": "behavior",
+  "title": "Cache Label Lookups",
+  "expectation": "When the label is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-SHIPPING-11",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-02"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-02"
+    ]
+  }
+}

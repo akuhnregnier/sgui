@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-15",
+  "type": "behavior",
+  "title": "Validate Reconciliation Input",
+  "expectation": "When the reconciliation form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep FINANCE-15",
+  "links": {
+    "depends_on": [
+      "FINANCE-03"
+    ],
+    "implements": [
+      "DOM-FINANCE-03"
+    ]
+  }
+}

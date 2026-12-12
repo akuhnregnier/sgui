@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-TEST-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Coverage Floor",
+  "statement": "Line coverage of each module stays at or above 80 percent.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run coverage -- --check"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "TEAMS",
+      "TASKS",
+      "IDENTITY",
+      "MESSAGING"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-14",
+  "type": "behavior",
+  "title": "Reorder Tour Step",
+  "expectation": "When a user drags the tour step to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep ONBOARD-14",
+  "links": {
+    "depends_on": [
+      "ONBOARD-02"
+    ],
+    "implements": [
+      "DOM-ONBOARD-02"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-22",
+  "type": "behavior",
+  "title": "Watch Saved Search",
+  "expectation": "When a user watches the saved search, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-SEARCH-22",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-01"
+    ]
+  }
+}

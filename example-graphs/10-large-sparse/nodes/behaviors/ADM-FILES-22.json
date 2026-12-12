@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-22",
+  "type": "behavior",
+  "title": "Edit File",
+  "expectation": "When a user saves changes to the file, the system validates the input and updates the stored file.",
+  "verification": "npm test -- --grep ADM-FILES-22",
+  "links": {
+    "depends_on": [
+      "ADM-FILES-01"
+    ],
+    "implements": [
+      "DOM-ADM-FILES-01"
+    ]
+  }
+}

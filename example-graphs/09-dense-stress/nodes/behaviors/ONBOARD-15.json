@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-15",
+  "type": "behavior",
+  "title": "Reorder Sample Dataset",
+  "expectation": "When a user drags the sample dataset to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep ONBOARD-15",
+  "links": {
+    "depends_on": [
+      "ONBOARD-03",
+      "IDENTITY-09",
+      "MODERATE-14"
+    ],
+    "implements": [
+      "DOM-ONBOARD-03"
+    ]
+  }
+}

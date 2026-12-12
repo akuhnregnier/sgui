@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-01",
+  "type": "behavior",
+  "title": "Register Cook",
+  "expectation": "When a visitor submits an email and password, the system creates an account and signs them in.",
+  "verification": "npm test -- --grep ACCOUNTS-01"
+}

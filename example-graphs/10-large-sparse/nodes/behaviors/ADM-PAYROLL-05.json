@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PAYROLL-05",
+  "type": "behavior",
+  "title": "Sort Pay Slip List",
+  "expectation": "When a user clicks a column header in the pay slip list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-PAYROLL-05",
+  "links": {
+    "depends_on": [
+      "ADM-PAYROLL-02"
+    ]
+  }
+}

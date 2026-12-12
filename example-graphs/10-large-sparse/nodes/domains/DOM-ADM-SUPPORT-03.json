@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-ADM-SUPPORT-03",
+  "type": "domain",
+  "title": "Satisfaction Survey",
+  "statement": "A satisfaction survey belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Admin Support Desk capability.",
+  "constraints": [
+    "A satisfaction survey is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-ADM-SUPPORT-03"
+  ],
+  "links": {
+    "constrains": [
+      "ADM-SUPPORT"
+    ]
+  }
+}

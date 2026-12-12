@@ -1,0 +1,32 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS",
+  "type": "feature",
+  "title": "Webhooks",
+  "description": "Webhooks capability: webhook endpoint, delivery, event type.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT",
+      "MESSAGING",
+      "NOTIFY"
+    ],
+    "contains": [
+      "WEBHOOKS-01",
+      "WEBHOOKS-02",
+      "WEBHOOKS-03",
+      "WEBHOOKS-04",
+      "WEBHOOKS-05",
+      "WEBHOOKS-06",
+      "WEBHOOKS-07",
+      "WEBHOOKS-08",
+      "WEBHOOKS-09",
+      "WEBHOOKS-10",
+      "WEBHOOKS-11",
+      "WEBHOOKS-12",
+      "WEBHOOKS-13",
+      "WEBHOOKS-14",
+      "WEBHOOKS-15"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-27",
+  "type": "behavior",
+  "title": "Delete Attachment",
+  "expectation": "When a user confirms deletion of the attachment, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-MESSAGING-27",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-03"
+    ]
+  }
+}

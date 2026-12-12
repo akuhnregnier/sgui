@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CALENDAR-09",
+  "type": "behavior",
+  "title": "Duplicate Availability Slot",
+  "expectation": "When a user duplicates the availability slot, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-CALENDAR-09",
+  "links": {
+    "depends_on": [
+      "ADM-CALENDAR-03",
+      "ADM-ACCOUNTS-08"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-12",
+  "type": "behavior",
+  "title": "Share Approval",
+  "expectation": "When a user shares the approval with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep EXPENSES-12",
+  "links": {
+    "depends_on": [
+      "EXPENSES-03",
+      "EXPENSES-11",
+      "ANALYTICS-14",
+      "NOTIFY-13",
+      "IDENTITY-11",
+      "DEC-EXPENSES-01"
+    ],
+    "implements": [
+      "DOM-EXPENSES-03"
+    ]
+  }
+}

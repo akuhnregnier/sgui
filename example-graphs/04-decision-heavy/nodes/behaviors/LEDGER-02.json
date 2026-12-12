@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LEDGER-02",
+  "type": "behavior",
+  "title": "Reject Unbalanced Entry",
+  "expectation": "When posted lines do not balance per currency, the command is rejected with a 422 and nothing is stored.",
+  "verification": "npm test -- --grep LEDGER-02",
+  "links": {
+    "implements": [
+      "DOM-JE-01"
+    ],
+    "depends_on": [
+      "LEDGER-01"
+    ]
+  }
+}

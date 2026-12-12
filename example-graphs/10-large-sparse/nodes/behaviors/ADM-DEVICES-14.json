@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-14",
+  "type": "behavior",
+  "title": "Search Firmware Release",
+  "expectation": "When a user types in the firmware release search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ADM-DEVICES-14",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-02"
+    ]
+  }
+}

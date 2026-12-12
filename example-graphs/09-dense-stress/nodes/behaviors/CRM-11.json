@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-11",
+  "type": "behavior",
+  "title": "Cache Deal Lookups",
+  "expectation": "When the deal is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep CRM-11",
+  "links": {
+    "depends_on": [
+      "CRM-02",
+      "CRM-10",
+      "WEBHOOKS-10",
+      "ADMIN-15"
+    ],
+    "implements": [
+      "DOM-CRM-02",
+      "API-CRM-01"
+    ]
+  }
+}

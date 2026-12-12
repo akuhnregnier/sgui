@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SCHED-02",
+  "type": "behavior",
+  "title": "Prevent Double Booking",
+  "expectation": "When two users book the same slot concurrently, exactly one succeeds and the other receives a conflict error.",
+  "verification": "npm test -- --grep SCHED-02",
+  "links": {
+    "implements": [
+      "API-APPOINTMENT",
+      "DOM-SLOT-01"
+    ]
+  }
+}

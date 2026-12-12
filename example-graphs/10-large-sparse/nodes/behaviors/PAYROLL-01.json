@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-01",
+  "type": "behavior",
+  "title": "Create Pay Run",
+  "expectation": "When a user submits the new pay run form with valid data, the system stores the pay run and shows it in the list.",
+  "verification": "npm test -- --grep PAYROLL-01"
+}

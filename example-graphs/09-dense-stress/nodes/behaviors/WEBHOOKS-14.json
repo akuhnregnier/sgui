@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-14",
+  "type": "behavior",
+  "title": "Search Delivery",
+  "expectation": "When a user types in the delivery search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep WEBHOOKS-14",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-02",
+      "REPORTS-01",
+      "PROJECTS-06",
+      "DEC-WEBHOOKS-01"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-02"
+    ]
+  }
+}

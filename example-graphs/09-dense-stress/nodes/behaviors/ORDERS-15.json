@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-15",
+  "type": "behavior",
+  "title": "Search Shipment",
+  "expectation": "When a user types in the shipment search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ORDERS-15",
+  "links": {
+    "depends_on": [
+      "ORDERS-03",
+      "ORDERS-14",
+      "CHECKOUT-02",
+      "CART-13"
+    ],
+    "implements": [
+      "DOM-ORDERS-03"
+    ]
+  }
+}

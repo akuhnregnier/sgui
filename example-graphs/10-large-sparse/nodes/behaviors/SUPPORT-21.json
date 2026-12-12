@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-21",
+  "type": "behavior",
+  "title": "Tag Satisfaction Survey",
+  "expectation": "When a user adds a tag to the satisfaction survey, the satisfaction survey appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep SUPPORT-21",
+  "links": {
+    "depends_on": [
+      "SUPPORT-03"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

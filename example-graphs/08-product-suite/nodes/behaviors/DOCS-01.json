@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-01",
+  "type": "behavior",
+  "title": "Create Document",
+  "expectation": "When a user submits the new document form with valid data, the system stores the document and shows it in the list.",
+  "verification": "npm test -- --grep DOCS-01",
+  "links": {
+    "implements": [
+      "DOM-DOCS-01"
+    ]
+  }
+}

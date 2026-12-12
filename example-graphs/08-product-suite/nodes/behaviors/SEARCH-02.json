@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-02",
+  "type": "behavior",
+  "title": "Create Search Index",
+  "expectation": "When a user submits the new search index form with valid data, the system stores the search index and shows it in the list.",
+  "verification": "npm test -- --grep SEARCH-02",
+  "links": {
+    "depends_on": [
+      "SEARCH-01"
+    ],
+    "implements": [
+      "DOM-SEARCH-02"
+    ]
+  }
+}

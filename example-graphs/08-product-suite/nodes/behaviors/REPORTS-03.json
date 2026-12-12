@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-03",
+  "type": "behavior",
+  "title": "Create Scheduled Report",
+  "expectation": "When a user submits the new scheduled report form with valid data, the system stores the scheduled report and shows it in the list.",
+  "verification": "npm test -- --grep REPORTS-03",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-06"
+    ],
+    "implements": [
+      "DOM-REPORTS-03"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-10",
+  "type": "behavior",
+  "title": "Notify On Document Change",
+  "expectation": "When the document changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep DOCS-10",
+  "links": {
+    "depends_on": [
+      "DOCS-01"
+    ]
+  }
+}

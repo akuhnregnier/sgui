@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RECIPES-02",
+  "type": "behavior",
+  "title": "View Recipe",
+  "expectation": "When anyone with access opens a recipe, the system shows ingredients and steps in order.",
+  "verification": "npm test -- --grep RECIPES-02",
+  "links": {
+    "depends_on": [
+      "RECIPES-01"
+    ],
+    "implements": [
+      "DOM-RECIPE-01"
+    ],
+    "verified_by": [
+      "POL-PERF-01"
+    ]
+  }
+}

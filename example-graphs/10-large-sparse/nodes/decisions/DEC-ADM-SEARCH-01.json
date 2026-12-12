@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-SEARCH-01",
+  "type": "decision",
+  "category": "interface",
+  "title": "Admin Search REST Interface",
+  "statement": "Admin Search exposes REST and JSON endpoints under a versioned path prefix.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-SEARCH-01"
+  ],
+  "metadata": {
+    "rationale": "Clients already speak REST."
+  },
+  "links": {
+    "constrains": [
+      "ADM-SEARCH",
+      "ADM-SEARCH-03"
+    ]
+  }
+}

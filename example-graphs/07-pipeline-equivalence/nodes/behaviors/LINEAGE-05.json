@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LINEAGE-05",
+  "type": "behavior",
+  "title": "Restore Column",
+  "expectation": "When a user restores an archived column, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep LINEAGE-05",
+  "links": {
+    "depends_on": [
+      "LINEAGE-02"
+    ]
+  }
+}

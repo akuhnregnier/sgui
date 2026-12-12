@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-06",
+  "type": "behavior",
+  "title": "Authorise Share Link Changes",
+  "expectation": "When a user without the required role modifies the share link, the system rejects the request with 403.",
+  "verification": "npm test -- --grep FILES-06",
+  "links": {
+    "depends_on": [
+      "FILES-03",
+      "CALENDAR-06"
+    ],
+    "implements": [
+      "DOM-FILES-03"
+    ]
+  }
+}

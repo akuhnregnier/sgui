@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADMIN-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Administration Is A Module",
+  "statement": "The Administration capability is a module with a public interface; no other module reads its tables directly.",
+  "verification": [
+    "npm test -- --grep DEC-ADMIN-02"
+  ],
+  "metadata": {
+    "rationale": "Explicit boundaries keep the monolith splittable later."
+  },
+  "links": {
+    "constrains": [
+      "ADMIN",
+      "ADMIN-05"
+    ]
+  }
+}

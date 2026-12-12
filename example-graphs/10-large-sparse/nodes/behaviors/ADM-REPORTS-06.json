@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-REPORTS-06",
+  "type": "behavior",
+  "title": "View Scheduled Report Details",
+  "expectation": "When a user opens the scheduled report, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-REPORTS-06",
+  "links": {
+    "depends_on": [
+      "ADM-REPORTS-03"
+    ]
+  }
+}

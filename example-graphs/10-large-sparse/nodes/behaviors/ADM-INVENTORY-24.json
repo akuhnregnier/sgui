@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-INVENTORY-24",
+  "type": "behavior",
+  "title": "Duplicate Stock Transfer",
+  "expectation": "When a user duplicates the stock transfer, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-INVENTORY-24",
+  "links": {
+    "depends_on": [
+      "ADM-INVENTORY-03",
+      "ADM-CART-14"
+    ]
+  }
+}

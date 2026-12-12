@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-11",
+  "type": "behavior",
+  "title": "Delete Firmware Release",
+  "expectation": "When a user confirms deletion of the firmware release, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep DEVICES-11",
+  "links": {
+    "depends_on": [
+      "DEVICES-02"
+    ]
+  }
+}

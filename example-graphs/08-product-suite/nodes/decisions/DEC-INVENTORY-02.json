@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-INVENTORY-02",
+  "type": "decision",
+  "category": "interface",
+  "title": "Inventory Cursor Pagination",
+  "statement": "Inventory list endpoints use opaque cursors instead of page numbers.",
+  "verification": [
+    "npm test -- --grep DEC-INVENTORY-02"
+  ],
+  "metadata": {
+    "rationale": "Offsets become slow and unstable on large, changing collections."
+  },
+  "links": {
+    "constrains": [
+      "INVENTORY",
+      "INVENTORY-08"
+    ],
+    "supersedes": [
+      "DEC-INVENTORY-01"
+    ]
+  }
+}

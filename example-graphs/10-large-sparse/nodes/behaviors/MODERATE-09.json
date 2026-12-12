@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-09",
+  "type": "behavior",
+  "title": "Duplicate Ban",
+  "expectation": "When a user duplicates the ban, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep MODERATE-09",
+  "links": {
+    "depends_on": [
+      "MODERATE-03"
+    ]
+  }
+}

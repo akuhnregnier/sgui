@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-16",
+  "type": "behavior",
+  "title": "Archive Task",
+  "expectation": "When a user archives the task, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep TASKS-16",
+  "links": {
+    "depends_on": [
+      "TASKS-01"
+    ],
+    "implements": [
+      "DOM-TASKS-01"
+    ]
+  }
+}

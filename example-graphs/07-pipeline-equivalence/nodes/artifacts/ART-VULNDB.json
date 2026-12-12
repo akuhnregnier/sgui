@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-VULNDB",
+  "type": "artifact",
+  "title": "Vulnerability Database Snapshot (Pinned)",
+  "statement": "Pinned input: vulnerability database snapshot.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-VULNDB"
+  ],
+  "artifact": {
+    "sha256": "4f2c812c2f692c1450e3c87fe49dee4dbd5f521051191419a460e01c92736d75",
+    "source": "s3://sec/vulndb-2026-03.db",
+    "format": "sqlite"
+  }
+}

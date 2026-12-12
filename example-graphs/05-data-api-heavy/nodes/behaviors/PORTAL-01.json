@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PORTAL-01",
+  "type": "behavior",
+  "title": "Patient Login",
+  "expectation": "When a patient authenticates with a verified phone number, the portal shows their upcoming appointments.",
+  "verification": "npm test -- --grep PORTAL-01",
+  "links": {
+    "implements": [
+      "API-PATIENT"
+    ],
+    "depends_on": [
+      "SCHED-01"
+    ]
+  }
+}

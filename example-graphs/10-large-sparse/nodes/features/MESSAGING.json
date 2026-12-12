@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING",
+  "type": "feature",
+  "title": "Messaging",
+  "description": "Messaging capability: message, thread, attachment.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "MESSAGING-01",
+      "MESSAGING-02",
+      "MESSAGING-03",
+      "MESSAGING-04",
+      "MESSAGING-05",
+      "MESSAGING-06",
+      "MESSAGING-07",
+      "MESSAGING-08",
+      "MESSAGING-09",
+      "MESSAGING-10",
+      "MESSAGING-11",
+      "MESSAGING-12",
+      "MESSAGING-13",
+      "MESSAGING-14",
+      "MESSAGING-15",
+      "MESSAGING-16",
+      "MESSAGING-17",
+      "MESSAGING-18",
+      "MESSAGING-19",
+      "MESSAGING-20",
+      "MESSAGING-21",
+      "MESSAGING-22",
+      "MESSAGING-23",
+      "MESSAGING-24",
+      "MESSAGING-25",
+      "MESSAGING-26",
+      "MESSAGING-27"
+    ]
+  }
+}

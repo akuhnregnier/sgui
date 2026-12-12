@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-22",
+  "type": "behavior",
+  "title": "Paginate Device List",
+  "expectation": "When a user scrolls to the end of the device list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-DEVICES-22",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-01"
+    ],
+    "implements": [
+      "DOM-ADM-DEVICES-01"
+    ]
+  }
+}

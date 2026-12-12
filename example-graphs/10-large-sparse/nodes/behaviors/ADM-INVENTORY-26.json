@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-INVENTORY-26",
+  "type": "behavior",
+  "title": "Share Warehouse",
+  "expectation": "When a user shares the warehouse with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADM-INVENTORY-26",
+  "links": {
+    "depends_on": [
+      "ADM-INVENTORY-02",
+      "LOYALTY-02"
+    ]
+  }
+}

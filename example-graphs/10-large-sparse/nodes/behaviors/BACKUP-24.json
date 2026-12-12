@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-24",
+  "type": "behavior",
+  "title": "Watch Retention Rule",
+  "expectation": "When a user watches the retention rule, they are notified about every later change to it.",
+  "verification": "npm test -- --grep BACKUP-24",
+  "links": {
+    "depends_on": [
+      "BACKUP-03",
+      "BACKUP-23"
+    ],
+    "implements": [
+      "DOM-BACKUP-03"
+    ]
+  }
+}

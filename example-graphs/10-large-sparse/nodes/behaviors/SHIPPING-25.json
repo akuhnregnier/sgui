@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-25",
+  "type": "behavior",
+  "title": "Delete Carrier",
+  "expectation": "When a user confirms deletion of the carrier, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep SHIPPING-25",
+  "links": {
+    "depends_on": [
+      "SHIPPING-01"
+    ]
+  }
+}

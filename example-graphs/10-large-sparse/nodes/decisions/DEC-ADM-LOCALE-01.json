@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-LOCALE-01",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Admin Localisation Runs As A Service",
+  "statement": "The Admin Localisation capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-LOCALE-01"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "ADM-LOCALE",
+      "ADM-LOCALE-23"
+    ]
+  }
+}

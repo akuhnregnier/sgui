@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-19",
+  "type": "behavior",
+  "title": "Tag Saved Search",
+  "expectation": "When a user adds a tag to the saved search, the saved search appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep SEARCH-19",
+  "links": {
+    "depends_on": [
+      "SEARCH-01",
+      "INVENTORY-12"
+    ]
+  }
+}

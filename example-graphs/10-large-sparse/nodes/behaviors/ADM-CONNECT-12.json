@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CONNECT-12",
+  "type": "behavior",
+  "title": "Export Field Mapping Data",
+  "expectation": "When a user requests an export of field mapping data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-CONNECT-12",
+  "links": {
+    "depends_on": [
+      "ADM-CONNECT-03"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

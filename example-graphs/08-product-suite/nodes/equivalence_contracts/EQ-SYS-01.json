@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EQ-SYS-01",
+  "type": "equivalence_contract",
+  "title": "System Equivalence",
+  "statement": "Two manifestations are equivalent when all behavior verifications and hard policies pass and the performance budget holds.",
+  "constraints": [
+    "Soft policy violations do not break equivalence"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make equivalence"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-BUILD-01",
+      "PIPE-E2E-01",
+      "PIPE-STAGING-01",
+      "PIPE-PROD-01"
+    ]
+  }
+}

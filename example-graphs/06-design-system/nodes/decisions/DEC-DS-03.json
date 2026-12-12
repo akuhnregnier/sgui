@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-DS-03",
+  "type": "decision",
+  "category": "stack",
+  "title": "Storybook As Spec Surface",
+  "statement": "Every component has a Storybook story per state, used for visual regression.",
+  "verification": [
+    "npm test -- --grep DEC-DS-03"
+  ],
+  "metadata": {
+    "rationale": "Stories double as living documentation and test fixtures."
+  },
+  "links": {
+    "constrains": [
+      "DS-LAYOUT"
+    ]
+  }
+}

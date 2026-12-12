@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INGEST",
+  "type": "feature",
+  "title": "Transaction Ingestion",
+  "description": "Import of bank and card transactions into the ledger.",
+  "links": {
+    "contains": [
+      "INGEST-01",
+      "INGEST-02",
+      "INGEST-03",
+      "INGEST-04"
+    ],
+    "depends_on": [
+      "GOVERNANCE",
+      "LEDGER"
+    ]
+  }
+}

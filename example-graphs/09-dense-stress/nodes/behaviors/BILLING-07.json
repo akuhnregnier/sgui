@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-07",
+  "type": "behavior",
+  "title": "Sort Subscription List",
+  "expectation": "When a user clicks a column header in the subscription list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep BILLING-07",
+  "links": {
+    "depends_on": [
+      "BILLING-03",
+      "BILLING-06",
+      "ACCOUNTS-04",
+      "ACCOUNTS-06",
+      "ACCOUNTS-13"
+    ],
+    "implements": [
+      "DOM-BILLING-03",
+      "API-BILLING-01"
+    ]
+  }
+}

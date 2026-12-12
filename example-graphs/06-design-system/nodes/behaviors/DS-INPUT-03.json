@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DS-INPUT-03",
+  "type": "behavior",
+  "title": "Disabled Controls Skipped",
+  "expectation": "When tabbing through a form, disabled controls are skipped.",
+  "verification": "npm test -- --grep DS-INPUT-03",
+  "links": {
+    "implements": [
+      "UI-BUTTON-01"
+    ]
+  }
+}

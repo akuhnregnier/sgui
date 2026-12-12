@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-26",
+  "type": "behavior",
+  "title": "Notify On Search Index Change",
+  "expectation": "When the search index changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep SEARCH-26",
+  "links": {
+    "depends_on": [
+      "SEARCH-02"
+    ],
+    "implements": [
+      "DOM-SEARCH-02"
+    ]
+  }
+}

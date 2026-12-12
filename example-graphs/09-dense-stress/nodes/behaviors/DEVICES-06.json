@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-06",
+  "type": "behavior",
+  "title": "View Telemetry Stream Details",
+  "expectation": "When a user opens the telemetry stream, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep DEVICES-06",
+  "links": {
+    "depends_on": [
+      "DEVICES-03",
+      "DEVICES-05",
+      "SUPPORT-08",
+      "PEOPLE-12"
+    ],
+    "implements": [
+      "DOM-DEVICES-03"
+    ]
+  }
+}

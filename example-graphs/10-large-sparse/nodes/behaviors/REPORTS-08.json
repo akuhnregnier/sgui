@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-08",
+  "type": "behavior",
+  "title": "Edit Dashboard",
+  "expectation": "When a user saves changes to the dashboard, the system validates the input and updates the stored dashboard.",
+  "verification": "npm test -- --grep REPORTS-08",
+  "links": {
+    "depends_on": [
+      "REPORTS-02",
+      "REPORTS-07",
+      "DEC-REPORTS-01"
+    ]
+  }
+}

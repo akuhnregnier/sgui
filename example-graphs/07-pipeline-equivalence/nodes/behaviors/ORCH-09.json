@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORCH-09",
+  "type": "behavior",
+  "title": "Edit Schedule",
+  "expectation": "When a user saves changes to the schedule, the system validates the input and updates the stored schedule.",
+  "verification": "npm test -- --grep ORCH-09",
+  "links": {
+    "depends_on": [
+      "ORCH-03",
+      "ORCH-08"
+    ],
+    "verified_by": [
+      "PIPE-LOAD"
+    ]
+  }
+}

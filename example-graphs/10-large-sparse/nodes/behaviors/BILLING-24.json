@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-24",
+  "type": "behavior",
+  "title": "Archive Refund",
+  "expectation": "When a user archives the refund, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep BILLING-24",
+  "links": {
+    "depends_on": [
+      "BILLING-04",
+      "DEC-BILLING-01"
+    ]
+  }
+}

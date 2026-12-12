@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DOCS",
+  "type": "feature",
+  "title": "Admin Documents",
+  "description": "Admin Documents capability: document, revision, folder.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-DOCS-01",
+      "ADM-DOCS-02",
+      "ADM-DOCS-03",
+      "ADM-DOCS-04",
+      "ADM-DOCS-05",
+      "ADM-DOCS-06",
+      "ADM-DOCS-07",
+      "ADM-DOCS-08",
+      "ADM-DOCS-09",
+      "ADM-DOCS-10",
+      "ADM-DOCS-11",
+      "ADM-DOCS-12",
+      "ADM-DOCS-13",
+      "ADM-DOCS-14",
+      "ADM-DOCS-15",
+      "ADM-DOCS-16",
+      "ADM-DOCS-17",
+      "ADM-DOCS-18",
+      "ADM-DOCS-19",
+      "ADM-DOCS-20",
+      "ADM-DOCS-21",
+      "ADM-DOCS-22",
+      "ADM-DOCS-23",
+      "ADM-DOCS-24",
+      "ADM-DOCS-25",
+      "ADM-DOCS-26",
+      "ADM-DOCS-27"
+    ]
+  }
+}

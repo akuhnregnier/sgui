@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-BACKUP-03",
+  "type": "domain",
+  "title": "Retention Rule",
+  "statement": "A retention rule belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Backup capability.",
+  "constraints": [
+    "A retention rule is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-BACKUP-03"
+  ],
+  "links": {
+    "constrains": [
+      "BACKUP"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-24",
+  "type": "behavior",
+  "title": "Duplicate Mention",
+  "expectation": "When a user duplicates the mention, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-COMMENTS-24",
+  "links": {
+    "depends_on": [
+      "ADM-COMMENTS-03"
+    ],
+    "implements": [
+      "DOM-ADM-COMMENTS-03"
+    ]
+  }
+}

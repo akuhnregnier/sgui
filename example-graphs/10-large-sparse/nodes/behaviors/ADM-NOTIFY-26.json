@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-26",
+  "type": "behavior",
+  "title": "Cache Template Lookups",
+  "expectation": "When the template is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-NOTIFY-26",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-02"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-MEDIA-01",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Media Library Runs As A Service",
+  "statement": "The Media Library capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-MEDIA-01"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "MEDIA",
+      "MEDIA-12"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY",
+  "type": "feature",
+  "title": "Loyalty",
+  "description": "Loyalty capability: reward, points balance, tier.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "LOYALTY-01",
+      "LOYALTY-02",
+      "LOYALTY-03",
+      "LOYALTY-04",
+      "LOYALTY-05",
+      "LOYALTY-06",
+      "LOYALTY-07",
+      "LOYALTY-08",
+      "LOYALTY-09",
+      "LOYALTY-10",
+      "LOYALTY-11",
+      "LOYALTY-12",
+      "LOYALTY-13",
+      "LOYALTY-14",
+      "LOYALTY-15",
+      "LOYALTY-16",
+      "LOYALTY-17",
+      "LOYALTY-18",
+      "LOYALTY-19",
+      "LOYALTY-20",
+      "LOYALTY-21",
+      "LOYALTY-22",
+      "LOYALTY-23",
+      "LOYALTY-24",
+      "LOYALTY-25",
+      "LOYALTY-26",
+      "LOYALTY-27"
+    ]
+  }
+}

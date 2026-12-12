@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-EVENT-04",
+  "type": "decision",
+  "category": "stack",
+  "title": "Redpanda Replaces Kafka",
+  "statement": "Redpanda replaces Kafka as the broker while keeping the Kafka wire protocol.",
+  "verification": [
+    "npm test -- --grep DEC-EVENT-04"
+  ],
+  "metadata": {
+    "rationale": "Operating ZooKeeper-free brokers halves infrastructure cost."
+  },
+  "links": {
+    "constrains": [
+      "INGEST",
+      "LEDGER"
+    ],
+    "supersedes": [
+      "DEC-EVENT-03"
+    ]
+  }
+}

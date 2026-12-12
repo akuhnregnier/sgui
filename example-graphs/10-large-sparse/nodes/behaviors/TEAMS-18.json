@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-18",
+  "type": "behavior",
+  "title": "Audit Membership History",
+  "expectation": "When an administrator opens the membership history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep TEAMS-18",
+  "links": {
+    "depends_on": [
+      "TEAMS-03"
+    ]
+  }
+}

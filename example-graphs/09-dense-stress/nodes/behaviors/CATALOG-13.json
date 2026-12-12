@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-13",
+  "type": "behavior",
+  "title": "Share Product",
+  "expectation": "When a user shares the product with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep CATALOG-13",
+  "links": {
+    "depends_on": [
+      "CATALOG-01",
+      "CATALOG-12",
+      "BILLING-05",
+      "BILLING-07"
+    ],
+    "implements": [
+      "DOM-CATALOG-01",
+      "API-CATALOG-01"
+    ]
+  }
+}

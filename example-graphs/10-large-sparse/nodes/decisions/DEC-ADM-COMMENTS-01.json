@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-COMMENTS-01",
+  "type": "decision",
+  "category": "interface",
+  "title": "Admin Comments Cursor Pagination",
+  "statement": "Admin Comments list endpoints use opaque cursors instead of page numbers.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-COMMENTS-01"
+  ],
+  "metadata": {
+    "rationale": "Offsets become slow and unstable on large, changing collections."
+  },
+  "links": {
+    "constrains": [
+      "ADM-COMMENTS",
+      "ADM-COMMENTS-01"
+    ]
+  }
+}

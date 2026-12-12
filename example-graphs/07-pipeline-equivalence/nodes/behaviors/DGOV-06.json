@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DGOV-06",
+  "type": "behavior",
+  "title": "Authorise Retention Rule Changes",
+  "expectation": "When a user without the required role modifies the retention rule, the system rejects the request with 403.",
+  "verification": "npm test -- --grep DGOV-06",
+  "links": {
+    "depends_on": [
+      "DGOV-03",
+      "QUALITY-08"
+    ]
+  }
+}

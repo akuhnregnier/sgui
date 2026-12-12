@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-ACCT-01",
+  "type": "domain",
+  "title": "Ledger Account",
+  "statement": "An account has a code, a currency, a normal balance side and an optional parent account.",
+  "verification": [
+    "npm test -- --grep DOM-ACCT-01"
+  ]
+}

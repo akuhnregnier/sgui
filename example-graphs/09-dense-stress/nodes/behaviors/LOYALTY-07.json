@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-07",
+  "type": "behavior",
+  "title": "Watch Reward",
+  "expectation": "When a user watches the reward, they are notified about every later change to it.",
+  "verification": "npm test -- --grep LOYALTY-07",
+  "links": {
+    "depends_on": [
+      "LOYALTY-01",
+      "LOYALTY-06",
+      "IDENTITY-15",
+      "MEDIA-10"
+    ],
+    "implements": [
+      "DOM-LOYALTY-01",
+      "DOM-TASKS-01"
+    ]
+  }
+}

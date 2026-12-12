@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-16",
+  "type": "behavior",
+  "title": "Bulk Update Snapshot",
+  "expectation": "When a user selects several snapshot entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep BACKUP-16",
+  "links": {
+    "depends_on": [
+      "BACKUP-01"
+    ]
+  }
+}

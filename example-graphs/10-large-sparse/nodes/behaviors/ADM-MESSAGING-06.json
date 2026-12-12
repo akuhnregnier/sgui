@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-06",
+  "type": "behavior",
+  "title": "Authorise Attachment Changes",
+  "expectation": "When a user without the required role modifies the attachment, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-MESSAGING-06",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-03",
+      "ADM-MESSAGING-05"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

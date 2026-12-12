@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ORDERS-20",
+  "type": "behavior",
+  "title": "Sort Return List",
+  "expectation": "When a user clicks a column header in the return list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-ORDERS-20",
+  "links": {
+    "depends_on": [
+      "ADM-ORDERS-02",
+      "DEC-ADM-ORDERS-01"
+    ]
+  }
+}

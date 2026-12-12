@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT",
+  "type": "feature",
+  "title": "Integrations",
+  "description": "Integrations capability: connector, sync job, field mapping.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT"
+    ],
+    "contains": [
+      "CONNECT-01",
+      "CONNECT-02",
+      "CONNECT-03",
+      "CONNECT-04",
+      "CONNECT-05",
+      "CONNECT-06",
+      "CONNECT-07",
+      "CONNECT-08"
+    ]
+  }
+}

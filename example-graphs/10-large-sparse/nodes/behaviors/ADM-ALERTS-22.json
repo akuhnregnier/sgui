@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-22",
+  "type": "behavior",
+  "title": "Duplicate Alert Rule",
+  "expectation": "When a user duplicates the alert rule, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-ALERTS-22",
+  "links": {
+    "depends_on": [
+      "ADM-ALERTS-01",
+      "ADM-ALERTS-21"
+    ]
+  }
+}

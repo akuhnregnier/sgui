@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-12",
+  "type": "behavior",
+  "title": "Share Ban",
+  "expectation": "When a user shares the ban with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep MODERATE-12",
+  "links": {
+    "depends_on": [
+      "MODERATE-03",
+      "WEBHOOKS-15",
+      "ANALYTICS-07"
+    ],
+    "implements": [
+      "DOM-MODERATE-03",
+      "API-MODERATE-01"
+    ]
+  }
+}

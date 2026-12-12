@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-01",
+  "type": "behavior",
+  "title": "Create Carrier",
+  "expectation": "When a user submits the new carrier form with valid data, the system stores the carrier and shows it in the list.",
+  "verification": "npm test -- --grep SHIPPING-01"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-16",
+  "type": "behavior",
+  "title": "Archive Comment",
+  "expectation": "When a user archives the comment, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-COMMENTS-16",
+  "links": {
+    "depends_on": [
+      "ADM-COMMENTS-01",
+      "ALERTS-07"
+    ],
+    "implements": [
+      "DOM-ADM-COMMENTS-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-16",
+  "type": "behavior",
+  "title": "Filter Project List",
+  "expectation": "When a user applies a filter to the project list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ADM-PROJECTS-16",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-01"
+    ]
+  }
+}

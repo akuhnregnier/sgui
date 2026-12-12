@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS-06",
+  "type": "behavior",
+  "title": "View Event Type Details",
+  "expectation": "When a user opens the event type, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-WEBHOOKS-06",
+  "links": {
+    "depends_on": [
+      "ADM-WEBHOOKS-03"
+    ]
+  }
+}

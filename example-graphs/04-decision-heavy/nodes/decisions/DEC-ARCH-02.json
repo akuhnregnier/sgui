@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ARCH-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Ledger Writes Through One Service",
+  "statement": "Only the ledger service may write journal entries; other services submit commands.",
+  "verification": [
+    "npm test -- --grep DEC-ARCH-02"
+  ],
+  "metadata": {
+    "rationale": "Balance invariants can be enforced in exactly one place."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER"
+    ],
+    "depends_on": [
+      "DEC-ARCH-01"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-STORE-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "Lakehouse On Parquet",
+  "statement": "Curated data is stored as partitioned Parquet tables with an open table format.",
+  "verification": [
+    "npm test -- --grep DEC-STORE-01"
+  ],
+  "metadata": {
+    "rationale": "Avoids warehouse lock-in and keeps storage cheap."
+  },
+  "links": {
+    "constrains": [
+      "SERVING"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-13",
+  "type": "behavior",
+  "title": "Export Invoice Data",
+  "expectation": "When a user requests an export of invoice data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep BILLING-13",
+  "links": {
+    "depends_on": [
+      "BILLING-01",
+      "DEC-BILLING-01"
+    ]
+  }
+}

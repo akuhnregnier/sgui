@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-02",
+  "type": "behavior",
+  "title": "Create Resource",
+  "expectation": "When a user submits the new resource form with valid data, the system stores the resource and shows it in the list.",
+  "verification": "npm test -- --grep BOOKING-02",
+  "links": {
+    "depends_on": [
+      "EXPENSES-01",
+      "PAYROLL-14"
+    ],
+    "implements": [
+      "DOM-BOOKING-02"
+    ]
+  }
+}

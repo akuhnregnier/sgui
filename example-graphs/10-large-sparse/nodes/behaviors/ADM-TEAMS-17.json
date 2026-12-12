@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-17",
+  "type": "behavior",
+  "title": "Audit Invitation History",
+  "expectation": "When an administrator opens the invitation history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep ADM-TEAMS-17",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-02"
+    ]
+  }
+}

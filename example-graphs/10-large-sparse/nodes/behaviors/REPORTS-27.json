@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-27",
+  "type": "behavior",
+  "title": "Export Scheduled Report Data",
+  "expectation": "When a user requests an export of scheduled report data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep REPORTS-27",
+  "links": {
+    "depends_on": [
+      "REPORTS-03"
+    ]
+  }
+}

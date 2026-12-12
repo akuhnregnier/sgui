@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-26",
+  "type": "behavior",
+  "title": "Delete Upload",
+  "expectation": "When a user confirms deletion of the upload, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-FILES-26",
+  "links": {
+    "depends_on": [
+      "ADM-FILES-02"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-25",
+  "type": "behavior",
+  "title": "Delete Identity Provider",
+  "expectation": "When a user confirms deletion of the identity provider, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep IDENTITY-25",
+  "links": {
+    "depends_on": [
+      "IDENTITY-01"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

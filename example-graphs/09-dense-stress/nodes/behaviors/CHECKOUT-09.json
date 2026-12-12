@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-09",
+  "type": "behavior",
+  "title": "Rate Limit Tax Quote Writes",
+  "expectation": "When a client exceeds 60 tax quote writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep CHECKOUT-09",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-03",
+      "CART-04",
+      "CATALOG-12",
+      "DEC-CHECKOUT-01"
+    ],
+    "implements": [
+      "DOM-CHECKOUT-03",
+      "API-CHECKOUT-01"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-MESSAGING-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Admin Messaging Emits Domain Events",
+  "statement": "Admin Messaging state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-MESSAGING-01"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "ADM-MESSAGING",
+      "ADM-MESSAGING-20"
+    ]
+  }
+}

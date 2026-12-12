@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-PEOPLE-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "People Emits Domain Events",
+  "statement": "People state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-PEOPLE-01"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "PEOPLE",
+      "PEOPLE-10"
+    ]
+  }
+}

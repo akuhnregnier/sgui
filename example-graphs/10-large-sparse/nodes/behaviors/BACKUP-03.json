@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-03",
+  "type": "behavior",
+  "title": "Create Retention Rule",
+  "expectation": "When a user submits the new retention rule form with valid data, the system stores the retention rule and shows it in the list.",
+  "verification": "npm test -- --grep BACKUP-03",
+  "links": {
+    "implements": [
+      "DOM-BACKUP-03"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

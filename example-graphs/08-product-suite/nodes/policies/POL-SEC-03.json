@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-SEC-03",
+  "type": "policy",
+  "severity": "hard",
+  "title": "No Secrets In Repository",
+  "statement": "Secrets are never committed; scanners run on every push.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "gitleaks detect --no-banner"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "PROJECTS",
+      "WEBHOOKS",
+      "CART"
+    ]
+  }
+}

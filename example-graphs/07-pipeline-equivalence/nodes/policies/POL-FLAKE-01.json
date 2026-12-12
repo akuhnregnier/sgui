@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-FLAKE-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Flaky Test Quarantine",
+  "statement": "Tests failing intermittently are quarantined within one working day.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-FLAKE-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "BUILD"
+    ]
+  }
+}

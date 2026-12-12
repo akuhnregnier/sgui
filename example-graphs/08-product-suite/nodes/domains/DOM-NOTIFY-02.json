@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-NOTIFY-02",
+  "type": "domain",
+  "title": "Template",
+  "statement": "A template belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Notifications capability.",
+  "constraints": [
+    "A template is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-NOTIFY-02"
+  ],
+  "links": {
+    "constrains": [
+      "NOTIFY"
+    ]
+  }
+}

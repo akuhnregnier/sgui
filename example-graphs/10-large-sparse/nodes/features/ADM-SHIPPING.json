@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING",
+  "type": "feature",
+  "title": "Admin Shipping",
+  "description": "Admin Shipping capability: carrier, label, tracking event.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-SHIPPING-01",
+      "ADM-SHIPPING-02",
+      "ADM-SHIPPING-03",
+      "ADM-SHIPPING-04",
+      "ADM-SHIPPING-05",
+      "ADM-SHIPPING-06",
+      "ADM-SHIPPING-07",
+      "ADM-SHIPPING-08",
+      "ADM-SHIPPING-09",
+      "ADM-SHIPPING-10",
+      "ADM-SHIPPING-11",
+      "ADM-SHIPPING-12",
+      "ADM-SHIPPING-13",
+      "ADM-SHIPPING-14",
+      "ADM-SHIPPING-15",
+      "ADM-SHIPPING-16",
+      "ADM-SHIPPING-17",
+      "ADM-SHIPPING-18",
+      "ADM-SHIPPING-19",
+      "ADM-SHIPPING-20",
+      "ADM-SHIPPING-21",
+      "ADM-SHIPPING-22",
+      "ADM-SHIPPING-23",
+      "ADM-SHIPPING-24",
+      "ADM-SHIPPING-25",
+      "ADM-SHIPPING-26"
+    ]
+  }
+}

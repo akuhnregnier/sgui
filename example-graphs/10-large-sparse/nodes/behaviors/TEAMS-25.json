@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-25",
+  "type": "behavior",
+  "title": "Cache Team Lookups",
+  "expectation": "When the team is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep TEAMS-25",
+  "links": {
+    "depends_on": [
+      "TEAMS-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PAYROLL-04",
+  "type": "behavior",
+  "title": "Sort Pay Run List",
+  "expectation": "When a user clicks a column header in the pay run list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-PAYROLL-04",
+  "links": {
+    "depends_on": [
+      "ADM-PAYROLL-01"
+    ],
+    "implements": [
+      "DOM-ADM-PAYROLL-01"
+    ]
+  }
+}

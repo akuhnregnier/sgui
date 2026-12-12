@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-MASK-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Mask PII Outside Production",
+  "statement": "Non-production copies of data are masked with the pinned masking rules.",
+  "verification": [
+    "npm test -- --grep DEC-MASK-01"
+  ],
+  "metadata": {
+    "rationale": "Protects personal data in lower environments."
+  },
+  "links": {
+    "constrains": [
+      "DGOV"
+    ]
+  }
+}

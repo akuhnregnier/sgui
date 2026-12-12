@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-08",
+  "type": "behavior",
+  "title": "Watch Locale",
+  "expectation": "When a user watches the locale, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-LOCALE-08",
+  "links": {
+    "depends_on": [
+      "ADM-LOCALE-02"
+    ]
+  }
+}

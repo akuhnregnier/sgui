@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-01",
+  "type": "behavior",
+  "title": "Create Checklist",
+  "expectation": "When a user submits the new checklist form with valid data, the system stores the checklist and shows it in the list.",
+  "verification": "npm test -- --grep ONBOARD-01",
+  "links": {
+    "depends_on": [
+      "IDENTITY-03",
+      "LOCALE-10"
+    ],
+    "implements": [
+      "DOM-ONBOARD-01"
+    ]
+  }
+}

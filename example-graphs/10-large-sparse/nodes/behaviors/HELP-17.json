@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-17",
+  "type": "behavior",
+  "title": "Audit Collection History",
+  "expectation": "When an administrator opens the collection history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep HELP-17",
+  "links": {
+    "depends_on": [
+      "HELP-02"
+    ],
+    "implements": [
+      "DOM-HELP-02"
+    ]
+  }
+}

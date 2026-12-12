@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-NOTIFY-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Notifications Emits Domain Events",
+  "statement": "Notifications state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-NOTIFY-02"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "NOTIFY",
+      "NOTIFY-02"
+    ]
+  }
+}

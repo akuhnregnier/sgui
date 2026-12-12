@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-13",
+  "type": "behavior",
+  "title": "Comment On Saved Search",
+  "expectation": "When a user posts a comment on the saved search, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep SEARCH-13",
+  "links": {
+    "depends_on": [
+      "SEARCH-01",
+      "DEC-SEARCH-01"
+    ]
+  }
+}

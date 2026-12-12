@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "AUTH-01",
+  "type": "behavior",
+  "title": "Sign Up",
+  "expectation": "When a visitor submits a unique email and a valid password, the system creates an unverified account and sends a verification email.",
+  "constraints": [
+    "Passwords must be at least 12 characters"
+  ],
+  "verification": "npm test -- --grep AUTH-01",
+  "links": {
+    "implements": [
+      "DOM-USER-01"
+    ]
+  }
+}

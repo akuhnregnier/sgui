@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-FILES-02",
+  "type": "decision",
+  "category": "interface",
+  "title": "Admin File Storage REST Interface",
+  "statement": "Admin File Storage exposes REST and JSON endpoints under a versioned path prefix.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-FILES-02"
+  ],
+  "metadata": {
+    "rationale": "Clients already speak REST."
+  },
+  "links": {
+    "constrains": [
+      "ADM-FILES",
+      "ADM-FILES-08"
+    ],
+    "supersedes": [
+      "DEC-ADM-FILES-01"
+    ]
+  }
+}

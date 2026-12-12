@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DOCS-08",
+  "type": "behavior",
+  "title": "Watch Revision",
+  "expectation": "When a user watches the revision, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-DOCS-08",
+  "links": {
+    "depends_on": [
+      "ADM-DOCS-02"
+    ]
+  }
+}

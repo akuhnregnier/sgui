@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-LIST-01",
+  "type": "domain",
+  "title": "Shopping List",
+  "statement": "A shopping list is an ordered set of items, each with a name, aggregated quantity and a checked flag.",
+  "constraints": [
+    "Items with equal name and unit are merged"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-LIST-01"
+  ]
+}

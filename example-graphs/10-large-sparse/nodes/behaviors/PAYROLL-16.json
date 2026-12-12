@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-16",
+  "type": "behavior",
+  "title": "Archive Pay Run",
+  "expectation": "When a user archives the pay run, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep PAYROLL-16",
+  "links": {
+    "depends_on": [
+      "PAYROLL-01"
+    ]
+  }
+}

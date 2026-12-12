@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DOCS-24",
+  "type": "behavior",
+  "title": "Rate Limit Folder Writes",
+  "expectation": "When a client exceeds 60 folder writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-DOCS-24",
+  "links": {
+    "depends_on": [
+      "ADM-DOCS-03"
+    ],
+    "implements": [
+      "DOM-ADM-DOCS-03"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

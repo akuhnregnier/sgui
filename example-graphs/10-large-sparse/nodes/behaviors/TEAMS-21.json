@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-21",
+  "type": "behavior",
+  "title": "Authorise Membership Changes",
+  "expectation": "When a user without the required role modifies the membership, the system rejects the request with 403.",
+  "verification": "npm test -- --grep TEAMS-21",
+  "links": {
+    "depends_on": [
+      "TEAMS-03"
+    ]
+  }
+}

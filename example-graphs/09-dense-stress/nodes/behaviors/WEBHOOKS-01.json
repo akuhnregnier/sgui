@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-01",
+  "type": "behavior",
+  "title": "Create Webhook Endpoint",
+  "expectation": "When a user submits the new webhook endpoint form with valid data, the system stores the webhook endpoint and shows it in the list.",
+  "verification": "npm test -- --grep WEBHOOKS-01",
+  "links": {
+    "depends_on": [
+      "SEARCH-02",
+      "IDENTITY-04"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-01"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

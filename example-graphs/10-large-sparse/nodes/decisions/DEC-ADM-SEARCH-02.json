@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-SEARCH-02",
+  "type": "decision",
+  "category": "stack",
+  "title": "Admin Search Persistence On PostgreSQL",
+  "statement": "Admin Search data is stored in PostgreSQL accessed through a typed query layer.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-SEARCH-02"
+  ],
+  "metadata": {
+    "rationale": "PostgreSQL is already operated by the team."
+  },
+  "links": {
+    "constrains": [
+      "ADM-SEARCH",
+      "ADM-SEARCH-18"
+    ]
+  }
+}

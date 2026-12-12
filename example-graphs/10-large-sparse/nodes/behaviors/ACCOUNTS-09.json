@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-09",
+  "type": "behavior",
+  "title": "Edit Preference",
+  "expectation": "When a user saves changes to the preference, the system validates the input and updates the stored preference.",
+  "verification": "npm test -- --grep ACCOUNTS-09",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-03"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-03"
+    ]
+  }
+}

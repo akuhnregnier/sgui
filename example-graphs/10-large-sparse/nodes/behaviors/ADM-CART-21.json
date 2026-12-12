@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-21",
+  "type": "behavior",
+  "title": "Authorise Saved Cart Changes",
+  "expectation": "When a user without the required role modifies the saved cart, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-CART-21",
+  "links": {
+    "depends_on": [
+      "ADM-CART-03",
+      "MEDIA-26",
+      "DEC-ADM-CART-01"
+    ]
+  }
+}

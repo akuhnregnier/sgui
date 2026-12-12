@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-13",
+  "type": "behavior",
+  "title": "Import Metric Data",
+  "expectation": "When a user uploads a CSV of metric records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ANALYTICS-13",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-01",
+      "CALENDAR-13",
+      "REPORTS-09"
+    ],
+    "implements": [
+      "DOM-ANALYTICS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

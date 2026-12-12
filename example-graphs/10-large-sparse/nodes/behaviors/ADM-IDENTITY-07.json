@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-IDENTITY-07",
+  "type": "behavior",
+  "title": "Rate Limit Identity Provider Writes",
+  "expectation": "When a client exceeds 60 identity provider writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-IDENTITY-07",
+  "links": {
+    "depends_on": [
+      "ADM-IDENTITY-01"
+    ]
+  }
+}

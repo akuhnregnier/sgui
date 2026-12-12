@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-13",
+  "type": "behavior",
+  "title": "Search Webhook Endpoint",
+  "expectation": "When a user types in the webhook endpoint search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep WEBHOOKS-13",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-01"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-01"
+    ]
+  }
+}

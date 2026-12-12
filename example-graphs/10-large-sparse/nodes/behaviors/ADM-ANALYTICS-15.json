@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-15",
+  "type": "behavior",
+  "title": "Import Cohort Data",
+  "expectation": "When a user uploads a CSV of cohort records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-15",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-03"
+    ]
+  }
+}

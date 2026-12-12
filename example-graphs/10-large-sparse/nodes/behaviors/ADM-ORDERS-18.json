@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ORDERS-18",
+  "type": "behavior",
+  "title": "Filter Shipment List",
+  "expectation": "When a user applies a filter to the shipment list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ADM-ORDERS-18",
+  "links": {
+    "depends_on": [
+      "ADM-ORDERS-03"
+    ],
+    "implements": [
+      "DOM-ADM-ORDERS-03"
+    ]
+  }
+}

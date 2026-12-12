@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS-23",
+  "type": "behavior",
+  "title": "Paginate Delivery List",
+  "expectation": "When a user scrolls to the end of the delivery list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-WEBHOOKS-23",
+  "links": {
+    "depends_on": [
+      "ADM-WEBHOOKS-02",
+      "ADM-TASKS-14"
+    ]
+  }
+}

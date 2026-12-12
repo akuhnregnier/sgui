@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PEOPLE-23",
+  "type": "behavior",
+  "title": "Paginate Leave Request List",
+  "expectation": "When a user scrolls to the end of the leave request list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-PEOPLE-23",
+  "links": {
+    "depends_on": [
+      "ADM-PEOPLE-02"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-09",
+  "type": "behavior",
+  "title": "Watch Feedback Entry",
+  "expectation": "When a user watches the feedback entry, they are notified about every later change to it.",
+  "verification": "npm test -- --grep HELP-09",
+  "links": {
+    "depends_on": [
+      "HELP-03",
+      "REPORTS-08",
+      "SUPPORT-08"
+    ],
+    "implements": [
+      "DOM-HELP-03"
+    ]
+  }
+}

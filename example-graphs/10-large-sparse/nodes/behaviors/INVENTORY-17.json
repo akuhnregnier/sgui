@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-17",
+  "type": "behavior",
+  "title": "Archive Warehouse",
+  "expectation": "When a user archives the warehouse, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep INVENTORY-17",
+  "links": {
+    "depends_on": [
+      "INVENTORY-02",
+      "DEC-INVENTORY-01"
+    ],
+    "implements": [
+      "API-INVENTORY-01"
+    ]
+  }
+}

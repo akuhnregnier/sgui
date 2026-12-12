@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-21",
+  "type": "behavior",
+  "title": "Sort Transcode Job List",
+  "expectation": "When a user clicks a column header in the transcode job list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep MEDIA-21",
+  "links": {
+    "depends_on": [
+      "MEDIA-03"
+    ]
+  }
+}

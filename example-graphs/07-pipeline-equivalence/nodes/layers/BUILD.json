@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BUILD",
+  "type": "layer",
+  "title": "Build And Verify",
+  "description": "Pipeline stages that build and verify a candidate release.",
+  "links": {
+    "contains": [
+      "PIPE-CHECKOUT",
+      "PIPE-INSTALL",
+      "PIPE-LINT",
+      "PIPE-TYPES",
+      "PIPE-UNIT",
+      "PIPE-BUILD",
+      "PIPE-IMAGE",
+      "PIPE-SBOM",
+      "PIPE-VULN",
+      "PIPE-LICENCE",
+      "PIPE-SIGN",
+      "PIPE-SCHEMA",
+      "PIPE-CONTRACT",
+      "PIPE-INTEG",
+      "PIPE-GOLDEN",
+      "PIPE-LOAD",
+      "PIPE-STAGE"
+    ],
+    "depends_on": [
+      "FND-REPO",
+      "FND-TOOLS",
+      "FND-MAKE"
+    ]
+  }
+}

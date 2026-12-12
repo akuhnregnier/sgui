@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-17",
+  "type": "behavior",
+  "title": "Bulk Update Receipt",
+  "expectation": "When a user selects several receipt entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep EXPENSES-17",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02"
+    ],
+    "implements": [
+      "DOM-EXPENSES-02"
+    ]
+  }
+}

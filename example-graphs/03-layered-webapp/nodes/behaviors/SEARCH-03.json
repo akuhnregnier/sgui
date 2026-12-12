@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-03",
+  "type": "behavior",
+  "title": "Search By Ingredient",
+  "expectation": "When a cook lists ingredients they have, recipes needing only those are listed first.",
+  "verification": "npm test -- --grep SEARCH-03",
+  "links": {
+    "depends_on": [
+      "SEARCH-01"
+    ]
+  }
+}

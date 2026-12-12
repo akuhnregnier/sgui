@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-03",
+  "type": "behavior",
+  "title": "Create Mention",
+  "expectation": "When a user submits the new mention form with valid data, the system stores the mention and shows it in the list.",
+  "verification": "npm test -- --grep ADM-COMMENTS-03",
+  "links": {
+    "implements": [
+      "DOM-ADM-COMMENTS-03"
+    ]
+  }
+}

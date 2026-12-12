@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-IDENTITY-01",
+  "type": "domain",
+  "title": "Identity Provider",
+  "statement": "A identity provider belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Identity capability.",
+  "constraints": [
+    "A identity provider is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-IDENTITY-01"
+  ],
+  "links": {
+    "constrains": [
+      "IDENTITY"
+    ]
+  }
+}

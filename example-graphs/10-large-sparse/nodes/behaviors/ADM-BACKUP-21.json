@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-21",
+  "type": "behavior",
+  "title": "Tag Retention Rule",
+  "expectation": "When a user adds a tag to the retention rule, the retention rule appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-BACKUP-21",
+  "links": {
+    "depends_on": [
+      "ADM-BACKUP-03"
+    ]
+  }
+}

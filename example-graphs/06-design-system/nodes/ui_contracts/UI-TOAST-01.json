@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-TOAST-01",
+  "type": "ui_contract",
+  "title": "Toast Contract",
+  "statement": "Toasts auto-dismiss after 5 seconds unless they contain an action, and are announced politely.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Toast stories render all states without console errors"
+    },
+    "npm run test:a11y -- toast"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

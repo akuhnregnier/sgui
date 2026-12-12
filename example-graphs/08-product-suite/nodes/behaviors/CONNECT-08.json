@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-08",
+  "type": "behavior",
+  "title": "Paginate Sync Job List",
+  "expectation": "When a user scrolls to the end of the sync job list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep CONNECT-08",
+  "links": {
+    "depends_on": [
+      "CONNECT-02"
+    ],
+    "implements": [
+      "DOM-CONNECT-02"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

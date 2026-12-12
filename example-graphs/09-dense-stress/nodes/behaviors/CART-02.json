@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART-02",
+  "type": "behavior",
+  "title": "Create Coupon",
+  "expectation": "When a user submits the new coupon form with valid data, the system stores the coupon and shows it in the list.",
+  "verification": "npm test -- --grep CART-02",
+  "links": {
+    "depends_on": [
+      "CATALOG-15",
+      "CATALOG-11",
+      "BILLING-01"
+    ],
+    "implements": [
+      "DOM-CART-02",
+      "API-CART-01"
+    ]
+  }
+}

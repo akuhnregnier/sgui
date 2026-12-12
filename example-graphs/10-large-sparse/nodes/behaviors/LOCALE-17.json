@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-17",
+  "type": "behavior",
+  "title": "Audit Locale History",
+  "expectation": "When an administrator opens the locale history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep LOCALE-17",
+  "links": {
+    "depends_on": [
+      "LOCALE-02"
+    ],
+    "implements": [
+      "DOM-LOCALE-02"
+    ]
+  }
+}

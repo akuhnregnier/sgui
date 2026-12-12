@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-15",
+  "type": "behavior",
+  "title": "Comment On Satisfaction Survey",
+  "expectation": "When a user posts a comment on the satisfaction survey, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep SUPPORT-15",
+  "links": {
+    "depends_on": [
+      "SUPPORT-03",
+      "ANALYTICS-08",
+      "FILES-02",
+      "CONNECT-12"
+    ],
+    "implements": [
+      "DOM-SUPPORT-03"
+    ]
+  }
+}

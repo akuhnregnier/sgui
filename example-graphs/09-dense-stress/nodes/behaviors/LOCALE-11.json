@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-11",
+  "type": "behavior",
+  "title": "Notify On Locale Change",
+  "expectation": "When the locale changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep LOCALE-11",
+  "links": {
+    "depends_on": [
+      "LOCALE-02",
+      "LOCALE-10",
+      "BACKUP-15",
+      "SEARCH-02"
+    ],
+    "implements": [
+      "DOM-LOCALE-02"
+    ]
+  }
+}

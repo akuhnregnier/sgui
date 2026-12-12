@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INGEST-02",
+  "type": "behavior",
+  "title": "Deduplicate Transactions",
+  "expectation": "When a transaction with an already-seen source id arrives, it is ignored and counted as a duplicate.",
+  "verification": "npm test -- --grep INGEST-02",
+  "links": {
+    "implements": [
+      "DOM-TXN-01"
+    ],
+    "depends_on": [
+      "INGEST-01"
+    ]
+  }
+}

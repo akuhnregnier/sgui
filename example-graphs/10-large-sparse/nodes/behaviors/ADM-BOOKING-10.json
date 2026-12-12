@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BOOKING-10",
+  "type": "behavior",
+  "title": "Cache Reservation Lookups",
+  "expectation": "When the reservation is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-BOOKING-10",
+  "links": {
+    "depends_on": [
+      "ADM-BOOKING-01"
+    ]
+  }
+}

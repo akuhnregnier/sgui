@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-06",
+  "type": "behavior",
+  "title": "View Transcode Job Details",
+  "expectation": "When a user opens the transcode job, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep MEDIA-06",
+  "links": {
+    "depends_on": [
+      "MEDIA-03"
+    ],
+    "implements": [
+      "API-MEDIA-01"
+    ]
+  }
+}

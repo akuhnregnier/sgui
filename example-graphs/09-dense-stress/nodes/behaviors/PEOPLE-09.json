@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-09",
+  "type": "behavior",
+  "title": "Edit Timesheet",
+  "expectation": "When a user saves changes to the timesheet, the system validates the input and updates the stored timesheet.",
+  "verification": "npm test -- --grep PEOPLE-09",
+  "links": {
+    "depends_on": [
+      "PEOPLE-03",
+      "DOCS-10",
+      "HELP-05",
+      "DEC-PEOPLE-01"
+    ],
+    "implements": [
+      "DOM-PEOPLE-03"
+    ]
+  }
+}

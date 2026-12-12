@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES",
+  "type": "feature",
+  "title": "Admin File Storage",
+  "description": "Admin File Storage capability: file, upload, share link.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-FILES-01",
+      "ADM-FILES-02",
+      "ADM-FILES-03",
+      "ADM-FILES-04",
+      "ADM-FILES-05",
+      "ADM-FILES-06",
+      "ADM-FILES-07",
+      "ADM-FILES-08",
+      "ADM-FILES-09",
+      "ADM-FILES-10",
+      "ADM-FILES-11",
+      "ADM-FILES-12",
+      "ADM-FILES-13",
+      "ADM-FILES-14",
+      "ADM-FILES-15",
+      "ADM-FILES-16",
+      "ADM-FILES-17",
+      "ADM-FILES-18",
+      "ADM-FILES-19",
+      "ADM-FILES-20",
+      "ADM-FILES-21",
+      "ADM-FILES-22",
+      "ADM-FILES-23",
+      "ADM-FILES-24",
+      "ADM-FILES-25",
+      "ADM-FILES-26",
+      "ADM-FILES-27"
+    ]
+  }
+}

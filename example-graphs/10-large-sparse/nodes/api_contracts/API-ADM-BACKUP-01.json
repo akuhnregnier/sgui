@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "API-ADM-BACKUP-01",
+  "type": "api_contract",
+  "title": "Snapshot API",
+  "statement": "GET /api/v1/snapshots lists, POST creates, and GET/PATCH/DELETE /api/v1/snapshots/{id} read, update and delete snapshot resources.",
+  "constraints": [
+    "List responses are cursor paginated",
+    "Unknown ids return 404"
+  ],
+  "verification": [
+    {
+      "kind": "http",
+      "method": "GET",
+      "url": "http://localhost:3000/api/v1/snapshots",
+      "expectStatus": 200
+    }
+  ]
+}

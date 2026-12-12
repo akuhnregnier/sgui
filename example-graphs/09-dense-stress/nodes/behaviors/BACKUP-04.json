@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-04",
+  "type": "behavior",
+  "title": "Restore Snapshot",
+  "expectation": "When a user restores an archived snapshot, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep BACKUP-04",
+  "links": {
+    "depends_on": [
+      "BACKUP-01",
+      "BACKUP-03",
+      "CRM-06",
+      "ADMIN-01",
+      "MODERATE-15"
+    ],
+    "implements": [
+      "DOM-BACKUP-01"
+    ]
+  }
+}

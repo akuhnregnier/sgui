@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-LOYALTY-03",
+  "type": "domain",
+  "title": "Tier",
+  "statement": "A tier belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Loyalty capability.",
+  "constraints": [
+    "A tier is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-LOYALTY-03"
+  ],
+  "links": {
+    "constrains": [
+      "LOYALTY"
+    ]
+  }
+}

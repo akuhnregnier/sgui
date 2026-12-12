@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-22",
+  "type": "behavior",
+  "title": "Edit Identity Provider",
+  "expectation": "When a user saves changes to the identity provider, the system validates the input and updates the stored identity provider.",
+  "verification": "npm test -- --grep IDENTITY-22",
+  "links": {
+    "depends_on": [
+      "IDENTITY-01"
+    ]
+  }
+}

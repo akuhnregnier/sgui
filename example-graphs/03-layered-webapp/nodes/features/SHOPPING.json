@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHOPPING",
+  "type": "feature",
+  "title": "Shopping Lists",
+  "description": "Turn recipes into shopping lists.",
+  "links": {
+    "contains": [
+      "SHOPPING-01",
+      "SHOPPING-02",
+      "SHOPPING-03"
+    ],
+    "depends_on": [
+      "PLATFORM",
+      "RECIPES"
+    ]
+  }
+}

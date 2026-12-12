@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-06",
+  "type": "behavior",
+  "title": "Authorise Waitlist Entry Changes",
+  "expectation": "When a user without the required role modifies the waitlist entry, the system rejects the request with 403.",
+  "verification": "npm test -- --grep BOOKING-06",
+  "links": {
+    "depends_on": [
+      "BOOKING-03",
+      "BOOKING-05",
+      "CONNECT-03",
+      "HELP-03",
+      "DEC-BOOKING-01"
+    ],
+    "implements": [
+      "DOM-BOOKING-03"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-18",
+  "type": "behavior",
+  "title": "Merge Pipeline Stage",
+  "expectation": "When a user merges two pipeline stage entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep CRM-18",
+  "links": {
+    "depends_on": [
+      "CRM-03"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-02",
+  "type": "behavior",
+  "title": "Create Template",
+  "expectation": "When a user submits the new template form with valid data, the system stores the template and shows it in the list.",
+  "verification": "npm test -- --grep NOTIFY-02",
+  "links": {
+    "depends_on": [
+      "DEC-NOTIFY-01"
+    ]
+  }
+}

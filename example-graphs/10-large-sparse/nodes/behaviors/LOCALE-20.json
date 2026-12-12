@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-20",
+  "type": "behavior",
+  "title": "Authorise Locale Changes",
+  "expectation": "When a user without the required role modifies the locale, the system rejects the request with 403.",
+  "verification": "npm test -- --grep LOCALE-20",
+  "links": {
+    "depends_on": [
+      "LOCALE-02"
+    ],
+    "implements": [
+      "DOM-LOCALE-02"
+    ]
+  }
+}

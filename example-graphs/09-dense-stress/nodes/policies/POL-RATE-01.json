@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-RATE-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Public Rate Limits",
+  "statement": "Anonymous clients are limited to 60 requests per minute per IP.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:ratelimit"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "ALERTS",
+      "ANALYTICS",
+      "CART",
+      "NOTIFY",
+      "MESSAGING",
+      "DEVICES",
+      "PEOPLE"
+    ]
+  }
+}

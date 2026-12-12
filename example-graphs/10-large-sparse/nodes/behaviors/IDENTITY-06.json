@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-06",
+  "type": "behavior",
+  "title": "Authorise Api Key Changes",
+  "expectation": "When a user without the required role modifies the api key, the system rejects the request with 403.",
+  "verification": "npm test -- --grep IDENTITY-06",
+  "links": {
+    "depends_on": [
+      "IDENTITY-03"
+    ]
+  }
+}

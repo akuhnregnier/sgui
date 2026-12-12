@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-11",
+  "type": "behavior",
+  "title": "Share Receipt",
+  "expectation": "When a user shares the receipt with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep EXPENSES-11",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02"
+    ],
+    "implements": [
+      "DOM-EXPENSES-02"
+    ]
+  }
+}

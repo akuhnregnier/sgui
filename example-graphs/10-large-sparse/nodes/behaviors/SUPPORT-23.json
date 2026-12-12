@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-23",
+  "type": "behavior",
+  "title": "Watch Macro",
+  "expectation": "When a user watches the macro, they are notified about every later change to it.",
+  "verification": "npm test -- --grep SUPPORT-23",
+  "links": {
+    "depends_on": [
+      "SUPPORT-02"
+    ]
+  }
+}
