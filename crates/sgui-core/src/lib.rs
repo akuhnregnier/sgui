@@ -5,10 +5,15 @@ pub mod layout;
 pub mod mapping;
 pub mod model;
 pub mod paths;
+pub mod query;
 
-pub use constraints::{constraint_edges, effective_constraints, ConstraintRules, EffectiveConstraint};
+pub use constraints::{
+    constraint_edges, effective_constraints, propagated_decisions, ConstraintRules, EffectiveConstraint, Origin,
+    PropagatedDecision,
+};
 pub use filter::Filter;
 pub use layout::{Layout, Params};
 pub use mapping::{load, Mapping, TypeStyle};
 pub use model::{Edge, Graph, Node};
 pub use paths::{find_paths, PathOpts};
+pub use query::{group_subgraph, reach_depths, reachable, search_text, Direction};

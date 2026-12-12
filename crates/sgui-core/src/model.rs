@@ -22,6 +22,9 @@ pub struct Edge {
 pub struct Graph {
     pub nodes: Vec<Node>,
     pub edges: Vec<Edge>,
+    /// Edges whose target id is not a node: `(source id, edge type, target id)`. Upstream
+    /// reports these as `missing_dependencies`; they are not drawn.
+    pub dangling: Vec<(String, String, String)>,
     index: HashMap<String, usize>,
     /// Constraint semantics (set by `mapping::load` from the `Mapping`).
     pub rules: crate::constraints::ConstraintRules,
@@ -33,6 +36,7 @@ impl Graph {
         Graph {
             nodes,
             edges,
+            dangling: Vec::new(),
             index,
             rules: Default::default(),
         }

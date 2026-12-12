@@ -3,6 +3,7 @@
 use crate::{
     model::Graph,
     paths::{find_paths, path_nodes, PathOpts},
+    query::{group_subgraph, reach_depths, search_text, Direction},
 };
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
@@ -29,6 +30,29 @@ pub enum Filter {
         id: String,
         depth: usize,
     },
+    /// Transitive closure from `id` over `edge_types` (empty = all) in `direction`, at most
+    /// `depth` hops (None = unbounded). `edge_types: ["depends_on"]` + `out` = upstream
+    /// `list_dependencies_full`, `in` = dependents. `include_self` keeps `id` itself.
+    Reach {
+        id: String,
+        #[serde(default)]
+        edge_types: Vec<String>,
+        #[serde(default)]
+        direction: Direction,
+        #[serde(default)]
+        depth: Option<usize>,
+        #[serde(default = "yes")]
+        include_self: bool,
+    },
+    /// Upstream `get_group_subgraph`: group `id` plus its transitive `contains` closure.
+    Group {
+        id: String,
+    },
+    /// Upstream `search_nodes` semantics (title/description/expectation/statement/verification/
+    /// metadata text; empty query matches nothing).
+    Search {
+        text: String,
+    },
     /// Nodes on any path between `from` and `to`.
     Path {
         from: String,
@@ -51,6 +75,10 @@ pub enum Filter {
     Not {
         arg: Box<Filter>,
     },
+}
+
+fn yes() -> bool {
+    true
 }
 
 impl Filter {
@@ -103,6 +131,34 @@ impl Filter {
                 }
                 m
             }
+            Filter::Reach {
+                id,
+                edge_types,
+                direction,
+                depth,
+                include_self,
+            } => {
+                let mut m = vec![false; n];
+                if let Some(s) = g.index_of(id) {
+                    for (i, d) in reach_depths(g, s, edge_types, *direction, *depth)
+                        .into_iter()
+                        .enumerate()
+                    {
+                        m[i] = d.is_some() && (*include_self || i != s);
+                    }
+                }
+                m
+            }
+            Filter::Group { id } => {
+                let mut m = vec![false; n];
+                if let Some(s) = g.index_of(id) {
+                    for i in group_subgraph(g, s) {
+                        m[i] = true;
+                    }
+                }
+                m
+            }
+            Filter::Search { text } => g.nodes.iter().map(|x| search_text(x, text)).collect(),
             Filter::Path { from, to, opts } => {
                 let mut m = vec![false; n];
                 if let (Some(a), Some(b)) = (g.index_of(from), g.index_of(to)) {

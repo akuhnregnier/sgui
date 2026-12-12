@@ -29,6 +29,13 @@ pub struct Mapping {
     pub contains_edge: String,
     pub constrains_edge: String,
     pub constraints_field: String,
+    /// Layer rule (upstream layer propagation): dependency / supersedes edge types, the node type that
+    /// propagates over dependencies, the grouping types followed upwards, the decision type. Empty = off.
+    pub depends_edge: String,
+    pub supersedes_edge: String,
+    pub layer_type: String,
+    pub grouping_types: Vec<String>,
+    pub decision_type: String,
     pub styles: BTreeMap<String, TypeStyle>,
 }
 
@@ -68,6 +75,11 @@ impl Mapping {
             contains_edge: "contains".into(),
             constrains_edge: "constrains".into(),
             constraints_field: "constraints".into(),
+            depends_edge: "depends_on".into(),
+            supersedes_edge: "supersedes".into(),
+            layer_type: "layer".into(),
+            grouping_types: vec!["feature".into(), "layer".into()],
+            decision_type: "decision".into(),
             styles,
         }
     }
@@ -78,6 +90,11 @@ impl Mapping {
             links_field: String::new(),
             edges_field: "edges".into(),
             styles: BTreeMap::new(),
+            depends_edge: String::new(),
+            supersedes_edge: String::new(),
+            layer_type: String::new(),
+            grouping_types: vec![],
+            decision_type: String::new(),
             ..Self::specgraph()
         }
     }
@@ -121,6 +138,9 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
             for entry in list {
                 let id = str_of(entry, "id").ok_or("graph.nodes entry without id")?;
                 let raw = map.get(&id).ok_or_else(|| format!("node {id} missing from bundle"))?;
+                if let Some(own) = str_of(raw, &m.id_field).filter(|o| *o != id) {
+                    return Err(format!("graph ref id {id} does not match node id {own}"));
+                }
                 nodes.push(make_node(raw, m, id));
             }
         }
@@ -132,19 +152,29 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
         }
         _ => return Err("unrecognised graph input".into()),
     }
-    let index: HashMap<&str, usize> = nodes.iter().enumerate().map(|(i, n)| (n.id.as_str(), i)).collect();
-    let mut edges = Vec::new();
+    let mut index: HashMap<&str, usize> = HashMap::new();
+    for (i, n) in nodes.iter().enumerate() {
+        if index.insert(n.id.as_str(), i).is_some() {
+            return Err(format!("duplicate node id {}", n.id));
+        }
+    }
+    let mut edges: Vec<Edge> = Vec::new();
+    let mut dangling = Vec::new();
+    let mut seen = std::collections::HashSet::new();
     if !m.links_field.is_empty() {
         for (i, n) in nodes.iter().enumerate() {
             if let Some(Value::Object(links)) = n.data.get(&m.links_field) {
                 for (ty, targets) in links {
                     for t in targets.as_array().into_iter().flatten().filter_map(Value::as_str) {
-                        if let Some(&j) = index.get(t) {
-                            edges.push(Edge {
+                        match index.get(t) {
+                            // upstream `uniqueTargets`: repeated targets count once
+                            Some(&j) if seen.insert((i, j, ty.clone())) => edges.push(Edge {
                                 from: i,
                                 to: j,
                                 ty: ty.clone(),
-                            });
+                            }),
+                            Some(_) => {}
+                            None => dangling.push((n.id.clone(), ty.clone(), t.to_owned())),
                         }
                     }
                 }
@@ -169,10 +199,16 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
     }
     drop(index);
     let mut g = Graph::new(nodes, edges);
+    g.dangling = dangling;
     g.rules = crate::constraints::ConstraintRules {
         contains: m.contains_edge.clone(),
         constrains: m.constrains_edge.clone(),
         field: m.constraints_field.clone(),
+        depends: m.depends_edge.clone(),
+        supersedes: m.supersedes_edge.clone(),
+        layer_type: m.layer_type.clone(),
+        grouping_types: m.grouping_types.clone(),
+        decision_type: m.decision_type.clone(),
     };
     Ok(g)
 }
