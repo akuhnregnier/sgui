@@ -20,6 +20,16 @@ export class App {
     await this.page.goto(`/#${variant}`);
     await this.waitStable();
   }
+  /** Switch to the first example graph whose manifest `hasConstraints` equals `has`; returns its id. */
+  async useGraph(has: boolean): Promise<string> {
+    const m = await (await this.page.request.get('/example-graphs/manifest.json')).json();
+    const e = (Array.isArray(m) ? m : m.graphs).find((g: any) => !!g.hasConstraints === has);
+    expect(e, `a graph with hasConstraints=${has}`).toBeTruthy();
+    await this.tid('graph-select').selectOption(e.id);
+    await expect(this.tid('app')).toHaveAttribute('data-graph', e.id);
+    await this.waitStable();
+    return e.id;
+  }
   async snap(): Promise<Snap> {
     return this.page.evaluate(() => (window as any).__sgui.snapshot());
   }

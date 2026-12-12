@@ -20,22 +20,18 @@ build-viewer:
 build-server:
     cargo build -p sgui-server
 
-# Demo (variants) dev server, :8080
-serve: stage
-    cd {{demo}} && trunk serve --no-autoreload --address 127.0.0.1 --port 8080
-
 # Runtime: viewer + /api/config + /api/llm on :8082 for a project dir (default: this dir).
 serve-viewer project=".": build-viewer
     cargo run -q -p sgui-server -- serve {{project}} --assets crates/sgui-web/dist
 
-# Demo with the real backend (settings + LLM work), :8083. Plain `just serve` has no backend.
-serve-demo-full project=".": stage
+# Demo (10 variants) behind `sgui serve` on :8080: settings, persisted theme and LLM proxy work.
+serve project=".": stage
     cd {{demo}} && trunk build
-    cargo run -q -p sgui-server -- serve {{project}} --assets {{demo}}/dist --addr 127.0.0.1:8083
+    cargo run -q -p sgui-server -- serve {{project}} --assets {{demo}}/dist --addr 127.0.0.1:8080
 
-# Demo with `test-hooks` (window.__sgui), :8081; used by Playwright only.
-serve-e2e: stage
-    cd {{demo}} && trunk serve --no-autoreload --features test-hooks --address 127.0.0.1 --port 8081
+# Demo with `test-hooks` (window.__sgui); used by Playwright only (it picks a random port per run).
+serve-e2e port="8081": stage
+    cd {{demo}} && trunk serve --no-autoreload --features test-hooks --address 127.0.0.1 --port {{port}}
 
 test: test-core test-e2e
 

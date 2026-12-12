@@ -125,6 +125,57 @@ for (const [idx, v] of VARIANTS.entries()) {
       await expect(app.tid('filter-input')).toHaveValue(/"op":"path"/);
     });
 
+    test('constraints: muted note and no items in a graph without constraints', async ({ app }) => {
+      await app.useGraph(false);
+      await expect(app.tid('constraints-none')).toBeVisible();
+      await expect(app.tid('constraint-item')).toHaveCount(0);
+    });
+
+    test('constraints: own + inherited with provenance, source click, highlight, filters', async ({ app, page }) => {
+      await app.useGraph(true);
+      await expect(app.tid('constraints-none')).toHaveCount(0);
+      const total = (await app.snap()).nodes.length;
+      await app.tid('constraint-filter-has').click();
+      await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThanOrEqual(total);
+      const s = await app.snap();
+      const box = (await app.tid('canvas').boundingBox())!;
+      const inside = (n: { sx: number; sy: number; visible: boolean }) => n.visible && n.sx > box.x + 40 && n.sx < box.x + box.width - 40 && n.sy > box.y + 30 && n.sy < box.y + box.height - 30;
+      const ids = s.nodes.filter(inside).map((n) => n.id);
+      let own = false, inherited: string | null = null, deep = false;
+      for (const id of ids) {
+        // fresh position each time: some variants re-layout / re-focus on selection
+        const n = (await app.snap()).nodes.find((x) => x.id === id)!;
+        if (!inside(n)) continue;
+        await page.mouse.click(n.sx, n.sy);
+        if ((await app.snap()).selected !== n.id) continue;
+        const items = app.tid('constraint-item');
+        for (let k = 0; k < (await items.count()); k++) {
+          const it = items.nth(k);
+          if ((await it.getAttribute('data-inherited')) === 'false') own = true;
+          else {
+            inherited ??= n.id;
+            const path = it.getByTestId('constraint-path');
+            if ((await path.count()) && ((await path.textContent()) ?? '').split('\u2192').length >= 3) deep = true;
+          }
+        }
+        if (own && inherited && deep) break;
+      }
+      expect(own || inherited, 'some constraint found').toBeTruthy();
+      expect(inherited, 'an inherited constraint').toBeTruthy();
+      expect(deep, 'multi-level propagation path').toBe(true);
+      // select a node with an inherited constraint, then jump to its source
+      const n = (await app.snap()).nodes.find((x) => x.id === inherited)!;
+      await page.mouse.click(n.sx, n.sy);
+      const item = app.tid('constraint-item').and(page.locator('[data-inherited=true]')).first();
+      const src = (await item.getAttribute('data-source'))!;
+      await app.tid('constraint-highlight').check();
+      await item.getByTestId('constraint-source').click();
+      await expect(app.tid('selected-node')).toHaveText(src);
+      await app.tid('constraint-highlight').uncheck();
+      await app.tid('constraint-filter-by').click();
+      await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThan(total);
+    });
+
     test('LLM filter (mocked /api/llm)', async ({ app, mockLlm }) => {
       const s = await app.snap();
       const ty = s.nodes[0].type;
