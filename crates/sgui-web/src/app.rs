@@ -15,30 +15,55 @@ use crate::{
 use leptos::prelude::*;
 use wasm_bindgen::{prelude::*, JsCast};
 
-/// Hotkeys: `Ctrl/Cmd+K` search, `1` / `2` pick the mode, `Esc` closes search. Plain keys are ignored while typing.
+/// True when the focused element takes text (so plain keys belong to it). Sliders, checkboxes, buttons, the canvas
+/// and `body` are NOT text entry: hotkeys must work with focus on them.
+fn is_text_entry(e: &web_sys::Element) -> bool {
+    match e.tag_name().as_str() {
+        "TEXTAREA" | "SELECT" => true,
+        "INPUT" => !matches!(
+            e.get_attribute("type")
+                .unwrap_or_default()
+                .to_ascii_lowercase()
+                .as_str(),
+            "range" | "checkbox" | "radio" | "button" | "submit" | "reset" | "image" | "file" | "color"
+        ),
+        _ => e
+            .get_attribute("contenteditable")
+            .is_some_and(|v| !v.eq_ignore_ascii_case("false")),
+    }
+}
+
+/// Hotkeys (window, capture phase): `Ctrl/Cmd+K` search, `1` / `2` pick the mode (also numpad), `Esc` closes search.
+/// Plain digits are ignored only while typing in a text-entry element or with Ctrl/Cmd/Alt.
 fn install_hotkeys(ctx: Ctx) {
     let Some(w) = web_sys::window() else { return };
     let cb = Closure::<dyn Fn(web_sys::KeyboardEvent)>::new(move |ev: web_sys::KeyboardEvent| {
-        let key = ev.key();
+        let (key, code) = (ev.key(), ev.code());
         if (ev.ctrl_key() || ev.meta_key()) && key.eq_ignore_ascii_case("k") {
             ev.prevent_default();
             ctx.search_open.update(|o| *o = !*o);
         } else if key == "Escape" {
             ctx.search_open.set(false);
-        } else if (key == "1" || key == "2") && !(ev.ctrl_key() || ev.meta_key() || ev.alt_key()) {
+        } else if !(ev.ctrl_key() || ev.meta_key() || ev.alt_key()) {
+            let digit = match (key.as_str(), code.as_str()) {
+                ("1", _) | (_, "Digit1" | "Numpad1") => 1,
+                ("2", _) | (_, "Digit2" | "Numpad2") => 2,
+                _ => return,
+            };
+            // Shift+digit gives "!" / "@": only accept it via `key`, not `code`, to keep it a plain press.
+            if ev.shift_key() && !matches!(key.as_str(), "1" | "2") {
+                return;
+            }
             let editing = ev
                 .target()
                 .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
-                .is_some_and(|e| {
-                    matches!(e.tag_name().as_str(), "INPUT" | "TEXTAREA" | "SELECT")
-                        || e.has_attribute("contenteditable")
-                });
+                .is_some_and(|e| is_text_entry(&e));
             if !editing {
-                ctx.set_mode(if key == "1" { Mode::Inspector } else { Mode::Radial });
+                ctx.set_mode(if digit == 1 { Mode::Inspector } else { Mode::Radial });
             }
         }
     });
-    let _ = w.add_event_listener_with_callback("keydown", cb.as_ref().unchecked_ref());
+    let _ = w.add_event_listener_with_callback_and_bool("keydown", cb.as_ref().unchecked_ref(), true);
     cb.forget();
 }
 

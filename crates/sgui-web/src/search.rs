@@ -60,6 +60,9 @@ pub fn SearchModal() -> impl IntoView {
                     i.select();
                 }
             });
+        } else if let Some(i) = input.get_untracked() {
+            // A hidden modal must not keep focus: the input would swallow the hotkeys.
+            let _ = i.blur();
         }
     });
     let choose = move |i: usize| {

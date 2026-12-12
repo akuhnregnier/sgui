@@ -478,6 +478,63 @@ test.describe('modes', () => {
     await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
   });
 
+  test('hotkeys 1/2 work whatever non-text control has focus (slider, button, checkbox, canvas, after search Esc)', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    const mode = () => app.tid('app').getAttribute('data-mode');
+    const flip = async (label: string, how: 'press' | 'dispatch') => {
+      for (const [k, want] of [['2', 'radial'], ['1', 'inspector']] as const) {
+        if (how === 'press') await page.keyboard.press(k);
+        else await page.evaluate((key) => {
+          const t = document.activeElement ?? document.body;
+          t.dispatchEvent(new KeyboardEvent('keydown', { key, code: 'Digit' + key, bubbles: true, cancelable: true }));
+        }, k);
+        await expect(app.tid('app'), `${label} via ${how}: key ${k}`).toHaveAttribute('data-mode', want);
+      }
+    };
+    const focusSteps: [string, () => Promise<void>][] = [
+      ['canvas click', async () => { const s = await app.snap(); const n = await app.pick(s, 3); await page.mouse.click(n.sx, n.sy); }],
+      ['depth slider', async () => { await app.expand('view'); await app.tid('depth-slider').focus(); await app.tid('depth-slider').press('ArrowRight'); }],
+      ['bundle button', async () => { await app.tid('bundle-toggle').click(); await app.tid('bundle-toggle').click(); }],
+      ['mode button', async () => { await app.tid('mode-radial').click(); await app.tid('mode-inspector').click(); }],
+      ['search checkbox then Esc', async () => {
+        await page.keyboard.press('Control+k');
+        await app.tid('search-filter-toggle').focus();
+        await page.keyboard.press('Escape');
+      }],
+      ['search input then Esc', async () => {
+        await page.keyboard.press('Control+k');
+        await expect(app.tid('search-input')).toBeFocused();
+        await page.keyboard.press('Escape');
+      }],
+      ['search input then Ctrl+K toggle', async () => {
+        await page.keyboard.press('Control+k');
+        await page.keyboard.press('Control+k');
+      }],
+    ];
+    for (const [label, step] of focusSteps) {
+      await step();
+      await flip(label, 'press');
+      await step();
+      await flip(label, 'dispatch');
+    }
+    // numpad keys and Escape/Ctrl+K from a focused slider / button
+    await app.tid('depth-slider').focus();
+    await page.keyboard.press('Numpad2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'radial');
+    await page.keyboard.press('Numpad1');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+    await page.keyboard.press('Control+k');
+    await expect(app.tid('search-modal')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(app.tid('search-modal')).toBeHidden();
+    await app.tid('depth-slider').focus();
+    await page.keyboard.press('Control+k');
+    await expect(app.tid('search-modal')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(app.tid('search-modal')).toBeHidden();
+    void mode;
+  });
+
   test('radial: selected node in the centre on rings; leaving restores the force layout', async ({ app }) => {
     await app.open(undefined, 'radial');
     await expect(app.tid('radial-hint')).toBeVisible();
