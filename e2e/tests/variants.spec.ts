@@ -1,4 +1,5 @@
 import { test, expect } from '../fixtures';
+import { genGraph } from '../graphgen';
 
 // One suite, looped over every variant: all variants share the data-testid contract (see CLAUDE.md).
 const VARIANTS = Array.from({ length: 10 }, (_, i) => `v${String(i + 1).padStart(2, '0')}`);
@@ -199,5 +200,54 @@ for (const [idx, v] of VARIANTS.entries()) {
       expect(mockLlm.requests.length).toBe(1);
       expect(mockLlm.requests[0]).toContain(`only ${ty} nodes`);
     });
+  });
+}
+
+// Perf regression (one parametrised test, not per variant): loading a big graph must not block the main thread
+// (layout settles incrementally) and dragging a node must keep frames flowing. Thresholds are generous because
+// the e2e demo is a debug build; the old synchronous settle blocked for seconds there. `gen` graphs are generated
+// on the fly (seeded) and served through route interception; 0 = the largest manifest graph.
+for (const gen of [0, 1000, 5000]) {
+  test(`perf: ${gen || 'largest example'} graph stays responsive while loading and dragging`, async ({ app, page }) => {
+    test.setTimeout(120_000);
+    let graph = '';
+    if (gen) {
+      graph = 'gen';
+      await page.route('**/example-graphs/manifest.json', (r) => r.fulfill({ json: [{ id: 'gen', file: 'gen.json', title: 'gen' }] }));
+      await page.route('**/example-graphs/gen.json', (r) => r.fulfill({ json: genGraph(gen) }));
+    } else {
+      const m = await (await page.request.get('/example-graphs/manifest.json')).json();
+      graph = (Array.isArray(m) ? m : m.graphs).sort((a: any, b: any) => b.nodeCount - a.nodeCount)[0].id;
+    }
+    await page.addInitScript((g) => {
+      localStorage.setItem('sgui-demo', JSON.stringify({ variant: 'v01', graph: g }));
+      const w = window as any;
+      w.__long = [];
+      w.__frames = [];
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) w.__long.push(e.duration); }).observe({ entryTypes: ['longtask'] });
+      let last = 0;
+      const f = (t: number) => { if (last) w.__frames.push(t - last); last = t; requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    }, graph);
+    await page.goto('/#v01');
+    await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
+    await page.waitForTimeout(3000); // layout keeps settling in time slices; no snapshot() here (it is heavy)
+    const longest = await page.evaluate(() => Math.max(0, ...(window as any).__long));
+    expect(longest, 'longest main-thread block while loading (ms)').toBeLessThan(500);
+
+    // Drag a well-connected node while the rest of the layout may still be cooling.
+    const s = await app.snap();
+    const n = await app.pick(s, 2);
+    const mark = await page.evaluate(() => (window as any).__frames.length);
+    await page.mouse.move(n.sx, n.sy);
+    await page.mouse.down();
+    for (let i = 0; i < 60; i++) await page.mouse.move(n.sx + 120 * Math.sin(i / 6), n.sy + 80 * Math.cos(i / 6));
+    await page.mouse.up();
+    const frames: number[] = (await page.evaluate((m) => (window as any).__frames.slice(m), mark)).sort((a: number, b: number) => a - b);
+    expect(frames.length).toBeGreaterThan(10);
+    const p50 = frames[Math.floor(frames.length / 2)], p95 = frames[Math.floor(frames.length * 0.95)];
+    console.log(`perf ${gen || 'graph10'}: load block ${Math.round(longest)}ms, drag frame p50 ${p50.toFixed(1)}ms p95 ${p95.toFixed(1)}ms`);
+    expect(p50, 'median drag frame (ms)').toBeLessThan(100);
+    expect(p95, 'p95 drag frame (ms)').toBeLessThan(400);
   });
 }
