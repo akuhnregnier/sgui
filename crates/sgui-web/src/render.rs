@@ -45,6 +45,19 @@ fn polygon(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, n: u32, rot: f6
     c.close_path();
 }
 
+/// Path of a mapping shape ("square" | "diamond" | "hexagon" | circle) at screen position `(x, y)`, radius `r`.
+pub fn shape_path(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, shape: &str) {
+    match shape {
+        "square" => polygon(c, x, y, r * 1.3, 4, PI / 4.0),
+        "diamond" => polygon(c, x, y, r * 1.3, 4, 0.0),
+        "hexagon" => polygon(c, x, y, r * 1.1, 6, 0.0),
+        _ => {
+            c.begin_path();
+            let _ = c.arc(x, y, r, 0.0, 2.0 * PI);
+        }
+    }
+}
+
 fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
     let pal = if s.dark { &DARK } else { &LIGHT };
     c.clear_rect(0.0, 0.0, w, h);
@@ -66,6 +79,9 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
         }
         c.stroke();
     }
+    if let Some(f) = s.style.painter.backdrop {
+        f(s, c, w, h);
+    }
     let focus = s.selected.or(s.hover);
     // Edges
     for e in s
@@ -75,6 +91,17 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
         .filter(|e| s.mask[e.from] && s.mask[e.to] && e.from != e.to)
     {
         let hi = focus.is_some_and(|f| e.from == f || e.to == f);
+        if let Some(f) = s.style.painter.edge {
+            f(
+                s,
+                c,
+                e,
+                s.to_screen(s.layout.pos[e.from]),
+                s.to_screen(s.layout.pos[e.to]),
+                hi,
+            );
+            continue;
+        }
         c.set_stroke_style_str(if hi { pal.edge_hi } else { pal.edge });
         c.set_line_width(if hi { 2.0 } else { 1.0 });
         let (ax, ay) = s.to_screen(s.layout.pos[e.from]);
@@ -102,7 +129,7 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
         }
     }
     // Nodes
-    c.set_font("11px system-ui, sans-serif");
+    c.set_font(s.style.painter.label_font.unwrap_or("11px system-ui, sans-serif"));
     c.set_text_align("center");
     for (i, n) in s.graph.nodes.iter().enumerate().filter(|(i, _)| s.mask[*i]) {
         let (x, y) = s.to_screen(s.layout.pos[i]);
@@ -110,22 +137,19 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
         if x < -r - 50.0 || y < -r - 50.0 || x > w + r + 50.0 || y > h + r + 50.0 {
             continue;
         }
+        let active = Some(i) == s.selected || Some(i) == s.hover;
         let st = s.mapping.style(&n.ty);
         c.set_fill_style_str(&st.color);
-        match st.shape.as_str() {
-            "square" => polygon(c, x, y, r * 1.3, 4, PI / 4.0),
-            "diamond" => polygon(c, x, y, r * 1.3, 4, 0.0),
-            "hexagon" => polygon(c, x, y, r * 1.1, 6, 0.0),
-            _ => {
-                c.begin_path();
-                let _ = c.arc(x, y, r, 0.0, 2.0 * PI);
+        if let Some(f) = s.style.painter.node {
+            f(s, c, i, x, y, r, active);
+        } else {
+            shape_path(c, x, y, r, &st.shape);
+            c.fill();
+            if Some(i) == s.selected || Some(i) == s.hover {
+                c.set_stroke_style_str(pal.ring);
+                c.set_line_width(2.5);
+                c.stroke();
             }
-        }
-        c.fill();
-        if Some(i) == s.selected || Some(i) == s.hover {
-            c.set_stroke_style_str(pal.ring);
-            c.set_line_width(2.5);
-            c.stroke();
         }
         let show = s.style.labels == Labels::Always && s.view.k > 0.5 || Some(i) == s.selected || Some(i) == s.hover;
         if show {
@@ -153,6 +177,7 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
             s.layout.tick();
             s.dirty = true;
         }
+        s.dirty |= s.style.painter.animate;
     });
     if ctx.sim.with_value(|s| s.dirty) {
         let _ = c.set_transform(dpr, 0.0, 0.0, dpr, 0.0, 0.0);

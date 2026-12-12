@@ -20,6 +20,26 @@ pub struct Style {
     pub arrows: bool,
     pub node_scale: f64,
     pub grid: bool,
+    pub painter: Painter,
+}
+
+pub type Ctx2d = web_sys::CanvasRenderingContext2d;
+
+/// `(sim, ctx, edge, from_px, to_px, highlighted)`
+pub type EdgePaint = fn(&Sim, &Ctx2d, &sgui_core::Edge, (f64, f64), (f64, f64), bool);
+/// `(sim, ctx, node index, x, y, radius_px, active)`
+pub type NodePaint = fn(&Sim, &Ctx2d, usize, f64, f64, f64, bool);
+
+/// Optional paint overrides for a variant. A set edge/node hook replaces the default drawing of that element
+/// (including highlight; `active` = selected or hovered; positions/radius in screen px). Hooks must leave the
+/// context state as they found it (use save/restore). `animate` redraws every frame.
+#[derive(Clone, Copy, Default)]
+pub struct Painter {
+    pub backdrop: Option<fn(&Sim, &Ctx2d, f64, f64)>,
+    pub edge: Option<EdgePaint>,
+    pub node: Option<NodePaint>,
+    pub label_font: Option<&'static str>,
+    pub animate: bool,
 }
 
 impl Default for Style {
@@ -30,6 +50,7 @@ impl Default for Style {
             arrows: true,
             node_scale: 1.0,
             grid: false,
+            painter: Painter::default(),
         }
     }
 }
