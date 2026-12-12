@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TESTING-04",
+  "type": "behavior",
+  "title": "Loader parity with upstream, optionally on a real graph",
+  "expectation": "When the upstream parity test runs, our loader gives the same node and edge counts as the upstream loader on every example graph, and on the directory in SGUI_REAL_GRAPH when set.",
+  "verification": "SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core --test core -- matches_upstream",
+  "links": {
+    "depends_on": [
+      "FND-UPSTREAM",
+      "LOAD-06"
+    ]
+  }
+}

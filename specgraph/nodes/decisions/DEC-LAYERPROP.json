@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-LAYERPROP",
+  "type": "decision",
+  "title": "Mirror upstream constraint propagation",
+  "category": "pattern",
+  "statement": "Effective constraints follow upstream specgraph semantics: constrains flows down contains, plus the layer depends_on rule, cross-checked against the upstream implementation.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core --test upstream_constraints"
+    }
+  ],
+  "metadata": {
+    "rationale": "Consistency with the format authors implementation avoids a viewer that shows different constraints than the MCP tooling."
+  },
+  "links": {
+    "depends_on": [
+      "DOM-CONSTRAINT"
+    ]
+  }
+}

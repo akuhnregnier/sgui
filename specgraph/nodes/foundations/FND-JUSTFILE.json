@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-JUSTFILE",
+  "type": "foundation",
+  "title": "justfile command surface",
+  "statement": "The justfile provides recipes build, build-viewer, build-e2e, build-server, serve, test, test-core, test-e2e, lint, fmt, setup and upstream.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "just --summary"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONSTR-05",
+  "type": "behavior",
+  "title": "Constraints match upstream on all example graphs",
+  "expectation": "When effective constraints are computed on every example graph, constrainer sets, origins, distances and layer order equal the upstream results.",
+  "verification": "SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core --test upstream_constraints",
+  "links": {
+    "depends_on": [
+      "CONSTR-03",
+      "FND-UPSTREAM"
+    ]
+  }
+}
