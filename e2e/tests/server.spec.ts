@@ -8,6 +8,7 @@ const LD = 'params.link_distance';
 
 async function open(app: App, b: Backend) {
   await app.page.goto(b.url);
+  await app.expand('settings');
   await expect(app.tid('settings-count')).not.toHaveText('0');
 }
 async function edit(app: App, key: string, value: string, save: 'default' | 'project') {
@@ -93,6 +94,7 @@ const ASK = 'show everything';
 async function ask(app: App, b: Backend) {
   await app.tid('graph-file').setInputFiles(exampleGraph());
   await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
+  await app.expand('llm');
   await app.tid('llm-input').fill(ASK);
   await app.tid('llm-run').click();
   await expect(app.tid('filter-input')).toHaveValue(/"op":\s*"all"/);

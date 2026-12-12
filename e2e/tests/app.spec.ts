@@ -1,0 +1,483 @@
+import { test, expect, MODES, manifest, type App, type Snap } from '../fixtures';
+import { genGraph } from '../graphgen';
+
+// One suite, run in both modes (inspector, radial): the modes share the whole UI and the data-testid contract
+// (see CLAUDE.md). Every test serves an example graph as a project through the real `sgui serve`.
+
+/** Select a node by id through the search palette (deterministic, independent of the layout). */
+async function select(app: App, id: string) {
+  await app.page.keyboard.press('Control+k');
+  await app.tid('search-input').fill(id);
+  await app.page.keyboard.press('Enter');
+  await expect(app.tid('selected-node')).toHaveText(id);
+}
+
+/** Transitive closure over `types` along `from -> to` (forward) or the reverse, as in the bottom bar. */
+function closure(edges: [string, string, string][], start: string, types: string[], forward: boolean) {
+  const seen = new Set([start]);
+  const q = [start];
+  while (q.length) {
+    const u = q.shift()!;
+    for (const [a, b, t] of edges) {
+      if (!types.includes(t)) continue;
+      const [x, y] = forward ? [a, b] : [b, a];
+      if (x === u && !seen.has(y)) { seen.add(y); q.push(y); }
+    }
+  }
+  seen.delete(start);
+  return seen;
+}
+const hood = (app: App, s: Snap, id: string) => new Set([id, ...app.neighbours(s, id)]);
+
+for (const mode of MODES) {
+  test.describe(mode, () => {
+    test.beforeEach(async ({ app }) => app.open(undefined, mode));
+
+    test('loads', async ({ app }) => {
+      await expect(app.tid('canvas')).toBeVisible();
+      await expect(app.tid('app')).toHaveAttribute('data-mode', mode);
+      const s = await app.snap();
+      expect(s.nodes.length).toBeGreaterThan(0);
+      expect(s.overlaps).toBe(0);
+      await expect(app.tid('node-count')).toHaveAttribute('data-total', String(s.nodes.length));
+      await expect(app.tid('mode-toggle')).toHaveAttribute('data-mode', mode);
+      await expect(app.tid(`mode-${mode}`)).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    test('theme: auto follows prefers-color-scheme, toggle overrides', async ({ app, page }) => {
+      const html = page.locator('html');
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await page.emulateMedia({ colorScheme: 'light' });
+      await expect(html).toHaveAttribute('data-theme', 'light');
+      await app.tid('theme-toggle').click();
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await page.emulateMedia({ colorScheme: 'light' }); // override wins over the system theme
+      await expect(html).toHaveAttribute('data-theme', 'dark');
+      await app.tid('theme-auto').click();
+      await expect(html).toHaveAttribute('data-theme', 'light');
+    });
+
+    test('click selects a node and shows its details in the right sidebar; schema/raw JSON hidden; background deselects', async ({ app, page }) => {
+      const s = await app.snap();
+      const n = await app.pick(s);
+      await page.mouse.click(n.sx, n.sy);
+      await expect(app.tid('selected-node')).toHaveText(n.id);
+      expect((await app.snap()).selected).toBe(n.id);
+      await expect(app.tid('details-empty')).toHaveCount(0);
+      await expect(app.tid('selected-title')).not.toHaveText('');
+      await expect(app.tid('selected-type')).toBeVisible();
+      await expect(app.tid('sidebar-right').getByTestId('selected-node')).toBeVisible();
+      await expect(app.tid('selected-json')).toHaveCount(0);
+      await expect(app.tid('sidebar-right')).not.toContainText('$schema');
+      const out = app.neighbours(s, n.id).length;
+      expect(out).toBeGreaterThan(0);
+      expect(await app.tid('link-item').count()).toBeGreaterThan(0);
+      const box = (await app.tid('canvas').boundingBox())!;
+      await page.mouse.click(box.x + box.width - 100, box.y + 8);
+      await expect(app.tid('selected-node')).toHaveText('');
+      await expect(app.tid('details-empty')).toBeVisible();
+    });
+
+    test('links in the details are clickable and select the neighbour', async ({ app }) => {
+      const s = await app.snap();
+      const n = await app.pick(s, 2);
+      await select(app, n.id);
+      const first = app.tid('link-item').and(app.page.locator(':not([disabled])')).first();
+      const target = (await first.getAttribute('data-id'))!;
+      await first.click();
+      await expect(app.tid('selected-node')).toHaveText(target);
+    });
+
+    test('drag pulls neighbours along without overlap', async ({ app, page }) => {
+      const s = await app.snap();
+      const n = await app.pick(s);
+      const nb = app.neighbours(s, n.id);
+      expect(nb.length).toBeGreaterThan(0);
+      const before = Object.fromEntries(s.nodes.map((x) => [x.id, x]));
+      await page.mouse.move(n.sx, n.sy);
+      await page.mouse.down();
+      const dx = n.sx > 700 ? -250 : 250;
+      for (let i = 1; i <= 25; i++) {
+        await page.mouse.move(n.sx + (dx * i) / 25, n.sy, { steps: 1 });
+        await page.waitForTimeout(16);
+      }
+      const during = await app.snap();
+      const d = during.nodes.find((x) => x.id === n.id)!;
+      expect(Math.abs(d.sx - (n.sx + dx))).toBeLessThan(2); // follows the pointer
+      expect(during.overlaps).toBe(0);
+      await page.mouse.up();
+      await app.waitStable();
+      const after = await app.snap();
+      expect(after.overlaps).toBe(0);
+      const moved = nb.map((id) => {
+        const a = after.nodes.find((x) => x.id === id)!;
+        return Math.hypot(a.x - before[id].x, a.y - before[id].y);
+      });
+      expect(Math.max(...moved), 'some neighbour moved').toBeGreaterThan(15);
+    });
+
+    test('legend: every node type with colour and a distinct shape, same glyphs on the canvas', async ({ app, page }) => {
+      const s = await app.snap();
+      const types = [...new Set(s.nodes.map((n) => n.type))];
+      const items = app.tid('legend-item');
+      await expect(items).toHaveCount(types.length);
+      const rows = await items.evaluateAll((l) => l.map((e) => ({ type: e.getAttribute('data-type')!, shape: e.getAttribute('data-shape')!, color: e.getAttribute('data-color')! })));
+      expect(rows.map((r) => r.type).sort()).toEqual(types.sort());
+      expect(new Set(rows.map((r) => r.shape)).size, 'distinct shapes').toBe(types.length);
+      expect(new Set(rows.map((r) => r.color)).size, 'distinct colours (8-colour palette)').toBe(Math.min(types.length, 8));
+      for (const n of s.nodes) expect(n.shape, `canvas shape of ${n.type}`).toBe(rows.find((r) => r.type === n.type)!.shape);
+      // each legend glyph is rendered with the same shape
+      for (const r of rows) await expect(items.filter({ has: page.locator(`svg[data-shape="${r.shape}"]`) })).toHaveCount(1);
+      // colours follow the theme and stay distinct in dark
+      await app.tid('theme-toggle').click();
+      const dark = await items.evaluateAll((l) => l.map((e) => e.getAttribute('data-color')));
+      expect(new Set(dark).size).toBe(Math.min(types.length, 8));
+    });
+
+    test('bundling: on by default, cached after settle, toggles off and on', async ({ app }) => {
+      await expect(app.tid('bundle-toggle')).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(async () => (await app.snap()).bundled).toBe(true);
+      await app.tid('bundle-toggle').click();
+      await expect(app.tid('bundle-toggle')).toHaveAttribute('aria-pressed', 'false');
+      expect((await app.snap()).bundled).toBe(false);
+      await app.tid('bundle-toggle').click();
+      await expect.poll(async () => (await app.snap()).bundled).toBe(true);
+    });
+
+    test('depth filter: disabled without selection; limits to N hops AND other filters', async ({ app }) => {
+      const slider = app.tid('depth-slider');
+      await expect(slider).toBeDisabled();
+      const s = await app.snap();
+      const n = await app.pick(s, 3);
+      await select(app, n.id);
+      await expect(slider).toBeEnabled();
+      const setDepth = (d: number) => slider.evaluate((el: HTMLInputElement, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, d);
+      await setDepth(1);
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(hood(app, s, n.id).size));
+      // AND with a type filter (the selected node's own type, so the selection survives): within 1 hop AND that type
+      const ty = s.nodes.find((x) => x.id === n.id)!.type;
+      await app.setFilter(JSON.stringify({ op: 'type', types: [ty] }));
+      const want = [...hood(app, s, n.id)].filter((id) => s.nodes.find((x) => x.id === id)!.type === ty).length;
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      await app.tid('filter-clear').click();
+      await setDepth(0);
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
+      // deselecting disables it again
+      const box = (await app.tid('canvas').boundingBox())!;
+      await app.page.mouse.click(box.x + box.width - 100, box.y + 8);
+      await expect(slider).toBeDisabled();
+    });
+
+    test('search: Ctrl+K and the button open a ranked fuzzy search (id > title > description); select, centre, filter', async ({ app, page }) => {
+      await app.tid('search-button').click();
+      await expect(app.tid('search-modal')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(app.tid('search-modal')).toBeHidden();
+      await page.keyboard.press('Control+k');
+      await expect(app.tid('search-modal')).toBeVisible();
+      await expect(app.tid('search-input')).toBeFocused();
+      // id match wins
+      await app.tid('search-input').fill('RECIPES-02');
+      await expect(app.tid('search-result').first()).toHaveAttribute('data-id', 'RECIPES-02');
+      // title (View Recipe) finds it too
+      await app.tid('search-input').fill('view recipe');
+      await expect(app.tid('search-result').filter({ has: page.locator('text=RECIPES-02') })).toHaveCount(1);
+      // description fallback: "ingredients and steps in order" is only in the expectation text
+      await app.tid('search-input').fill('ingredients steps in order');
+      await expect(app.tid('search-result').filter({ has: page.locator('text=RECIPES-02') })).toHaveCount(1);
+      // select + centre
+      await app.tid('search-result').filter({ has: page.locator('text=RECIPES-02') }).click();
+      await expect(app.tid('search-modal')).toBeHidden();
+      await expect(app.tid('selected-node')).toHaveText('RECIPES-02');
+      // filter graph to matches
+      const total = (await app.snap()).nodes.length;
+      await page.keyboard.press('Control+k');
+      await app.tid('search-input').fill('policy');
+      await app.tid('search-filter-toggle').check();
+      const count = Number((await app.tid('search-count').textContent())!.split(' ')[0]);
+      expect(count).toBeGreaterThan(0);
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(count));
+      await expect(app.tid('search-chip')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await app.tid('search-clear').click();
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(total));
+      await expect(app.tid('search-chip')).toBeHidden();
+    });
+
+    test('search centres the chosen node on the canvas', async ({ app }) => {
+      const s = await app.snap();
+      const far = s.nodes.reduce((a, b) => (Math.hypot(b.sx - 700, b.sy - 450) > Math.hypot(a.sx - 700, a.sy - 450) ? b : a));
+      await select(app, far.id);
+      await app.waitStable();
+      const box = (await app.tid('canvas').boundingBox())!;
+      const c = (await app.snap()).nodes.find((n) => n.id === far.id)!;
+      if (mode === 'inspector') {
+        expect(Math.abs(c.sx - (box.x + box.width / 2))).toBeLessThan(5);
+        expect(Math.abs(c.sy - (box.y + box.height / 2))).toBeLessThan(5);
+      } else {
+        expect(c.sx).toBeGreaterThan(box.x);
+        expect(c.sx).toBeLessThan(box.x + box.width);
+      }
+    });
+
+    test('panels, sidebars, legend and bottom bar collapse and remember their state', async ({ app, page }) => {
+      await expect(app.tid('filter-input')).toBeVisible();
+      await app.tid('panel-toggle-filter').click();
+      await expect(app.tid('filter-input')).toBeHidden();
+      await app.tid('sidebar-toggle-right').click();
+      await expect(app.tid('sidebar-right')).toHaveAttribute('data-collapsed', 'true');
+      await app.tid('panel-toggle-legend').click();
+      await expect(app.tid('legend')).toBeHidden();
+      await page.reload();
+      await app.waitStable();
+      await expect(app.tid('filter-input')).toBeHidden();
+      await expect(app.tid('sidebar-right')).toHaveAttribute('data-collapsed', 'true');
+      await expect(app.tid('legend')).toBeHidden();
+      await app.tid('panel-toggle-filter').click();
+      await expect(app.tid('filter-input')).toBeVisible();
+      await app.tid('sidebar-toggle-left').click();
+      await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'true');
+      await app.tid('sidebar-toggle-left').click();
+      await expect(app.tid('filter-input')).toBeVisible();
+    });
+
+    test('bottom bar: three states (collapsed, normal, maximised)', async ({ app }) => {
+      const bar = app.tid('bottom-bar');
+      const h = async () => (await bar.boundingBox())!.height;
+      await expect(bar).toHaveAttribute('data-state', 'mid');
+      const mid = await h();
+      await app.tid('bottom-max').click();
+      await expect(bar).toHaveAttribute('data-state', 'max');
+      const max = await h();
+      await app.tid('bottom-max').click();
+      await app.tid('bottom-toggle').click();
+      await expect(bar).toHaveAttribute('data-state', 'min');
+      const min = await h();
+      expect(min).toBeLessThan(mid);
+      expect(mid).toBeLessThan(max);
+      await app.page.reload();
+      await expect(bar).toHaveAttribute('data-state', 'min'); // remembered
+      await app.tid('bottom-toggle').click();
+      await expect(bar).toHaveAttribute('data-state', 'mid');
+    });
+
+    test('bottom bar: ancestors/descendants over contains+depends_on, clickable, edge types selectable', async ({ app }) => {
+      const s = await app.snap();
+      const types = ['contains', 'depends_on'];
+      // a node with both ancestors and descendants
+      const id = s.nodes.map((n) => n.id).find((x) => closure(s.edges, x, types, false).size > 0 && closure(s.edges, x, types, true).size > 0)!;
+      expect(id).toBeTruthy();
+      await select(app, id);
+      const anc = closure(s.edges, id, types, false), desc = closure(s.edges, id, types, true);
+      await expect(app.tid('sandwich-ancestors-count')).toHaveText(String(anc.size));
+      await expect(app.tid('sandwich-descendants-count')).toHaveText(String(desc.size));
+      // only contains: counts follow the selector
+      await app.tid('sandwich-types').locator('summary').click();
+      await app.tid('sandwich-type').and(app.page.locator('[data-type=depends_on]')).uncheck();
+      await expect(app.tid('sandwich-descendants-count')).toHaveText(String(closure(s.edges, id, ['contains'], true).size));
+      await app.tid('sandwich-type').and(app.page.locator('[data-type=depends_on]')).check();
+      await expect(app.tid('sandwich-descendants-count')).toHaveText(String(desc.size));
+      await app.tid('sandwich-types').locator('summary').click(); // close the menu
+      // clicking an item selects it
+      const item = app.tid('sandwich-descendants').getByTestId('sandwich-item').filter({ hasNot: app.page.locator('[disabled]') }).first();
+      const target = (await item.getAttribute('data-id'))!;
+      await item.click();
+      await expect(app.tid('selected-node')).toHaveText(target);
+    });
+
+    test('filter DSL: by type, invalid input, clear', async ({ app }) => {
+      const s = await app.snap();
+      const ty = s.nodes[0].type;
+      const want = s.nodes.filter((n) => n.type === ty).length;
+      await app.setFilter(JSON.stringify({ op: 'type', types: [ty] }));
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      expect((await app.snap()).visibleCount).toBe(want);
+      await app.setFilter('{"op":"nope"}');
+      await expect(app.tid('filter-error')).not.toHaveText('');
+      await app.tid('filter-clear').click();
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
+    });
+
+    test('path filter between two nodes', async ({ app }) => {
+      await app.expand('paths');
+      const s = await app.snap();
+      const [a, b] = s.edges.find(([x, y]) => x !== y)!;
+      await app.tid('path-from').selectOption(a);
+      await app.tid('path-to').selectOption(b);
+      await app.tid('path-shortest').check();
+      await app.tid('path-apply').click();
+      expect(Number(await app.tid('path-count').textContent())).toBeGreaterThan(0);
+      const after = await app.snap();
+      const vis = after.nodes.filter((n) => n.visible).map((n) => n.id);
+      expect(vis).toEqual(expect.arrayContaining([a, b]));
+      expect(vis.length).toBeLessThan(s.nodes.length);
+      await app.expand('filter');
+      await expect(app.tid('filter-input')).toHaveValue(/"op":"path"/);
+    });
+
+    test('constraints: muted note and no items in a graph without constraints', async ({ app }) => {
+      await app.useGraph(false, mode);
+      await expect(app.tid('constraints-none')).toBeVisible();
+      await expect(app.tid('constraint-item')).toHaveCount(0);
+    });
+
+    test('constraints: own + inherited with provenance, source click, highlight, filters', async ({ app, page }) => {
+      await app.useGraph(true, mode);
+      await expect(app.tid('constraints-none')).toHaveCount(0);
+      const total = (await app.snap()).nodes.length;
+      await app.tid('constraint-filter-has').click();
+      await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThanOrEqual(total);
+      let own = false, inherited: string | null = null, deep = false;
+      for (const id of (await app.clickable(await app.snap())).map((n) => n.id)) {
+        // fresh position each time: radial mode re-lays out on selection
+        const n = (await app.clickable(await app.snap())).find((x) => x.id === id);
+        if (!n) continue;
+        await page.mouse.click(n.sx, n.sy);
+        if ((await app.snap()).selected !== n.id) continue;
+        const items = app.tid('constraint-item');
+        for (let k = 0; k < (await items.count()); k++) {
+          const it = items.nth(k);
+          if ((await it.getAttribute('data-inherited')) === 'false') own = true;
+          else {
+            inherited ??= n.id;
+            const path = it.getByTestId('constraint-path');
+            if ((await path.count()) && ((await path.textContent()) ?? '').split('→').length >= 3) deep = true;
+          }
+        }
+        if (own && inherited && deep) break;
+      }
+      expect(own || inherited, 'some constraint found').toBeTruthy();
+      expect(inherited, 'an inherited constraint').toBeTruthy();
+      expect(deep, 'multi-level propagation path').toBe(true);
+      await select(app, inherited!);
+      const item = app.tid('constraint-item').and(page.locator('[data-inherited=true]')).first();
+      const src = (await item.getAttribute('data-source'))!;
+      await app.tid('constraint-highlight').check();
+      await item.getByTestId('constraint-source').click();
+      await expect(app.tid('selected-node')).toHaveText(src);
+      await app.tid('constraint-highlight').uncheck();
+      await app.tid('constraint-filter-by').click();
+      await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThan(total);
+    });
+
+    test('constraints: layer-sourced origin on graph 03', async ({ app }) => {
+      await app.useGraph('03', mode);
+      const id = await app.findNodeWith('[data-testid=constraint-item][data-origin=layer]');
+      expect(id, 'a node with a layer-sourced constraint').toBeTruthy();
+      const item = app.tid('constraint-item').and(app.page.locator('[data-origin=layer]')).first();
+      await expect(item).toHaveAttribute('data-layer', /.+/);
+      await expect(item).toContainText('via layer');
+      await expect(item.getByTestId('constraint-path')).toBeVisible();
+    });
+
+    test('LLM filter (mocked /api/llm)', async ({ app, mockLlm }) => {
+      await app.expand('llm');
+      const s = await app.snap();
+      const ty = s.nodes[0].type;
+      const want = s.nodes.filter((n) => n.type === ty).length;
+      mockLlm.reply({ op: 'type', types: [ty] });
+      await app.tid('llm-input').fill(`only ${ty} nodes`);
+      await app.tid('llm-run').click();
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      await app.expand('filter');
+      await expect(app.tid('filter-input')).toHaveValue(new RegExp(ty));
+      expect(mockLlm.requests.length).toBe(1);
+      expect(mockLlm.requests[0]).toContain(`only ${ty} nodes`);
+    });
+  });
+}
+
+// Mode-specific behaviour (the shared suite above runs in both).
+test.describe('modes', () => {
+  test('mode switch: segmented control and keys 1/2 (ignored while typing or with modifiers); mode persists', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    await expect(app.tid('mode-inspector')).toHaveAttribute('aria-pressed', 'true');
+    await expect(app.tid('mode-inspector')).toContainText('1');
+    await expect(app.tid('mode-radial')).toContainText('2');
+    await page.keyboard.press('2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'radial');
+    await expect(app.tid('mode-radial')).toHaveAttribute('aria-pressed', 'true');
+    await page.reload();
+    await app.waitStable();
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'radial');
+    await app.tid('mode-inspector').click();
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+    await app.tid('mode-radial').click();
+    await expect(app.tid('mode-toggle')).toHaveAttribute('data-mode', 'radial');
+    await page.keyboard.press('1');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+    // ignored while typing (filter box, search box) and with modifiers
+    await app.tid('filter-input').fill('2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+    await page.keyboard.press('Control+k');
+    await app.tid('search-input').press('2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+    await expect(app.tid('search-input')).toHaveValue('2');
+    await page.keyboard.press('Escape');
+    await page.locator('body').click({ position: { x: 5, y: 5 } });
+    await page.keyboard.press('Control+2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+  });
+
+  test('radial: selected node in the centre on rings; leaving restores the force layout', async ({ app }) => {
+    await app.open(undefined, 'radial');
+    await expect(app.tid('radial-hint')).toBeVisible();
+    const s = await app.snap();
+    const n = await app.pick(s, 3);
+    await select(app, n.id);
+    await app.waitStable();
+    const r = await app.snap();
+    expect(r.centre).toBe(n.id);
+    expect(r.rings).toBeGreaterThan(0);
+    expect(r.overlaps).toBe(0);
+    const c = r.nodes.find((x) => x.id === n.id)!;
+    expect(Math.hypot(c.x, c.y)).toBeLessThan(1);
+    await app.tid('mode-inspector').click();
+    await app.waitStable();
+    const back = await app.snap();
+    expect(back.centre).toBeNull();
+    expect(back.selected).toBe(n.id);
+    expect(back.nodes.find((x) => x.id === n.id)!.x).toBeCloseTo(s.nodes.find((x) => x.id === n.id)!.x, 0);
+  });
+});
+
+// Perf regression (one parametrised test, not per mode): loading a big graph must not block the main thread
+// (layout settles incrementally) and dragging a node must keep frames flowing. Thresholds are generous because
+// the e2e build is a debug build; the old synchronous settle blocked for seconds there. Generated graphs are seeded
+// and served through route interception (never shipped); 0 = the largest example graph.
+for (const gen of [0, 1000, 2500, 5000]) {
+  test(`perf: ${gen || 'largest example'} graph stays responsive while loading and dragging`, async ({ app, page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => {
+      const w = window as any;
+      w.__long = [];
+      w.__frames = [];
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) w.__long.push(e.duration); }).observe({ entryTypes: ['longtask'] });
+      let last = 0;
+      const f = (t: number) => { if (last) w.__frames.push(t - last); last = t; requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+    if (gen) await app.openGenerated(genGraph(gen));
+    else await app.open(manifest.slice().sort((a: any, b: any) => b.nodeCount - a.nodeCount)[0].id);
+    await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
+    await page.waitForTimeout(3000); // layout keeps settling in time slices; no snapshot() here (it is heavy)
+    const longest = await page.evaluate(() => Math.max(0, ...(window as any).__long));
+    expect(longest, 'longest main-thread block while loading (ms)').toBeLessThan(500);
+
+    // Drag a well-connected node while the rest of the layout may still be cooling.
+    const s = await app.snap();
+    const n = await app.pick(s, 2);
+    const mark = await page.evaluate(() => (window as any).__frames.length);
+    await page.mouse.move(n.sx, n.sy);
+    await page.mouse.down();
+    for (let i = 0; i < 60; i++) await page.mouse.move(n.sx + 120 * Math.sin(i / 6), n.sy + 80 * Math.cos(i / 6));
+    await page.mouse.up();
+    const frames: number[] = (await page.evaluate((m) => (window as any).__frames.slice(m), mark)).sort((a: number, b: number) => a - b);
+    expect(frames.length).toBeGreaterThan(10);
+    const p50 = frames[Math.floor(frames.length / 2)], p95 = frames[Math.floor(frames.length * 0.95)];
+    console.log(`perf ${gen || 'largest'}: load block ${Math.round(longest)}ms, drag frame p50 ${p50.toFixed(1)}ms p95 ${p95.toFixed(1)}ms`);
+    expect(p50, 'median drag frame (ms)').toBeLessThan(100);
+    expect(p95, 'p95 drag frame (ms)').toBeLessThan(400);
+  });
+}

@@ -1,42 +1,72 @@
 import { test as base, expect, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readdirSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-export interface SNode { id: string; type: string; x: number; y: number; r: number; sx: number; sy: number; visible: boolean }
+export interface SNode { id: string; type: string; shape: string; x: number; y: number; r: number; sx: number; sy: number; visible: boolean }
 export interface Snap {
   ready: boolean; nodes: SNode[]; edges: [string, string, string][]; overlaps: number;
   settled: boolean; selected: string | null; visibleCount: number; k: number;
+  mode: string; depth: number; bundled: boolean; bundleOn: boolean; rings: number; centre: string | null;
 }
 
+const ROOT = resolve(__dirname, '..');
+/** The bundled example graphs double as test projects: `sgui serve example-graphs/<id>`. */
+export const exampleDir = (id: string) => resolve(ROOT, 'example-graphs', id);
+const manifestJson = JSON.parse(readFileSync(resolve(ROOT, 'web', 'example-graphs', 'manifest.json'), 'utf8'));
+export const manifest: any[] = Array.isArray(manifestJson) ? manifestJson : manifestJson.graphs;
+export const MODES = ['inspector', 'radial'] as const;
+export type Mode = (typeof MODES)[number];
+/** Default graph for UI tests: layered web app, with layer-sourced constraints. */
+export const DEFAULT_GRAPH = '03-layered-webapp';
+
 export class App {
-  constructor(public page: Page) {}
+  constructor(public page: Page, public backend: Backend) {}
   tid(id: string) { return this.page.getByTestId(id); }
 
-  /** Open a variant and wait until the graph is loaded and the layout has stopped moving. */
-  async open(variant: string) {
-    await this.page.goto(`/#${variant}`);
+  /** Serve example graph `graph` (a project dir) through the real `sgui serve`, open the viewer in `mode`, wait until stable. */
+  async open(graph = DEFAULT_GRAPH, mode?: Mode) {
+    await this.backend.start(exampleDir(graph));
+    await this.page.goto(this.backend.url);
+    await this.waitStable();
+    if (mode) await this.setMode(mode);
+  }
+  async setMode(mode: Mode) {
+    if ((await this.tid('mode-toggle').getAttribute('data-mode')) !== mode) await this.tid(`mode-${mode}`).click();
+    await expect(this.tid('app')).toHaveAttribute('data-mode', mode);
     await this.waitStable();
   }
-  /** Switch to the first example graph whose manifest `hasConstraints` equals `has`; returns its id. */
-  async useGraph(has: boolean | string): Promise<string> {
-    const m = await (await this.page.request.get('/example-graphs/manifest.json')).json();
-    const e = (Array.isArray(m) ? m : m.graphs).find((g: any) => (typeof has === 'string' ? g.id.startsWith(has) : !!g.hasConstraints === has));
+  /** Open a collapsed panel (no-op if open). */
+  async expand(id: string) {
+    if ((await this.tid(`panel-${id}`).getAttribute('data-open')) === 'false') await this.tid(`panel-toggle-${id}`).click();
+  }
+  /** Serve a generated graph (bundle JSON) through `?graph=` with no project (route interception, nothing on disk). */
+  async openGenerated(graph: object) {
+    await this.backend.start();
+    await this.page.route((u) => u.pathname === '/gen.json', (r) => r.fulfill({ json: graph }));
+    await this.page.goto(`${this.backend.url}/?graph=/gen.json`);
+  }
+  /** Re-open (new server) the first example graph whose manifest `hasConstraints` equals `has`, or whose id starts with `has`. */
+  async useGraph(has: boolean | string, mode?: Mode): Promise<string> {
+    const e = manifest.find((g: any) => (typeof has === 'string' ? g.id.startsWith(has) : !!g.hasConstraints === has));
     expect(e, `graph ${has}`).toBeTruthy();
-    await this.tid('graph-select').selectOption(e.id);
-    await expect(this.tid('app')).toHaveAttribute('data-graph', e.id);
-    await this.waitStable();
+    await this.open(e.id, mode);
     return e.id;
+  }
+  /** Visible nodes that can be clicked: inside the canvas (with margin) and not under the legend. */
+  async clickable(s: Snap, margin = 40): Promise<SNode[]> {
+    const box = (await this.tid('canvas').boundingBox())!;
+    const lg = await this.tid('panel-legend').boundingBox();
+    return s.nodes.filter((n) => n.visible && n.sx > box.x + margin && n.sx < box.x + box.width - margin && n.sy > box.y + 30 && n.sy < box.y + box.height - 30
+      && !(lg && n.sx > lg.x - 15 && n.sx < lg.x + lg.width + 15 && n.sy > lg.y - 15 && n.sy < lg.y + lg.height + 15));
   }
   /** Click visible nodes (fresh positions each time) until `sel` matches something in the panel; returns the node id. */
   async findNodeWith(sel: string): Promise<string | null> {
-    const box = (await this.tid('canvas').boundingBox())!;
-    const inside = (n: SNode) => n.visible && n.sx > box.x + 40 && n.sx < box.x + box.width - 40 && n.sy > box.y + 30 && n.sy < box.y + box.height - 30;
-    for (const id of (await this.snap()).nodes.filter(inside).map((n) => n.id)) {
-      const n = (await this.snap()).nodes.find((x) => x.id === id)!;
-      if (!inside(n)) continue;
+    for (const id of (await this.clickable(await this.snap())).map((n) => n.id)) {
+      const n = (await this.clickable(await this.snap())).find((x) => x.id === id);
+      if (!n) continue;
       await this.page.mouse.click(n.sx, n.sy);
       if ((await this.snap()).selected === id && (await this.page.locator(sel).count())) return id;
     }
@@ -57,16 +87,16 @@ export class App {
   neighbours(s: Snap, id: string) {
     return [...new Set(s.edges.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])).filter((x) => x !== id))];
   }
-  /** A node comfortably inside the canvas (not under the arrows), preferring many neighbours. */
+  /** A node comfortably inside the canvas, preferring many neighbours. */
   async pick(s: Snap, minDegree = 1): Promise<SNode> {
-    const box = (await this.tid('canvas').boundingBox())!;
-    const ok = s.nodes.filter((n) => n.visible && n.sx > box.x + 90 && n.sx < box.x + box.width - 90 && n.sy > box.y + 30 && n.sy < box.y + box.height - 30);
+    const ok = await this.clickable(s, 90);
     ok.sort((a, b) => this.neighbours(s, b.id).length - this.neighbours(s, a.id).length);
     const n = ok.find((n) => this.neighbours(s, n.id).length >= minDegree) ?? ok[0];
     expect(n, 'a pickable node').toBeTruthy();
     return n;
   }
   async setFilter(json: string) {
+    await this.expand('filter');
     await this.tid('filter-input').fill(json);
     await this.tid('filter-apply').click();
   }
@@ -114,7 +144,7 @@ export class Backend {
     await this.stop();
     this.project = project;
     const bin = resolve(__dirname, '..', 'target', 'debug', 'sgui');
-    const p = spawn(bin, ['serve', project, '--addr', '127.0.0.1:0', '--assets', resolve(__dirname, '..', 'crates', 'sgui-web', 'dist')], {
+    const p = spawn(bin, ['serve', project, '--addr', '127.0.0.1:0', '--assets', process.env.SGUI_E2E_ASSETS ?? resolve(__dirname, '..', 'target', 'e2e-dist')], {
       env: { ...process.env, HOME: this.root, SGUI_CONFIG_HOME: this.globalDir, XDG_CONFIG_HOME: '' },
     });
     this.proc = p;
@@ -135,13 +165,13 @@ export class Backend {
 export const exampleGraph = () => resolve(__dirname, '..', 'web', 'example-graphs', readdirSync(resolve(__dirname, '..', 'web', 'example-graphs')).filter((f) => f.endsWith('.json') && f !== 'manifest.json').sort()[0]);
 
 export const test = base.extend<{ app: App; mockLlm: { reply: (dsl: object) => void; requests: string[] }; backend: Backend }>({
-  app: async ({ page }, use) => {
+  app: async ({ page, backend }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await use(new App(page));
+    await use(new App(page, backend));
     expect(errors, 'uncaught page errors').toEqual([]);
   },
-  // Intercepts `/api/llm` (the api.rs boundary) so the demo (served without a backend) can ask the "LLM".
+  // Intercepts `/api/llm` (the api.rs boundary) so tests do not need a configured provider.
   mockLlm: async ({ page }, use) => {
     let dsl: object = { op: 'all' };
     const requests: string[] = [];
@@ -151,7 +181,7 @@ export const test = base.extend<{ app: App; mockLlm: { reply: (dsl: object) => v
     });
     await use({ reply: (d) => { dsl = d; }, requests });
   },
-  // Real `sgui serve` (viewer build) on temp HOME/config dirs, plus a fake LLM provider.
+  // Real `sgui serve` (viewer built with test hooks) on temp HOME/config dirs, plus a fake LLM provider.
   backend: async ({}, use) => {
     const b = new Backend();
     await b.fake.listen();
