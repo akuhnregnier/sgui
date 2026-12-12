@@ -90,8 +90,22 @@ pub fn resolve(cfg: &Flat, env: &dyn Fn(&str) -> Option<String>) -> Result<Provi
     })
 }
 
-pub fn build_request(p: &Provider, system: &str, user: &str) -> Request {
+/// One chat turn; `role` is `user` or `assistant`.
+#[derive(Clone, Debug, serde::Deserialize)]
+pub struct Turn {
+    pub role: String,
+    pub content: String,
+}
+
+pub fn build_request(p: &Provider, system: &str, turns: &[Turn]) -> Request {
+    let turns: Vec<Value> = turns
+        .iter()
+        .map(|t| json!({"role": t.role, "content": t.content}))
+        .collect();
     let base = p.base_url.trim_end_matches('/');
+    let msgs: Vec<Value> = std::iter::once(json!({"role":"system","content":system}))
+        .chain(turns.iter().cloned())
+        .collect();
     match p.kind {
         Kind::OpenAi => Request {
             url: if base.ends_with("/chat/completions") {
@@ -105,7 +119,7 @@ pub fn build_request(p: &Provider, system: &str, user: &str) -> Request {
                 .map(|k| ("authorization", format!("Bearer {k}")))
                 .collect(),
             body: json!({"model": p.model, "temperature": 0,
-                "messages": [{"role":"system","content":system},{"role":"user","content":user}]}),
+                "messages": msgs}),
         },
         Kind::Anthropic => Request {
             url: if base.ends_with("/messages") {
@@ -122,7 +136,7 @@ pub fn build_request(p: &Provider, system: &str, user: &str) -> Request {
                 .chain([("anthropic-version", "2023-06-01".to_owned())])
                 .collect(),
             body: json!({"model": p.model, "max_tokens": 1024, "temperature": 0, "system": system,
-                "messages": [{"role":"user","content":user}]}),
+                "messages": turns}),
         },
     }
 }
@@ -138,8 +152,8 @@ pub fn parse_response(kind: Kind, v: &Value) -> Result<String, String> {
         .ok_or_else(|| "no text in provider reply".into())
 }
 
-pub async fn complete(p: &Provider, system: &str, user: &str) -> Result<String, String> {
-    let req = build_request(p, system, user);
+pub async fn complete(p: &Provider, system: &str, turns: &[Turn]) -> Result<String, String> {
+    let req = build_request(p, system, turns);
     let mut r = reqwest::Client::new().post(&req.url).json(&req.body);
     for (k, v) in req.headers {
         r = r.header(k, v);

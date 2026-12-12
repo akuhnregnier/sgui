@@ -47,7 +47,11 @@ async fn put_config(State(p): Shared, Json(b): Json<Put>) -> Reply<Value> {
 #[derive(Deserialize)]
 struct Ask {
     system: String,
+    #[serde(default)]
     user: String,
+    /// Optional multi-turn conversation (alternating user/assistant); replaces `user` when present.
+    #[serde(default)]
+    messages: Vec<llm::Turn>,
 }
 
 async fn llm(State(p): Shared, Json(a): Json<Ask>) -> Reply<Value> {
@@ -56,7 +60,15 @@ async fn llm(State(p): Shared, Json(a): Json<Ask>) -> Reply<Value> {
         std::env::var(k).ok().filter(|v| !v.is_empty())
     })
     .map_err(|e| err(StatusCode::BAD_REQUEST, e))?;
-    let text = llm::complete(&provider, &a.system, &a.user)
+    let turns = if a.messages.is_empty() {
+        vec![llm::Turn {
+            role: "user".into(),
+            content: a.user,
+        }]
+    } else {
+        a.messages
+    };
+    let text = llm::complete(&provider, &a.system, &turns)
         .await
         .map_err(|e| err(StatusCode::BAD_GATEWAY, e))?;
     Ok(Json(json!({ "text": text })))

@@ -167,6 +167,35 @@ async fn anthropic_provider_and_user_defined() {
 }
 
 #[tokio::test]
+async fn multi_turn_messages_are_forwarded() {
+    let (fake_url, seen) = fake().await;
+    let e = server("messages").await;
+    put(
+        &e,
+        "project",
+        json!({"llm.provider": "ollama", "llm.base_url": format!("{fake_url}/v1"), "llm.model": "m1"}),
+    )
+    .await;
+    let msgs =
+        json!([{"role":"user","content":"q"},{"role":"assistant","content":"a"},{"role":"user","content":"fix"}]);
+    let r: Value = reqwest::Client::new()
+        .post(format!("{}/api/llm", e.url))
+        .json(&json!({"system": "sys", "messages": msgs}))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    assert_eq!(r["text"], "openai-reply");
+    let body = seen.lock().unwrap()[0].2.clone();
+    assert_eq!(
+        body["messages"],
+        json!([{"role":"system","content":"sys"}, msgs[0], msgs[1], msgs[2]])
+    );
+}
+
+#[tokio::test]
 async fn unknown_provider_is_a_clean_error() {
     let e = server("unknown").await;
     put(&e, "project", json!({"llm.provider": "nope"})).await;
