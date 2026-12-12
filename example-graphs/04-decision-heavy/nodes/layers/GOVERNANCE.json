@@ -8,7 +8,8 @@
     "contains": [
       "POL-DEP-01",
       "POL-LOG-01",
-      "FND-GOV-01"
+      "FND-GOV-01",
+      "POL-LOG-02"
     ],
     "depends_on": [
       "FND-GOV-02"

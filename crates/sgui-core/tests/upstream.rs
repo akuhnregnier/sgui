@@ -36,7 +36,11 @@ fn matches_upstream_on_example_graphs() {
                         r[0].as_str().unwrap().into(),
                         r[1].as_str().unwrap().into(),
                         r[2].as_u64().unwrap(),
-                        r[3].as_array().unwrap().iter().map(|v| v.as_str().unwrap().into()).collect(),
+                        r[3].as_array()
+                            .unwrap()
+                            .iter()
+                            .map(|v| v.as_str().unwrap().into())
+                            .collect(),
                     )
                 })
                 .collect();

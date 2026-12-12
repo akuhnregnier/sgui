@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-DATA-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Tenant-Scoped Queries",
+  "statement": "Every query against the recipe database is scoped to the owning cook.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:scoping"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "FND-DB-01"
+    ]
+  }
+}

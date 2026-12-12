@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-FLAKE-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BUILD"
-    ]
-  }
+  ]
 }

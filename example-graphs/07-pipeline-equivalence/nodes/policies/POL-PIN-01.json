@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-PIN-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BUILD"
-    ]
-  }
+  ]
 }

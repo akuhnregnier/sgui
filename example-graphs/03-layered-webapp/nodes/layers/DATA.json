@@ -7,7 +7,8 @@
   "links": {
     "contains": [
       "DEC-DATA-01",
-      "FND-DB-01"
+      "FND-DB-01",
+      "POL-DATA-01"
     ],
     "depends_on": [
       "FND-DB-01",

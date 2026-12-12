@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-EVID-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "RELEASE"
-    ]
-  }
+  ]
 }

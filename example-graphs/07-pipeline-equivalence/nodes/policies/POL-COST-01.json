@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-COST-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "RELEASE"
-    ]
-  }
+  ]
 }

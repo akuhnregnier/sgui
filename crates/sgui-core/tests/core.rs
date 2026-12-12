@@ -476,3 +476,99 @@ fn reach_group_search_filters() {
     );
     assert_eq!(m(r#"{"op":"search","text":""}"#), vec![false; 4]);
 }
+
+// ---- layer propagation (upstream resolveLayerDependencies / resolveLayerGuidance)
+fn lgraph() -> Graph {
+    // L1 contains D1 (decision), P-IN (policy attached inside); L2 depends_on L1; F depends_on L2; F contains B.
+    // POL constrains L1; POL3 constrains L2; PIN constrains D1 (inside L1); OLD, NEW constrain L1, NEW supersedes OLD.
+    // FD constrains B and L1 (direct + layer). G (feature) does not depend on any layer. L1 depends_on nothing.
+    let n = |id: &str, ty: &str, links: serde_json::Value| json!({"id":id,"type":ty,"title":id,"links":links});
+    let ids = [
+        "L1", "L2", "F", "B", "G", "GB", "D1", "POL", "POL3", "PIN", "OLD", "NEW", "FD",
+    ];
+    json!({"graph":{"nodes": ids.iter().map(|i| json!({"id":i})).collect::<Vec<_>>()},
+    "nodes":{
+     "L1": n("L1","layer",json!({"contains":["D1"]})),
+     "L2": n("L2","layer",json!({"depends_on":["L1"]})),
+     "F": n("F","feature",json!({"depends_on":["L2"],"contains":["B"]})),
+     "B": n("B","behavior",json!({})),
+     "G": n("G","feature",json!({"contains":["GB"]})),
+     "GB": n("GB","behavior",json!({})),
+     "D1": n("D1","decision",json!({})),
+     "POL": n("POL","policy",json!({"constrains":["L1"]})),
+     "POL3": n("POL3","policy",json!({"constrains":["L2"]})),
+     "PIN": n("PIN","policy",json!({"constrains":["D1"]})),
+     "OLD": n("OLD","policy",json!({"constrains":["L1"]})),
+     "NEW": n("NEW","policy",json!({"constrains":["L1"],"supersedes":["OLD"]})),
+     "FD": n("FD","policy",json!({"constrains":["B","L1"]})),
+    }})
+    .pipe_load()
+}
+
+#[test]
+fn layer_propagation_rule() {
+    let g = lgraph();
+    let c = effective_constraints(&g, idx(&g, "B"));
+    let by = |id: &str| c.iter().find(|c| g.nodes[c.source].id == id);
+    // distances: B->F 1, F->L2 2, L2->L1 3
+    assert_eq!(by("POL3").unwrap().distance, 2);
+    assert_eq!(by("POL3").unwrap().origin, Origin::Layer);
+    for id in ["POL", "PIN", "NEW"] {
+        assert_eq!(by(id).unwrap().distance, 3, "{id}");
+        assert_eq!(by(id).unwrap().origin, Origin::Layer);
+        assert!(by(id).unwrap().inherited);
+    }
+    assert!(by("OLD").is_none(), "superseded layer guidance is pruned");
+    // direct + layer merges to distance 0
+    let fd = by("FD").unwrap();
+    assert_eq!(
+        (fd.origin, fd.distance, fd.inherited),
+        (Origin::DirectAndLayer, 0, false)
+    );
+    assert_eq!(g.nodes[fd.via_layer.unwrap()].id, "L1");
+    // order: distance first
+    let d: Vec<_> = c.iter().map(|c| c.distance).collect();
+    assert!(d.windows(2).all(|w| w[0] <= w[1]));
+    // provenance path: constrainer .. layer .. back to node
+    let p: Vec<_> = by("PIN")
+        .unwrap()
+        .path
+        .iter()
+        .map(|&i| g.nodes[i].id.as_str())
+        .collect();
+    assert_eq!(p, ["PIN", "D1", "L1", "L2", "F", "B"]);
+    // no dependency, no layer guidance; layers themselves keep only what they depend on
+    assert!(effective_constraints(&g, idx(&g, "GB")).is_empty());
+    let l2: Vec<_> = names(&g, "L2");
+    assert!(l2.contains(&"POL3".to_string()) && l2.contains(&"POL".to_string()));
+    assert!(!names(&g, "L1").contains(&"POL3".to_string()));
+    // highlight edges include the depends_on / grouping contains chain
+    let es: Vec<_> = constraint_edges(&g, idx(&g, "B"))
+        .iter()
+        .map(|&i| {
+            (
+                g.nodes[g.edges[i].from].id.as_str(),
+                g.nodes[g.edges[i].to].id.as_str(),
+                g.edges[i].ty.as_str(),
+            )
+        })
+        .collect();
+    for e in [
+        ("PIN", "D1", "constrains"),
+        ("L1", "D1", "contains"),
+        ("L2", "L1", "depends_on"),
+        ("F", "L2", "depends_on"),
+        ("F", "B", "contains"),
+    ] {
+        assert!(es.contains(&e), "{e:?} in {es:?}");
+    }
+    // decisions inside the layer closure are reported separately
+    let dec = propagated_decisions(&g, idx(&g, "B"));
+    assert_eq!(dec.len(), 1);
+    assert_eq!(g.nodes[dec[0].decision].id, "D1");
+    // generic mapping disables the layer rule
+    let v = json!({"nodes":[{"id":"a","type":"layer"},{"id":"b"},{"id":"p"}],"edges":[
+        {"source":"b","target":"a","type":"depends_on"},{"source":"p","target":"a","type":"constrains"}]});
+    let g2 = load(&v, &Mapping::generic()).unwrap();
+    assert!(effective_constraints(&g2, 1).is_empty());
+}

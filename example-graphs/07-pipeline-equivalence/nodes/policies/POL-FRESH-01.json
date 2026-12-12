@@ -10,11 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-FRESH-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "SERVING",
-      "ORCH"
-    ]
-  }
+  ]
 }

@@ -306,6 +306,11 @@
       "id": "POL-SOX-01",
       "path": "nodes/policies/POL-SOX-01.json",
       "expectedType": "policy"
+    },
+    {
+      "id": "POL-LOG-02",
+      "path": "nodes/policies/POL-LOG-02.json",
+      "expectedType": "policy"
     }
   ]
 }

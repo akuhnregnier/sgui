@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Tests and lineage come for free."
-  },
-  "links": {
-    "constrains": [
-      "QUALITY",
-      "LINEAGE"
-    ]
   }
 }

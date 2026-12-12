@@ -10,7 +10,8 @@
       "LEDGER-02",
       "LEDGER-03",
       "LEDGER-04",
-      "LEDGER-05"
+      "LEDGER-05",
+      "REPORT-EXPORT-02"
     ],
     "depends_on": [
       "GOVERNANCE"

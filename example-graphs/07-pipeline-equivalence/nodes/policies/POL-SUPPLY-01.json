@@ -10,11 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-SUPPLY-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BUILD",
-      "RELEASE"
-    ]
-  }
+  ]
 }

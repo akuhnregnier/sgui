@@ -22,7 +22,12 @@
       "PIPE-INTEG",
       "PIPE-GOLDEN",
       "PIPE-LOAD",
-      "PIPE-STAGE"
+      "PIPE-STAGE",
+      "POL-SUPPLY-01",
+      "POL-FLAKE-01",
+      "POL-TIME-01",
+      "POL-PII-01",
+      "POL-PIN-01"
     ],
     "depends_on": [
       "FND-REPO",

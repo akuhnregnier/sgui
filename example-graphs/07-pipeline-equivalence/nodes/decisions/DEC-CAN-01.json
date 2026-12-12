@@ -12,9 +12,6 @@
     "rationale": "Limits blast radius."
   },
   "links": {
-    "constrains": [
-      "RELMGT"
-    ],
     "depends_on": [
       "DEC-ENV-01"
     ]

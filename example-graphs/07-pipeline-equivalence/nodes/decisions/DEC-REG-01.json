@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Breaking changes must surface in CI."
-  },
-  "links": {
-    "constrains": [
-      "QUALITY",
-      "SERVING"
-    ]
   }
 }

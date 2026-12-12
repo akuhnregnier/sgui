@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-DRILL-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "RELMGT"
-    ]
-  }
+  ]
 }

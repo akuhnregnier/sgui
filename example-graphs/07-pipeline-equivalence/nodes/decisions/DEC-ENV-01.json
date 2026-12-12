@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Parity reduces surprises at release."
-  },
-  "links": {
-    "constrains": [
-      "RELMGT"
-    ]
   }
 }

@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "The team already runs Airflow."
-  },
-  "links": {
-    "constrains": [
-      "ORCH"
-    ]
   }
 }

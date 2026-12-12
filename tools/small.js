@@ -131,6 +131,12 @@ function layered() {
   g.link('POL-A11Y-01', 'constrains', 'COOKBOOK');
   g.link('POL-PRIV-01', 'constrains', 'SHARING', 'RECIPES');
   g.link('DT-KITCHEN-01', 'constrains', 'UI-KIT');
+  // multi-parent union: IMPORT is contained by RECIPES and SHARING (importing a shared recipe link)
+  g.link('SHARING', 'contains', 'IMPORT');
+  // layer constrainer attached to a node INSIDE a layer (reaches dependants through the layer closure)
+  g.add(con('policy', 'POL-DATA-01', 'Tenant-Scoped Queries', 'Every query against the recipe database is scoped to the owning cook.', { severity: 'hard', verification: [{ kind: 'command', command: 'npm run test:scoping' }] }));
+  g.link('POL-DATA-01', 'constrains', 'FND-DB-01');
+  g.link('DATA', 'contains', 'POL-DATA-01');
   return { dir: '03-layered-webapp', title: 'Recipe Box (layered web app)', description: 'Layers (platform, data, UI kit) and five features with behaviors, decisions, policies and domain nodes.', g };
 }
 
@@ -217,6 +223,11 @@ function decisions() {
   g.link('LEDGER-PLATFORM', 'contains', 'LEDGER', 'INGEST', 'REPORTING');
   g.add(con('policy', 'POL-SOX-01', 'Segregation Of Duties', 'No single user may both create and approve the same financial record or export.', { severity: 'hard', constraints: ['Approval attempts by the creator are rejected and audited'], verification: [{ kind: 'policy', ruleId: 'POL-SOX-01' }] }));
   g.link('POL-SOX-01', 'constrains', 'LEDGER-PLATFORM');
+  // multi-parent union: a second parent for REPORT-EXPORT-02 (signed PDFs are also a ledger concern)
+  g.link('LEDGER', 'contains', 'REPORT-EXPORT-02');
+  // layer propagation with supersedes pruning: POL-LOG-02 replaces POL-LOG-01 for everything that depends on GOVERNANCE
+  g.add(con('policy', 'POL-LOG-02', 'Structured Logs Only', 'Services emit structured JSON logs with a correlation id and no secrets.', { severity: 'hard', verification: [{ kind: 'policy', ruleId: 'POL-LOG-02' }] }));
+  g.link('POL-LOG-02', 'constrains', 'GOVERNANCE'); g.link('POL-LOG-02', 'supersedes', 'POL-LOG-01'); g.link('GOVERNANCE', 'contains', 'POL-LOG-02');
   return { dir: '04-decision-heavy', title: 'Ledger Platform Architecture', description: 'Decision-dense architecture graph: supersedes chains, categories, policies, foundations and few behaviors.', g };
 }
 module.exports = [todo(), auth(), layered(), decisions()];

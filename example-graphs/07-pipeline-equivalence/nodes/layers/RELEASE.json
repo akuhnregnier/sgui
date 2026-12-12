@@ -17,7 +17,9 @@
       "PIPE-DOCS",
       "PIPE-NOTES",
       "PIPE-PUBLISH",
-      "PIPE-ARCHIVE"
+      "PIPE-ARCHIVE",
+      "POL-EVID-01",
+      "POL-COST-01"
     ],
     "depends_on": [
       "BUILD",

@@ -8,7 +8,8 @@
     "contains": [
       "SHARING-01",
       "SHARING-02",
-      "SHARING-03"
+      "SHARING-03",
+      "IMPORT"
     ],
     "depends_on": [
       "PLATFORM",

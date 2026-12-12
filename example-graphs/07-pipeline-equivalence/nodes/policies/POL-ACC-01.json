@@ -10,10 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-ACC-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "DGOV"
-    ]
-  }
+  ]
 }

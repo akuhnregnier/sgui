@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Avoids warehouse lock-in and keeps storage cheap."
-  },
-  "links": {
-    "constrains": [
-      "SERVING"
-    ]
   }
 }

@@ -10,11 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-PII-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BUILD",
-      "RELEASE"
-    ]
-  }
+  ]
 }

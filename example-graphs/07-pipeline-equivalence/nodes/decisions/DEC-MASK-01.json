@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Protects personal data in lower environments."
-  },
-  "links": {
-    "constrains": [
-      "DGOV"
-    ]
   }
 }
