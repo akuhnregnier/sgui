@@ -10,22 +10,5 @@
       "kind": "command",
       "command": "npx axe-core-cli http://localhost:3000"
     }
-  ],
-  "links": {
-    "constrains": [
-      "PLATFORM",
-      "CALENDAR",
-      "LOCALE",
-      "ORDERS",
-      "TEAMS",
-      "WEBHOOKS",
-      "INVENTORY",
-      "CATALOG",
-      "MODERATE",
-      "CART",
-      "MEDIA",
-      "CHECKOUT",
-      "ADMIN"
-    ]
-  }
+  ]
 }

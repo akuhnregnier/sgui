@@ -10,12 +10,5 @@
   ],
   "metadata": {
     "rationale": "Eases later integration with hospital systems."
-  },
-  "links": {
-    "constrains": [
-      "API-PATIENT",
-      "API-PRESCRIPTION",
-      "API-LAB-ORDER"
-    ]
   }
 }

@@ -4,9 +4,6 @@
   "type": "data_model",
   "title": "Insurance Plan Table",
   "statement": "Table `insurance_plans` has columns id uuid primary key, name text, payer_code text, created_at timestamptz and updated_at timestamptz.",
-  "constraints": [
-    "Row-level security restricts rows to the current tenant"
-  ],
   "verification": [
     "psql -c \"\\d insurance_plans\""
   ]

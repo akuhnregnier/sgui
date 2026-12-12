@@ -12,10 +12,6 @@
     "rationale": "Other capabilities react without coupling to internals."
   },
   "links": {
-    "constrains": [
-      "FINANCE",
-      "FINANCE-14"
-    ],
     "supersedes": [
       "DEC-FINANCE-01"
     ]

@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Team",
   "statement": "A team belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Teams capability.",
-  "constraints": [
-    "A team is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-TEAMS-01"
-  ],
-  "links": {
-    "constrains": [
-      "TEAMS"
-    ]
-  }
+  ]
 }

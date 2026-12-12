@@ -11,7 +11,8 @@
       "RECIPES-03",
       "RECIPES-04",
       "RECIPES-05",
-      "RECIPES-06"
+      "RECIPES-06",
+      "IMPORT"
     ],
     "depends_on": [
       "PLATFORM",

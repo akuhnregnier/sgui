@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Mention",
   "statement": "A mention belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Comments capability.",
-  "constraints": [
-    "A mention is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-COMMENTS-03"
-  ],
-  "links": {
-    "constrains": [
-      "COMMENTS"
-    ]
-  }
+  ]
 }

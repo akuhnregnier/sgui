@@ -5,18 +5,10 @@
   "severity": "hard",
   "title": "Auth Endpoint Rate Limiting",
   "statement": "Every unauthenticated auth endpoint is limited to 20 requests per minute per IP address.",
-  "constraints": [
-    "Exceeding the limit returns HTTP 429 with a Retry-After header"
-  ],
   "verification": [
     {
       "kind": "command",
       "command": "npm run test:ratelimit"
     }
-  ],
-  "links": {
-    "constrains": [
-      "AUTH"
-    ]
-  }
+  ]
 }

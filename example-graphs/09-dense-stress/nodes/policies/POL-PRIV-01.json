@@ -10,18 +10,5 @@
       "kind": "command",
       "command": "npm run test:privacy"
     }
-  ],
-  "links": {
-    "constrains": [
-      "DATA",
-      "BILLING",
-      "MESSAGING",
-      "SEARCH",
-      "REPORTS",
-      "CATALOG",
-      "CRM",
-      "PROJECTS",
-      "ORDERS"
-    ]
-  }
+  ]
 }

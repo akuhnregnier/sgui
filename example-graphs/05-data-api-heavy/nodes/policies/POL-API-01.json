@@ -10,13 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-API-01"
     }
-  ],
-  "links": {
-    "constrains": [
-      "SCHED",
-      "RECORDS",
-      "BILLING",
-      "PORTAL"
-    ]
-  }
+  ]
 }

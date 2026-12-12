@@ -12,10 +12,6 @@
     "rationale": "Other capabilities react without coupling to internals."
   },
   "links": {
-    "constrains": [
-      "WEBHOOKS",
-      "WEBHOOKS-01"
-    ],
     "supersedes": [
       "DEC-WEBHOOKS-01"
     ]

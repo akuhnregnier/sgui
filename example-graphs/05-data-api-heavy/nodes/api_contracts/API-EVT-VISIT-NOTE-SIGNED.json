@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Visit Note Signed Event",
   "statement": "The visit note signed event is published as JSON with fields id, tenant_id, occurred_at and the visit note id.",
-  "constraints": [
-    "Events are delivered at least once",
-    "Payloads never include free-text clinical content"
-  ],
   "verification": [
     {
       "kind": "command",

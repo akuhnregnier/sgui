@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Appointment API",
   "statement": "GET /api/v1/appointments lists, POST creates, and GET/PATCH/DELETE /api/v1/appointments/{id} read, update and delete appointment resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",
@@ -18,7 +14,8 @@
   ],
   "links": {
     "depends_on": [
-      "DM-APPOINTMENT"
+      "DM-APPOINTMENT",
+      "DEC-CLIN-01"
     ]
   }
 }

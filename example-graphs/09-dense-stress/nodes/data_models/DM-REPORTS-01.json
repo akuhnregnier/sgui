@@ -4,10 +4,6 @@
   "type": "data_model",
   "title": "Report Table",
   "statement": "The report entity is stored in table `reports` with a uuid primary key, tenant_id, created_at and updated_at.",
-  "constraints": [
-    "All foreign keys are indexed",
-    "Deletes are soft deletes via deleted_at"
-  ],
   "verification": [
     "psql -c \"\\d reports\""
   ],

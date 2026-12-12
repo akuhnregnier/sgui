@@ -13,8 +13,7 @@
   ],
   "links": {
     "constrains": [
-      "RECIPES-02",
-      "SEARCH-01"
+      "RECIPES"
     ]
   }
 }

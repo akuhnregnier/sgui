@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Visit Note API",
   "statement": "GET /api/v1/visit-notes lists, POST creates, and GET/PATCH/DELETE /api/v1/visit-notes/{id} read, update and delete visit note resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",
@@ -18,7 +14,8 @@
   ],
   "links": {
     "depends_on": [
-      "DM-VISIT-NOTE"
+      "DM-VISIT-NOTE",
+      "DEC-CLIN-03"
     ]
   }
 }

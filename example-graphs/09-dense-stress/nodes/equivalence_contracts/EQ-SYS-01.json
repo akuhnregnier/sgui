@@ -4,9 +4,6 @@
   "type": "equivalence_contract",
   "title": "System Equivalence",
   "statement": "Two manifestations are equivalent when all behavior verifications and hard policies pass and the performance budget holds.",
-  "constraints": [
-    "Soft policy violations do not break equivalence"
-  ],
   "verification": [
     {
       "kind": "command",

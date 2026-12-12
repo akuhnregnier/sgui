@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Explicit boundaries keep the monolith splittable later."
-  },
-  "links": {
-    "constrains": [
-      "PROJECTS",
-      "PROJECTS-08"
-    ]
   }
 }

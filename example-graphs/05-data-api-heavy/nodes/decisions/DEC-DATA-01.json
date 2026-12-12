@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Tenant isolation must hold even if application code forgets a filter."
-  },
-  "links": {
-    "constrains": [
-      "DATA"
-    ]
   }
 }

@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Bcrypt was the default in the chosen web framework when the project started."
-  },
-  "links": {
-    "constrains": [
-      "AUTH-01"
-    ]
   }
 }

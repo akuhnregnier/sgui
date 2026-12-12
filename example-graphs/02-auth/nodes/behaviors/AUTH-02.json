@@ -4,9 +4,6 @@
   "type": "behavior",
   "title": "Verify Email",
   "expectation": "When a user opens the verification link before it expires, the account is marked verified.",
-  "constraints": [
-    "Verification links expire after 24 hours"
-  ],
   "verification": "npm test -- --grep AUTH-02",
   "links": {
     "depends_on": [

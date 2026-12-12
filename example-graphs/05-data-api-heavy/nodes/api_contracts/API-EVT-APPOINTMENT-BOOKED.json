@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Appointment Booked Event",
   "statement": "The appointment booked event is published as JSON with fields id, tenant_id, occurred_at and the appointment id.",
-  "constraints": [
-    "Events are delivered at least once",
-    "Payloads never include free-text clinical content"
-  ],
   "verification": [
     {
       "kind": "command",

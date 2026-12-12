@@ -10,19 +10,5 @@
       "kind": "command",
       "command": "npm run test:touch"
     }
-  ],
-  "links": {
-    "constrains": [
-      "CONNECT",
-      "EXPENSES",
-      "MEDIA",
-      "ORDERS",
-      "BILLING",
-      "DEVICES",
-      "TASKS",
-      "SHIPPING",
-      "ADMIN",
-      "CALENDAR"
-    ]
-  }
+  ]
 }

@@ -4,9 +4,6 @@
   "type": "data_model",
   "title": "Patient Table",
   "statement": "Table `patients` has columns id uuid primary key, full_name text, date_of_birth date, email text, phone text, created_at timestamptz and updated_at timestamptz.",
-  "constraints": [
-    "Row-level security restricts rows to the current tenant"
-  ],
   "verification": [
     "psql -c \"\\d patients\""
   ]

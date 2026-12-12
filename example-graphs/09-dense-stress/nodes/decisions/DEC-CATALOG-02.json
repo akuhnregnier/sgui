@@ -12,10 +12,6 @@
     "rationale": "Offsets become slow and unstable on large, changing collections."
   },
   "links": {
-    "constrains": [
-      "CATALOG",
-      "CATALOG-01"
-    ],
     "supersedes": [
       "DEC-CATALOG-01"
     ]

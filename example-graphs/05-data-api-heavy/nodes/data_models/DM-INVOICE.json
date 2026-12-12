@@ -4,11 +4,6 @@
   "type": "data_model",
   "title": "Invoice Table",
   "statement": "Table `invoices` has columns id uuid primary key, total_minor bigint, currency text, status text, created_at timestamptz and updated_at timestamptz.",
-  "constraints": [
-    "invoice.appointment_id references appointments(id) with ON DELETE RESTRICT",
-    "invoice.coverage_id references coverages(id) with ON DELETE RESTRICT",
-    "Row-level security restricts rows to the current tenant"
-  ],
   "verification": [
     "psql -c \"\\d invoices\""
   ],

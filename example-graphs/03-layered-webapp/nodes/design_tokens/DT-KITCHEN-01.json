@@ -15,7 +15,8 @@
   ],
   "links": {
     "constrains": [
-      "RECIPES-02"
+      "RECIPES-02",
+      "UI-KIT"
     ]
   }
 }

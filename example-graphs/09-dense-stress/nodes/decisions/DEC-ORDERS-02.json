@@ -12,10 +12,6 @@
     "rationale": "The owning team releases on its own cadence."
   },
   "links": {
-    "constrains": [
-      "ORDERS",
-      "ORDERS-05"
-    ],
     "supersedes": [
       "DEC-ORDERS-01"
     ]

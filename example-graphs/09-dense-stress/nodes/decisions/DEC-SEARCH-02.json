@@ -12,10 +12,6 @@
     "rationale": "PostgreSQL is already operated by the team."
   },
   "links": {
-    "constrains": [
-      "SEARCH",
-      "SEARCH-15"
-    ],
     "supersedes": [
       "DEC-SEARCH-01"
     ]

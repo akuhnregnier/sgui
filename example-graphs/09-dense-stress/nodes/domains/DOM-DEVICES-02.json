@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Firmware Release",
   "statement": "A firmware release belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Devices capability.",
-  "constraints": [
-    "A firmware release is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-DEVICES-02"
-  ],
-  "links": {
-    "constrains": [
-      "DEVICES"
-    ]
-  }
+  ]
 }

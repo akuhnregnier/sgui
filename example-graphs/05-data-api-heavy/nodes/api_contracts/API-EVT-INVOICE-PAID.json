@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Invoice Paid Event",
   "statement": "The invoice paid event is published as JSON with fields id, tenant_id, occurred_at and the invoice id.",
-  "constraints": [
-    "Events are delivered at least once",
-    "Payloads never include free-text clinical content"
-  ],
   "verification": [
     {
       "kind": "command",

@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Medication API",
   "statement": "GET /api/v1/medications lists, POST creates, and GET/PATCH/DELETE /api/v1/medications/{id} read, update and delete medication resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

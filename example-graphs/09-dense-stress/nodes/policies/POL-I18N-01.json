@@ -10,22 +10,5 @@
       "kind": "command",
       "command": "npm run lint:i18n"
     }
-  ],
-  "links": {
-    "constrains": [
-      "ORDERS",
-      "ONBOARD",
-      "ADMIN",
-      "NOTIFY",
-      "FINANCE",
-      "BOOKING",
-      "SEARCH",
-      "EXPENSES",
-      "DOCS",
-      "COMMENTS",
-      "PAYROLL",
-      "SUPPORT",
-      "IDENTITY"
-    ]
-  }
+  ]
 }

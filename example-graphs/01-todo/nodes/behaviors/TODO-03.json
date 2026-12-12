@@ -4,9 +4,6 @@
   "type": "behavior",
   "title": "Edit Todo Title",
   "expectation": "When the user double-clicks an item title and confirms with Enter, the item title is updated.",
-  "constraints": [
-    "Escape discards the edit"
-  ],
   "verification": "npm test -- --grep TODO-03",
   "links": {
     "depends_on": [

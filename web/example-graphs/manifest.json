@@ -4,6 +4,7 @@
     "file": "01-todo.json",
     "title": "Todo List",
     "description": "Tiny single-feature todo app made of behaviors only.",
+    "hasConstraints": false,
     "nodeCount": 6,
     "edgeCount": 9,
     "nodeTypes": {
@@ -16,8 +17,9 @@
     "file": "02-auth.json",
     "title": "User Authentication",
     "description": "One feature with nine behaviors, a domain concept, decisions with a supersedes link and a rate-limit policy.",
+    "hasConstraints": false,
     "nodeCount": 15,
-    "edgeCount": 36,
+    "edgeCount": 29,
     "nodeTypes": {
       "feature": 1,
       "behavior": 9,
@@ -31,18 +33,19 @@
     "file": "03-layered-webapp.json",
     "title": "Recipe Box (layered web app)",
     "description": "Layers (platform, data, UI kit) and five features with behaviors, decisions, policies and domain nodes.",
-    "nodeCount": 37,
-    "edgeCount": 76,
+    "hasConstraints": true,
+    "nodeCount": 43,
+    "edgeCount": 88,
     "nodeTypes": {
       "layer": 3,
-      "feature": 5,
+      "feature": 7,
       "decision": 3,
       "foundation": 2,
-      "policy": 2,
+      "policy": 4,
       "domain": 2,
       "design_token": 1,
       "api_contract": 1,
-      "behavior": 18
+      "behavior": 20
     }
   },
   {
@@ -50,16 +53,17 @@
     "file": "04-decision-heavy.json",
     "title": "Ledger Platform Architecture",
     "description": "Decision-dense architecture graph: supersedes chains, categories, policies, foundations and few behaviors.",
-    "nodeCount": 56,
-    "edgeCount": 114,
+    "hasConstraints": true,
+    "nodeCount": 61,
+    "edgeCount": 125,
     "nodeTypes": {
       "layer": 1,
-      "feature": 3,
+      "feature": 5,
       "decision": 28,
-      "policy": 6,
+      "policy": 7,
       "foundation": 3,
       "domain": 3,
-      "behavior": 12
+      "behavior": 14
     }
   },
   {
@@ -67,8 +71,9 @@
     "file": "05-data-api-heavy.json",
     "title": "Clinic Platform (data model and API heavy)",
     "description": "Data models, REST and event contracts, domain concepts and behaviors for a clinic system.",
+    "hasConstraints": false,
     "nodeCount": 76,
-    "edgeCount": 144,
+    "edgeCount": 134,
     "nodeTypes": {
       "layer": 1,
       "decision": 5,
@@ -86,6 +91,7 @@
     "file": "06-design-system.json",
     "title": "Design System (tokens and UI contracts)",
     "description": "Design tokens derived from pinned artifacts, 40 UI component contracts and accessibility behaviors.",
+    "hasConstraints": true,
     "nodeCount": 100,
     "edgeCount": 295,
     "nodeTypes": {
@@ -104,6 +110,7 @@
     "file": "07-pipeline-equivalence.json",
     "title": "Data Platform Delivery (pipelines, artifacts, equivalence)",
     "description": "Pinned artifacts, a DAG of pipeline stages derived from them and equivalence contracts verified by stages.",
+    "hasConstraints": true,
     "nodeCount": 151,
     "edgeCount": 286,
     "nodeTypes": {
@@ -123,6 +130,7 @@
     "file": "08-product-suite.json",
     "title": "Product Suite (multi-feature)",
     "description": "Large multi-feature SaaS product with all node types and moderate cross-feature coupling.",
+    "hasConstraints": true,
     "nodeCount": 400,
     "edgeCount": 1022,
     "nodeTypes": {
@@ -147,8 +155,9 @@
     "file": "09-dense-stress.json",
     "title": "Dense Stress Graph",
     "description": "Highly connected stress graph: many cross-feature dependencies and implements edges.",
+    "hasConstraints": false,
     "nodeCount": 1000,
-    "edgeCount": 4533,
+    "edgeCount": 4127,
     "nodeTypes": {
       "layer": 4,
       "decision": 84,
@@ -171,6 +180,7 @@
     "file": "10-large-sparse.json",
     "title": "Large Sparse Graph",
     "description": "Very large mostly-behavior graph with sparse cross-links.",
+    "hasConstraints": true,
     "nodeCount": 2500,
     "edgeCount": 6336,
     "nodeTypes": {

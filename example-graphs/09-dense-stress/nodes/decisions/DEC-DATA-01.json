@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Mature tooling and strong consistency."
-  },
-  "links": {
-    "constrains": [
-      "DATA"
-    ]
   }
 }

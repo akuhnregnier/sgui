@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Account Code",
   "statement": "A account code belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Finance capability.",
-  "constraints": [
-    "A account code is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-FINANCE-02"
-  ],
-  "links": {
-    "constrains": [
-      "FINANCE"
-    ]
-  }
+  ]
 }

@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Coverage API",
   "statement": "GET /api/v1/coverages lists, POST creates, and GET/PATCH/DELETE /api/v1/coverages/{id} read, update and delete coverage resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

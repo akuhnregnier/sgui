@@ -4,9 +4,6 @@
   "type": "ui_contract",
   "title": "Administration User Role List",
   "statement": "The user role list renders loading, empty, error and populated states, with keyboard-reachable row actions.",
-  "constraints": [
-    "Empty state offers a primary create action"
-  ],
   "verification": [
     {
       "kind": "observation",

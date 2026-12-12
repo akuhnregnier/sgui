@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Users edit concurrently and silent overwrites are unacceptable."
-  },
-  "links": {
-    "constrains": [
-      "BOOKING",
-      "BOOKING-10"
-    ]
   }
 }

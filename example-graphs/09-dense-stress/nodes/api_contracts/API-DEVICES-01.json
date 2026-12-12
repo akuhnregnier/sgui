@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Device API",
   "statement": "GET /api/v1/devices lists, POST creates, and GET/PATCH/DELETE /api/v1/devices/{id} read, update and delete device resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

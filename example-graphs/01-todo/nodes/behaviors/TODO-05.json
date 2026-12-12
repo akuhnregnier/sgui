@@ -4,9 +4,6 @@
   "type": "behavior",
   "title": "Filter By Status",
   "expectation": "When the user selects the Active, Completed or All tab, only items with the matching status are listed.",
-  "constraints": [
-    "The selected filter survives a page reload"
-  ],
   "verification": "npm test -- --grep TODO-05",
   "links": {
     "depends_on": [

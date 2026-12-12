@@ -14,11 +14,6 @@
   "links": {
     "supersedes": [
       "DEC-AUTH-01"
-    ],
-    "constrains": [
-      "AUTH-01",
-      "AUTH-03",
-      "AUTH-09"
     ]
   }
 }

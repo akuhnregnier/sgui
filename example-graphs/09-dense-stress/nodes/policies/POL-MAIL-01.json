@@ -10,17 +10,5 @@
       "kind": "command",
       "command": "npm run test:mail"
     }
-  ],
-  "links": {
-    "constrains": [
-      "ADMIN",
-      "PEOPLE",
-      "CART",
-      "ANALYTICS",
-      "SHIPPING",
-      "COMMENTS",
-      "REPORTS",
-      "BILLING"
-    ]
-  }
+  ]
 }

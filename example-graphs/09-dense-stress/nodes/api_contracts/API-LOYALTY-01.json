@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Reward API",
   "statement": "GET /api/v1/rewards lists, POST creates, and GET/PATCH/DELETE /api/v1/rewards/{id} read, update and delete reward resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

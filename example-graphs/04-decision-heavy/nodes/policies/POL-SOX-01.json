@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-SOX-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Segregation Of Duties",
+  "statement": "No single user may both create and approve the same financial record or export.",
+  "constraints": [
+    "Approval attempts by the creator are rejected and audited"
+  ],
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-SOX-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "LEDGER-PLATFORM"
+    ]
+  }
+}

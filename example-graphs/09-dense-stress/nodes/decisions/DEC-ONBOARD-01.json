@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Clients already speak REST."
-  },
-  "links": {
-    "constrains": [
-      "ONBOARD",
-      "ONBOARD-13"
-    ]
   }
 }

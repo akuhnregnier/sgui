@@ -12,10 +12,6 @@
     "rationale": "Clients already speak REST."
   },
   "links": {
-    "constrains": [
-      "LOCALE",
-      "LOCALE-04"
-    ],
     "supersedes": [
       "DEC-LOCALE-01"
     ]

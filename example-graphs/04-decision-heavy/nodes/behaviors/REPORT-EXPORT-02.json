@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORT-EXPORT-02",
+  "type": "behavior",
+  "title": "Export Signed PDF",
+  "expectation": "When an auditor requests a signed PDF, the system renders the report and attaches a detached signature.",
+  "verification": "npm test -- --grep REPORT-EXPORT-02",
+  "links": {
+    "implements": [
+      "DOM-ACCT-01"
+    ],
+    "depends_on": [
+      "REPORT-EXPORT-01"
+    ]
+  }
+}

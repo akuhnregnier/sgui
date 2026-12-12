@@ -47,7 +47,8 @@
       "DM-ALERTS-01",
       "DM-BACKUP-01",
       "DM-LOCALE-01",
-      "DM-ONBOARD-01"
+      "DM-ONBOARD-01",
+      "POL-PRIV-01"
     ],
     "depends_on": [
       "FND-DB-01",

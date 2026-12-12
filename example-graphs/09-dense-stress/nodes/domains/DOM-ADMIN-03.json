@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Audit Entry",
   "statement": "A audit entry belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Administration capability.",
-  "constraints": [
-    "A audit entry is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-ADMIN-03"
-  ],
-  "links": {
-    "constrains": [
-      "ADMIN"
-    ]
-  }
+  ]
 }

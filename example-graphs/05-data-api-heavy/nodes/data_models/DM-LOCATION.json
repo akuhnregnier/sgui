@@ -4,9 +4,6 @@
   "type": "data_model",
   "title": "Location Table",
   "statement": "Table `locations` has columns id uuid primary key, name text, address text, timezone text, created_at timestamptz and updated_at timestamptz.",
-  "constraints": [
-    "Row-level security restricts rows to the current tenant"
-  ],
   "verification": [
     "psql -c \"\\d locations\""
   ]

@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Pay Run API",
   "statement": "GET /api/v1/pay-runs lists, POST creates, and GET/PATCH/DELETE /api/v1/pay-runs/{id} read, update and delete pay run resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

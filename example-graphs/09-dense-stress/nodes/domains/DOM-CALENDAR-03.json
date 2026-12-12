@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Availability Slot",
   "statement": "A availability slot belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Calendar capability.",
-  "constraints": [
-    "A availability slot is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-CALENDAR-03"
-  ],
-  "links": {
-    "constrains": [
-      "CALENDAR"
-    ]
-  }
+  ]
 }

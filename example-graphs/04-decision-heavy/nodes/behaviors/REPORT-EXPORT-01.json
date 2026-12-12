@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORT-EXPORT-01",
+  "type": "behavior",
+  "title": "Export Report As CSV",
+  "expectation": "When a user exports a report as CSV, the file lists the same rows and totals as the on-screen report.",
+  "verification": "npm test -- --grep REPORT-EXPORT-01",
+  "links": {
+    "implements": [
+      "DOM-ACCT-01"
+    ],
+    "depends_on": [
+      "REPORTING-01"
+    ]
+  }
+}

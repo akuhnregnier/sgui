@@ -10,15 +10,5 @@
       "kind": "command",
       "command": "npm run test:audit"
     }
-  ],
-  "links": {
-    "constrains": [
-      "MESSAGING",
-      "ALERTS",
-      "PROJECTS",
-      "BACKUP",
-      "MODERATE",
-      "SEARCH"
-    ]
-  }
+  ]
 }

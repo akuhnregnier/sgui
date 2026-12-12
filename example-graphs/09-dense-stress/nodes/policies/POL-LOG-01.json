@@ -10,15 +10,5 @@
       "kind": "command",
       "command": "npm run test:logs"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BACKUP",
-      "SEARCH",
-      "SUPPORT",
-      "LOCALE",
-      "MESSAGING",
-      "INVENTORY"
-    ]
-  }
+  ]
 }

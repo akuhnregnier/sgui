@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Clients already speak REST."
-  },
-  "links": {
-    "constrains": [
-      "DEVICES",
-      "DEVICES-11"
-    ]
   }
 }

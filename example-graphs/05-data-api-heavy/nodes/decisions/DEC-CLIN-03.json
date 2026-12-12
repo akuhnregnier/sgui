@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Medico-legal requirements demand an intact history."
-  },
-  "links": {
-    "constrains": [
-      "API-VISIT-NOTE"
-    ]
   }
 }

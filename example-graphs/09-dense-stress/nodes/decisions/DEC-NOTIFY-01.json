@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "PostgreSQL is already operated by the team."
-  },
-  "links": {
-    "constrains": [
-      "NOTIFY",
-      "NOTIFY-02"
-    ]
   }
 }

@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Offsets drift while appointments change."
-  },
-  "links": {
-    "constrains": [
-      "API-APPOINTMENT",
-      "API-PATIENT"
-    ]
   }
 }

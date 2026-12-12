@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Message",
   "statement": "A message belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Messaging capability.",
-  "constraints": [
-    "A message is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-MESSAGING-01"
-  ],
-  "links": {
-    "constrains": [
-      "MESSAGING"
-    ]
-  }
+  ]
 }

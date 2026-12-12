@@ -4,9 +4,6 @@
   "type": "design_token",
   "title": "Spacing Scale",
   "statement": "The spacing scale is defined once in the token source and consumed as CSS custom properties.",
-  "constraints": [
-    "No component hard-codes values covered by this token"
-  ],
   "verification": [
     {
       "kind": "observation",

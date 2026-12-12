@@ -4,10 +4,6 @@
   "type": "data_model",
   "title": "Room Table",
   "statement": "Table `rooms` has columns id uuid primary key, label text, capacity int, created_at timestamptz and updated_at timestamptz.",
-  "constraints": [
-    "room.location_id references locations(id) with ON DELETE RESTRICT",
-    "Row-level security restricts rows to the current tenant"
-  ],
   "verification": [
     "psql -c \"\\d rooms\""
   ],

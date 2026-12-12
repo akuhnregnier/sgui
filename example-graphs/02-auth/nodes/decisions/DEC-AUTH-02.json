@@ -5,20 +5,10 @@
   "category": "pattern",
   "title": "Server-Side Sessions",
   "statement": "Sessions are stored server-side in Redis and referenced by an opaque cookie; no JWTs are issued to browsers.",
-  "constraints": [
-    "Session ids are 128-bit random values"
-  ],
   "verification": [
     "npm test -- --grep DEC-AUTH-02"
   ],
   "metadata": {
     "rationale": "Server-side sessions allow immediate revocation on password reset and lockout."
-  },
-  "links": {
-    "constrains": [
-      "AUTH-03",
-      "AUTH-06",
-      "AUTH-07"
-    ]
   }
 }

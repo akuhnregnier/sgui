@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IMPORT-02",
+  "type": "behavior",
+  "title": "Import From File",
+  "expectation": "When a cook uploads a recipe file in a supported format, the system creates one draft recipe per entry.",
+  "verification": "npm test -- --grep IMPORT-02",
+  "links": {
+    "depends_on": [
+      "RECIPES-01"
+    ]
+  }
+}

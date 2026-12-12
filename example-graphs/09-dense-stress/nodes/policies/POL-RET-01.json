@@ -10,18 +10,5 @@
       "kind": "command",
       "command": "npm run test:retention"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BILLING",
-      "FILES",
-      "CHECKOUT",
-      "FINANCE",
-      "CONNECT",
-      "REPORTS",
-      "ORDERS",
-      "NOTIFY",
-      "DEVICES"
-    ]
-  }
+  ]
 }

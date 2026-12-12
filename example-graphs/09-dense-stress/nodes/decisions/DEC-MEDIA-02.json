@@ -12,10 +12,6 @@
     "rationale": "Clients already speak REST."
   },
   "links": {
-    "constrains": [
-      "MEDIA",
-      "MEDIA-01"
-    ],
     "supersedes": [
       "DEC-MEDIA-01"
     ]

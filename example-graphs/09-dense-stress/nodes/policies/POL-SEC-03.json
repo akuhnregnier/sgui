@@ -10,15 +10,5 @@
       "kind": "command",
       "command": "gitleaks detect --no-banner"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BOOKING",
-      "PROJECTS",
-      "CALENDAR",
-      "ACCOUNTS",
-      "MESSAGING",
-      "NOTIFY"
-    ]
-  }
+  ]
 }

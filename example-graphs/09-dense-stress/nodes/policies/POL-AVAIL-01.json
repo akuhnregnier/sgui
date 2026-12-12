@@ -10,18 +10,5 @@
       "kind": "command",
       "command": "npm run test:slo"
     }
-  ],
-  "links": {
-    "constrains": [
-      "ANALYTICS",
-      "MEDIA",
-      "ALERTS",
-      "SEARCH",
-      "SUPPORT",
-      "ACCOUNTS",
-      "INVENTORY",
-      "CHECKOUT",
-      "BOOKING"
-    ]
-  }
+  ]
 }

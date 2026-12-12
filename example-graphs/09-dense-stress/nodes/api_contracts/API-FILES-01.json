@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "File API",
   "statement": "GET /api/v1/files lists, POST creates, and GET/PATCH/DELETE /api/v1/files/{id} read, update and delete file resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

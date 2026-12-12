@@ -25,7 +25,9 @@
       "BILLING-13",
       "BILLING-14",
       "BILLING-15",
-      "BILLING-16"
+      "BILLING-16",
+      "POL-RET-01",
+      "DEC-BILLING-02"
     ]
   }
 }

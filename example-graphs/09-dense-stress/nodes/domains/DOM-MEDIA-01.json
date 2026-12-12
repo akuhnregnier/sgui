@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Image",
   "statement": "A image belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Media Library capability.",
-  "constraints": [
-    "A image is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-MEDIA-01"
-  ],
-  "links": {
-    "constrains": [
-      "MEDIA"
-    ]
-  }
+  ]
 }

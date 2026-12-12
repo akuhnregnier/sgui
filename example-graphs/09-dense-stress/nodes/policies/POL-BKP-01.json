@@ -10,15 +10,5 @@
       "kind": "command",
       "command": "make verify-backup"
     }
-  ],
-  "links": {
-    "constrains": [
-      "CRM",
-      "NOTIFY",
-      "FILES",
-      "ORDERS",
-      "BOOKING",
-      "CHECKOUT"
-    ]
-  }
+  ]
 }

@@ -12,10 +12,6 @@
     "rationale": "Offsets become slow and unstable on large, changing collections."
   },
   "links": {
-    "constrains": [
-      "PROJECTS",
-      "PROJECTS-15"
-    ],
     "supersedes": [
       "DEC-PROJECTS-01"
     ]

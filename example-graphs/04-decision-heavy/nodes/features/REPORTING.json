@@ -8,7 +8,8 @@
     "contains": [
       "REPORTING-01",
       "REPORTING-02",
-      "REPORTING-03"
+      "REPORTING-03",
+      "REPORT-EXPORT"
     ],
     "depends_on": [
       "GOVERNANCE",

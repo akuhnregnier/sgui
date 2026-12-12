@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Clinics in several timezones book against each other."
-  },
-  "links": {
-    "constrains": [
-      "DM-APPOINTMENT",
-      "DM-LOCATION"
-    ]
   }
 }

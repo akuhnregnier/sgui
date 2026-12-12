@@ -10,16 +10,5 @@
       "kind": "command",
       "command": "npm run test:ratelimit"
     }
-  ],
-  "links": {
-    "constrains": [
-      "ALERTS",
-      "ANALYTICS",
-      "CART",
-      "NOTIFY",
-      "MESSAGING",
-      "DEVICES",
-      "PEOPLE"
-    ]
-  }
+  ]
 }

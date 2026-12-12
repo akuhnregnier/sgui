@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LEDGER-PLATFORM",
+  "type": "feature",
+  "title": "Ledger Platform",
+  "description": "The whole financial system: ledger, ingestion and reporting.",
+  "links": {
+    "contains": [
+      "LEDGER",
+      "INGEST",
+      "REPORTING"
+    ]
+  }
+}

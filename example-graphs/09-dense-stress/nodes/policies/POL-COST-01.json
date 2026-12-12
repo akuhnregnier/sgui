@@ -10,20 +10,5 @@
       "kind": "command",
       "command": "make check-tags"
     }
-  ],
-  "links": {
-    "constrains": [
-      "ORDERS",
-      "MODERATE",
-      "WEBHOOKS",
-      "ALERTS",
-      "CALENDAR",
-      "MEDIA",
-      "LOCALE",
-      "SHIPPING",
-      "SEARCH",
-      "TASKS",
-      "MESSAGING"
-    ]
-  }
+  ]
 }

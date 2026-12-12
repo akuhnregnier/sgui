@@ -10,16 +10,5 @@
       "kind": "command",
       "command": "npm run docs:check"
     }
-  ],
-  "links": {
-    "constrains": [
-      "PAYROLL",
-      "CONNECT",
-      "CALENDAR",
-      "LOCALE",
-      "BOOKING",
-      "CATALOG",
-      "CHECKOUT"
-    ]
-  }
+  ]
 }

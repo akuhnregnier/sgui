@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Offsets become slow and unstable on large, changing collections."
-  },
-  "links": {
-    "constrains": [
-      "CART",
-      "CART-14"
-    ]
   }
 }

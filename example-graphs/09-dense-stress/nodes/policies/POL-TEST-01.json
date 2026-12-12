@@ -10,16 +10,5 @@
       "kind": "command",
       "command": "npm run coverage -- --check"
     }
-  ],
-  "links": {
-    "constrains": [
-      "BOOKING",
-      "SHIPPING",
-      "ORDERS",
-      "PAYROLL",
-      "ADMIN",
-      "FILES",
-      "MEDIA"
-    ]
-  }
+  ]
 }

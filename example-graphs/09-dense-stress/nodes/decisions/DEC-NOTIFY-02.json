@@ -12,10 +12,6 @@
     "rationale": "Users edit concurrently and silent overwrites are unacceptable."
   },
   "links": {
-    "constrains": [
-      "NOTIFY",
-      "NOTIFY-12"
-    ],
     "supersedes": [
       "DEC-NOTIFY-01"
     ]

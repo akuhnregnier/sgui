@@ -10,16 +10,5 @@
       "kind": "command",
       "command": "npm run test:errors"
     }
-  ],
-  "links": {
-    "constrains": [
-      "MESSAGING",
-      "MODERATE",
-      "REPORTS",
-      "CATALOG",
-      "DOCS",
-      "PEOPLE",
-      "ORDERS"
-    ]
-  }
+  ]
 }

@@ -281,6 +281,31 @@
       "id": "REPORTING-03",
       "path": "nodes/behaviors/REPORTING-03.json",
       "expectedType": "behavior"
+    },
+    {
+      "id": "LEDGER-PLATFORM",
+      "path": "nodes/features/LEDGER-PLATFORM.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "REPORT-EXPORT",
+      "path": "nodes/features/REPORT-EXPORT.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "REPORT-EXPORT-01",
+      "path": "nodes/behaviors/REPORT-EXPORT-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "REPORT-EXPORT-02",
+      "path": "nodes/behaviors/REPORT-EXPORT-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "POL-SOX-01",
+      "path": "nodes/policies/POL-SOX-01.json",
+      "expectedType": "policy"
     }
   ]
 }

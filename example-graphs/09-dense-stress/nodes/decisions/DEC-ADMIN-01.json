@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Users edit concurrently and silent overwrites are unacceptable."
-  },
-  "links": {
-    "constrains": [
-      "ADMIN",
-      "ADMIN-11"
-    ]
   }
 }

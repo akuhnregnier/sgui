@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Cart Item",
   "statement": "A cart item belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Shopping Cart capability.",
-  "constraints": [
-    "A cart item is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-CART-01"
-  ],
-  "links": {
-    "constrains": [
-      "CART"
-    ]
-  }
+  ]
 }

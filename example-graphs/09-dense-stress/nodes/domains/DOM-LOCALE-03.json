@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Currency Rate",
   "statement": "A currency rate belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Localisation capability.",
-  "constraints": [
-    "A currency rate is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-LOCALE-03"
-  ],
-  "links": {
-    "constrains": [
-      "LOCALE"
-    ]
-  }
+  ]
 }

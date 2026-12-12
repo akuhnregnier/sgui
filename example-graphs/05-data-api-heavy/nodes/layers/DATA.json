@@ -20,7 +20,9 @@
       "DM-PRESCRIPTION",
       "DM-LAB-ORDER",
       "DM-INVOICE",
-      "DM-PAYMENT"
+      "DM-PAYMENT",
+      "DEC-CLIN-04",
+      "POL-PHI-01"
     ],
     "depends_on": [
       "FND-DB-01"

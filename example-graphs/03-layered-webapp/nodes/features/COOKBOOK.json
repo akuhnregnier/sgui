@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COOKBOOK",
+  "type": "feature",
+  "title": "Cookbook Experience",
+  "description": "Everything a cook sees around recipes: browsing, searching, shopping and sharing.",
+  "links": {
+    "contains": [
+      "RECIPES",
+      "SEARCH",
+      "SHOPPING",
+      "SHARING"
+    ]
+  }
+}

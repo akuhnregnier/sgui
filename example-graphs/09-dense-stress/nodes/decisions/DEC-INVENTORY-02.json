@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Clients already speak REST."
-  },
-  "links": {
-    "constrains": [
-      "INVENTORY",
-      "INVENTORY-09"
-    ]
   }
 }

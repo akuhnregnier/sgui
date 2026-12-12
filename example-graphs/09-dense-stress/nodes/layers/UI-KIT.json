@@ -13,7 +13,8 @@
       "DT-GLOBAL-03",
       "DT-GLOBAL-04",
       "DT-GLOBAL-05",
-      "DT-GLOBAL-06"
+      "DT-GLOBAL-06",
+      "POL-PERF-01"
     ],
     "depends_on": [
       "PLATFORM"

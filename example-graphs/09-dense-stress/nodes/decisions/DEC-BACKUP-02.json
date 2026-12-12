@@ -12,10 +12,6 @@
     "rationale": "The owning team releases on its own cadence."
   },
   "links": {
-    "constrains": [
-      "BACKUP",
-      "BACKUP-01"
-    ],
     "supersedes": [
       "DEC-BACKUP-01"
     ]

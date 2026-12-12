@@ -186,6 +186,36 @@
       "id": "SHARING-03",
       "path": "nodes/behaviors/SHARING-03.json",
       "expectedType": "behavior"
+    },
+    {
+      "id": "COOKBOOK",
+      "path": "nodes/features/COOKBOOK.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "IMPORT",
+      "path": "nodes/features/IMPORT.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "IMPORT-01",
+      "path": "nodes/behaviors/IMPORT-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "IMPORT-02",
+      "path": "nodes/behaviors/IMPORT-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "POL-A11Y-01",
+      "path": "nodes/policies/POL-A11Y-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-PRIV-01",
+      "path": "nodes/policies/POL-PRIV-01.json",
+      "expectedType": "policy"
     }
   ]
 }

@@ -4,15 +4,7 @@
   "type": "domain",
   "title": "Checklist",
   "statement": "A checklist belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Onboarding capability.",
-  "constraints": [
-    "A checklist is never shared across tenants"
-  ],
   "verification": [
     "npm test -- --grep DOM-ONBOARD-01"
-  ],
-  "links": {
-    "constrains": [
-      "ONBOARD"
-    ]
-  }
+  ]
 }

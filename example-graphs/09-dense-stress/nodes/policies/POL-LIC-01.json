@@ -10,17 +10,5 @@
       "kind": "command",
       "command": "npm run licence-check"
     }
-  ],
-  "links": {
-    "constrains": [
-      "MEDIA",
-      "SEARCH",
-      "REPORTS",
-      "ADMIN",
-      "ACCOUNTS",
-      "FINANCE",
-      "SUPPORT",
-      "MESSAGING"
-    ]
-  }
+  ]
 }

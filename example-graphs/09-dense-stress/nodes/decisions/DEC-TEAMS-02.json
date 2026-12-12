@@ -12,10 +12,6 @@
     "rationale": "Clients already speak REST."
   },
   "links": {
-    "constrains": [
-      "TEAMS",
-      "TEAMS-10"
-    ],
     "supersedes": [
       "DEC-TEAMS-01"
     ]

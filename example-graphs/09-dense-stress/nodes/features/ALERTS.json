@@ -26,7 +26,9 @@
       "ALERTS-12",
       "ALERTS-13",
       "ALERTS-14",
-      "ALERTS-15"
+      "ALERTS-15",
+      "POL-RATE-01",
+      "DEC-ALERTS-02"
     ]
   }
 }

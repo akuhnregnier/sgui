@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Theming and dark mode become configuration."
-  },
-  "links": {
-    "constrains": [
-      "UI-KIT"
-    ]
   }
 }

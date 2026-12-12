@@ -12,7 +12,8 @@
       "PIPE-BUILD-01",
       "PIPE-E2E-01",
       "PIPE-STAGING-01",
-      "PIPE-PROD-01"
+      "PIPE-PROD-01",
+      "POL-SEC-02"
     ],
     "depends_on": [
       "FND-CI-01",

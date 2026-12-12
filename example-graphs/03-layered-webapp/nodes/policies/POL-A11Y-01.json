@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-A11Y-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Accessible By Default",
+  "statement": "Every screen in the cookbook experience meets WCAG 2.1 AA and is fully keyboard operable.",
+  "constraints": [
+    "Axe reports no serious violations"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npx playwright test --grep a11y"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "COOKBOOK"
+    ]
+  }
+}

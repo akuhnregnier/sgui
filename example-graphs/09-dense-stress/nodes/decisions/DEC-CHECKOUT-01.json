@@ -10,11 +10,5 @@
   ],
   "metadata": {
     "rationale": "Read traffic is two orders of magnitude above writes."
-  },
-  "links": {
-    "constrains": [
-      "CHECKOUT",
-      "CHECKOUT-02"
-    ]
   }
 }

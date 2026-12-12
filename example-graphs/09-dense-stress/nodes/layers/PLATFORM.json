@@ -8,7 +8,8 @@
     "contains": [
       "DEC-PLAT-01",
       "DEC-PLAT-02",
-      "FND-REPO-01"
+      "FND-REPO-01",
+      "POL-ACCESS-01"
     ],
     "depends_on": [
       "FND-REPO-01"

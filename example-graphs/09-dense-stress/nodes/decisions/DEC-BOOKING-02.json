@@ -12,10 +12,6 @@
     "rationale": "The owning team releases on its own cadence."
   },
   "links": {
-    "constrains": [
-      "BOOKING",
-      "BOOKING-06"
-    ],
     "supersedes": [
       "DEC-BOOKING-01"
     ]

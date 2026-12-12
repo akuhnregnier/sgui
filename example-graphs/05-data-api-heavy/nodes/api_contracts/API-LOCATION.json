@@ -4,10 +4,6 @@
   "type": "api_contract",
   "title": "Location API",
   "statement": "GET /api/v1/locations lists, POST creates, and GET/PATCH/DELETE /api/v1/locations/{id} read, update and delete location resources.",
-  "constraints": [
-    "List responses are cursor paginated",
-    "Unknown ids return 404"
-  ],
   "verification": [
     {
       "kind": "http",

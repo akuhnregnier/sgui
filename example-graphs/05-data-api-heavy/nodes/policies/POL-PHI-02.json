@@ -10,11 +10,5 @@
       "kind": "policy",
       "ruleId": "POL-PHI-02"
     }
-  ],
-  "links": {
-    "constrains": [
-      "RECORDS",
-      "PORTAL"
-    ]
-  }
+  ]
 }

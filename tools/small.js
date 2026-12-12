@@ -108,7 +108,7 @@ function layered() {
   g.link('DEC-DATA-01', 'constrains', 'DATA');
   g.link('DEC-UI-01', 'constrains', 'UI-KIT');
   g.link('POL-SEC-01', 'constrains', 'PLATFORM');
-  g.link('POL-PERF-01', 'constrains', 'RECIPES-02', 'SEARCH-01');
+  g.link('POL-PERF-01', 'constrains', 'RECIPES');
   for (const f of ['ACCOUNTS', 'RECIPES', 'SEARCH', 'SHOPPING', 'SHARING']) g.link(f, 'depends_on', 'PLATFORM');
   g.link('RECIPES', 'depends_on', 'DATA', 'UI-KIT');
   g.link('SEARCH', 'depends_on', 'RECIPES');
@@ -120,6 +120,17 @@ function layered() {
   g.link('API-RECIPES-01', 'depends_on', 'DOM-RECIPE-01');
   g.link('DT-KITCHEN-01', 'constrains', 'RECIPES-02');
   g.link('RECIPES-02', 'verified_by', 'POL-PERF-01');
+  // multi-level propagation: COOKBOOK > RECIPES > IMPORT > IMPORT-0N; policies on groups reach every descendant
+  F('COOKBOOK', 'Cookbook Experience', 'Everything a cook sees around recipes: browsing, searching, shopping and sharing.');
+  F('IMPORT', 'Recipe Import', 'Bring recipes in from web pages and files.');
+  B('IMPORT', [[1, 'Import From URL', 'When a cook pastes a recipe page URL, the system extracts title, ingredients and steps into a draft recipe.', ['RECIPES-01']], [2, 'Import From File', 'When a cook uploads a recipe file in a supported format, the system creates one draft recipe per entry.', ['RECIPES-01']]]);
+  g.link('RECIPES', 'contains', 'IMPORT');
+  g.link('COOKBOOK', 'contains', 'RECIPES', 'SEARCH', 'SHOPPING', 'SHARING');
+  g.add(con('policy', 'POL-A11Y-01', 'Accessible By Default', 'Every screen in the cookbook experience meets WCAG 2.1 AA and is fully keyboard operable.', { severity: 'hard', constraints: ['Axe reports no serious violations'], verification: [{ kind: 'command', command: 'npx playwright test --grep a11y' }] }));
+  g.add(con('policy', 'POL-PRIV-01', 'Private By Default', 'Recipes are visible to their owner only until the owner explicitly shares them.', { severity: 'hard', verification: [{ kind: 'command', command: 'npm run test:privacy' }] }));
+  g.link('POL-A11Y-01', 'constrains', 'COOKBOOK');
+  g.link('POL-PRIV-01', 'constrains', 'SHARING', 'RECIPES');
+  g.link('DT-KITCHEN-01', 'constrains', 'UI-KIT');
   return { dir: '03-layered-webapp', title: 'Recipe Box (layered web app)', description: 'Layers (platform, data, UI kit) and five features with behaviors, decisions, policies and domain nodes.', g };
 }
 
@@ -198,6 +209,14 @@ function decisions() {
   B('REPORTING', [[1, 'Trial Balance', 'When a user requests a trial balance for a date, the report lists each account balance and the totals match.', ['DOM-ACCT-01'], ['LEDGER-01']], [2, 'Income Statement', 'When a user requests an income statement for a period, revenue and expense accounts are summarised.', ['DOM-ACCT-01'], [1]], [3, 'Export To CSV', 'When a user exports any report, a CSV with the same figures is downloaded.', [], [1]]]);
   g.link('LEDGER', 'depends_on', 'GOVERNANCE'); g.link('INGEST', 'depends_on', 'GOVERNANCE', 'LEDGER'); g.link('REPORTING', 'depends_on', 'GOVERNANCE', 'LEDGER');
   g.link('POL-PCI-01', 'verified_by', 'DEC-SEC-01');
+  // multi-level propagation: LEDGER-PLATFORM > REPORTING > REPORT-EXPORT > REPORT-EXPORT-0N
+  g.add(grp('feature', 'LEDGER-PLATFORM', 'Ledger Platform', 'The whole financial system: ledger, ingestion and reporting.'));
+  g.add(grp('feature', 'REPORT-EXPORT', 'Report Export', 'Delivering reports as files to auditors and tax advisors.'));
+  B('REPORT-EXPORT', [[1, 'Export Report As CSV', 'When a user exports a report as CSV, the file lists the same rows and totals as the on-screen report.', ['DOM-ACCT-01'], ['REPORTING-01']], [2, 'Export Signed PDF', 'When an auditor requests a signed PDF, the system renders the report and attaches a detached signature.', ['DOM-ACCT-01'], ['REPORT-EXPORT-01']]]);
+  g.link('REPORTING', 'contains', 'REPORT-EXPORT');
+  g.link('LEDGER-PLATFORM', 'contains', 'LEDGER', 'INGEST', 'REPORTING');
+  g.add(con('policy', 'POL-SOX-01', 'Segregation Of Duties', 'No single user may both create and approve the same financial record or export.', { severity: 'hard', constraints: ['Approval attempts by the creator are rejected and audited'], verification: [{ kind: 'policy', ruleId: 'POL-SOX-01' }] }));
+  g.link('POL-SOX-01', 'constrains', 'LEDGER-PLATFORM');
   return { dir: '04-decision-heavy', title: 'Ledger Platform Architecture', description: 'Decision-dense architecture graph: supersedes chains, categories, policies, foundations and few behaviors.', g };
 }
 module.exports = [todo(), auth(), layered(), decisions()];

@@ -10,10 +10,5 @@
   ],
   "metadata": {
     "rationale": "Operational simplicity outweighs independent scaling at the current size."
-  },
-  "links": {
-    "constrains": [
-      "PLATFORM"
-    ]
   }
 }
