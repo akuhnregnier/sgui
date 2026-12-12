@@ -13,7 +13,7 @@ Runtime code (`crates/*`) contains NO tests, examples, demos, sample data or tes
 ## Commands (`just`)
 - `just setup` one-off: wasm target, e2e npm deps, Playwright chromium (also needs `trunk`, `wasm-bindgen`, `just` via brew).
 - `just serve [project]` demo behind `sgui serve` on :8080 (settings, persisted theme, LLM proxy work); `just serve-viewer [project]` = `sgui serve` + viewer on :8082 (file picker for graphs); `just build` release builds.
-- `just test` = `test-core` (cargo test core+server) + `test-e2e` (builds viewer + server; Playwright starts `just serve-e2e <port>` on a random per-run port (never reuses a server) for the demo and spawns `target/debug/sgui` per backend test).
+- `just test` = `test-core` (ensures upstream clone via `just upstream`; cargo test core+server with `SGUI_REQUIRE_UPSTREAM=1`, so parity tests fail rather than skip) + `test-e2e` (builds viewer + server; Playwright starts `just serve-e2e <port>` on a random per-run port (never reuses a server) for the demo and spawns `target/debug/sgui` per backend test).
 - `just lint` = fmt check, clippy `-D warnings` (core native; web+demo wasm32, also with `test-hooks`), `tsc` on e2e. `just fmt` fixes formatting.
 
 ## Architecture

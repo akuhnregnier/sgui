@@ -1,6 +1,7 @@
 set shell := ["bash", "-cu"]
 
 demo := "demos/sgui-variants"
+upstream_ref := env_var_or_default("SPECGRAPH_REF", "/tmp/specgraph-ref-sgui")
 
 # Copy example graph bundles + manifest (owned by the data agent) into the demo's static dir.
 stage:
@@ -35,8 +36,15 @@ serve-e2e port="8081": stage
 
 test: test-core test-e2e
 
-test-core:
-    cargo test -p sgui-core -p sgui-server
+# Clone + build the upstream specgraph reference if absent (parity tests need it; see tools/README.md).
+upstream:
+    if [ ! -d "{{upstream_ref}}/.git" ]; then git clone https://github.com/oco-adam/specgraph "{{upstream_ref}}"; fi
+    if [ ! -d "{{upstream_ref}}/node_modules" ]; then cd "{{upstream_ref}}" && npm install; fi
+    if [ ! -f "{{upstream_ref}}/packages/mcp/dist/graph/query.js" ]; then cd "{{upstream_ref}}/packages/mcp" && npx tsc -p tsconfig.json; fi
+
+# SGUI_REQUIRE_UPSTREAM makes the upstream parity tests fail instead of skipping when node/upstream is missing.
+test-core: upstream
+    SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core -p sgui-server
 
 test-e2e: stage build-viewer build-server
     cd e2e && npx playwright test
@@ -51,6 +59,6 @@ lint:
 fmt:
     cargo fmt --all
 
-setup:
+setup: upstream
     rustup target add wasm32-unknown-unknown
     cd e2e && npm install && npx playwright install chromium
