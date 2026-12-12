@@ -1,9 +1,10 @@
 /target
 /dist
 crates/sgui-web/dist
-crates/sgui-web/static/graphs/*
-!crates/sgui-web/static/graphs/.gitkeep
 node_modules
 e2e/test-results
 e2e/playwright-report
 .DS_Store
+demos/sgui-variants/dist
+demos/sgui-variants/static/example-graphs/*
+!demos/sgui-variants/static/example-graphs/.gitkeep

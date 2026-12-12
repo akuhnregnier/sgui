@@ -1,2 +1,0 @@
-{"nodes":[{"id":"a","label":"Alpha","type":"person"},{"id":"b","label":"Beta","type":"person"},{"id":"c","label":"Gamma","type":"group"},{"id":"d","label":"Delta","type":"group"},{"id":"e","label":"Epsilon","type":"person"}],
- "edges":[{"source":"a","target":"b","type":"knows"},{"source":"b","target":"c","type":"member_of"},{"source":"a","target":"c","type":"member_of"},{"source":"c","target":"d","type":"part_of"},{"source":"e","target":"d","type":"member_of"}]}

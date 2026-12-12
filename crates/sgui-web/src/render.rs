@@ -2,6 +2,7 @@
 use crate::ctx::{Ctx, Labels, Press, Sim, Style};
 use leptos::html;
 use leptos::prelude::*;
+#[cfg(feature = "test-hooks")]
 use serde_json::json;
 use std::{cell::RefCell, f64::consts::PI, rc::Rc};
 use wasm_bindgen::{prelude::*, JsCast};
@@ -190,7 +191,8 @@ fn start_loop(ctx: Ctx, canvas: HtmlCanvasElement) {
     }
 }
 
-/// Test/debug hook: `window.__sgui.snapshot()` and `window.__sgui.settle()`.
+/// Test hook: `window.__sgui.snapshot()` and `window.__sgui.settle()`. Only built with feature `test-hooks`.
+#[cfg(feature = "test-hooks")]
 pub fn install_debug_hook(ctx: Ctx) {
     let snapshot = Closure::<dyn Fn() -> JsValue>::new(move || {
         let v = ctx.sim.with_value(|s| {

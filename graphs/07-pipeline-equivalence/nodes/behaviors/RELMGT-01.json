@@ -1,8 +1,0 @@
-{
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
-  "id": "RELMGT-01",
-  "type": "behavior",
-  "title": "Create Release",
-  "expectation": "When a user submits the new release form with valid data, the system stores the release and shows it in the list.",
-  "verification": "npm test -- --grep RELMGT-01"
-}

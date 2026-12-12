@@ -1,17 +1,29 @@
 set shell := ["bash", "-cu"]
 
-# Copy example graphs (owned by the data agent) into the trunk static dir; falls back to embedded fixtures if absent.
-stage:
-    mkdir -p crates/sgui-web/static/graphs
-    rm -f crates/sgui-web/static/graphs/*.json
-    -cp web/graphs/*.json crates/sgui-web/static/graphs/ 2>/dev/null
-    -cp graphs/manifest.json crates/sgui-web/static/graphs/ 2>/dev/null
+demo := "demos/sgui-variants"
 
+# Copy example graph bundles + manifest (owned by the data agent) into the demo's static dir.
+stage:
+    mkdir -p {{demo}}/static/example-graphs
+    rm -f {{demo}}/static/example-graphs/*.json
+    cp web/example-graphs/*.json {{demo}}/static/example-graphs/
+
+# Release builds of both apps (no test hooks).
 build: stage
     cd crates/sgui-web && trunk build --release
+    cd {{demo}} && trunk build --release
 
+# Demo (variants) dev server, :8080
 serve: stage
-    cd crates/sgui-web && trunk serve --no-autoreload --address 127.0.0.1 --port 8080
+    cd {{demo}} && trunk serve --no-autoreload --address 127.0.0.1 --port 8080
+
+# Runtime viewer dev server, :8082 (open with ?graph=<url> or the file picker)
+serve-viewer:
+    cd crates/sgui-web && trunk serve --no-autoreload --address 127.0.0.1 --port 8082
+
+# Demo with `test-hooks` (window.__sgui), :8081; used by Playwright only.
+serve-e2e: stage
+    cd {{demo}} && trunk serve --no-autoreload --features test-hooks --address 127.0.0.1 --port 8081
 
 test: test-core test-e2e
 
@@ -24,7 +36,8 @@ test-e2e: stage
 lint:
     cargo fmt --all --check
     cargo clippy -p sgui-core --all-targets -- -D warnings
-    cargo clippy -p sgui-web --target wasm32-unknown-unknown -- -D warnings
+    cargo clippy -p sgui-web -p sgui-variants --target wasm32-unknown-unknown -- -D warnings
+    cargo clippy -p sgui-variants --features test-hooks --target wasm32-unknown-unknown -- -D warnings
     cd e2e && npx tsc --noEmit
 
 fmt:

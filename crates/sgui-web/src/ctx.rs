@@ -130,19 +130,9 @@ impl Sim {
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct GraphEntry {
-    pub id: String,
-    pub name: String,
-    pub url: String,
-}
-
 #[derive(Clone, Copy)]
 pub struct Ctx {
     pub sim: StoredValue<Sim, LocalStorage>,
-    pub variant: RwSignal<usize>,
-    pub graphs: RwSignal<Vec<GraphEntry>>,
-    pub graph_id: RwSignal<String>,
     pub theme_pref: RwSignal<String>,
     pub system_dark: RwSignal<bool>,
     pub ready: RwSignal<bool>,
@@ -172,9 +162,6 @@ impl Ctx {
         );
         Ctx {
             sim: StoredValue::new_local(sim),
-            variant: RwSignal::new(s.variant.unwrap_or(0)),
-            graphs: RwSignal::new(vec![]),
-            graph_id: RwSignal::new(s.graph),
             theme_pref: RwSignal::new(s.theme),
             system_dark: RwSignal::new(false),
             ready: RwSignal::new(false),

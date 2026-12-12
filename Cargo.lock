@@ -1569,6 +1569,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sgui-variants"
+version = "0.1.0"
+dependencies = [
+ "leptos",
+ "serde_json",
+ "sgui-web",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "sgui-web"
 version = "0.1.0"
 dependencies = [
@@ -1579,6 +1590,7 @@ dependencies = [
  "serde_json",
  "sgui-core",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 

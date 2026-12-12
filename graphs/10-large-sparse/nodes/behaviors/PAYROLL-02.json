@@ -1,8 +1,0 @@
-{
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
-  "id": "PAYROLL-02",
-  "type": "behavior",
-  "title": "Create Pay Slip",
-  "expectation": "When a user submits the new pay slip form with valid data, the system stores the pay slip and shows it in the list.",
-  "verification": "npm test -- --grep PAYROLL-02"
-}

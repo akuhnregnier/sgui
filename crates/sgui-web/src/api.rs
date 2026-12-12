@@ -30,8 +30,6 @@ pub struct Settings {
     pub llm: LlmSettings,
     /// "auto" | "light" | "dark"
     pub theme: String,
-    pub variant: Option<usize>,
-    pub graph: String,
     pub params: Option<Params>,
 }
 

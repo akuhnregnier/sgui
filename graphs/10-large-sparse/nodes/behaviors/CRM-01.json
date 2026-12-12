@@ -1,8 +1,0 @@
-{
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
-  "id": "CRM-01",
-  "type": "behavior",
-  "title": "Create Contact",
-  "expectation": "When a user submits the new contact form with valid data, the system stores the contact and shows it in the list.",
-  "verification": "npm test -- --grep CRM-01"
-}
