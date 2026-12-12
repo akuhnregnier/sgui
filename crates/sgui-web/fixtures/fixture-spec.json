@@ -1,0 +1,10 @@
+{"graph":{"specgraphVersion":"1.0.0","nodes":[{"id":"APP"},{"id":"APP-01"},{"id":"APP-02"},{"id":"APP-03"},{"id":"DEC-01"},{"id":"POL-01"},{"id":"DOM-01"}]},
+ "nodes":{
+  "APP":{"id":"APP","type":"feature","title":"Application","description":"Root feature","links":{"contains":["APP-01","APP-02","APP-03"]}},
+  "APP-01":{"id":"APP-01","type":"behavior","title":"Login","expectation":"When user submits credentials, a session starts","verification":"npm test","links":{"depends_on":["DEC-01","DOM-01"]}},
+  "APP-02":{"id":"APP-02","type":"behavior","title":"Logout","expectation":"When user logs out, the session ends","verification":"npm test","links":{"depends_on":["APP-01"]}},
+  "APP-03":{"id":"APP-03","type":"behavior","title":"Profile","expectation":"When user opens profile, details are shown","verification":"npm test","links":{"depends_on":["DOM-01"]}},
+  "DEC-01":{"id":"DEC-01","type":"decision","title":"Use cookies","statement":"Sessions use http-only cookies","verification":["manual"],"links":{"constrains":["APP-02"]}},
+  "POL-01":{"id":"POL-01","type":"policy","title":"No plaintext","statement":"Never store plaintext passwords","verification":["manual"],"links":{"constrains":["APP-01"]}},
+  "DOM-01":{"id":"DOM-01","type":"domain","title":"User","statement":"A user has an email and a password hash","verification":["manual"]}
+ }}

@@ -1,0 +1,4 @@
+{"graphs":[
+ {"id":"fixture-spec","name":"Fixture (specgraph)","file":"fixture-spec.json"},
+ {"id":"fixture-generic","name":"Fixture (generic)","file":"fixture-generic.json"}
+]}
