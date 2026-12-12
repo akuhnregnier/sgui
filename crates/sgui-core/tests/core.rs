@@ -345,16 +345,8 @@ mod parity {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example-graphs")
     }
 
-    /// Flattened bundle from a specgraph directory, as the viewer's loader expects it.
     fn bundle_of(dir: &Path) -> Value {
-        let g: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("graph.json")).unwrap()).unwrap();
-        let mut nodes = serde_json::Map::new();
-        for r in g["nodes"].as_array().unwrap() {
-            let p = dir.join(r["path"].as_str().unwrap());
-            let n: Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
-            nodes.insert(r["id"].as_str().unwrap().into(), n);
-        }
-        json!({"graph": g, "nodes": nodes})
+        sgui_core::specdir::bundle_from_dir(dir).unwrap()
     }
 
     fn upstream(dir: &Path, queries: &[&str]) -> Option<Value> {
@@ -399,11 +391,17 @@ mod parity {
     fn matches_upstream_on_example_graphs() {
         let queries = ["login", "  TODO ", "", "sha256", "rationale"];
         let mut checked = 0;
-        for entry in std::fs::read_dir(root()).unwrap().flatten() {
-            let dir = entry.path();
-            if !dir.join("graph.json").exists() {
-                continue;
-            }
+        let mut dirs: Vec<PathBuf> = std::fs::read_dir(root())
+            .unwrap()
+            .flatten()
+            .map(|e| e.path())
+            .filter(|d| d.join("graph.json").exists())
+            .collect();
+        // Opt-in: a real project (graph dir or repo root); never hardcoded, skipped when unset.
+        if let Some(real) = std::env::var_os("SGUI_REAL_GRAPH").filter(|v| !v.is_empty()) {
+            dirs.push(sgui_core::specdir::find_graph_dir(Path::new(&real)).unwrap());
+        }
+        for dir in dirs {
             let Some(up) = upstream(&dir, &queries) else { return };
             let g = load(&bundle_of(&dir), &Mapping::specgraph()).unwrap();
             let name = dir.file_name().unwrap().to_string_lossy().to_string();
@@ -429,6 +427,12 @@ mod parity {
                 .chain(g.dangling.iter().map(|(s, t, d)| (s.clone(), d.clone(), t.clone())))
                 .collect();
             assert_eq!(have, want, "{name}: edges");
+            eprintln!(
+                "{name}: {} nodes, {} edges (upstream {})",
+                g.nodes.len(),
+                g.edges.len(),
+                want.len()
+            );
             let dep = vec!["depends_on".to_string()];
             for (id, u) in nodes {
                 let i = g.index_of(id).unwrap();
@@ -633,4 +637,31 @@ fn layer_propagation_rule() {
         {"source":"b","target":"a","type":"depends_on"},{"source":"p","target":"a","type":"constrains"}]});
     let g2 = load(&v, &Mapping::generic()).unwrap();
     assert!(effective_constraints(&g2, 1).is_empty());
+}
+
+// Regression: a raw `graph.json` (index refs only) used to load as edgeless untyped nodes. Fixture =
+// nodes in subdirectories, links only in node files.
+#[test]
+fn specdir_flattens_node_files_and_keeps_links() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/specgraph-subdirs");
+    let g = load(&specdir::bundle_from_dir(&dir).unwrap(), &Mapping::specgraph()).unwrap();
+    assert_eq!(g.nodes.len(), 3);
+    assert_eq!(g.edges.len(), 3, "2x contains + constrains");
+    assert_eq!(g.nodes[0].ty, "feature");
+    // the repo-root form finds the same graph
+    let root = dir.parent().unwrap().join("repo-root");
+    assert_eq!(
+        specdir::bundle_from_dir(&root).unwrap()["nodes"]
+            .as_object()
+            .unwrap()
+            .len(),
+        3
+    );
+    assert!(specdir::bundle_from_dir(&dir.join("nodes"))
+        .unwrap_err()
+        .contains("not a specgraph"));
+    // the raw index must not load silently without its edges
+    let raw: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(dir.join("graph.json")).unwrap()).unwrap();
+    assert!(load(&raw, &Mapping::generic()).unwrap_err().contains("index"));
 }

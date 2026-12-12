@@ -27,6 +27,15 @@ fn Viewer() -> impl IntoView {
         });
     if let Some(u) = url {
         leptos::task::spawn_local(async move { load(api::fetch_text(&u).await) });
+    } else {
+        // Served by `sgui serve <specgraph>`: auto-load it; the file picker stays as the fallback.
+        leptos::task::spawn_local(async move {
+            match api::get_graph().await {
+                Ok(Some(t)) => load(Ok(t)),
+                Ok(None) => {}
+                Err(e) => error.set(e),
+            }
+        });
     }
     let on_file = move |ev: web_sys::Event| {
         let input = ev.target().and_then(|t| t.dyn_into::<web_sys::HtmlInputElement>().ok());

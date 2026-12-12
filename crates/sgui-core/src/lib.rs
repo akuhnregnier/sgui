@@ -6,6 +6,7 @@ pub mod mapping;
 pub mod model;
 pub mod paths;
 pub mod query;
+pub mod specdir;
 
 pub use constraints::{
     constraint_edges, effective_constraints, propagated_decisions, ConstraintRules, EffectiveConstraint, Origin,

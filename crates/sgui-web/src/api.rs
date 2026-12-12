@@ -55,6 +55,19 @@ pub async fn fetch_text(url: &str) -> Result<String, String> {
     r.text().await.map_err(|e| e.to_string())
 }
 
+/// The specgraph the server was started with (`sgui serve <dir>`), flattened. `Ok(None)` = none configured.
+pub async fn get_graph() -> Result<Option<String>, String> {
+    let r = Request::get("/api/graph").send().await.map_err(|e| e.to_string())?;
+    if r.status() == 404 {
+        return Ok(None);
+    }
+    if !r.ok() {
+        let e = json_reply::<Value>(r).await.err().unwrap_or_default();
+        return Err(format!("/api/graph: {e}"));
+    }
+    r.text().await.map(Some).map_err(|e| e.to_string())
+}
+
 /// One completion through the server's configured provider; returns the assistant text.
 pub async fn llm_complete(system: &str, user: &str) -> Result<String, String> {
     let r = Request::post("/api/llm")

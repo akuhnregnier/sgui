@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { resolve } from 'node:path';
 import { test, expect, exampleGraph, type Backend, type App } from '../fixtures';
 
 // Runtime viewer served by the real `sgui serve` backend with temp config dirs and a fake LLM provider.
@@ -26,6 +27,22 @@ test('viewer smoke: loads a graph through the file picker', async ({ app, backen
   expect(Number(await app.tid('node-count').getAttribute('data-total'))).toBeGreaterThan(0);
   await expect(app.tid('canvas')).toBeVisible();
 });
+
+// Regression: a raw specgraph dir (graph.json index + node files in subdirs) must load with its links.
+// Fixture dirs live with the core tests: the graph dir itself, and a repo root holding specgraph/.
+const fx = (n: string) => resolve(__dirname, '..', '..', 'crates', 'sgui-core', 'tests', 'fixtures', n);
+for (const dir of ['specgraph-subdirs', 'repo-root']) {
+  test(`viewer auto-loads a specgraph served from ${dir} (no picker, links present)`, async ({ app, backend }) => {
+    await backend.start(fx(dir));
+    await app.page.goto(backend.url);
+    await expect(app.tid('node-count')).toHaveAttribute('data-total', '3');
+    // F-01 contains B-01 and B-02 only if the node files' links were read
+    await app.setFilter('{"op":"reach","id":"F-01","edge_types":["contains"],"direction":"out"}');
+    await expect(app.tid('node-count')).toHaveAttribute('data-visible', '3');
+    await app.setFilter('{"op":"reach","id":"B-01","edge_types":["constrains"],"direction":"out"}');
+    await expect(app.tid('node-count')).toHaveAttribute('data-visible', '2');
+  });
+}
 
 test('config persists across server restart; origin shown', async ({ app, backend }) => {
   await backend.start();

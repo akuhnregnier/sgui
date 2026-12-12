@@ -174,3 +174,40 @@ async fn unknown_provider_is_a_clean_error() {
     assert_eq!(code, 400);
     assert!(v["error"].as_str().unwrap().contains("nope"));
 }
+
+#[tokio::test]
+async fn serves_flattened_specgraph_from_graph_dir_or_repo_root() {
+    let fx = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../sgui-core/tests/fixtures");
+    for arg in [fx.join("specgraph-subdirs"), fx.join("repo-root")] {
+        let (project, graph) = sgui_server::resolve_project(&arg);
+        let g = graph.expect("specgraph found");
+        let tmp = std::env::temp_dir();
+        let paths = Paths {
+            global: tmp.join("g/config.toml"),
+            project: project.join(".sgui/config.toml"),
+        };
+        let url = spawn(sgui_server::router_with_graph(paths, tmp, Some(g))).await;
+        let v: Value = reqwest::get(format!("{url}/api/graph"))
+            .await
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
+        assert_eq!(v["nodes"].as_object().unwrap().len(), 3);
+        assert_eq!(v["nodes"]["F-01"]["links"]["contains"][0], "B-01");
+    }
+    // `specgraph` dir: project config goes to its parent (the repo root)
+    let (p, _) = sgui_server::resolve_project(&fx.join("repo-root/specgraph"));
+    assert_eq!(p, fx.join("repo-root"));
+    // no graph: 404 with a message
+    let none = spawn(router(
+        Paths {
+            global: "g".into(),
+            project: "p".into(),
+        },
+        std::env::temp_dir(),
+    ))
+    .await;
+    let r = reqwest::get(format!("{none}/api/graph")).await.unwrap();
+    assert_eq!(r.status(), 404);
+}

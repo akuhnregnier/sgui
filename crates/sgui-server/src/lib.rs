@@ -11,7 +11,11 @@ use axum::{
 use config::{Entry, Paths, Scope};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
-use std::{path::PathBuf, sync::Arc};
+use sgui_core::specdir;
+use std::{
+    path::{Path, PathBuf},
+    sync::Arc,
+};
 use tower_http::services::ServeDir;
 
 type Shared = State<Arc<Paths>>;
@@ -58,8 +62,46 @@ async fn llm(State(p): Shared, Json(a): Json<Ask>) -> Reply<Value> {
     Ok(Json(json!({ "text": text })))
 }
 
+/// Split the `serve` argument into (project dir for `.sgui/config.toml`, specgraph dir if any).
+/// The arg may be a repo root (has `specgraph/graph.json`; config at `<root>/.sgui`) or the graph dir
+/// itself (has `graph.json`; config at its parent when it is named `specgraph`, else inside it).
+pub fn resolve_project(arg: &Path) -> (PathBuf, Option<PathBuf>) {
+    match specdir::find_graph_dir(arg) {
+        Ok(g) if g == arg && arg.file_name().is_some_and(|n| n == "specgraph") => {
+            let parent = arg
+                .parent()
+                .filter(|p| !p.as_os_str().is_empty())
+                .unwrap_or(Path::new("."));
+            (parent.to_path_buf(), Some(g))
+        }
+        Ok(g) => (arg.to_path_buf(), Some(g)),
+        Err(_) => (arg.to_path_buf(), None),
+    }
+}
+
+/// `GET /api/graph`: the specgraph flattened into the bundle format, re-read on every request (live edits).
+async fn graph(State(s): State<Arc<AppState>>) -> Reply<Value> {
+    let dir = s.graph.as_ref().ok_or_else(|| {
+        err(
+            StatusCode::NOT_FOUND,
+            "no specgraph configured (pass a specgraph dir to `sgui serve`)",
+        )
+    })?;
+    specdir::bundle_from_dir(dir)
+        .map(Json)
+        .map_err(|e| err(StatusCode::INTERNAL_SERVER_ERROR, e))
+}
+
 /// `assets`: directory of the trunk-built app to serve at `/`.
 pub fn router(paths: Paths, assets: PathBuf) -> Router {
+    router_with_graph(paths, assets, None)
+}
+
+/// Like [`router`], plus `/api/graph` serving the specgraph dir `graph` (see [`resolve_project`]).
+pub fn router_with_graph(paths: Paths, assets: PathBuf, graph: Option<PathBuf>) -> Router {
+    let graph_route = Router::new()
+        .route("/api/graph", get(self::graph))
+        .with_state(Arc::new(AppState { graph }));
     Router::new()
         .route(
             "/api/config",
@@ -68,4 +110,9 @@ pub fn router(paths: Paths, assets: PathBuf) -> Router {
         .route("/api/llm", post(llm))
         .fallback_service(ServeDir::new(assets))
         .with_state(Arc::new(paths))
+        .merge(graph_route)
+}
+
+struct AppState {
+    graph: Option<PathBuf>,
 }

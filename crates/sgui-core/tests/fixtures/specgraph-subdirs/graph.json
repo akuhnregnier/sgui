@@ -1,0 +1,4 @@
+{"specgraphVersion":"1.0.0","nodes":[
+{"id":"F-01","path":"nodes/features/F-01.json","expectedType":"feature"},
+{"id":"B-01","path":"nodes/behaviors/deep/B-01.json","expectedType":"behavior"},
+{"id":"B-02","path":"nodes/behaviors/B-02.json","expectedType":"behavior"}]}

@@ -21,9 +21,11 @@ build-viewer:
 build-server:
     cargo build -p sgui-server
 
-# Runtime: viewer + /api/config + /api/llm on :8082 for a project dir (default: this dir).
-serve-viewer project=".": build-viewer
-    cargo run -q -p sgui-server -- serve {{project}} --assets crates/sgui-web/dist
+# Runtime viewer on :8082. `just serve-viewer project=PATH`: PATH = a specgraph dir (holds graph.json) or a repo
+# root holding specgraph/; it is auto-loaded (flattened by the server at /api/graph) and project settings go to
+# .sgui/config.toml under the repo root. Fails if PATH is not a specgraph. No project: file picker only.
+serve-viewer project="": build-viewer
+    cargo run -q -p sgui-server -- serve {{ if project == "" { "." } else { project } }} --assets crates/sgui-web/dist {{ if project == "" { "" } else { "--require-graph" } }}
 
 # Demo (10 variants) behind `sgui serve` on :8080: settings, persisted theme and LLM proxy work.
 serve project=".": stage

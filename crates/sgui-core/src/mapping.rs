@@ -59,6 +59,13 @@ impl Mapping {
             ("domain", s("#b07aa1", "circle")),
             ("policy", s("#e15759", "square")),
             ("foundation", s("#9c755f", "square")),
+            ("data_model", s("#edc948", "square")),
+            ("api_contract", s("#ff9da7", "diamond")),
+            ("ui_contract", s("#bab0ac", "diamond")),
+            ("design_token", s("#86bcb6", "circle")),
+            ("artifact", s("#d4a6c8", "square")),
+            ("equivalence_contract", s("#d37295", "diamond")),
+            ("pipeline", s("#a0cbe8", "hexagon")),
         ]
         .into_iter()
         .map(|(k, v)| (k.to_string(), v))
@@ -145,6 +152,17 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
             }
         }
         (None, Some(Value::Array(list))) => {
+            // A raw specgraph `graph.json` (refs `{id, path}` without node bodies) would load as edgeless
+            // untyped nodes: refuse instead of silently dropping every link.
+            if !list.is_empty()
+                && list
+                    .iter()
+                    .all(|r| r.get("path").is_some_and(Value::is_string) && r.get(&m.type_field).is_none())
+            {
+                return Err("this looks like a specgraph index (graph.json) without node files; \
+                            serve the directory with `sgui serve <dir>` (or flatten it into a bundle)"
+                    .into());
+            }
             for raw in list {
                 let id = str_of(raw, &m.id_field).ok_or("node without id")?;
                 nodes.push(make_node(raw, m, id));
