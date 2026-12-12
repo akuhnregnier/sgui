@@ -1,0 +1,18 @@
+{
+  "id": "D3",
+  "type": "decision",
+  "title": "Decision D3",
+  "statement": "We decide D3",
+  "category": "interface",
+  "verification": [
+    "echo check D3"
+  ],
+  "metadata": {
+    "rationale": "Because of reasons for D3"
+  },
+  "links": {
+    "constrains": [
+      "LB"
+    ]
+  }
+}

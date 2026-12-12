@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sgui.invalid/schemas/node.schema.json",
+  "title": "sgui node",
+  "description": "One node file. The fields every node may carry are declared once under `properties`; the `allOf` rules then require and forbid fields per node type (grouping, behavior, contract-shaped, and the decision / policy / artifact specialisations).",
+  "type": "object",
+  "required": ["id", "type", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "#/$defs/id" },
+    "type": {
+      "enum": [
+        "feature", "layer", "behavior", "decision", "domain", "policy", "foundation", "design_token",
+        "ui_contract", "api_contract", "data_model", "artifact", "equivalence_contract", "pipeline"
+      ]
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+    "description": { "type": "string", "minLength": 1 },
+    "expectation": { "type": "string", "minLength": 10 },
+    "statement": { "type": "string", "minLength": 1 },
+    "category": { "enum": ["architecture", "stack", "pattern", "interface"] },
+    "severity": { "enum": ["hard", "soft"] },
+    "constraints": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "verification": { "type": ["string", "array"] },
+    "pins": { "type": "array", "items": { "$ref": "#/$defs/pin" } },
+    "artifact": { "$ref": "#/$defs/artifactInfo" },
+    "links": { "$ref": "#/$defs/links" },
+    "metadata": { "$ref": "#/$defs/metadata" }
+  },
+  "allOf": [
+    {
+      "description": "Grouping nodes: a description, short ids, no normative content.",
+      "if": { "properties": { "type": { "enum": ["feature", "layer"] } } },
+      "then": {
+        "required": ["description"],
+        "properties": {
+          "id": { "pattern": "^[A-Z][A-Z0-9-]{0,19}$" },
+          "title": { "maxLength": 100 },
+          "expectation": false,
+          "statement": false,
+          "category": false,
+          "severity": false,
+          "constraints": false,
+          "verification": false,
+          "pins": false,
+          "artifact": false
+        }
+      }
+    },
+    {
+      "description": "Behavior: expectation plus one verification string.",
+      "if": { "properties": { "type": { "const": "behavior" } } },
+      "then": {
+        "required": ["expectation", "verification"],
+        "properties": {
+          "title": { "maxLength": 100 },
+          "verification": { "type": "string", "minLength": 5 },
+          "description": false,
+          "statement": false,
+          "category": false,
+          "severity": false,
+          "pins": false,
+          "artifact": false
+        }
+      }
+    },
+    {
+      "description": "Contract-shaped nodes: statement plus a non-empty list of verification entries.",
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "decision", "domain", "policy", "foundation", "design_token", "ui_contract", "api_contract",
+              "data_model", "artifact", "equivalence_contract", "pipeline"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": ["statement", "verification"],
+        "properties": {
+          "verification": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/check" } },
+          "description": false,
+          "expectation": false
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "decision" } } },
+      "then": {
+        "required": ["category", "metadata"],
+        "properties": {
+          "metadata": { "required": ["rationale"], "properties": { "rationale": { "minLength": 10 } } }
+        }
+      },
+      "else": { "properties": { "category": false } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "policy" } } },
+      "then": { "required": ["severity"] },
+      "else": { "properties": { "severity": false } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "artifact" } } },
+      "then": { "required": ["artifact"] },
+      "else": { "properties": { "artifact": false } }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,79}$" },
+    "digest": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
+    "pin": {
+      "type": "object",
+      "required": ["id", "sha256"],
+      "additionalProperties": false,
+      "properties": { "id": { "$ref": "#/$defs/id" }, "sha256": { "$ref": "#/$defs/digest" } }
+    },
+    "artifactInfo": {
+      "type": "object",
+      "required": ["sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "sha256": { "$ref": "#/$defs/digest" },
+        "source": { "type": "string", "minLength": 1 },
+        "format": { "type": "string", "minLength": 1 }
+      }
+    },
+    "links": {
+      "description": "Outgoing typed edges. Inverses are computed, never stored.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contains": { "$ref": "#/$defs/idList" },
+        "depends_on": { "$ref": "#/$defs/idList" },
+        "constrains": { "$ref": "#/$defs/idList" },
+        "implements": { "$ref": "#/$defs/idList" },
+        "derived_from": { "$ref": "#/$defs/idList" },
+        "verified_by": { "$ref": "#/$defs/idList" },
+        "supersedes": { "$ref": "#/$defs/idList" }
+      }
+    },
+    "idList": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "rationale": { "type": "string" },
+        "notes": { "type": "string" },
+        "owner": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "rejected_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 3 },
+              "reason": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "check": {
+      "description": "A verification entry: a command/description string, or a structured check selected by `kind`.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["command", "http", "manual", "observation", "policy"] },
+            "command": { "type": "string", "minLength": 1 },
+            "cwd": { "type": "string", "minLength": 1 },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } },
+            "timeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+            "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+            "url": { "type": "string", "minLength": 1 },
+            "expectStatus": { "type": "integer", "minimum": 100, "maximum": 599 },
+            "steps": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "expected": { "type": "string", "minLength": 1 },
+            "description": { "type": "string", "minLength": 1 },
+            "ruleId": { "type": "string", "minLength": 1 }
+          },
+          "allOf": [
+            { "if": { "properties": { "kind": { "const": "command" } } }, "then": { "required": ["command"] } },
+            { "if": { "properties": { "kind": { "const": "http" } } }, "then": { "required": ["method", "url", "expectStatus"] } },
+            { "if": { "properties": { "kind": { "const": "manual" } } }, "then": { "required": ["steps"] } },
+            { "if": { "properties": { "kind": { "const": "observation" } } }, "then": { "required": ["description"] } },
+            { "if": { "properties": { "kind": { "const": "policy" } } }, "then": { "required": ["ruleId"] } }
+          ]
+        }
+      ]
+    }
+  }
+}

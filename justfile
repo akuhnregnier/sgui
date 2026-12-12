@@ -1,7 +1,5 @@
 set shell := ["bash", "-cu"]
 
-upstream_ref := env_var_or_default("SPECGRAPH_REF", "/tmp/specgraph-ref-sgui")
-
 # Release builds (no test hooks): server binary + viewer.
 build:
     cargo build --release -p sgui-server
@@ -26,22 +24,23 @@ serve project="": build-viewer
 
 test: test-core test-e2e
 
-# Clone + build the upstream specgraph reference if absent (parity tests need it; see tools/README.md).
-upstream:
-    if [ ! -d "{{upstream_ref}}/.git" ]; then git clone https://github.com/oco-adam/specgraph "{{upstream_ref}}"; fi
-    if [ ! -d "{{upstream_ref}}/node_modules" ]; then cd "{{upstream_ref}}" && npm install; fi
-    if [ ! -f "{{upstream_ref}}/packages/mcp/dist/graph/query.js" ]; then cd "{{upstream_ref}}/packages/mcp" && npx tsc -p tsconfig.json; fi
+test-core:
+    cargo test -p sgui-core -p sgui-server
 
-# SGUI_REQUIRE_UPSTREAM makes the upstream parity tests fail instead of skipping when node/upstream is missing.
-test-core: upstream
-    SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core -p sgui-server
+# Validate a specgraph (JSON Schemas + integrity checks): `just check` (this repo's specgraph/), `just check example-graphs/03-layered-webapp`.
+check path="specgraph":
+    cargo run -q -p sgui-server -- check --graph {{path}} --strict
+
+# Regenerate example-graphs/ and web/example-graphs/ (deterministic; validated by sgui-core); `git diff` shows any change.
+gen:
+    cargo run -q -p sgui-gen
 
 test-e2e: build-e2e build-server
     cd e2e && npx playwright test
 
 lint:
     cargo fmt --all --check
-    cargo clippy -p sgui-core -p sgui-server --all-targets -- -D warnings
+    cargo clippy -p sgui-core -p sgui-server -p sgui-gen --all-targets -- -D warnings
     cargo clippy -p sgui-web --target wasm32-unknown-unknown -- -D warnings
     cargo clippy -p sgui-web --features test-hooks --target wasm32-unknown-unknown -- -D warnings
     cd e2e && npx tsc --noEmit
@@ -49,6 +48,6 @@ lint:
 fmt:
     cargo fmt --all
 
-setup: upstream
+setup:
     rustup target add wasm32-unknown-unknown
     cd e2e && npm install && npx playwright install chromium

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LAYOUT-04",
+  "type": "behavior",
+  "title": "Large drag moves only a local region",
+  "expectation": "When a node is dragged in a graph with more than 300 visible nodes, only the nearest nodes and neighbours are simulated and the rest keep their positions.",
+  "verification": "cargo test -p sgui-core --test core -- big_drag_only_moves_a_local_region",
+  "links": {
+    "depends_on": [
+      "DEC-LOCALDRAG"
+    ]
+  }
+}

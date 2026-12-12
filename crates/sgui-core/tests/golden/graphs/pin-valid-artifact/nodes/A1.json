@@ -1,0 +1,13 @@
+{
+  "id": "A1",
+  "type": "artifact",
+  "title": "Artifact A1",
+  "statement": "Artifact A1",
+  "artifact": {
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "source": "src/x.txt"
+  },
+  "verification": [
+    "echo check A1"
+  ]
+}

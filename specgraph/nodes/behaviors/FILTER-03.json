@@ -1,10 +1,10 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "FILTER-03",
   "type": "behavior",
-  "title": "Reach, group and search ops match upstream",
-  "expectation": "When reach, group or search filters are evaluated, they select the same nodes as the upstream query functions.",
-  "verification": "cargo test -p sgui-core --test core -- reach_group_search_filters",
+  "title": "Reach, group and search ops match the golden results",
+  "expectation": "When reach, group or search filters are evaluated, they select the same nodes as the recorded golden query results.",
+  "verification": "cargo test -p sgui-core --test golden -- queries_match_golden",
   "links": {
     "implements": [
       "DOM-FILTER"

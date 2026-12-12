@@ -1,0 +1,15 @@
+{
+  "id": "F1",
+  "type": "feature",
+  "title": "Feature F1",
+  "description": "Feature F1 description",
+  "links": {
+    "contains": [
+      "B1",
+      "B2"
+    ],
+    "depends_on": [
+      "L1"
+    ]
+  }
+}

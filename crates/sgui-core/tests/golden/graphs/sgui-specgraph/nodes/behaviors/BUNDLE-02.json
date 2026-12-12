@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "BUNDLE-02",
+  "type": "behavior",
+  "title": "Bundling invalidates on layout change",
+  "expectation": "When nodes move or the visibility mask changes, cached routes are discarded and edges draw straight until the layout settles again.",
+  "verification": "grep -q \"bundle\" crates/sgui-web/src/ctx.rs",
+  "metadata": {
+    "notes": "NO dedicated test; no wasm unit tests exist for bundle.rs.",
+    "tags": [
+      "no-test"
+    ]
+  },
+  "links": {
+    "depends_on": [
+      "BUNDLE-01"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FND-LINT",
+  "type": "foundation",
+  "title": "Lint recipe",
+  "statement": "`just lint` runs rustfmt check, clippy with -D warnings for core/server (native) and web (wasm32, with and without test-hooks), and tsc on e2e.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "just lint"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "FND-WORKSPACE",
+      "FND-E2E"
+    ]
+  }
+}

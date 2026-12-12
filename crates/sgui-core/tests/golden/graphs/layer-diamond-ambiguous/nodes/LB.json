@@ -1,0 +1,11 @@
+{
+  "id": "LB",
+  "type": "layer",
+  "title": "Layer LB",
+  "description": "Layer LB description",
+  "links": {
+    "depends_on": [
+      "LTOP"
+    ]
+  }
+}

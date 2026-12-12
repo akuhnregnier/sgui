@@ -1,0 +1,28 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-NOWORK-01",
+  "type": "policy",
+  "title": "No workarounds",
+  "severity": "hard",
+  "statement": "Fix root causes; do not paper over failures with workarounds, silent fallbacks or skipped checks (for example parity tests fail instead of skipping when reference is missing).",
+  "verification": [
+    {
+      "kind": "manual",
+      "steps": [
+        "Review: no skip/ignore guard hides a failing check; just test-core sets SGUI_FLAG=1."
+      ]
+    },
+    {
+      "kind": "command",
+      "command": "grep -n \"SGUI_FLAG=1\" justfile"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "L-CORE",
+      "L-WEB",
+      "L-SERVER",
+      "L-E2E"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "ADM-LOCALE-22",
   "type": "behavior",
   "title": "Rate Limit Translation Writes",

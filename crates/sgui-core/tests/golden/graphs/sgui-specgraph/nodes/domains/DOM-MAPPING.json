@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-MAPPING",
+  "type": "domain",
+  "title": "Mapping config",
+  "statement": "A Mapping tells the loader which node fields hold id, label and type, where edges live (links field of {edge_type:[ids]} or a top-level edges list with source/target/type fields), which edge types mean contains/constrains/depends_on/supersedes, and the colour and shape per node type. Presets: `specgraph` (default) and `generic`.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- loads_generic"
+    },
+    "grep -q \"pub fn specgraph\" crates/sgui-core/src/mapping.rs"
+  ],
+  "links": {
+    "implements": [
+      "DOM-GRAPH"
+    ]
+  }
+}

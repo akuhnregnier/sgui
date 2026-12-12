@@ -1,0 +1,9 @@
+{
+  "id": "DOM1",
+  "type": "domain",
+  "title": "Domain DOM1",
+  "statement": "Domain DOM1 holds",
+  "verification": [
+    "echo check DOM1"
+  ]
+}

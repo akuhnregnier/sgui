@@ -1,0 +1,22 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-LAYERPROP",
+  "type": "decision",
+  "title": "Mirror reference constraint propagation",
+  "category": "pattern",
+  "statement": "Effective constraints follow reference specgraph semantics: constrains flows down contains, plus the layer depends_on rule, cross-checked against the reference implementation.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "SGUI_FLAG=1 cargo test -p sgui-core --test reference_constraints"
+    }
+  ],
+  "metadata": {
+    "rationale": "Consistency with the format authors implementation avoids a viewer that shows different constraints than the MCP tooling."
+  },
+  "links": {
+    "depends_on": [
+      "DOM-CONSTRAINT"
+    ]
+  }
+}

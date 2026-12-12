@@ -1,0 +1,21 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-TESTHOOKS",
+  "type": "decision",
+  "title": "window.__sgui behind a cargo feature",
+  "category": "pattern",
+  "statement": "The `window.__sgui` debug hook (snapshot, settle) exists only when sgui-web is built with the off-by-default `test-hooks` feature; only `just build-e2e` enables it.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q \"test-hooks = \\[\\]\" crates/sgui-web/Cargo.toml"
+    },
+    {
+      "kind": "command",
+      "command": "cargo clippy -p sgui-web --features test-hooks --target wasm32-unknown-unknown -- -D warnings"
+    }
+  ],
+  "metadata": {
+    "rationale": "Tests need to read live layout state, but shipped builds must not carry test code."
+  }
+}

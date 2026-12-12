@@ -1,0 +1,26 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-GRIDSEP",
+  "type": "decision",
+  "title": "Grid-hash separation for no-overlap",
+  "category": "pattern",
+  "statement": "Hard no-overlap is enforced by a grid-hash `separate` pass, converged incrementally after cool-down; fjadra Collide is not used.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- incremental_settle_is_deterministic_and_overlap_free"
+    },
+    "test \"$(grep -c Collide crates/sgui-core/src/layout.rs)\" -le 2"
+  ],
+  "metadata": {
+    "rationale": "Grid hashing is near-linear in node count, which keeps settle and drag within the frame budget at thousands of nodes."
+  },
+  "links": {
+    "supersedes": [
+      "DEC-FJADRA-COLLIDE"
+    ],
+    "depends_on": [
+      "DEC-FJADRA"
+    ]
+  }
+}

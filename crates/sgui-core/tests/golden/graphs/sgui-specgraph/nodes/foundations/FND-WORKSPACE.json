@@ -1,0 +1,14 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FND-WORKSPACE",
+  "type": "foundation",
+  "title": "Cargo workspace and formatting",
+  "statement": "Cargo.toml defines the workspace (resolver 2, three members) with a release profile (opt-level 3, lto); rustfmt.toml sets max_width 120.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo fmt --all --check"
+    },
+    "grep -q \"max_width = 120\" rustfmt.toml"
+  ]
+}

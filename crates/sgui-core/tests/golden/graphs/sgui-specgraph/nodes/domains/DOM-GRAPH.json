@@ -1,0 +1,17 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-GRAPH",
+  "type": "domain",
+  "title": "Graph model",
+  "statement": "A Graph is an ordered list of Nodes (id, label, type, raw data) and a list of typed Edges (from, to, type) addressed by node index. Edge types are free strings, not limited to the seven specgraph types.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- loads_bundle"
+    },
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- loads_generic"
+    }
+  ]
+}

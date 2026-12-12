@@ -1,8 +1,6 @@
-//! Constraints and their propagation, following upstream specgraph semantics
-//! (oco-adam/specgraph, `packages/mcp/src/graph/query.ts`: `resolveEffectiveGuidance` L~726-910,
-//! `resolveDirectConstrainingNodes` L~975-1030, `resolveLayerDependencies` L~1031-1085,
-//! `resolveLayerGuidance` L~1109-1145, `pruneSupersededGuidance` L~1162-1210; MCP tool
-//! `get_effective_constraints`; docs `website/docs/graph/edge-types.md` and `node-types/layer.md`).
+//! Constraints and their propagation, following the specgraph rules (docs: "Constraint propagation through
+//! contains", the layer node type, and the `get_effective_constraints` semantics); pinned by the golden data
+//! in `tests/golden/query`.
 //!
 //! Direct rule: constrainer `X` is effective on `N` iff `X constrains M` for some `M` in
 //! `{N} U contains-ancestors(N)` (downward, transitive, never upward, unioned over several parents).
@@ -62,7 +60,7 @@ impl Default for ConstraintRules {
     }
 }
 
-/// How a constraint reaches the node (upstream `origin`).
+/// How a constraint reaches the node (`origin`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Origin {
     /// Own text, or a constrainer on the node / a `contains` ancestor.
@@ -91,11 +89,11 @@ pub struct EffectiveConstraint {
     pub via_layers: Vec<usize>,
     /// Nearest of `via_layers`.
     pub via_layer: Option<usize>,
-    /// Upstream `precedence_distance`: 0 for direct, else hops to the nearest layer.
+    /// `precedence_distance`: 0 for direct, else hops to the nearest layer.
     pub distance: usize,
 }
 
-/// A decision inside a layer the node depends on (upstream `propagated_decisions`).
+/// A decision inside a layer the node depends on (`propagated_decisions`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PropagatedDecision {
     pub decision: usize,
@@ -210,7 +208,7 @@ impl<'a> Index<'a> {
             .collect()
     }
 
-    /// Upstream `resolveLayerDependencies`: `(layer, distance, path node..layer)`.
+    /// Layer dependencies: `(layer, distance, path node..layer)`.
     fn layer_deps(&self, node: usize) -> Vec<(usize, usize, Vec<usize>)> {
         let g = self.g;
         let mut dist: HashMap<usize, usize> = HashMap::from([(node, 0)]);
@@ -251,7 +249,7 @@ impl<'a> Index<'a> {
         out
     }
 
-    /// Upstream `resolveLayerGuidance` (cached per layer).
+    /// Guidance a layer propagates (cached per layer).
     fn layer_guidance(&self, layer: usize) -> Rc<Guidance> {
         if let Some(x) = self.guidance.borrow().get(&layer) {
             return x.clone();
@@ -452,7 +450,7 @@ pub fn effective_constraints(g: &Graph, node: usize) -> Vec<EffectiveConstraint>
     Index::new(g).resolve(node).constraints
 }
 
-/// Layer-contained / layer-constraining decisions propagated to `node` (upstream `propagated_decisions`).
+/// Layer-contained / layer-constraining decisions propagated to `node` (`propagated_decisions`).
 pub fn propagated_decisions(g: &Graph, node: usize) -> Vec<PropagatedDecision> {
     Index::new(g).resolve(node).decisions
 }

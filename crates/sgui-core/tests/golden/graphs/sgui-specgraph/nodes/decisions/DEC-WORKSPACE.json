@@ -1,0 +1,17 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-WORKSPACE",
+  "type": "decision",
+  "title": "Three-crate Cargo workspace",
+  "category": "architecture",
+  "statement": "sgui is one Cargo workspace of three crates: sgui-core (pure logic), sgui-web (Leptos viewer, wasm) and sgui-server (native axum backend).",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo metadata --no-deps --format-version 1 | grep -q sgui-server"
+    }
+  ],
+  "metadata": {
+    "rationale": "Pure logic in sgui-core is testable natively with cargo test, and the wasm and native halves share one model without duplication."
+  }
+}

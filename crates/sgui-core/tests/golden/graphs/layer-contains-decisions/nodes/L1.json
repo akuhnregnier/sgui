@@ -1,0 +1,13 @@
+{
+  "id": "L1",
+  "type": "layer",
+  "title": "Layer L1",
+  "description": "Layer L1 description",
+  "links": {
+    "contains": [
+      "D1",
+      "D2",
+      "LC"
+    ]
+  }
+}

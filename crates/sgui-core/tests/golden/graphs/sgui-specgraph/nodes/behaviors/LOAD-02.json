@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LOAD-02",
+  "type": "behavior",
+  "title": "Auto-loaded graph shows its links",
+  "expectation": "When the viewer auto-loads a specgraph served from a subdirectory layout or a repo root, the loaded graph contains its edges (links between nodes are present).",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"viewer auto-loads a specgraph\"",
+  "links": {
+    "depends_on": [
+      "LOAD-01"
+    ]
+  }
+}

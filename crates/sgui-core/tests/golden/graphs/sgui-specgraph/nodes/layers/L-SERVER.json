@@ -1,0 +1,24 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "L-SERVER",
+  "type": "layer",
+  "title": "Server layer (sgui-server)",
+  "description": "Native axum backend: assets, graph, config, LLM proxy.",
+  "links": {
+    "contains": [
+      "LOAD-01",
+      "LOAD-03",
+      "CONFIG-01",
+      "CONFIG-03",
+      "CONFIG-05",
+      "CONFIG-06",
+      "LLMPROV-01",
+      "LLMPROV-02",
+      "LLMPROV-03",
+      "LLMPROV-04"
+    ],
+    "depends_on": [
+      "L-CORE"
+    ]
+  }
+}

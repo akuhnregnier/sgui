@@ -27,19 +27,34 @@ enum Cmd {
         #[arg(long, default_value = "127.0.0.1:8082")]
         addr: String,
     },
+    /// Validate a specgraph: JSON Schemas for every document plus the graph integrity checks.
+    Check {
+        /// `graph.json`, its directory, or a repo root holding `specgraph/`.
+        #[arg(long, default_value = ".")]
+        graph: PathBuf,
+        /// Missing `derived_from` pins are errors, not warnings.
+        #[arg(long)]
+        strict: bool,
+    },
 }
 
 #[tokio::main]
 async fn main() {
-    let Cmd::Serve {
-        project_dir,
-        require_graph,
-        assets,
-        addr,
-    } = Cli::parse().cmd;
+    let (project_dir, require_graph, assets, addr) = match Cli::parse().cmd {
+        Cmd::Check { graph, strict } => std::process::exit(run_check(&graph, strict)),
+        Cmd::Serve {
+            project_dir,
+            require_graph,
+            assets,
+            addr,
+        } => (project_dir, require_graph, assets, addr),
+    };
     if require_graph {
         if let Err(e) = sgui_core::specdir::find_graph_dir(&project_dir) {
             eprintln!("error: {e}");
+            std::process::exit(2);
+        }
+        if run_check(&project_dir, false) != 0 {
             std::process::exit(2);
         }
     }
@@ -59,4 +74,28 @@ async fn main() {
     axum::serve(listener, router_with_graph(paths, assets, graph))
         .await
         .expect("serve");
+}
+
+/// Print the findings of `sgui_core::validate::validate_dir`; exit code 0 = valid, 1 = errors, 2 = unreadable.
+fn run_check(graph: &std::path::Path, strict: bool) -> i32 {
+    match sgui_core::validate::validate_dir(graph, strict) {
+        Err(e) => {
+            eprintln!("error: {e}");
+            2
+        }
+        Ok(r) => {
+            for (tag, list) in [("ERROR", &r.errors), ("WARN ", &r.warnings)] {
+                for i in list {
+                    eprintln!("{tag} [{}] {}", i.code, i.message);
+                }
+            }
+            println!(
+                "{}: {} error(s), {} warning(s)",
+                if r.is_ok() { "ok" } else { "FAIL" },
+                r.errors.len(),
+                r.warnings.len()
+            );
+            i32::from(!r.is_ok())
+        }
+    }
 }

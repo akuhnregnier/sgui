@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FILTER-01",
+  "type": "behavior",
+  "title": "Apply and clear a DSL filter",
+  "expectation": "When the user enters a filter DSL JSON and applies it, only matching nodes are shown; invalid input shows an error and clear restores all nodes.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"filter DSL\"",
+  "links": {
+    "implements": [
+      "DOM-FILTER"
+    ]
+  }
+}

@@ -31,8 +31,8 @@ pub enum Filter {
         depth: usize,
     },
     /// Transitive closure from `id` over `edge_types` (empty = all) in `direction`, at most
-    /// `depth` hops (None = unbounded). `edge_types: ["depends_on"]` + `out` = upstream
-    /// `list_dependencies_full`, `in` = dependents. `include_self` keeps `id` itself.
+    /// `depth` hops (None = unbounded). `edge_types: ["depends_on"]` + `out` = the transitive
+    /// dependencies, `in` = dependents. `include_self` keeps `id` itself.
     Reach {
         id: String,
         #[serde(default)]
@@ -44,11 +44,11 @@ pub enum Filter {
         #[serde(default = "yes")]
         include_self: bool,
     },
-    /// Upstream `get_group_subgraph`: group `id` plus its transitive `contains` closure.
+    /// Group subgraph: group `id` plus its transitive `contains` closure.
     Group {
         id: String,
     },
-    /// Upstream `search_nodes` semantics (title/description/expectation/statement/verification/
+    /// Search semantics (title/description/expectation/statement/verification/
     /// metadata text; empty query matches nothing).
     Search {
         text: String,

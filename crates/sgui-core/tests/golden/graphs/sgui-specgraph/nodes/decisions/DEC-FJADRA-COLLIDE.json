@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-FJADRA-COLLIDE",
+  "type": "decision",
+  "title": "fjadra Collide for overlap avoidance",
+  "category": "pattern",
+  "statement": "Overlap avoidance used fjadra Collide force inside the simulation.",
+  "verification": [
+    {
+      "kind": "manual",
+      "steps": [
+        "Superseded: see DEC-GRIDSEP; fjadra Collide is no longer used."
+      ]
+    }
+  ],
+  "metadata": {
+    "rationale": "Recorded as history: Collide was too slow at thousands of nodes."
+  }
+}

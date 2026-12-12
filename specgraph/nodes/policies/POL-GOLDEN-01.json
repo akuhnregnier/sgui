@@ -1,0 +1,21 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-GOLDEN-01",
+  "type": "policy",
+  "title": "Pin format behaviour with golden data",
+  "severity": "soft",
+  "statement": "Checker, schema and query behaviour taken from the specgraph format is pinned by committed golden data under crates/sgui-core/tests/golden; the tests run in plain cargo test and need no node, clone or environment flags.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test golden"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "CHECK",
+      "CONSTR",
+      "LOAD"
+    ]
+  }
+}

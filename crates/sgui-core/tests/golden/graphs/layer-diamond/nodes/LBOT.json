@@ -1,0 +1,12 @@
+{
+  "id": "LBOT",
+  "type": "layer",
+  "title": "Layer LBOT",
+  "description": "Layer LBOT description",
+  "links": {
+    "depends_on": [
+      "LA",
+      "LB"
+    ]
+  }
+}

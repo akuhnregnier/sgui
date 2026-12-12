@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-SETTINGS",
+  "type": "domain",
+  "title": "Settings keys",
+  "statement": "Settings are flat dotted keys (theme, params.*, llm.provider, llm.kind, llm.base_url, llm.model, llm.api_key_env, llm.api_key) stored as nested TOML on disk; each key has a value and an origin (default, global or project).",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-server --test server -- project_overrides_global_overrides_default"
+    }
+  ]
+}

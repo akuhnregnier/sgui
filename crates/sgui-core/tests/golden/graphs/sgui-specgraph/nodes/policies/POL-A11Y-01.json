@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-A11Y-01",
+  "type": "policy",
+  "title": "Colour is never the only encoding",
+  "severity": "soft",
+  "statement": "Node types must be distinguishable by shape as well as colour, and the legend lists every type with both.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "just build-e2e build-server && cd e2e && npx playwright test -g \"legend: every node type\""
+    }
+  ],
+  "links": {
+    "constrains": [
+      "LEGEND"
+    ]
+  }
+}

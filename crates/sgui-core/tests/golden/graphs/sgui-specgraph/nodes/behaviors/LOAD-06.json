@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LOAD-06",
+  "type": "behavior",
+  "title": "Specdir flattening keeps links",
+  "expectation": "When a specgraph directory (graph.json plus node files in any subdirectory layout) is flattened, every node file is read and its links field is preserved so edges load.",
+  "verification": "cargo test -p sgui-core --test core -- specdir_flattens_node_files_and_keeps_links",
+  "links": {
+    "implements": [
+      "DOM-BUNDLE"
+    ]
+  }
+}

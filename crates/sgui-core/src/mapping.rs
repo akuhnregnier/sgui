@@ -29,7 +29,7 @@ pub struct Mapping {
     pub contains_edge: String,
     pub constrains_edge: String,
     pub constraints_field: String,
-    /// Layer rule (upstream layer propagation): dependency / supersedes edge types, the node type that
+    /// Layer rule (layer propagation): dependency / supersedes edge types, the node type that
     /// propagates over dependencies, the grouping types followed upwards, the decision type. Empty = off.
     pub depends_edge: String,
     pub supersedes_edge: String,
@@ -185,7 +185,7 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
                 for (ty, targets) in links {
                     for t in targets.as_array().into_iter().flatten().filter_map(Value::as_str) {
                         match index.get(t) {
-                            // upstream `uniqueTargets`: repeated targets count once
+                            // repeated targets count once
                             Some(&j) if seen.insert((i, j, ty.clone())) => edges.push(Edge {
                                 from: i,
                                 to: j,

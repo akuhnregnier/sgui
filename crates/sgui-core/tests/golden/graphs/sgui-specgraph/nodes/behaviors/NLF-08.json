@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NLF-08",
+  "type": "behavior",
+  "title": "Prompt quality eval against a real model",
+  "expectation": "When SGUI_LLM_EVAL=1 and a model endpoint is available, the eval harness scores NL queries against reference filters on the example graphs.",
+  "verification": "SGUI_LLM_EVAL=1 cargo test -p sgui-core --test nl_eval -- --ignored --nocapture",
+  "metadata": {
+    "notes": "Manual: needs a running Ollama (host); ignored in just test."
+  },
+  "links": {
+    "depends_on": [
+      "NLF-05"
+    ]
+  }
+}

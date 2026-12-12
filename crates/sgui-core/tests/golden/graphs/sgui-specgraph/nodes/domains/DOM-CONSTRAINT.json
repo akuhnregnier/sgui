@@ -1,0 +1,22 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-CONSTRAINT",
+  "type": "domain",
+  "title": "Effective constraint",
+  "statement": "An effective constraint of a node is a constrainer (a node that constrains it directly or through a contains ancestor, or the node own constraints[] string) together with its provenance Origin (Direct, Layer, DirectAndLayer), propagation distance and the layers it came through.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- constraints_multi_level_and_multiple"
+    },
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test core -- layer_propagation_rule"
+    }
+  ],
+  "links": {
+    "implements": [
+      "DOM-GRAPH"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "PERF-02",
+  "type": "behavior",
+  "title": "Frozen scene is cached offscreen",
+  "expectation": "When a drag simulates only a local region, the frozen remainder is drawn from an offscreen canvas and only the live part is redrawn per frame.",
+  "verification": "grep -q \"Static\" crates/sgui-web/src/render.rs",
+  "metadata": {
+    "notes": "NO test of the cache itself.",
+    "tags": [
+      "no-test"
+    ]
+  },
+  "links": {
+    "depends_on": [
+      "DEC-LOCALDRAG"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "specgraphVersion": "1.0.0",
+  "root": "F1",
+  "nodes": [
+    {
+      "id": "F1",
+      "path": "nodes/F1.json",
+      "sha256": "f338ad9c4191a5dd446b44c6e47fe4210bb75652fede47a00b52da42b48b4ae6"
+    },
+    {
+      "id": "B1",
+      "path": "nodes/B1.json",
+      "sha256": "35e1aaf05c19560eae1a435ca64c82546ab7296ebca2985cf10a28b8d8c3b7a0"
+    }
+  ]
+}

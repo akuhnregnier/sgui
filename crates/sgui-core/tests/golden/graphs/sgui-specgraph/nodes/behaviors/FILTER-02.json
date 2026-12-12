@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FILTER-02",
+  "type": "behavior",
+  "title": "Filter DSL evaluates to a mask",
+  "expectation": "When a filter (type, text, edge_type, neighbourhood, path, and/or/not) is evaluated on a graph, it returns the expected visibility mask.",
+  "verification": "cargo test -p sgui-core --test core -- filters",
+  "links": {
+    "implements": [
+      "DOM-FILTER"
+    ]
+  }
+}

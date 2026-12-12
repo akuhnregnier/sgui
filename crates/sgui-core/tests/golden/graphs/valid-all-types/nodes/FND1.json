@@ -1,0 +1,16 @@
+{
+  "id": "FND1",
+  "type": "foundation",
+  "title": "Foundation FND1",
+  "statement": "Foundation FND1 holds",
+  "verification": [
+    "echo check FND1"
+  ],
+  "links": {
+    "depends_on": [
+      "DOM1",
+      "D1",
+      "P1"
+    ]
+  }
+}

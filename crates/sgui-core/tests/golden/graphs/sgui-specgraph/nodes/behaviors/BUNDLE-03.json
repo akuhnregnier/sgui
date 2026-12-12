@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "BUNDLE-03",
+  "type": "behavior",
+  "title": "Highlighted edges stay straight",
+  "expectation": "When an edge is highlighted (selection), it is drawn straight rather than bundled.",
+  "verification": "grep -n \"straight\\|highlight\" crates/sgui-web/src/render.rs",
+  "metadata": {
+    "notes": "NO test; verification is a code grep.",
+    "tags": [
+      "no-test"
+    ]
+  },
+  "links": {
+    "depends_on": [
+      "BUNDLE-01"
+    ]
+  }
+}

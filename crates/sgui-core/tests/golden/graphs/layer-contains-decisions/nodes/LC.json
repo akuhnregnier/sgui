@@ -1,0 +1,11 @@
+{
+  "id": "LC",
+  "type": "layer",
+  "title": "Layer LC",
+  "description": "Layer LC description",
+  "links": {
+    "contains": [
+      "D3"
+    ]
+  }
+}

@@ -1,14 +1,13 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "CONSTR-05",
   "type": "behavior",
-  "title": "Constraints match upstream on all example graphs",
-  "expectation": "When effective constraints are computed on every example graph, constrainer sets, origins, distances and layer order equal the upstream results.",
-  "verification": "SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core --test upstream_constraints",
+  "title": "Constraints match the golden results on all example graphs",
+  "expectation": "When effective constraints and layer-propagated decisions are computed on the example graphs and the layer test graphs, constrainer sets, origins, distances and layer order equal the recorded golden results.",
+  "verification": "cargo test -p sgui-core --test golden -- queries_match_golden",
   "links": {
     "depends_on": [
-      "CONSTR-03",
-      "FND-UPSTREAM"
+      "CONSTR-03"
     ]
   }
 }

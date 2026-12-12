@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-02",
+  "type": "behavior",
+  "title": "Mode keys ignored while typing",
+  "expectation": "When focus is in an input, textarea, select or contenteditable, or Ctrl/Cmd/Alt is held, keys 1 and 2 do not change the mode.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"mode switch\"",
+  "links": {
+    "depends_on": [
+      "MODES-01"
+    ]
+  }
+}

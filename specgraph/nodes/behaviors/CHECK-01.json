@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "CHECK-01",
+  "type": "behavior",
+  "title": "Check command validates schemas and integrity",
+  "expectation": "When sgui check runs on a specgraph, every document is validated against its schema and the graph integrity rules are checked; errors are listed with a code and the command exits 1, otherwise 0.",
+  "verification": "cargo test -p sgui-core --test golden -- schema_verdicts_match_golden integrity_checks_match_golden",
+  "links": {
+    "implements": [
+      "DEC-OWNSCHEMA"
+    ]
+  }
+}

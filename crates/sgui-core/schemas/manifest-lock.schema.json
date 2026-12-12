@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sgui.invalid/schemas/manifest-lock.schema.json",
+  "title": "sgui manifest lockfile",
+  "description": "manifest.lock.json: optional record of the exact graph, artifacts and toolchain behind one manifestation of the system.",
+  "type": "object",
+  "required": ["specgraphVersion", "graph", "manifestedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "specgraphVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
+    "graph": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._][A-Za-z0-9._/-]*\\.json$",
+          "not": { "pattern": "\\.\\./" }
+        },
+        "sha256": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "manifestedAt": {
+      "description": "UTC timestamp, e.g. 2026-03-04T10:00:00Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "equivalenceContractId": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "toolchain": { "type": "object", "additionalProperties": { "type": "string" } },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "sha256": { "$ref": "#/$defs/digest" },
+          "source": { "type": "string" },
+          "format": { "type": "string" }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "check": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["pass", "fail", "skipped"] },
+          "outputSha256": { "$ref": "#/$defs/digest" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+  }
+}

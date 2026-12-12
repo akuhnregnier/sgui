@@ -1,0 +1,13 @@
+{
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "F1",
+      "path": "nodes/F1.json"
+    },
+    {
+      "id": "FND1",
+      "path": "nodes/FND1.json"
+    }
+  ]
+}

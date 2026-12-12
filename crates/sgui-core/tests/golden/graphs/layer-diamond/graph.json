@@ -1,0 +1,49 @@
+{
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "LTOP",
+      "path": "nodes/LTOP.json"
+    },
+    {
+      "id": "LA",
+      "path": "nodes/LA.json"
+    },
+    {
+      "id": "LB",
+      "path": "nodes/LB.json"
+    },
+    {
+      "id": "LBOT",
+      "path": "nodes/LBOT.json"
+    },
+    {
+      "id": "D1",
+      "path": "nodes/D1.json"
+    },
+    {
+      "id": "D2",
+      "path": "nodes/D2.json"
+    },
+    {
+      "id": "D3",
+      "path": "nodes/D3.json"
+    },
+    {
+      "id": "D4",
+      "path": "nodes/D4.json"
+    },
+    {
+      "id": "F1",
+      "path": "nodes/F1.json"
+    },
+    {
+      "id": "B1",
+      "path": "nodes/B1.json"
+    },
+    {
+      "id": "B2",
+      "path": "nodes/B2.json"
+    }
+  ]
+}

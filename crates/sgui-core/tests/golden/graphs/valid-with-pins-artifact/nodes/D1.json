@@ -1,0 +1,24 @@
+{
+  "id": "D1",
+  "type": "decision",
+  "title": "Decision D1",
+  "statement": "We decide D1",
+  "category": "interface",
+  "verification": [
+    "echo check D1"
+  ],
+  "metadata": {
+    "rationale": "Because of reasons for D1"
+  },
+  "links": {
+    "derived_from": [
+      "A1"
+    ]
+  },
+  "pins": [
+    {
+      "id": "A1",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ]
+}

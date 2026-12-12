@@ -1,0 +1,14 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LLMPROV-05",
+  "type": "behavior",
+  "title": "LLM through the UI with a masked key",
+  "expectation": "When the UI is pointed at an OpenAI-compatible provider, a query reaches it and the key stays masked in the settings.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"LLM through an OpenAI-compatible provider\"",
+  "links": {
+    "depends_on": [
+      "LLMPROV-01",
+      "CONFIG-05"
+    ]
+  }
+}

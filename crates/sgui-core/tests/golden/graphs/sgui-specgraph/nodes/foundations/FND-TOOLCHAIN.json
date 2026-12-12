@@ -1,0 +1,26 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FND-TOOLCHAIN",
+  "type": "foundation",
+  "title": "Rust toolchain with wasm target",
+  "statement": "A Rust toolchain with the wasm32-unknown-unknown target, plus trunk, wasm-bindgen and just on PATH, is required to build the viewer.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "rustup target list --installed | grep -q wasm32-unknown-unknown"
+    },
+    {
+      "kind": "command",
+      "command": "trunk --version"
+    },
+    {
+      "kind": "command",
+      "command": "just --version"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "FND-JUSTFILE"
+    ]
+  }
+}

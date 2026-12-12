@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "CONFIG-01",
+  "type": "behavior",
+  "title": "Project overrides global overrides default",
+  "expectation": "When a key is set in the project config, it wins over the global config, which wins over the built-in default.",
+  "verification": "cargo test -p sgui-server --test server -- project_overrides_global_overrides_default",
+  "links": {
+    "implements": [
+      "DOM-SETTINGS"
+    ],
+    "depends_on": [
+      "DEC-TOML"
+    ]
+  }
+}

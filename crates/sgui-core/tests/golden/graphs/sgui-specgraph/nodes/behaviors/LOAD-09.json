@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LOAD-09",
+  "type": "behavior",
+  "title": "Loading does not block the page",
+  "expectation": "When a graph is loaded, the layout settles incrementally in time slices per frame so the main thread is never blocked for long.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"perf: 2500\"",
+  "links": {
+    "depends_on": [
+      "LAYOUT-01"
+    ]
+  }
+}

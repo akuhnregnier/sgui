@@ -209,7 +209,7 @@ proptest! {
     }
 }
 
-// ---- constraints (upstream: docs/graph/edge-types.md "Constraint propagation through contains")
+// ---- constraints (propagation through contains)
 fn cgraph() -> Graph {
     // F contains S contains B1,B2; F2 contains B2 (two ancestors); POL constrains F; POL2 constrains S;
     // DEC constrains B1 directly. B1 has own strings. X is unrelated; POL2 -> upward must not flow.
@@ -329,189 +329,6 @@ fn constraints_configurable_edge_names() {
     assert!(effective_constraints(&g2, 2).is_empty());
 }
 
-// ---- upstream parity (see `upstream/query.mjs`, `~/wiki/sgui-upstream-parity.md`) ----
-// Needs node and a built upstream clone: `SPECGRAPH_MCP_DIST` (default
-// /tmp/specgraph-ref-sgui/packages/mcp/dist). Skipped (with a note) if unavailable unless
-// `SGUI_REQUIRE_UPSTREAM` is set.
-mod parity {
-    use serde_json::{json, Value};
-    use sgui_core::query::{group_subgraph, reachable, search_text, Direction};
-    use sgui_core::*;
-    use std::collections::BTreeSet;
-    use std::path::{Path, PathBuf};
-    use std::process::Command;
-
-    fn root() -> PathBuf {
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../example-graphs")
-    }
-
-    fn bundle_of(dir: &Path) -> Value {
-        sgui_core::specdir::bundle_from_dir(dir).unwrap()
-    }
-
-    fn upstream(dir: &Path, queries: &[&str]) -> Option<Value> {
-        let dist =
-            std::env::var("SPECGRAPH_MCP_DIST").unwrap_or_else(|_| "/tmp/specgraph-ref-sgui/packages/mcp/dist".into());
-        let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/upstream/query.mjs");
-        let out = Command::new("node")
-            .arg(script)
-            .arg(&dist)
-            .arg(dir)
-            .args(queries)
-            .output();
-        match out {
-            Ok(o) if o.status.success() => Some(serde_json::from_slice(&o.stdout).unwrap()),
-            other => {
-                assert!(
-                    std::env::var("SGUI_REQUIRE_UPSTREAM").is_err(),
-                    "upstream harness failed: {other:?}"
-                );
-                eprintln!("skipping upstream parity: harness unavailable");
-                None
-            }
-        }
-    }
-
-    fn ids(g: &Graph, v: impl IntoIterator<Item = usize>) -> BTreeSet<String> {
-        v.into_iter().map(|i| g.nodes[i].id.clone()).collect()
-    }
-    fn set(v: &Value) -> BTreeSet<String> {
-        v.as_array()
-            .unwrap()
-            .iter()
-            .map(|x| x.as_str().unwrap().to_owned())
-            .collect()
-    }
-    fn mask_ids(g: &Graph, f: Value) -> BTreeSet<String> {
-        let f: Filter = serde_json::from_value(f).unwrap();
-        ids(g, f.eval(g).into_iter().enumerate().filter(|x| x.1).map(|x| x.0))
-    }
-
-    #[test]
-    fn matches_upstream_on_example_graphs() {
-        let queries = ["login", "  TODO ", "", "sha256", "rationale"];
-        let mut checked = 0;
-        let mut dirs: Vec<PathBuf> = std::fs::read_dir(root())
-            .unwrap()
-            .flatten()
-            .map(|e| e.path())
-            .filter(|d| d.join("graph.json").exists())
-            .collect();
-        // Opt-in: a real project (graph dir or repo root); never hardcoded, skipped when unset.
-        if let Some(real) = std::env::var_os("SGUI_REAL_GRAPH").filter(|v| !v.is_empty()) {
-            dirs.push(sgui_core::specdir::find_graph_dir(Path::new(&real)).unwrap());
-        }
-        for dir in dirs {
-            let Some(up) = upstream(&dir, &queries) else { return };
-            let g = load(&bundle_of(&dir), &Mapping::specgraph()).unwrap();
-            let name = dir.file_name().unwrap().to_string_lossy().to_string();
-            let nodes = up["nodes"].as_object().unwrap();
-            assert_eq!(g.nodes.len(), nodes.len(), "{name}: node count");
-            // edges: same multiset of (source, target, type) after upstream dedup
-            let want: BTreeSet<(String, String, String)> = up["edges"]
-                .as_array()
-                .unwrap()
-                .iter()
-                .map(|e| {
-                    (
-                        e["source"].as_str().unwrap().into(),
-                        e["target"].as_str().unwrap().into(),
-                        e["edge_type"].as_str().unwrap().into(),
-                    )
-                })
-                .collect();
-            let have: BTreeSet<_> = g
-                .edges
-                .iter()
-                .map(|e| (g.nodes[e.from].id.clone(), g.nodes[e.to].id.clone(), e.ty.clone()))
-                .chain(g.dangling.iter().map(|(s, t, d)| (s.clone(), d.clone(), t.clone())))
-                .collect();
-            assert_eq!(have, want, "{name}: edges");
-            eprintln!(
-                "{name}: {} nodes, {} edges (upstream {})",
-                g.nodes.len(),
-                g.edges.len(),
-                want.len()
-            );
-            let dep = vec!["depends_on".to_string()];
-            for (id, u) in nodes {
-                let i = g.index_of(id).unwrap();
-                let who = format!("{name}/{id}");
-                // list_dependencies
-                let direct = reachable(&g, i, &dep, Direction::Out, Some(1));
-                assert_eq!(ids(&g, direct.iter().map(|x| x.0)), set(&u["deps"]), "{who}: deps");
-                let missing: BTreeSet<String> = g
-                    .dangling
-                    .iter()
-                    .filter(|d| d.0 == *id && d.1 == "depends_on")
-                    .map(|d| d.2.clone())
-                    .collect();
-                assert_eq!(missing, set(&u["missing"]), "{who}: missing deps");
-                // list_dependencies_full: ids + minimal depth + ordering (depth, id)
-                let full: Vec<(String, usize)> = reachable(&g, i, &dep, Direction::Out, None)
-                    .into_iter()
-                    .map(|(j, d)| (g.nodes[j].id.clone(), d))
-                    .collect();
-                let want_full: Vec<(String, usize)> = u["depsFull"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .map(|p| (p[0].as_str().unwrap().into(), p[1].as_u64().unwrap() as usize))
-                    .collect();
-                assert_eq!(full, want_full, "{who}: transitive deps");
-                // get_group_subgraph (children; ours also contains the group itself)
-                if let Some(grp) = u.get("group") {
-                    let mut want = set(grp);
-                    want.insert(id.clone());
-                    assert_eq!(ids(&g, group_subgraph(&g, i)), want, "{who}: group subgraph");
-                    assert_eq!(mask_ids(&g, json!({"op":"group","id":id})), want, "{who}: group filter");
-                }
-                // contains ancestors (excl. self) vs reverse containment closure
-                let anc = reachable(&g, i, &["contains".to_string()], Direction::In, None);
-                let got = ids(&g, anc.iter().map(|x| x.0));
-                assert_eq!(got, set(&u["ancestors"]), "{who}: contains ancestors");
-                // reach filter == dependency closure
-                let mut want = set(&u["depsFull"]
-                    .as_array()
-                    .unwrap()
-                    .iter()
-                    .map(|p| p[0].clone())
-                    .collect::<Vec<_>>()
-                    .into());
-                want.insert(id.clone());
-                assert_eq!(
-                    mask_ids(&g, json!({"op":"reach","id":id,"edge_types":["depends_on"]})),
-                    want,
-                    "{who}: reach filter"
-                );
-                // direct constraining nodes (own propagation; layer propagation is separate)
-                let have: BTreeSet<String> = effective_constraints(&g, i)
-                    .iter()
-                    .filter(|c| c.text.is_none())
-                    .map(|c| g.nodes[c.source].id.clone())
-                    .collect();
-                let up_c = set(&u["constraining"]);
-                assert!(
-                    have.is_subset(&up_c),
-                    "{who}: constraining {have:?} not within upstream {up_c:?}"
-                );
-            }
-            for q in queries {
-                let want = set(&up["search"][q]);
-                let have: BTreeSet<String> = g
-                    .nodes
-                    .iter()
-                    .filter(|n| search_text(n, q))
-                    .map(|n| n.id.clone())
-                    .collect();
-                assert_eq!(have, want, "{name}: search {q:?}");
-            }
-            checked += 1;
-        }
-        eprintln!("parity checked {checked} graphs");
-    }
-}
-
 #[test]
 fn loader_rejects_duplicates_and_id_mismatch_and_dedups() {
     let dup = json!({"nodes":[{"id":"a"},{"id":"a"}],"edges":[]});
@@ -543,7 +360,7 @@ fn reach_group_search_filters() {
     assert_eq!(m(r#"{"op":"search","text":""}"#), vec![false; 4]);
 }
 
-// ---- layer propagation (upstream resolveLayerDependencies / resolveLayerGuidance)
+// ---- layer propagation
 fn lgraph() -> Graph {
     // L1 contains D1 (decision), P-IN (policy attached inside); L2 depends_on L1; F depends_on L2; F contains B.
     // POL constrains L1; POL3 constrains L2; PIN constrains D1 (inside L1); OLD, NEW constrain L1, NEW supersedes OLD.

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LEGEND-03",
+  "type": "behavior",
+  "title": "Legend is collapsible",
+  "expectation": "When the user toggles the legend panel it collapses or expands and the state is remembered.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"panels, sidebars, legend\"",
+  "links": {
+    "depends_on": [
+      "PANELS-01"
+    ]
+  }
+}

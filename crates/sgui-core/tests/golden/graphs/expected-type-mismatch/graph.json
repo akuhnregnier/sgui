@@ -1,0 +1,15 @@
+{
+  "specgraphVersion": "1.0.0",
+  "root": "F1",
+  "nodes": [
+    {
+      "id": "F1",
+      "path": "nodes/F1.json"
+    },
+    {
+      "id": "B1",
+      "path": "nodes/B1.json",
+      "expectedType": "feature"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-ONEAPP",
+  "type": "decision",
+  "title": "One viewer with two modes",
+  "category": "architecture",
+  "statement": "The product is a single viewer app with two modes (Inspector, Radial) sharing all other components; the earlier ten UI variants and the demo crate were dropped.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "test ! -d demos && grep -q \"Mode\" crates/sgui-web/src/ctx.rs"
+    }
+  ],
+  "metadata": {
+    "rationale": "Two modes cover the force-layout and focus use cases while keeping a single code path to test and maintain.",
+    "rejected_alternatives": [
+      {
+        "title": "Ten switchable UI variants",
+        "reason": "Removed by the user after evaluation: only the inspector and radial focus variants were kept."
+      }
+    ]
+  }
+}

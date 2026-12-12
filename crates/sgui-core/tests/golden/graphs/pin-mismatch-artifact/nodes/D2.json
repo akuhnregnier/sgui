@@ -1,0 +1,24 @@
+{
+  "id": "D2",
+  "type": "decision",
+  "title": "Decision D2",
+  "statement": "We decide D2",
+  "category": "stack",
+  "verification": [
+    "echo check D2"
+  ],
+  "metadata": {
+    "rationale": "Because of reasons for D2"
+  },
+  "links": {
+    "derived_from": [
+      "A1"
+    ]
+  },
+  "pins": [
+    {
+      "id": "A1",
+      "sha256": "0fa63b27f382b2ce503e5e711551ba3a1afb877e72949b19d800d80c5f5061ee"
+    }
+  ]
+}

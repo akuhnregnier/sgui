@@ -1,0 +1,17 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-FJADRA",
+  "type": "decision",
+  "title": "fjadra for force layout",
+  "category": "stack",
+  "statement": "Force-directed layout uses the fjadra crate (a d3-force port): link, charge, center forces.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q fjadra crates/sgui-core/Cargo.toml"
+    }
+  ],
+  "metadata": {
+    "rationale": "A maintained d3-force port avoids writing and tuning our own simulation."
+  }
+}

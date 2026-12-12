@@ -1,0 +1,18 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FND-E2E",
+  "type": "foundation",
+  "title": "Playwright project",
+  "statement": "e2e/ is an npm project with Playwright config (fullyParallel, 4 workers, 1400x900 viewport) and strict TypeScript.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cd e2e && npx tsc --noEmit"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "FND-TOOLCHAIN"
+    ]
+  }
+}

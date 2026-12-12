@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "BOTTOM-01",
+  "type": "behavior",
+  "title": "Bottom bar has three states",
+  "expectation": "When the user toggles the bottom bar it cycles between collapsed, normal and maximised.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"bottom bar: three states\"",
+  "links": {
+    "depends_on": [
+      "PANELS-01"
+    ]
+  }
+}

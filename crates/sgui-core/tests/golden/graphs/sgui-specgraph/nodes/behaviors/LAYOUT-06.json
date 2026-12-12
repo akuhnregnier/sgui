@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LAYOUT-06",
+  "type": "behavior",
+  "title": "Layout parameters are tunable with reset",
+  "expectation": "When a user changes a parameter in the params panel the layout reheats with it, and reset restores the defaults.",
+  "verification": "grep -q \"params-reset\" crates/sgui-web/src/panels.rs",
+  "metadata": {
+    "notes": "NO e2e test for the params panel; verification only checks the control exists.",
+    "tags": [
+      "no-test"
+    ]
+  },
+  "links": {
+    "implements": [
+      "DOM-PARAMS"
+    ]
+  }
+}

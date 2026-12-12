@@ -1,0 +1,19 @@
+{
+  "id": "B3",
+  "type": "behavior",
+  "title": "Behavior B3",
+  "expectation": "When X happens the system does Y B3",
+  "verification": "echo verify B3",
+  "links": {
+    "derived_from": [
+      "B1",
+      "B2"
+    ]
+  },
+  "pins": [
+    {
+      "id": "B1",
+      "sha256": "35e1aaf05c19560eae1a435ca64c82546ab7296ebca2985cf10a28b8d8c3b7a0"
+    }
+  ]
+}

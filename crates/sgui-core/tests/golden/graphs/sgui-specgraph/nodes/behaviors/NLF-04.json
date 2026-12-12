@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NLF-04",
+  "type": "behavior",
+  "title": "Filter is validated with actionable errors",
+  "expectation": "When a model reply is validated, a well-formed filter is accepted and normalised, and an invalid one yields messages naming the problem such as unknown ids.",
+  "verification": "cargo test -p sgui-core --test nl_filter -- validate_messages_are_actionable",
+  "links": {
+    "depends_on": [
+      "NLF-02"
+    ]
+  }
+}

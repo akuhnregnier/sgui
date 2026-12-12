@@ -1,0 +1,12 @@
+{
+  "id": "B1",
+  "type": "behavior",
+  "title": "Behavior B1",
+  "expectation": "When X happens the system does Y B1",
+  "verification": "echo verify B1",
+  "links": {
+    "depends_on": [
+      "B2"
+    ]
+  }
+}

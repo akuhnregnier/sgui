@@ -1,8 +1,5 @@
-//! Graph queries mirroring the upstream specgraph MCP read tools, kept edge-name agnostic.
-//!
-//! Upstream (oco-adam/specgraph `packages/mcp/src/graph/query.ts`):
-//! `listDependenciesFull` (transitive `depends_on` BFS keeping the minimal depth),
-//! `getGroupSubgraph` (transitive `contains` closure), `searchNodes`.
+//! Graph queries, kept edge-name agnostic: transitive dependency closure (`depends_on` BFS keeping the minimal
+//! depth), group subgraph (transitive `contains` closure) and text search. Pinned by `tests/golden/query`.
 use crate::model::Graph;
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
@@ -61,7 +58,7 @@ pub fn reach_depths(
 }
 
 /// Nodes reachable from `start` over `types` in direction `dir` (excluding `start`), as
-/// `(index, depth)` sorted by depth then id (upstream `list_dependencies_full` ordering).
+/// `(index, depth)` sorted by depth then id (dependency listing order).
 pub fn reachable(
     g: &Graph,
     start: usize,
@@ -78,8 +75,7 @@ pub fn reachable(
     v
 }
 
-/// Group subgraph: `group` plus its transitive `contains` closure (upstream `get_group_subgraph`;
-/// the group node itself is first). Containment edge type comes from `g.rules.contains`.
+/// Group subgraph: `group` plus its transitive `contains` closure (the group node itself is first). Containment edge type comes from `g.rules.contains`.
 pub fn group_subgraph(g: &Graph, group: usize) -> Vec<usize> {
     let c = &g.rules.contains;
     if c.is_empty() {
@@ -94,7 +90,7 @@ pub fn group_subgraph(g: &Graph, group: usize) -> Vec<usize> {
     v
 }
 
-/// Upstream `search_nodes` semantics: trimmed, case-insensitive substring over id, title,
+/// Search semantics: trimmed, case-insensitive substring over id, title,
 /// description, expectation, statement, verification (strings or string arrays) and
 /// `metadata.{rationale,notes,owner,tags,rejected_alternatives[].{title,reason}}`.
 /// An empty query matches nothing.

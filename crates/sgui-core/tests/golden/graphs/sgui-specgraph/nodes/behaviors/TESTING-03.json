@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "TESTING-03",
+  "type": "behavior",
+  "title": "LLM mocked in e2e",
+  "expectation": "When an e2e test needs an LLM reply, it intercepts /api/llm (mockLlm) or uses a fake provider; no real model is called.",
+  "verification": "grep -q \"mockLlm\" e2e/fixtures.ts",
+  "links": {
+    "depends_on": [
+      "DEC-PLAYWRIGHT"
+    ]
+  }
+}

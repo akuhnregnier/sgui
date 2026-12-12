@@ -1,5 +1,5 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "ADM-ONBOARD-06",
   "type": "behavior",
   "title": "Authorise Sample Dataset Changes",

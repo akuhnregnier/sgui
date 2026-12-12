@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sgui.invalid/schemas/graph-index.schema.json",
+  "title": "sgui generated edge index",
+  "description": "graph.index.json: optional, derived flat edge list. The links inside the node files stay the source of truth.",
+  "type": "object",
+  "required": ["specgraphVersion", "generatedFrom", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "specgraphVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
+    "generatedFrom": {
+      "type": "object",
+      "required": ["graphPath"],
+      "additionalProperties": false,
+      "properties": {
+        "graphPath": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._][A-Za-z0-9._/-]*\\.json$",
+          "not": { "pattern": "\\.\\./" }
+        },
+        "graphSha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "type", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,79}$" },
+          "type": {
+            "enum": ["contains", "depends_on", "constrains", "implements", "derived_from", "verified_by", "supersedes"]
+          },
+          "to": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{0,79}$" }
+        }
+      }
+    }
+  }
+}

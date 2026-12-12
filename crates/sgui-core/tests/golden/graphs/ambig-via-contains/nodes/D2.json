@@ -1,0 +1,13 @@
+{
+  "id": "D2",
+  "type": "decision",
+  "title": "Decision D2",
+  "statement": "We decide D2",
+  "category": "architecture",
+  "verification": [
+    "echo check D2"
+  ],
+  "metadata": {
+    "rationale": "Because of reasons for D2"
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "DEC-FMT-01",
   "type": "decision",
   "category": "interface",
   "title": "ISO 20022 Import Format",
-  "statement": "Bank statements are imported in ISO 20022 CAMT formats; proprietary formats are converted upstream.",
+  "statement": "Bank statements are imported in ISO 20022 CAMT formats; proprietary formats are converted before import.",
   "verification": [
     "npm test -- --grep DEC-FMT-01"
   ],

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NLF-02",
+  "type": "behavior",
+  "title": "Prompt is built from the graph and the DSL",
+  "expectation": "When a prompt is built for a graph, it lists the DSL ops and the graph node types, edge types and sample ids.",
+  "verification": "cargo test -p sgui-core --test nl_filter -- prompt_is_built_from_the_graph_and_the_dsl",
+  "metadata": {
+    "notes": "sgui-core nl_filter module is uncommitted at spec time (HEAD 0b015ab); the web Ask panel still builds its own prompt and has not adopted it."
+  },
+  "links": {
+    "depends_on": [
+      "DOM-FILTER"
+    ]
+  }
+}

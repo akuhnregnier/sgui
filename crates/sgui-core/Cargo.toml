@@ -8,6 +8,13 @@ fjadra = "0.2"
 petgraph = { version = "0.8", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"
+# Own JSON Schemas (schemas/*.json) are checked with this; opt-in so the wasm viewer does not carry it.
+jsonschema = { version = "0.45", default-features = false, optional = true }
+
+[features]
+schema = ["dep:jsonschema"]
 
 [dev-dependencies]
+sgui-core = { path = ".", features = ["schema"] }
 proptest = "1"

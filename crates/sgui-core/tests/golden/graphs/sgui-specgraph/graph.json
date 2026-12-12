@@ -1,0 +1,751 @@
+{
+  "$schema": "https://sgui.invalid/schemas/graph.schema.json",
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "DOM-GRAPH",
+      "path": "nodes/domains/DOM-GRAPH.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-MAPPING",
+      "path": "nodes/domains/DOM-MAPPING.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-BUNDLE",
+      "path": "nodes/domains/DOM-BUNDLE.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-FILTER",
+      "path": "nodes/domains/DOM-FILTER.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-CONSTRAINT",
+      "path": "nodes/domains/DOM-CONSTRAINT.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-PARAMS",
+      "path": "nodes/domains/DOM-PARAMS.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-SETTINGS",
+      "path": "nodes/domains/DOM-SETTINGS.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-NODELOOK",
+      "path": "nodes/domains/DOM-NODELOOK.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DEC-WORKSPACE",
+      "path": "nodes/decisions/DEC-WORKSPACE.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-ONEAPP",
+      "path": "nodes/decisions/DEC-ONEAPP.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-LEPTOS",
+      "path": "nodes/decisions/DEC-LEPTOS.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-CANVAS2D",
+      "path": "nodes/decisions/DEC-CANVAS2D.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-FJADRA",
+      "path": "nodes/decisions/DEC-FJADRA.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-FJADRA-COLLIDE",
+      "path": "nodes/decisions/DEC-FJADRA-COLLIDE.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-GRIDSEP",
+      "path": "nodes/decisions/DEC-GRIDSEP.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-LOCALDRAG",
+      "path": "nodes/decisions/DEC-LOCALDRAG.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-PETGRAPH",
+      "path": "nodes/decisions/DEC-PETGRAPH.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-NUCLEO",
+      "path": "nodes/decisions/DEC-NUCLEO.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-SERVER",
+      "path": "nodes/decisions/DEC-SERVER.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AXUM",
+      "path": "nodes/decisions/DEC-AXUM.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-TOML",
+      "path": "nodes/decisions/DEC-TOML.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-PROVIDERS",
+      "path": "nodes/decisions/DEC-PROVIDERS.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-PLAYWRIGHT",
+      "path": "nodes/decisions/DEC-PLAYWRIGHT.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-TESTHOOKS",
+      "path": "nodes/decisions/DEC-TESTHOOKS.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-OKABE",
+      "path": "nodes/decisions/DEC-OKABE.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-JUST",
+      "path": "nodes/decisions/DEC-JUST.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-BUNDLING",
+      "path": "nodes/decisions/DEC-BUNDLING.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-LAYERPROP",
+      "path": "nodes/decisions/DEC-LAYERPROP.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "POL-SEP-01",
+      "path": "nodes/policies/POL-SEP-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-HOOKS-01",
+      "path": "nodes/policies/POL-HOOKS-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-NOWORK-01",
+      "path": "nodes/policies/POL-NOWORK-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-DEPS-01",
+      "path": "nodes/policies/POL-DEPS-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-PERF-01",
+      "path": "nodes/policies/POL-PERF-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-CFG-01",
+      "path": "nodes/policies/POL-CFG-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-KEYS-01",
+      "path": "nodes/policies/POL-KEYS-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-REFCLONE-01",
+      "path": "nodes/policies/POL-REFCLONE-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-TESTS-01",
+      "path": "nodes/policies/POL-TESTS-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-TESTID-01",
+      "path": "nodes/policies/POL-TESTID-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-A11Y-01",
+      "path": "nodes/policies/POL-A11Y-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "FND-JUSTFILE",
+      "path": "nodes/foundations/FND-JUSTFILE.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-TOOLCHAIN",
+      "path": "nodes/foundations/FND-TOOLCHAIN.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-WORKSPACE",
+      "path": "nodes/foundations/FND-WORKSPACE.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-E2E",
+      "path": "nodes/foundations/FND-E2E.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-REFCLONE",
+      "path": "nodes/foundations/FND-REFCLONE.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-EXAMPLES",
+      "path": "nodes/foundations/FND-EXAMPLES.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-LINT",
+      "path": "nodes/foundations/FND-LINT.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "LOAD-01",
+      "path": "nodes/behaviors/LOAD-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-02",
+      "path": "nodes/behaviors/LOAD-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-03",
+      "path": "nodes/behaviors/LOAD-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-04",
+      "path": "nodes/behaviors/LOAD-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-05",
+      "path": "nodes/behaviors/LOAD-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-06",
+      "path": "nodes/behaviors/LOAD-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-07",
+      "path": "nodes/behaviors/LOAD-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-08",
+      "path": "nodes/behaviors/LOAD-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD-09",
+      "path": "nodes/behaviors/LOAD-09.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-01",
+      "path": "nodes/behaviors/LAYOUT-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-02",
+      "path": "nodes/behaviors/LAYOUT-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-03",
+      "path": "nodes/behaviors/LAYOUT-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-04",
+      "path": "nodes/behaviors/LAYOUT-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-05",
+      "path": "nodes/behaviors/LAYOUT-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-06",
+      "path": "nodes/behaviors/LAYOUT-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-07",
+      "path": "nodes/behaviors/LAYOUT-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-01",
+      "path": "nodes/behaviors/MODES-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-02",
+      "path": "nodes/behaviors/MODES-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-03",
+      "path": "nodes/behaviors/MODES-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEGEND-01",
+      "path": "nodes/behaviors/LEGEND-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEGEND-02",
+      "path": "nodes/behaviors/LEGEND-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEGEND-03",
+      "path": "nodes/behaviors/LEGEND-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "BUNDLE-01",
+      "path": "nodes/behaviors/BUNDLE-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "BUNDLE-02",
+      "path": "nodes/behaviors/BUNDLE-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "BUNDLE-03",
+      "path": "nodes/behaviors/BUNDLE-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "FILTER-01",
+      "path": "nodes/behaviors/FILTER-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "FILTER-02",
+      "path": "nodes/behaviors/FILTER-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "FILTER-03",
+      "path": "nodes/behaviors/FILTER-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "FILTER-04",
+      "path": "nodes/behaviors/FILTER-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "FILTER-05",
+      "path": "nodes/behaviors/FILTER-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PATHS-01",
+      "path": "nodes/behaviors/PATHS-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PATHS-02",
+      "path": "nodes/behaviors/PATHS-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-01",
+      "path": "nodes/behaviors/NLF-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-02",
+      "path": "nodes/behaviors/NLF-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-03",
+      "path": "nodes/behaviors/NLF-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-04",
+      "path": "nodes/behaviors/NLF-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-05",
+      "path": "nodes/behaviors/NLF-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-06",
+      "path": "nodes/behaviors/NLF-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-07",
+      "path": "nodes/behaviors/NLF-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NLF-08",
+      "path": "nodes/behaviors/NLF-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-01",
+      "path": "nodes/behaviors/SEARCH-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-02",
+      "path": "nodes/behaviors/SEARCH-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-03",
+      "path": "nodes/behaviors/SEARCH-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-04",
+      "path": "nodes/behaviors/SEARCH-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-01",
+      "path": "nodes/behaviors/CONSTR-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-02",
+      "path": "nodes/behaviors/CONSTR-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-03",
+      "path": "nodes/behaviors/CONSTR-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-04",
+      "path": "nodes/behaviors/CONSTR-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-05",
+      "path": "nodes/behaviors/CONSTR-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-06",
+      "path": "nodes/behaviors/CONSTR-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-07",
+      "path": "nodes/behaviors/CONSTR-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONSTR-08",
+      "path": "nodes/behaviors/CONSTR-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-01",
+      "path": "nodes/behaviors/CONFIG-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-02",
+      "path": "nodes/behaviors/CONFIG-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-03",
+      "path": "nodes/behaviors/CONFIG-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-04",
+      "path": "nodes/behaviors/CONFIG-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-05",
+      "path": "nodes/behaviors/CONFIG-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-06",
+      "path": "nodes/behaviors/CONFIG-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "CONFIG-07",
+      "path": "nodes/behaviors/CONFIG-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-01",
+      "path": "nodes/behaviors/LLMPROV-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-02",
+      "path": "nodes/behaviors/LLMPROV-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-03",
+      "path": "nodes/behaviors/LLMPROV-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-04",
+      "path": "nodes/behaviors/LLMPROV-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-05",
+      "path": "nodes/behaviors/LLMPROV-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LLMPROV-06",
+      "path": "nodes/behaviors/LLMPROV-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "BOTTOM-01",
+      "path": "nodes/behaviors/BOTTOM-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "BOTTOM-02",
+      "path": "nodes/behaviors/BOTTOM-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DEPTH-01",
+      "path": "nodes/behaviors/DEPTH-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DETAILS-01",
+      "path": "nodes/behaviors/DETAILS-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DETAILS-02",
+      "path": "nodes/behaviors/DETAILS-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PANELS-01",
+      "path": "nodes/behaviors/PANELS-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "THEME-01",
+      "path": "nodes/behaviors/THEME-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PERF-01",
+      "path": "nodes/behaviors/PERF-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PERF-02",
+      "path": "nodes/behaviors/PERF-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PERF-03",
+      "path": "nodes/behaviors/PERF-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-01",
+      "path": "nodes/behaviors/TESTING-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-02",
+      "path": "nodes/behaviors/TESTING-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-03",
+      "path": "nodes/behaviors/TESTING-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-04",
+      "path": "nodes/behaviors/TESTING-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-05",
+      "path": "nodes/behaviors/TESTING-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LOAD",
+      "path": "nodes/features/LOAD.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "LAYOUT",
+      "path": "nodes/features/LAYOUT.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "MODES",
+      "path": "nodes/features/MODES.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "LEGEND",
+      "path": "nodes/features/LEGEND.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "BUNDLE",
+      "path": "nodes/features/BUNDLE.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "FILTER",
+      "path": "nodes/features/FILTER.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "PATHS",
+      "path": "nodes/features/PATHS.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "NLF",
+      "path": "nodes/features/NLF.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "SEARCH",
+      "path": "nodes/features/SEARCH.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "CONSTR",
+      "path": "nodes/features/CONSTR.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "CONFIG",
+      "path": "nodes/features/CONFIG.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "LLMPROV",
+      "path": "nodes/features/LLMPROV.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "BOTTOM",
+      "path": "nodes/features/BOTTOM.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "DEPTH",
+      "path": "nodes/features/DEPTH.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "DETAILS",
+      "path": "nodes/features/DETAILS.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "PANELS",
+      "path": "nodes/features/PANELS.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "THEME",
+      "path": "nodes/features/THEME.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "PERF",
+      "path": "nodes/features/PERF.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "TESTING",
+      "path": "nodes/features/TESTING.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "L-CORE",
+      "path": "nodes/layers/L-CORE.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "L-WEB",
+      "path": "nodes/layers/L-WEB.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "L-SERVER",
+      "path": "nodes/layers/L-SERVER.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "L-E2E",
+      "path": "nodes/layers/L-E2E.json",
+      "expectedType": "layer"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "FND0",
+  "type": "foundation",
+  "title": "Foundation FND0",
+  "statement": "Foundation FND0 holds",
+  "verification": [
+    "echo check FND0"
+  ]
+}

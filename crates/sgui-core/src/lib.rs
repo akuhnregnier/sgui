@@ -1,4 +1,5 @@
 //! Pure-Rust core of sgui: graph model, mapping/loader, force layout, path finding, filter DSL.
+pub mod check;
 pub mod constraints;
 pub mod filter;
 pub mod layout;
@@ -7,7 +8,11 @@ pub mod model;
 pub mod nl_filter;
 pub mod paths;
 pub mod query;
+#[cfg(feature = "schema")]
+pub mod schema;
 pub mod specdir;
+#[cfg(feature = "schema")]
+pub mod validate;
 
 pub use constraints::{
     constraint_edges, effective_constraints, propagated_decisions, ConstraintRules, EffectiveConstraint, Origin,

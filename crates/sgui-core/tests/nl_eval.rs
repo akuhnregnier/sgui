@@ -98,8 +98,8 @@ fn with_edge(g: &Graph, edge: &str) -> Set {
         .flat_map(|e| [g.nodes[e.from].id.clone(), g.nodes[e.to].id.clone()])
         .collect()
 }
-/// Nodes `id` constrains. The library applies upstream's effective-constraint rules incl. layer
-/// propagation (verified against the spec'd parity tests), so use it instead of re-deriving them.
+/// Nodes `id` constrains. The library applies the specgraph effective-constraint rules incl. layer
+/// propagation (pinned by the golden tests), so use it instead of re-deriving them.
 fn constrained_by(g: &Graph, id: &str) -> Set {
     dsl(g, json!({"op":"constrained_by","id":id}))
 }

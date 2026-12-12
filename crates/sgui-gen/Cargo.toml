@@ -1,0 +1,13 @@
+[package]
+name = "sgui-gen"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "sgui-gen"
+path = "src/main.rs"
+
+[dependencies]
+sgui-core = { path = "../sgui-core", features = ["schema"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"

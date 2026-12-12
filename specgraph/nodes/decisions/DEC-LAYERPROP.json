@@ -1,18 +1,18 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "DEC-LAYERPROP",
   "type": "decision",
-  "title": "Mirror upstream constraint propagation",
+  "title": "Follow the documented constraint propagation",
   "category": "pattern",
-  "statement": "Effective constraints follow upstream specgraph semantics: constrains flows down contains, plus the layer depends_on rule, cross-checked against the upstream implementation.",
+  "statement": "Effective constraints follow the specgraph rules: constrains flows down contains, plus the layer depends_on rule; the behaviour is pinned by golden data recorded from the original tooling.",
   "verification": [
     {
       "kind": "command",
-      "command": "SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core --test upstream_constraints"
+      "command": "cargo test -p sgui-core --test golden -- queries_match_golden"
     }
   ],
   "metadata": {
-    "rationale": "Consistency with the format authors implementation avoids a viewer that shows different constraints than the MCP tooling."
+    "rationale": "Showing the same constraints as the format's reference tooling keeps the viewer trustworthy; golden data replaces a live oracle."
   },
   "links": {
     "depends_on": [

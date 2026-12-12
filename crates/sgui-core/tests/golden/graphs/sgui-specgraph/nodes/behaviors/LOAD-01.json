@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LOAD-01",
+  "type": "behavior",
+  "title": "Serve auto-loads a project specgraph",
+  "expectation": "When sgui serve is started with a specgraph directory or a repo root containing specgraph/, GET /api/graph returns the directory flattened to a bundle and the viewer loads it without the file picker.",
+  "verification": "cargo test -p sgui-server --test server -- serves_flattened_specgraph_from_graph_dir_or_repo_root",
+  "links": {
+    "implements": [
+      "DOM-BUNDLE"
+    ],
+    "depends_on": [
+      "DEC-SERVER"
+    ]
+  }
+}

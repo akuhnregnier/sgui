@@ -1,5 +1,5 @@
 //! Read a specgraph directory (`graph.json` index + node files) into the flattened bundle the loader takes.
-//! Mirrors upstream `loadGraphFromDisk` (packages/mcp/src/graph/loader.ts): ids unique and non-empty, `path`
+//! Strict loader checks: ids unique and non-empty, `path`
 //! required, paths must stay inside the graph dir, node file id must equal the index id.
 use serde_json::{json, Map, Value};
 use std::path::{Component, Path, PathBuf};

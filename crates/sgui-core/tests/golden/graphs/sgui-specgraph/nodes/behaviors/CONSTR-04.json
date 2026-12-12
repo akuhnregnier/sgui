@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "CONSTR-04",
+  "type": "behavior",
+  "title": "Constraint edge names are configurable",
+  "expectation": "When the mapping names different contains/constrains edge types, propagation uses those names.",
+  "verification": "cargo test -p sgui-core --test core -- constraints_configurable_edge_names",
+  "links": {
+    "implements": [
+      "DOM-MAPPING"
+    ],
+    "depends_on": [
+      "CONSTR-01"
+    ]
+  }
+}

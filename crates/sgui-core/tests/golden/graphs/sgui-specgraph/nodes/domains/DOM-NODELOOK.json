@@ -1,0 +1,15 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-NODELOOK",
+  "type": "domain",
+  "title": "Node look",
+  "statement": "Each node type present in a graph is assigned a colour (Okabe-Ito palette, light and dark variants) and one of 12 shapes; mapping types are assigned first, then the rest in name order. Canvas and legend use the same geometry.",
+  "verification": [
+    "grep -q \"0072B2\" crates/sgui-web/src/look.rs && grep -q \"pub fn assign\" crates/sgui-web/src/look.rs"
+  ],
+  "links": {
+    "implements": [
+      "DOM-MAPPING"
+    ]
+  }
+}

@@ -1,11 +1,11 @@
 # sgui
 
-Interactive viewer for [specgraph](https://github.com/oco-adam/specgraph) graphs (Rust/WASM UI + small local server). Two modes of one app: **Inspector** (force layout, node details sidebar) and **Radial focus** (selected node in the centre, neighbours on rings). Legend, edge bundling, depth filter, fuzzy search, ancestors/descendants bar, optional LLM-written filters.
+Interactive viewer for specgraph graphs (Rust/WASM UI + small local server). The graph format follows the open specgraph format published by oco-adam/specgraph; sgui is an independent implementation and shares no code with it. Two modes of one app: **Inspector** (force layout, node details sidebar) and **Radial focus** (selected node in the centre, neighbours on rings). Legend, edge bundling, depth filter, fuzzy search, ancestors/descendants bar, optional LLM-written filters.
 
 ## Install
 - Rust via [rustup](https://rustup.rs), then `rustup target add wasm32-unknown-unknown`
 - `brew install trunk wasm-bindgen just` (or `cargo install trunk wasm-bindgen-cli just`)
-- Node/`npx` is only needed for the e2e tests and upstream parity tests: `just setup` installs those deps
+- Node/`npx` is only needed for the browser e2e tests: `just setup` installs those deps
 
 ## Run
 ```
@@ -30,4 +30,8 @@ model = "qwen2.5:7b-instruct"
 Presets: ollama, lmstudio, vllm, openai, openrouter, anthropic; custom ones via `[providers.NAME]` (`kind`, `base_url`, `model`, `api_key_env`).
 
 ## Develop
-`just lint` (fmt, clippy, tsc) and `just test` (Rust tests incl. upstream parity, then Playwright e2e against `sgui serve` on the bundled example graphs). `just build` makes release artefacts.
+`just lint` (fmt, clippy, tsc) and `just test` (Rust tests incl. the golden tests, then Playwright e2e against `sgui serve` on the bundled example graphs). `just build` makes release artefacts.
+
+## Validate and generate
+- `sgui check [--graph PATH] [--strict]` (or `just check PATH`) validates a specgraph with sgui's own JSON Schemas plus integrity checks (links, cycles, hashes, pins); `sgui serve PATH --require-graph` refuses to start on an invalid graph.
+- `just gen` regenerates the bundled example graphs deterministically (`crates/sgui-gen`).

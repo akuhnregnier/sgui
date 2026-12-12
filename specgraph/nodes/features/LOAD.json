@@ -1,9 +1,9 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "LOAD",
   "type": "feature",
   "title": "Loading and project",
-  "description": "Loading a specgraph from a served project, a URL or the file picker, with upstream-equivalent loader checks.",
+  "description": "Loading a specgraph from a served project, a URL or the file picker, with strict loader checks (unique ids, node ids match the index, paths stay inside the graph directory).",
   "links": {
     "contains": [
       "LOAD-01",

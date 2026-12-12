@@ -1,22 +1,17 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "FND-EXAMPLES",
   "type": "foundation",
   "title": "Example graph generator",
-  "statement": "tools/build.js regenerates the ten example specgraph dirs under example-graphs/ and the flattened bundles plus manifest under web/example-graphs/, and validates them with ajv and upstream graph_check.js.",
+  "statement": "`cargo run -p sgui-gen` (crate crates/sgui-gen) deterministically regenerates the ten example specgraph dirs under example-graphs/ and the flattened bundles plus manifest under web/example-graphs/, validating each with sgui's own schemas and strict integrity checks.",
   "verification": [
     {
       "kind": "command",
-      "command": "ls example-graphs | wc -l"
+      "command": "cargo run -q -p sgui-gen && git diff --exit-code -- example-graphs web/example-graphs"
     },
     {
       "kind": "command",
-      "command": "node /tmp/specgraph-ref-sgui/graph_check.js --graph example-graphs/03-layered-webapp/graph.json --strict"
+      "command": "cargo run -q -p sgui-server -- check --graph example-graphs/03-layered-webapp --strict"
     }
-  ],
-  "links": {
-    "depends_on": [
-      "FND-UPSTREAM"
-    ]
-  }
+  ]
 }

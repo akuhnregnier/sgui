@@ -1,0 +1,18 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "FND-REFCLONE",
+  "type": "foundation",
+  "title": "Reference reference clone",
+  "statement": "The reference the reference tool clone with npm dependencies and compiled MCP package lives at $REF_DIR (default /tmp/ref-clone); `just reference` creates it when absent.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "test -f /tmp/ref-clone/the checker || just reference"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "FND-JUSTFILE"
+    ]
+  }
+}

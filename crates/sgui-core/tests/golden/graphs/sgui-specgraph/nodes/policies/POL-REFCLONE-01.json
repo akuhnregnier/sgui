@@ -1,0 +1,20 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-REFCLONE-01",
+  "type": "policy",
+  "title": "Stay in parity with reference specgraph",
+  "severity": "soft",
+  "statement": "Loader checks, edges, search and effective constraints must match the reference the reference tool reference on the example graphs; parity tests fail rather than skip when the reference is unavailable.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "just test-core"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "LOAD",
+      "CONSTR"
+    ]
+  }
+}

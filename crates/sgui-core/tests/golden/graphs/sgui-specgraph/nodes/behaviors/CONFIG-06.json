@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "CONFIG-06",
+  "type": "behavior",
+  "title": "Global config location",
+  "expectation": "When resolving the global config file, SGUI_CONFIG_HOME wins over XDG_CONFIG_HOME/sgui, which wins over ~/.config/sgui.",
+  "verification": "grep -n \"SGUI_CONFIG_HOME\" crates/sgui-server/src/config.rs",
+  "metadata": {
+    "notes": "Tested implicitly by the server tests (they use SGUI_CONFIG_HOME); fallbacks have no dedicated test."
+  },
+  "links": {
+    "depends_on": [
+      "CONFIG-01"
+    ]
+  }
+}

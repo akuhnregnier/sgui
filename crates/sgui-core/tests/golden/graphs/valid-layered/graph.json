@@ -1,0 +1,46 @@
+{
+  "specgraphVersion": "1.0.0",
+  "root": "F1",
+  "nodes": [
+    {
+      "id": "F1",
+      "path": "nodes/F1.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "B1",
+      "path": "nodes/B1.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "B2",
+      "path": "nodes/B2.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "L1",
+      "path": "nodes/L1.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "L2",
+      "path": "nodes/L2.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "L1x",
+      "path": "nodes/L1x.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "D1",
+      "path": "nodes/D1.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "P1",
+      "path": "nodes/P1.json",
+      "expectedType": "policy"
+    }
+  ]
+}

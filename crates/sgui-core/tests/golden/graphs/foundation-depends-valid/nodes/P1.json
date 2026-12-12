@@ -1,0 +1,10 @@
+{
+  "id": "P1",
+  "type": "policy",
+  "title": "Policy P1",
+  "statement": "Policy P1 holds",
+  "severity": "soft",
+  "verification": [
+    "echo check P1"
+  ]
+}

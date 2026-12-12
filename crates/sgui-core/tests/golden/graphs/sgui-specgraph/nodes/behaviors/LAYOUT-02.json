@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LAYOUT-02",
+  "type": "behavior",
+  "title": "Dragging pulls neighbours without obscuring them",
+  "expectation": "When a node is dragged, its neighbours follow through springs and no nodes overlap during or after the drag.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"drag pulls neighbours\"",
+  "links": {
+    "depends_on": [
+      "LAYOUT-01"
+    ]
+  }
+}

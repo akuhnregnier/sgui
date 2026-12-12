@@ -1,0 +1,15 @@
+{
+  "id": "P1",
+  "type": "policy",
+  "title": "Policy P1",
+  "statement": "Policy P1 holds",
+  "severity": "hard",
+  "verification": [
+    "echo check P1"
+  ],
+  "links": {
+    "constrains": [
+      "F1"
+    ]
+  }
+}

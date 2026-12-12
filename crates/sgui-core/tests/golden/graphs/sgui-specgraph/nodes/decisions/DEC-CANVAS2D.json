@@ -1,0 +1,23 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-CANVAS2D",
+  "type": "decision",
+  "title": "Canvas2D rendering via web-sys",
+  "category": "stack",
+  "statement": "The graph is drawn with canvas2D through web-sys; WebGL is only to be adopted if measured performance demands it.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q CanvasRenderingContext2d crates/sgui-web/Cargo.toml"
+    }
+  ],
+  "metadata": {
+    "rationale": "Canvas2D with batching, culling and an offscreen cache of the frozen scene meets the drag frame-rate target without WebGL complexity.",
+    "rejected_alternatives": [
+      {
+        "title": "WebGL renderer",
+        "reason": "Not needed: batched canvas2D reached 16.7 ms drag frames at 5000 nodes."
+      }
+    ]
+  }
+}

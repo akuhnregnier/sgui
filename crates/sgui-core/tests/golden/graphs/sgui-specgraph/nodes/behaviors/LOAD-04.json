@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LOAD-04",
+  "type": "behavior",
+  "title": "File picker loads a bundle",
+  "expectation": "When a user chooses a bundle JSON file in the picker (no project served), the viewer loads and shows the graph.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"viewer smoke\"",
+  "links": {
+    "implements": [
+      "DOM-BUNDLE"
+    ]
+  }
+}

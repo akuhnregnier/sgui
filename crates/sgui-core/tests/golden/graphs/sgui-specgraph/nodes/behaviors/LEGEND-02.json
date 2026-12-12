@@ -1,0 +1,16 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LEGEND-02",
+  "type": "behavior",
+  "title": "Node-type glyphs use Okabe-Ito colours",
+  "expectation": "When types are assigned looks, colours come from the Okabe-Ito palette with light and dark variants; types beyond the palette length reuse colours with different shapes.",
+  "verification": "grep -q \"0072B2\" crates/sgui-web/src/look.rs",
+  "metadata": {
+    "notes": "Palette has 8 colours and 12 shapes, so more than 8 types repeat colours. Colour-blind safety was checked by eye, not by simulation."
+  },
+  "links": {
+    "implements": [
+      "DOM-NODELOOK"
+    ]
+  }
+}

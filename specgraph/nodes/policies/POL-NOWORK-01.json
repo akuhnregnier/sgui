@@ -1,20 +1,16 @@
 {
-  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "POL-NOWORK-01",
   "type": "policy",
   "title": "No workarounds",
   "severity": "hard",
-  "statement": "Fix root causes; do not paper over failures with workarounds, silent fallbacks or skipped checks (for example parity tests fail instead of skipping when upstream is missing).",
+  "statement": "Fix root causes; do not paper over failures with workarounds, silent fallbacks or skipped checks (for example golden tests fail when their data is missing instead of skipping).",
   "verification": [
     {
       "kind": "manual",
       "steps": [
-        "Review: no skip/ignore guard hides a failing check; just test-core sets SGUI_REQUIRE_UPSTREAM=1."
+        "Review: no skip/ignore guard hides a failing check; golden tests read committed data and need no environment flags."
       ]
-    },
-    {
-      "kind": "command",
-      "command": "grep -n \"SGUI_REQUIRE_UPSTREAM=1\" justfile"
     }
   ],
   "links": {

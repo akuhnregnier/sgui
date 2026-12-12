@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "SEARCH-03",
+  "type": "behavior",
+  "title": "Filter graph to search matches",
+  "expectation": "When the user enables \"filter graph to matches\", only the matching nodes are visible and a chip shows and clears the active search filter.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"search: Ctrl\"",
+  "links": {
+    "depends_on": [
+      "SEARCH-01"
+    ]
+  }
+}

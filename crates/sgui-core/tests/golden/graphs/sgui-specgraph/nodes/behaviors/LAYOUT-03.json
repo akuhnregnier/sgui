@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LAYOUT-03",
+  "type": "behavior",
+  "title": "Core drag keeps neighbours apart",
+  "expectation": "When Layout::drag_to moves a node, the neighbours move toward it and overlaps stay at zero.",
+  "verification": "cargo test -p sgui-core --test core -- drag_pulls_neighbours_without_overlap",
+  "links": {
+    "depends_on": [
+      "LAYOUT-01"
+    ]
+  }
+}

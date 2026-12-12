@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-KEYS-01",
+  "type": "policy",
+  "title": "API keys never leave the server unmasked",
+  "severity": "hard",
+  "statement": "API keys are read from config or environment on the server and are masked (****1234) in every API reply; echoing a mask back never overwrites a stored key.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-server --test server -- secrets_are_masked_and_mask_is_not_saved"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "L-SERVER"
+    ]
+  }
+}

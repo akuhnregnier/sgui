@@ -1,0 +1,22 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-AXUM",
+  "type": "decision",
+  "title": "axum, tokio and tower-http for the server",
+  "category": "stack",
+  "statement": "sgui-server uses axum 0.8 on tokio with tower-http for static files, reqwest (rustls) for provider calls, clap for the CLI and toml for config files.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q \"axum\" crates/sgui-server/Cargo.toml"
+    }
+  ],
+  "metadata": {
+    "rationale": "These are the mainstream Rust choices, small enough and well maintained."
+  },
+  "links": {
+    "depends_on": [
+      "DEC-SERVER"
+    ]
+  }
+}

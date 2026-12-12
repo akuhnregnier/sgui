@@ -1,0 +1,26 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "POL-PERF-01",
+  "type": "policy",
+  "title": "At least 60 fps while dragging at 3000+ nodes",
+  "severity": "hard",
+  "statement": "Dragging a node must sustain at least 60 frames per second on graphs of more than 3000 nodes, and graph load must not block the main thread for long.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "just build-e2e build-server && cd e2e && npx playwright test -g \"perf:\""
+    },
+    {
+      "kind": "manual",
+      "steps": [
+        "Strict gate: run a release build (trunk build --release --features test-hooks --dist ../../target/e2e-rel, SGUI_E2E_ASSETS=target/e2e-rel) and check drag frame p95 about 16.7 ms."
+      ]
+    }
+  ],
+  "links": {
+    "constrains": [
+      "PERF",
+      "LAYOUT"
+    ]
+  }
+}

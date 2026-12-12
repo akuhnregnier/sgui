@@ -1,0 +1,20 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "CONFIG",
+  "type": "feature",
+  "title": "Configuration",
+  "description": "Layered settings, persistence and the settings UI.",
+  "links": {
+    "contains": [
+      "CONFIG-01",
+      "CONFIG-02",
+      "CONFIG-03",
+      "CONFIG-04",
+      "CONFIG-05",
+      "CONFIG-06",
+      "CONFIG-07",
+      "DOM-SETTINGS",
+      "DEC-TOML"
+    ]
+  }
+}

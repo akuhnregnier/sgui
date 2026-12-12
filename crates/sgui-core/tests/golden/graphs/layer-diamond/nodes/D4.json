@@ -1,0 +1,19 @@
+{
+  "id": "D4",
+  "type": "decision",
+  "title": "Decision D4",
+  "statement": "We decide D4",
+  "category": "architecture",
+  "verification": [
+    "echo check D4"
+  ],
+  "metadata": {
+    "rationale": "Because of reasons for D4"
+  },
+  "links": {
+    "constrains": [
+      "LBOT",
+      "LTOP"
+    ]
+  }
+}

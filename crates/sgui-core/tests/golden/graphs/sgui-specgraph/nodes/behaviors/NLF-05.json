@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NLF-05",
+  "type": "behavior",
+  "title": "Invalid replies are repaired through the model",
+  "expectation": "When a reply is invalid, the exact errors and the conversation are fed back to the model for a retry, up to a retry limit, and transport errors are surfaced.",
+  "verification": "cargo test -p sgui-core --test nl_filter -- resolve_repairs_with_exact_errors_and_conversation",
+  "links": {
+    "depends_on": [
+      "NLF-04"
+    ]
+  }
+}

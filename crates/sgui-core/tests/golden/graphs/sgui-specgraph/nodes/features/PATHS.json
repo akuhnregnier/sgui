@@ -1,0 +1,14 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "PATHS",
+  "type": "feature",
+  "title": "Path filtering",
+  "description": "Filter to paths between two nodes.",
+  "links": {
+    "contains": [
+      "PATHS-01",
+      "PATHS-02",
+      "DEC-PETGRAPH"
+    ]
+  }
+}
