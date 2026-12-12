@@ -4,7 +4,7 @@ use super::Variant;
 use leptos::{html, prelude::*};
 use sgui_web::{
     ctx::{Ctx, Sim, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 use std::{cell::RefCell, collections::BTreeMap, f64::consts::PI, rc::Rc};
@@ -249,7 +249,7 @@ fn view() -> AnyView {
                 <GraphCanvas style=Style { arrows: false, node_scale: 1.0, ..Style::default() }/>
                 <div class="legend"><h4>"Clusters by type"</h4>{legend}</div>
             </div>
-            <div class="side right"><LlmPanel/><ParamsPanel/><SelectionPanel/></div>
+            <div class="side right"><LlmPanel/><ParamsPanel/><SelectionPanel/><ConstraintsPanel/></div>
         </div>
     }
     .into_any()

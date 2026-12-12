@@ -2,8 +2,8 @@
 use super::Variant;
 use leptos::prelude::*;
 use sgui_web::{
-    ctx::{Ctx, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    ctx::{degree_metric, Ctx, Style},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 
@@ -132,8 +132,8 @@ pub fn variant() -> Variant {
                 <style>{CSS}</style>
                 <div class="body v10">
                     <div class="side"><ParamsPanel/><FilterPanel/><LlmPanel/></div>
-                    <div class="stage"><GraphCanvas style=Style { node_scale: 1.1, ..Style::default() }/></div>
-                    <div class="side right"><MetricsPanel/><PathPanel/><SelectionPanel/></div>
+                    <div class="stage"><GraphCanvas style=Style { node_scale: 1.1, metric: Some(degree_metric), size_by_metric: true, color_by_metric: true, ..Style::default() }/></div>
+                    <div class="side right"><MetricsPanel/><PathPanel/><SelectionPanel/><ConstraintsPanel/></div>
                 </div>
             }
             .into_any()

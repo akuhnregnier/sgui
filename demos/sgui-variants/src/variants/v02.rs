@@ -3,7 +3,7 @@ use super::Variant;
 use leptos::prelude::*;
 use sgui_web::{
     ctx::{Ctx, Labels, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 use wasm_bindgen::{prelude::*, JsCast};
@@ -63,7 +63,7 @@ fn body() -> AnyView {
             <div class="cmd float" class:closed=move || !open.get()>
                 <FilterPanel/><LlmPanel/><div class="path-grid"><PathPanel/></div>
             </div>
-            <div class="sel float"><SelectionPanel/></div>
+            <div class="sel float"><SelectionPanel/><ConstraintsPanel/></div>
             <div class="tune float"><ParamsPanel/></div>
         </div>
     }

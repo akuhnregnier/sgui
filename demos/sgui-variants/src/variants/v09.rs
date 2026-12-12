@@ -4,7 +4,7 @@ use leptos::prelude::*;
 use sgui_core::{find_paths, Filter};
 use sgui_web::{
     ctx::{Ctx, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 
@@ -77,8 +77,8 @@ pub fn variant() -> Variant {
                     <div class="top"><PathPanel/><FilterPanel/></div>
                     <div class="main">
                         <div class="side"><ParamsPanel/><LlmPanel/></div>
-                        <div class="stage"><GraphCanvas style=Style { curved: true, node_scale: 1.2, ..Style::default() }/></div>
-                        <div class="side right" style="padding:0"><PathList/><div style="padding:8px"><SelectionPanel/></div></div>
+                        <div class="stage"><GraphCanvas style=Style { curved: true, dim: true, node_scale: 1.2, ..Style::default() }/></div>
+                        <div class="side right" style="padding:0"><PathList/><div style="padding:8px"><SelectionPanel/><ConstraintsPanel/></div></div>
                     </div>
                 </div>
             }

@@ -4,7 +4,7 @@ use leptos::prelude::*;
 use serde_json::Value;
 use sgui_web::{
     ctx::{Ctx, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel},
     render::GraphCanvas,
 };
 
@@ -109,6 +109,7 @@ fn view() -> AnyView {
                     <dl>{fields}</dl>
                     {link_list("Links out", ctx, false)}
                     {link_list("Links in", ctx, true)}
+                    <ConstraintsPanel/>
                     <details class="raw"><summary>"Raw JSON"</summary><pre data-testid="selected-json">{move || ctx.selected_json.get()}</pre></details>
                 </div>
                 <div class="tabs">{tabbtn("query", "Filter / Ask / Paths")}{tabbtn("layout", "Layout")}</div>

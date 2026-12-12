@@ -4,7 +4,7 @@ use leptos::prelude::*;
 use sgui_core::Edge;
 use sgui_web::{
     ctx::{Ctx, Ctx2d, Labels, Painter, Sim, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::{shape_path, GraphCanvas},
 };
 use std::{cell::RefCell, collections::HashSet};
@@ -218,7 +218,7 @@ fn view() -> AnyView {
         <div class="body v07">
             <div class="side"><EdgeLegend/><ParamsPanel/><FilterPanel/></div>
             <div class="stage"><GraphCanvas style=style/></div>
-            <div class="side right"><LlmPanel/><PathPanel/><SelectionPanel/></div>
+            <div class="side right"><LlmPanel/><PathPanel/><SelectionPanel/><ConstraintsPanel/></div>
         </div>
     }
     .into_any()

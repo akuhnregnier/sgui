@@ -1,6 +1,6 @@
 use crate::{
     ctx::Style,
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
     settings::SettingsPanel,
 };
@@ -12,7 +12,7 @@ pub fn default_shell(style: Style) -> AnyView {
         <div class="body">
             <div class="side"><SettingsPanel/><ParamsPanel/><FilterPanel/></div>
             <div class="stage"><GraphCanvas style=style/></div>
-            <div class="side right"><LlmPanel/><PathPanel/><SelectionPanel/></div>
+            <div class="side right"><LlmPanel/><PathPanel/><SelectionPanel/><ConstraintsPanel/></div>
         </div>
     }
     .into_any()

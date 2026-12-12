@@ -58,6 +58,22 @@ pub fn shape_path(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, shape: &
     }
 }
 
+fn round_rect(c: &CanvasRenderingContext2d, x: f64, y: f64, w: f64, h: f64, r: f64) {
+    c.begin_path();
+    c.move_to(x + r, y);
+    let _ = c.arc_to(x + w, y, x + w, y + h, r);
+    let _ = c.arc_to(x + w, y + h, x, y + h, r);
+    let _ = c.arc_to(x, y + h, x, y, r);
+    let _ = c.arc_to(x, y, x + w, y, r);
+    c.close_path();
+}
+
+/// `hsl` colour ramp for a 0..=1 metric (pale to saturated blue).
+fn metric_color(m: f64, dark: bool) -> String {
+    let l = if dark { 30.0 + 40.0 * m } else { 82.0 - 42.0 * m };
+    format!("hsl(215, 75%, {l:.0}%)")
+}
+
 fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
     let pal = if s.dark { &DARK } else { &LIGHT };
     c.clear_rect(0.0, 0.0, w, h);
@@ -84,13 +100,16 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
     }
     let focus = s.selected.or(s.hover);
     // Edges
-    for e in s
+    for (ei, e) in s
         .graph
         .edges
         .iter()
-        .filter(|e| s.mask[e.from] && s.mask[e.to] && e.from != e.to)
+        .enumerate()
+        .filter(|(_, e)| (s.style.dim || (s.mask[e.from] && s.mask[e.to])) && e.from != e.to)
     {
-        let hi = focus.is_some_and(|f| e.from == f || e.to == f);
+        let faded = !(s.mask[e.from] && s.mask[e.to]);
+        c.set_global_alpha(if faded { 0.08 } else { 1.0 });
+        let hi = focus.is_some_and(|f| e.from == f || e.to == f) || s.hl_edges.get(ei).copied().unwrap_or(false);
         if let Some(f) = s.style.painter.edge {
             f(
                 s,
@@ -128,25 +147,50 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
             c.fill();
         }
     }
+    c.set_global_alpha(1.0);
     // Nodes
     c.set_font(s.style.painter.label_font.unwrap_or("11px system-ui, sans-serif"));
     c.set_text_align("center");
-    for (i, n) in s.graph.nodes.iter().enumerate().filter(|(i, _)| s.mask[*i]) {
+    for (i, n) in s
+        .graph
+        .nodes
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| s.style.dim || s.mask[*i])
+    {
+        c.set_global_alpha(if s.mask[i] { 1.0 } else { 0.12 });
         let (x, y) = s.to_screen(s.layout.pos[i]);
         let r = s.radius(i) * s.view.k;
         if x < -r - 50.0 || y < -r - 50.0 || x > w + r + 50.0 || y > h + r + 50.0 {
             continue;
         }
-        let active = Some(i) == s.selected || Some(i) == s.hover;
+        let hl = s.hl_nodes.get(i).copied().unwrap_or(false);
+        let active = Some(i) == s.selected || Some(i) == s.hover || hl;
         let st = s.mapping.style(&n.ty);
-        c.set_fill_style_str(&st.color);
+        match (s.style.color_by_metric, s.metric.get(i)) {
+            (true, Some(&m)) => c.set_fill_style_str(&metric_color(m, s.dark)),
+            _ => c.set_fill_style_str(&st.color),
+        }
         if let Some(f) = s.style.painter.node {
             f(s, c, i, x, y, r, active);
         } else {
-            shape_path(c, x, y, r, &st.shape);
+            if s.style.card {
+                round_rect(c, x - r * 1.2, y - r * 0.8, r * 2.4, r * 1.6, r * 0.35);
+            } else {
+                shape_path(c, x, y, r, &st.shape);
+            }
             c.fill();
-            if Some(i) == s.selected || Some(i) == s.hover {
-                c.set_stroke_style_str(pal.ring);
+            if s.style.card {
+                c.set_stroke_style_str(pal.edge);
+                c.set_line_width(1.0);
+                c.stroke();
+            }
+            if active {
+                c.set_stroke_style_str(if hl && Some(i) != s.selected && Some(i) != s.hover {
+                    pal.edge_hi
+                } else {
+                    pal.ring
+                });
                 c.set_line_width(2.5);
                 c.stroke();
             }
@@ -157,6 +201,7 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64) {
             let _ = c.fill_text(&n.label, x, y + r + 12.0);
         }
     }
+    c.set_global_alpha(1.0);
 }
 
 fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
@@ -273,6 +318,7 @@ pub fn GraphCanvas(style: Style) -> impl IntoView {
         if let Some(canvas) = node_ref.get() {
             ctx.sim.update_value(|s| {
                 s.style = style;
+                s.refresh_metric();
                 s.canvas = Some(canvas.clone());
                 s.needs_fit = true;
                 s.dirty = true;

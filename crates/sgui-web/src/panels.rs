@@ -84,6 +84,7 @@ pub fn FilterPanel() -> impl IntoView {
 const SYSTEM_PROMPT: &str = r#"You translate a natural-language request into a JSON graph filter. Reply with ONLY one JSON object.
 Grammar (field "op"): {"op":"all"} | {"op":"type","types":[..]} | {"op":"text","text":".."} | {"op":"edge_type","types":[..]}
 | {"op":"neighbourhood","id":"ID","depth":N} | {"op":"path","from":"ID","to":"ID","edge_types":[..],"max_len":N,"shortest_only":bool}
+| {"op":"constrained_by","id":"ID"} (nodes the constraint node ID applies to) | {"op":"has_constraints"}
 | {"op":"and","args":[..]} | {"op":"or","args":[..]} | {"op":"not","arg":{..}}."#;
 
 #[component]
@@ -206,4 +207,61 @@ pub fn SelectionPanel() -> impl IntoView {
     view! { <details open><summary>"Selection"</summary>
     <div data-testid="selected-node">{move || ctx.selected.get()}</div>
     <pre data-testid="selected-json">{move || ctx.selected_json.get()}</pre></details> }
+}
+
+/// Constraints of the selected node: own and inherited (via `contains`) with provenance. Muted note when
+/// the graph has none. Clicking a source selects it; the toggle highlights the propagation path on the canvas.
+#[component]
+pub fn ConstraintsPanel() -> impl IntoView {
+    let ctx = expect_context::<Ctx>();
+    let select_id = move |id: &str| {
+        let i = ctx.sim.with_value(|s| s.graph.index_of(id));
+        ctx.select(i);
+    };
+    let filter = move |f: Filter| {
+        let t = serde_json::to_string(&f).unwrap_or_default();
+        ctx.filter_text.set(t.clone());
+        ctx.apply_filter(&t);
+    };
+    view! {
+        {move || if !ctx.has_constraints.get() {
+            view! { <div class="muted" data-testid="constraints-none">"No constraints in this graph"</div> }.into_any()
+        } else {
+            let sel = ctx.selected.get();
+            let items = if sel.is_empty() { vec![] } else { ctx.constraints_of(&sel) };
+            let body = if sel.is_empty() {
+                view! { <div class="muted" data-testid="constraints-empty">"Select a node"</div> }.into_any()
+            } else if items.is_empty() {
+                view! { <div class="muted" data-testid="constraints-empty">"No constraints on this node"</div> }.into_any()
+            } else {
+                items.into_iter().map(|(label, src, path, inherited)| {
+                    let (src2, src3) = (src.clone(), src.clone());
+                    let route = (path.len() > 1).then(|| path.join(" \u{2192} "));
+                    view! {
+                        <div class="constraint" data-testid="constraint-item" data-inherited=inherited.to_string() data-source=src3>
+                            <div>{label}</div>
+                            <div class="muted">
+                                {if inherited { "inherited from " } else { "from " }}
+                                <button data-testid="constraint-source" on:click=move |_| select_id(&src2)>{src}</button>
+                            </div>
+                            {route.map(|r| view! { <div class="muted" data-testid="constraint-path">{r}</div> })}
+                        </div>
+                    }
+                }).collect_view().into_any()
+            };
+            let sel2 = sel.clone();
+            view! {
+                <details open data-testid="constraints"><summary>"Constraints"</summary>
+                    {body}
+                    <label><input type="checkbox" data-testid="constraint-highlight"
+                        prop:checked=move || ctx.constraint_hl.get()
+                        on:change=move |ev| { ctx.constraint_hl.set(event_target_checked(&ev)); ctx.refresh_constraint_hl(); } />
+                        " highlight propagation path"</label>
+                    <button data-testid="constraint-filter-by" prop:disabled=sel.is_empty()
+                        on:click=move |_| filter(Filter::ConstrainedBy { id: sel2.clone() })>"Nodes constrained by this"</button>
+                    <button data-testid="constraint-filter-has" on:click=move |_| filter(Filter::HasConstraints)>"Nodes with constraints"</button>
+                </details>
+            }.into_any()
+        }}
+    }
 }

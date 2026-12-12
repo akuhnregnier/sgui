@@ -21,6 +21,25 @@ pub struct Style {
     pub node_scale: f64,
     pub grid: bool,
     pub painter: Painter,
+    /// Draw non-matching (filtered-out) nodes/edges faded instead of hiding them. They are not hit-tested.
+    pub dim: bool,
+    /// Draw nodes as rounded-rect cards instead of mapping shapes.
+    pub card: bool,
+    /// Per-node metric in 0..=1 (see [`degree_metric`]); drives size and/or colour when enabled below.
+    pub metric: Option<fn(&Graph) -> Vec<f64>>,
+    pub size_by_metric: bool,
+    pub color_by_metric: bool,
+}
+
+/// Normalised degree (0..=1) of every node; a ready-made `Style::metric`.
+pub fn degree_metric(g: &Graph) -> Vec<f64> {
+    let mut d = vec![0.0; g.nodes.len()];
+    for e in &g.edges {
+        d[e.from] += 1.0;
+        d[e.to] += 1.0;
+    }
+    let m = d.iter().cloned().fold(1.0, f64::max);
+    d.iter().map(|x| x / m).collect()
 }
 
 pub type Ctx2d = web_sys::CanvasRenderingContext2d;
@@ -51,6 +70,11 @@ impl Default for Style {
             node_scale: 1.0,
             grid: false,
             painter: Painter::default(),
+            dim: false,
+            card: false,
+            metric: None,
+            size_by_metric: false,
+            color_by_metric: false,
         }
     }
 }
@@ -77,6 +101,11 @@ pub struct Sim {
     pub hover: Option<usize>,
     pub dark: bool,
     pub style: Style,
+    /// Constraint-propagation highlight (per node / per edge), empty = off.
+    pub hl_nodes: Vec<bool>,
+    pub hl_edges: Vec<bool>,
+    /// Cached `Style::metric` values.
+    pub metric: Vec<f64>,
     pub dirty: bool,
     pub needs_fit: bool,
     pub press: Option<Press>,
@@ -101,6 +130,9 @@ impl Sim {
             hover: None,
             dark: false,
             style: Style::default(),
+            hl_nodes: vec![],
+            hl_edges: vec![],
+            metric: vec![],
             dirty: true,
             needs_fit: true,
             press: None,
@@ -114,7 +146,17 @@ impl Sim {
         [(x - self.view.tx) / self.view.k, (y - self.view.ty) / self.view.k]
     }
     pub fn radius(&self, i: usize) -> f64 {
-        self.layout.radii[i] * self.style.node_scale
+        let m = if self.style.size_by_metric {
+            0.7 + 1.3 * self.metric.get(i).copied().unwrap_or(0.0)
+        } else {
+            1.0
+        };
+        self.layout.radii[i] * self.style.node_scale * m
+    }
+    /// Recompute the cached metric from `style.metric` (call after the graph or style changed).
+    pub fn refresh_metric(&mut self) {
+        self.metric = self.style.metric.map(|f| f(&self.graph)).unwrap_or_default();
+        self.dirty = true;
     }
     /// Topmost visible node under canvas-relative pixel (x, y).
     pub fn hit(&self, x: f64, y: f64) -> Option<usize> {
@@ -173,6 +215,10 @@ pub struct Ctx {
     pub llm_busy: RwSignal<bool>,
     pub llm_error: RwSignal<String>,
     pub path_info: RwSignal<String>,
+    /// Graph has any constraint (own strings or `constrains` edges).
+    pub has_constraints: RwSignal<bool>,
+    /// Highlight the propagation path of the selected node's constraints on the canvas.
+    pub constraint_hl: RwSignal<bool>,
 }
 
 impl Default for Ctx {
@@ -205,6 +251,8 @@ impl Ctx {
             llm_busy: RwSignal::new(false),
             llm_error: RwSignal::new(String::new()),
             path_info: RwSignal::new(String::new()),
+            has_constraints: RwSignal::new(false),
+            constraint_hl: RwSignal::new(false),
         }
     }
 
@@ -230,6 +278,17 @@ impl Ctx {
         sim.style = style;
         sim.dark = dark;
         sim.canvas = canvas;
+        sim.refresh_metric();
+        let r = &sim.graph.rules;
+        let has = (!r.constrains.is_empty() && sim.graph.edges.iter().any(|e| e.ty == r.constrains))
+            || (!r.field.is_empty()
+                && sim.graph.nodes.iter().any(|n| {
+                    n.data
+                        .get(&r.field)
+                        .and_then(|v| v.as_array())
+                        .is_some_and(|a| !a.is_empty())
+                }));
+        self.has_constraints.set(has);
         self.total.set(sim.graph.nodes.len());
         self.visible.set(sim.graph.nodes.len());
         self.node_ids
@@ -252,6 +311,50 @@ impl Ctx {
         Ok(())
     }
 
+    /// Constraints on node `id` as `(label, source id, path ids, inherited)`; for the UI to render.
+    pub fn constraints_of(&self, id: &str) -> Vec<(String, String, Vec<String>, bool)> {
+        self.sim.with_value(|s| {
+            let g = &s.graph;
+            let Some(i) = g.index_of(id) else { return vec![] };
+            sgui_core::effective_constraints(g, i)
+                .into_iter()
+                .map(|c| {
+                    let src = &g.nodes[c.source];
+                    let label = c.text.unwrap_or_else(|| src.label.clone());
+                    let path = c.path.iter().map(|&p| g.nodes[p].id.clone()).collect();
+                    (label, src.id.clone(), path, c.inherited)
+                })
+                .collect()
+        })
+    }
+
+    /// Recompute the constraint highlight for the current selection and `constraint_hl`.
+    pub fn refresh_constraint_hl(&self) {
+        let on = self.constraint_hl.get_untracked();
+        self.sim.update_value(|s| {
+            s.hl_nodes.clear();
+            s.hl_edges.clear();
+            s.dirty = true;
+            let Some(i) = s.selected.filter(|_| on) else { return };
+            let g = &s.graph;
+            let mut nodes = vec![false; g.nodes.len()];
+            for c in sgui_core::effective_constraints(g, i)
+                .iter()
+                .filter(|c| c.text.is_none())
+            {
+                for &p in &c.path {
+                    nodes[p] = true;
+                }
+            }
+            let mut edges = vec![false; g.edges.len()];
+            for e in sgui_core::constraint_edges(g, i) {
+                edges[e] = true;
+            }
+            s.hl_nodes = nodes;
+            s.hl_edges = edges;
+        });
+    }
+
     pub fn select(&self, i: Option<usize>) {
         let (id, json) = self
             .sim
@@ -269,6 +372,7 @@ impl Ctx {
             .unwrap_or_default();
         self.selected.set(id);
         self.selected_json.set(json);
+        self.refresh_constraint_hl();
     }
 
     /// Apply a DSL filter given as JSON text (empty = clear).

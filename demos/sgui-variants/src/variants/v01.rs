@@ -3,7 +3,7 @@ use super::Variant;
 use leptos::prelude::*;
 use sgui_web::{
     ctx::{Ctx, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 
@@ -45,10 +45,10 @@ fn body() -> AnyView {
         <style>{CSS}</style>
         <div class="body v01">
             <div class="side">
-                <Legend/><FilterPanel/><LlmPanel/><PathPanel/><SelectionPanel/><ParamsPanel/>
+                <Legend/><FilterPanel/><LlmPanel/><PathPanel/><SelectionPanel/><ConstraintsPanel/><ParamsPanel/>
             </div>
             <div class="stage">
-                <GraphCanvas style=Style { curved: true, node_scale: 1.15, ..Style::default() }/>
+                <GraphCanvas style=Style { curved: true, card: true, node_scale: 1.15, ..Style::default() }/>
             </div>
         </div>
     }

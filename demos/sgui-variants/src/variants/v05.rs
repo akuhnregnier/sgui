@@ -4,7 +4,7 @@ use super::Variant;
 use leptos::prelude::*;
 use sgui_web::{
     ctx::{Ctx, Sim, Style},
-    panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
+    panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
 };
 use std::f64::consts::TAU;
@@ -273,7 +273,7 @@ fn view() -> AnyView {
                 <GraphCanvas style=style/>
                 <svg class="rings">{circles}</svg>
             </div>
-            <div class="side right"><SelectionPanel/><LlmPanel/><ParamsPanel/></div>
+            <div class="side right"><SelectionPanel/><ConstraintsPanel/><LlmPanel/><ParamsPanel/></div>
         </div>
     }
     .into_any()
