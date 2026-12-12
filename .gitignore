@@ -8,3 +8,4 @@ e2e/playwright-report
 demos/sgui-variants/dist
 demos/sgui-variants/static/example-graphs/*
 !demos/sgui-variants/static/example-graphs/.gitkeep
+.claude/
