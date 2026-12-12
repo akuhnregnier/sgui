@@ -146,3 +146,123 @@ proptest! {
         prop_assert_eq!(rt, f);
     }
 }
+
+// ---- constraints (upstream: docs/graph/edge-types.md "Constraint propagation through contains")
+fn cgraph() -> Graph {
+    // F contains S contains B1,B2; F2 contains B2 (two ancestors); POL constrains F; POL2 constrains S;
+    // DEC constrains B1 directly. B1 has own strings. X is unrelated; POL2 -> upward must not flow.
+    let b = |id: &str, extra: serde_json::Value| {
+        let mut v = json!({"id":id,"type":"behavior","title":id});
+        if let Some(o) = extra.as_object() {
+            for (k, x) in o {
+                v[k] = x.clone();
+            }
+        }
+        v
+    };
+    let ids = ["F", "F2", "S", "B1", "B2", "POL", "POL2", "DEC", "X"];
+    json!({
+      "graph": {"nodes": ids.iter().map(|i| json!({"id":i})).collect::<Vec<_>>()},
+      "nodes": {
+        "F": b("F", json!({"type":"feature","links":{"contains":["S"]}})),
+        "F2": b("F2", json!({"type":"feature","links":{"contains":["B2"]}})),
+        "S": b("S", json!({"links":{"contains":["B1","B2"]}})),
+        "B1": b("B1", json!({"constraints":["must be fast"]})),
+        "B2": b("B2", json!({})),
+        "POL": b("POL", json!({"type":"policy","links":{"constrains":["F"]}})),
+        "POL2": b("POL2", json!({"type":"policy","links":{"constrains":["S","F2"]}})),
+        "DEC": b("DEC", json!({"type":"decision","links":{"constrains":["B1"]}})),
+        "X": b("X", json!({})),
+      }
+    })
+    .pipe_load()
+}
+trait PipeLoad {
+    fn pipe_load(self) -> Graph;
+}
+impl PipeLoad for serde_json::Value {
+    fn pipe_load(self) -> Graph {
+        load(&self, &Mapping::specgraph()).unwrap()
+    }
+}
+fn idx(g: &Graph, id: &str) -> usize {
+    g.index_of(id).unwrap()
+}
+fn names(g: &Graph, node: &str) -> Vec<String> {
+    effective_constraints(g, idx(g, node))
+        .iter()
+        .map(|c| c.text.clone().unwrap_or_else(|| g.nodes[c.source].id.clone()))
+        .collect()
+}
+
+#[test]
+fn constraints_multi_level_and_multiple() {
+    let g = cgraph();
+    assert_eq!(names(&g, "F"), ["POL"]);
+    assert_eq!(names(&g, "S"), ["POL", "POL2"]); // POL via F, POL2 direct
+    assert_eq!(names(&g, "B1"), ["must be fast", "POL", "POL2", "DEC"]);
+    let c = effective_constraints(&g, idx(&g, "B1"));
+    let pol = c.iter().find(|c| g.nodes[c.source].id == "POL").unwrap();
+    let p: Vec<_> = pol.path.iter().map(|&i| g.nodes[i].id.as_str()).collect();
+    assert_eq!(p, ["POL", "F", "S", "B1"]);
+    assert!(pol.inherited);
+    assert!(!c.iter().find(|c| g.nodes[c.source].id == "DEC").unwrap().inherited);
+}
+
+#[test]
+fn constraints_union_over_ancestors_and_no_upward() {
+    let g = cgraph();
+    assert_eq!(names(&g, "B2"), ["POL", "POL2"]); // POL via F/S, POL2 via S (len 2) or F2 (len 2)
+    assert_eq!(names(&g, "X"), Vec::<String>::new());
+    // children's constrainers never reach the parent
+    assert!(!names(&g, "F").contains(&"DEC".to_string()));
+    assert!(!names(&g, "S").contains(&"DEC".to_string()));
+}
+
+#[test]
+fn constraints_edges_filter_and_empty() {
+    let g = cgraph();
+    let es = constraint_edges(&g, idx(&g, "B1"));
+    let desc: Vec<_> = es
+        .iter()
+        .map(|&i| {
+            (
+                g.nodes[g.edges[i].from].id.as_str(),
+                g.nodes[g.edges[i].to].id.as_str(),
+                g.edges[i].ty.as_str(),
+            )
+        })
+        .collect();
+    assert!(desc.contains(&("POL", "F", "constrains")));
+    assert!(desc.contains(&("F", "S", "contains")));
+    assert!(desc.contains(&("S", "B1", "contains")));
+    assert!(desc.contains(&("DEC", "B1", "constrains")));
+    let m = Filter::parse(r#"{"op":"constrained_by","id":"POL"}"#).unwrap().eval(&g);
+    let on: Vec<_> = (0..g.nodes.len())
+        .filter(|&i| m[i])
+        .map(|i| g.nodes[i].id.as_str())
+        .collect();
+    assert_eq!(on, ["F", "S", "B1", "B2"]);
+    let h = Filter::HasConstraints.eval(&g);
+    assert!(h[idx(&g, "B1")] && !h[idx(&g, "X")]);
+    // graph with no constraints at all
+    let plain = graph();
+    assert!(Filter::HasConstraints.eval(&plain).iter().all(|b| !b));
+    assert!(effective_constraints(&plain, 1).is_empty());
+}
+
+#[test]
+fn constraints_configurable_edge_names() {
+    let v = json!({"nodes":[{"id":"a"},{"id":"b"},{"id":"c"}],"edges":[
+        {"source":"a","target":"b","type":"limits"},{"source":"b","target":"c","type":"has"}]});
+    let m = Mapping {
+        contains_edge: "has".into(),
+        constrains_edge: "limits".into(),
+        ..Mapping::generic()
+    };
+    let g = load(&v, &m).unwrap();
+    assert_eq!(effective_constraints(&g, 2).len(), 1);
+    // default names find nothing here
+    let g2 = load(&v, &Mapping::generic()).unwrap();
+    assert!(effective_constraints(&g2, 2).is_empty());
+}

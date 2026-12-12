@@ -23,12 +23,19 @@ pub struct Graph {
     pub nodes: Vec<Node>,
     pub edges: Vec<Edge>,
     index: HashMap<String, usize>,
+    /// Constraint semantics (set by `mapping::load` from the `Mapping`).
+    pub rules: crate::constraints::ConstraintRules,
 }
 
 impl Graph {
     pub fn new(nodes: Vec<Node>, edges: Vec<Edge>) -> Self {
         let index = nodes.iter().enumerate().map(|(i, n)| (n.id.clone(), i)).collect();
-        Graph { nodes, edges, index }
+        Graph {
+            nodes,
+            edges,
+            index,
+            rules: Default::default(),
+        }
     }
     pub fn index_of(&self, id: &str) -> Option<usize> {
         self.index.get(id).copied()

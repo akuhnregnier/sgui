@@ -25,6 +25,10 @@ pub struct Mapping {
     pub source_field: String,
     pub target_field: String,
     pub edge_type_field: String,
+    /// Edge type meaning "parent contains child" / "constrainer constrains target"; field of own constraint strings. Empty = unused.
+    pub contains_edge: String,
+    pub constrains_edge: String,
+    pub constraints_field: String,
     pub styles: BTreeMap<String, TypeStyle>,
 }
 
@@ -61,6 +65,9 @@ impl Mapping {
             source_field: "source".into(),
             target_field: "target".into(),
             edge_type_field: "type".into(),
+            contains_edge: "contains".into(),
+            constrains_edge: "constrains".into(),
+            constraints_field: "constraints".into(),
             styles,
         }
     }
@@ -161,5 +168,11 @@ pub fn load(input: &Value, m: &Mapping) -> Result<Graph, String> {
         }
     }
     drop(index);
-    Ok(Graph::new(nodes, edges))
+    let mut g = Graph::new(nodes, edges);
+    g.rules = crate::constraints::ConstraintRules {
+        contains: m.contains_edge.clone(),
+        constrains: m.constrains_edge.clone(),
+        field: m.constraints_field.clone(),
+    };
+    Ok(g)
 }

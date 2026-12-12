@@ -36,6 +36,12 @@ pub enum Filter {
         #[serde(flatten)]
         opts: PathOpts,
     },
+    /// Nodes on which node `id` is an effective constraint (direct or inherited via `contains`).
+    ConstrainedBy {
+        id: String,
+    },
+    /// Nodes with any effective constraint (own strings or constraining nodes).
+    HasConstraints,
     And {
         args: Vec<Filter>,
     },
@@ -106,6 +112,8 @@ impl Filter {
                 }
                 m
             }
+            Filter::ConstrainedBy { id } => crate::constraints::constrained_by_mask(g, id),
+            Filter::HasConstraints => crate::constraints::has_constraints_mask(g),
             Filter::And { args } => args
                 .iter()
                 .fold(vec![true; n], |acc, f| zip(acc, f.eval(g), |a, b| a && b)),
