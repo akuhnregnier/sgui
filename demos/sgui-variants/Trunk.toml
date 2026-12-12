@@ -1,6 +1,0 @@
-[serve]
-port = 8080
-open = false
-
-[watch]
-watch = ["src", "index.html", "../../crates/sgui-web/src", "../../crates/sgui-web/style.css"]

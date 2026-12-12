@@ -1,5 +1,5 @@
 //! Reusable side panels. Variants compose these (or write their own) around `GraphCanvas`.
-use crate::{api, ctx::Ctx};
+use crate::{api, ctx::Ctx, ui::Panel};
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use sgui_core::{find_paths, Filter, PathOpts};
@@ -62,22 +62,22 @@ pub fn ParamsPanel() -> impl IntoView {
             view! { <label>{label}{input}<span class="pill">{move || cur2().to_string()}</span></label> }
         })
         .collect_view();
-    view! { <details open><summary>"Layout params"</summary><div data-testid="params">{rows}
-    <button data-testid="params-reset" on:click=move |_| ctx.params.set(Default::default())>"Reset"</button></div></details> }
+    view! { <Panel id="params" title="Layout params" open=false><div data-testid="params">{rows}
+    <button data-testid="params-reset" on:click=move |_| ctx.params.set(Default::default())>"Reset"</button></div></Panel> }
 }
 
 #[component]
 pub fn FilterPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     view! {
-        <details open><summary>"Filter (DSL)"</summary>
+        <Panel id="filter" title="Filter (DSL)">
             <textarea data-testid="filter-input" placeholder=r#"{"op":"type","types":["behavior"]}"#
                 prop:value=move || ctx.filter_text.get()
                 on:input=move |ev| ctx.filter_text.set(event_target_value(&ev))></textarea>
             <button data-testid="filter-apply" on:click=move |_| ctx.apply_filter(&ctx.filter_text.get_untracked())>"Apply"</button>
             <button data-testid="filter-clear" on:click=move |_| { ctx.filter_text.set(String::new()); ctx.apply_filter(""); }>"Clear"</button>
             <div class="err" data-testid="filter-error">{move || ctx.filter_error.get()}</div>
-        </details>
+        </Panel>
     }
 }
 
@@ -121,12 +121,12 @@ pub fn LlmPanel() -> impl IntoView {
         });
     };
     view! {
-        <details open><summary>"Ask (LLM filter)"</summary>
+        <Panel id="llm" title="Ask (LLM filter)" open=false>
             <textarea data-testid="llm-input" placeholder="e.g. all behaviors that depend on a decision"
                 prop:value=move || ctx.llm_input.get() on:input=move |ev| ctx.llm_input.set(event_target_value(&ev))></textarea>
             <button data-testid="llm-run" on:click=run prop:disabled=move || ctx.llm_busy.get()>"Ask"</button>
             <div class="err" data-testid="llm-error">{move || ctx.llm_error.get()}</div>
-        </details>
+        </Panel>
     }
 }
 
@@ -183,7 +183,7 @@ pub fn PathPanel() -> impl IntoView {
             .collect_view()
     };
     view! {
-        <details open><summary>"Paths between nodes"</summary>
+        <Panel id="paths" title="Paths between nodes" open=false>
             <label>"From"<select data-testid="path-from" on:change=move |ev| from.set(event_target_value(&ev))>
                 <option value="">"-"</option>{ids}</select></label>
             <label>"To"<select data-testid="path-to" on:change=move |ev| to.set(event_target_value(&ev))>
@@ -197,16 +197,8 @@ pub fn PathPanel() -> impl IntoView {
             <label><input type="checkbox" data-testid="path-shortest" on:change=move |ev| shortest.set(event_target_checked(&ev)) />" shortest only"</label>
             <button data-testid="path-apply" on:click=apply>"Show paths"</button>
             <span class="pill" data-testid="path-count">{move || ctx.path_info.get()}</span>
-        </details>
+        </Panel>
     }
-}
-
-#[component]
-pub fn SelectionPanel() -> impl IntoView {
-    let ctx = expect_context::<Ctx>();
-    view! { <details open><summary>"Selection"</summary>
-    <div data-testid="selected-node">{move || ctx.selected.get()}</div>
-    <pre data-testid="selected-json">{move || ctx.selected_json.get()}</pre></details> }
 }
 
 /// Constraints of the selected node: own and inherited (via `contains`) with provenance. Muted note when
@@ -224,6 +216,7 @@ pub fn ConstraintsPanel() -> impl IntoView {
         ctx.apply_filter(&t);
     };
     view! {
+        <Panel id="constraints" title="Constraints">
         {move || if !ctx.has_constraints.get() {
             view! { <div class="muted" data-testid="constraints-none">"No constraints in this graph"</div> }.into_any()
         } else {
@@ -259,7 +252,7 @@ pub fn ConstraintsPanel() -> impl IntoView {
             };
             let sel2 = sel.clone();
             view! {
-                <details open data-testid="constraints"><summary>"Constraints"</summary>
+                <div data-testid="constraints">
                     {body}
                     <label><input type="checkbox" data-testid="constraint-highlight"
                         prop:checked=move || ctx.constraint_hl.get()
@@ -268,8 +261,9 @@ pub fn ConstraintsPanel() -> impl IntoView {
                     <button data-testid="constraint-filter-by" prop:disabled=sel.is_empty()
                         on:click=move |_| filter(Filter::ConstrainedBy { id: sel2.clone() })>"Nodes constrained by this"</button>
                     <button data-testid="constraint-filter-has" on:click=move |_| filter(Filter::HasConstraints)>"Nodes with constraints"</button>
-                </details>
+                </div>
             }.into_any()
         }}
+        </Panel>
     }
 }

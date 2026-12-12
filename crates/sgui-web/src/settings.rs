@@ -1,6 +1,6 @@
 //! One fuzzy-filterable list over every setting, with effective value, origin and save actions.
 //! Params and theme edit the live signals; everything else lives in `ctx.settings`.
-use crate::{api, ctx::Ctx};
+use crate::{api, ctx::Ctx, ui::Panel};
 use leptos::prelude::*;
 use nucleo_matcher::{
     pattern::{CaseMatching, Normalization, Pattern},
@@ -162,7 +162,7 @@ pub fn SettingsPanel() -> impl IntoView {
     });
     let shown = Memo::new(move |_| filter(&keys.get(), &query.get()));
     view! {
-        <details open><summary>"Settings"</summary>
+        <Panel id="settings" title="Settings" open=false>
             <input type="text" data-testid="settings-filter" placeholder="Filter settings (fuzzy)"
                 prop:value=move || query.get() on:input=move |ev| query.set(event_target_value(&ev)) />
             <div class="pill" data-testid="settings-count">{move || shown.get().len()}</div>
@@ -170,6 +170,6 @@ pub fn SettingsPanel() -> impl IntoView {
             <div class="settings-list" data-testid="settings">
                 <For each=move || shown.get() key=|k| k.clone() children=|k| view! { <Row key=k/> } />
             </div>
-        </details>
+        </Panel>
     }
 }

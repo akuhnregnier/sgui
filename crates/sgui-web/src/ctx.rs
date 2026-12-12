@@ -1,45 +1,52 @@
 //! Shared app state: reactive signals for UI, and a non-reactive `Sim` for the hot canvas path.
-use crate::api::Setting;
+use crate::{
+    api::Setting,
+    bundle::Bundle,
+    graphops::{self, SearchIndex},
+    look::{self, Look},
+    radial::{self, Radial},
+    ui,
+};
 use leptos::prelude::*;
-use serde_json::Value;
+use serde_json::{json, Value};
 use sgui_core::{load, Filter, Graph, Layout, Mapping, Origin, Params};
 use std::collections::BTreeSet;
 
-#[derive(Clone, Copy, PartialEq)]
-#[allow(dead_code)] // `Active` is available to variants
-pub enum Labels {
-    Always,
-    Active,
+/// App mode: both modes share the renderer, sidebars and bars; they differ in how the graph is laid out.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Mode {
+    /// Force layout, node details in the right sidebar.
+    Inspector,
+    /// The selected node in the centre, neighbours on concentric rings by hop distance.
+    Radial,
 }
 
-/// Per-variant renderer parameters.
-#[derive(Clone, Copy)]
-pub struct Style {
-    pub labels: Labels,
-    pub curved: bool,
-    pub arrows: bool,
-    pub node_scale: f64,
-    pub grid: bool,
-    pub painter: Painter,
-    /// Draw non-matching (filtered-out) nodes/edges faded instead of hiding them. They are not hit-tested.
-    pub dim: bool,
-    /// Draw nodes as rounded-rect cards instead of mapping shapes.
-    pub card: bool,
-    /// Per-node metric in 0..=1 (see [`degree_metric`]); drives size and/or colour when enabled below.
-    pub metric: Option<fn(&Graph) -> Vec<f64>>,
-    pub size_by_metric: bool,
-    pub color_by_metric: bool,
-}
-
-/// Normalised degree (0..=1) of every node; a ready-made `Style::metric`.
-pub fn degree_metric(g: &Graph) -> Vec<f64> {
-    let mut d = vec![0.0; g.nodes.len()];
-    for e in &g.edges {
-        d[e.from] += 1.0;
-        d[e.to] += 1.0;
+impl Mode {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Mode::Inspector => "inspector",
+            Mode::Radial => "radial",
+        }
     }
-    let m = d.iter().cloned().fold(1.0, f64::max);
-    d.iter().map(|x| x / m).collect()
+    pub fn label(self) -> &'static str {
+        match self {
+            Mode::Inspector => "Inspector",
+            Mode::Radial => "Radial focus",
+        }
+    }
+    pub fn parse(s: &str) -> Option<Mode> {
+        match s {
+            "inspector" => Some(Mode::Inspector),
+            "radial" => Some(Mode::Radial),
+            _ => None,
+        }
+    }
+    pub fn other(self) -> Mode {
+        match self {
+            Mode::Inspector => Mode::Radial,
+            Mode::Radial => Mode::Inspector,
+        }
+    }
 }
 
 /// One constraint on a node, with provenance (`origin`: own | direct | inherited | layer | direct+layer).
@@ -55,41 +62,6 @@ pub struct ConstraintView {
 }
 
 pub type Ctx2d = web_sys::CanvasRenderingContext2d;
-
-/// `(sim, ctx, edge, from_px, to_px, highlighted)`
-pub type EdgePaint = fn(&Sim, &Ctx2d, &sgui_core::Edge, (f64, f64), (f64, f64), bool);
-/// `(sim, ctx, node index, x, y, radius_px, active)`
-pub type NodePaint = fn(&Sim, &Ctx2d, usize, f64, f64, f64, bool);
-
-/// Optional paint overrides for a variant. A set edge/node hook replaces the default drawing of that element
-/// (including highlight; `active` = selected or hovered; positions/radius in screen px). Hooks must leave the
-/// context state as they found it (use save/restore). `animate` redraws every frame.
-#[derive(Clone, Copy, Default)]
-pub struct Painter {
-    pub backdrop: Option<fn(&Sim, &Ctx2d, f64, f64)>,
-    pub edge: Option<EdgePaint>,
-    pub node: Option<NodePaint>,
-    pub label_font: Option<&'static str>,
-    pub animate: bool,
-}
-
-impl Default for Style {
-    fn default() -> Self {
-        Style {
-            labels: Labels::Always,
-            curved: false,
-            arrows: true,
-            node_scale: 1.0,
-            grid: false,
-            painter: Painter::default(),
-            dim: false,
-            card: false,
-            metric: None,
-            size_by_metric: false,
-            color_by_metric: false,
-        }
-    }
-}
 
 pub struct View {
     pub k: f64,
@@ -107,23 +79,39 @@ pub struct Sim {
     pub graph: Graph,
     pub mapping: Mapping,
     pub layout: Layout,
+    /// Undirected adjacency (cached).
+    pub adj: Vec<Vec<usize>>,
+    /// Visible nodes = `filter_mask` AND `search_mask` AND the depth restriction.
     pub mask: Vec<bool>,
+    /// Mask of the DSL filter.
+    pub filter_mask: Vec<bool>,
+    /// Search matches when "filter to matches" is on.
+    pub search_mask: Option<Vec<bool>>,
+    /// Depth filter: only nodes within this many hops of the selection (0 = off; ignored without selection).
+    pub depth: usize,
+    /// The depth was set by the radial auto rule (not by the user).
+    pub depth_auto: bool,
+    pub depth_manual: bool,
+    /// Hop distance from the selection (`usize::MAX` = unreached); empty when not needed.
+    pub hop: Vec<usize>,
+    pub hop_parent: Vec<usize>,
+    pub mode: Mode,
+    pub radial: Radial,
     pub view: View,
     pub selected: Option<usize>,
     pub hover: Option<usize>,
     pub dark: bool,
-    pub style: Style,
     /// Constraint-propagation highlight (per node / per edge), empty = off.
     pub hl_nodes: Vec<bool>,
     pub hl_edges: Vec<bool>,
-    /// Cached `Style::metric` values.
-    pub metric: Vec<f64>,
     pub dirty: bool,
     pub needs_fit: bool,
+    /// A fit is wanted as soon as no pointer is pressed.
+    pub fit_pending: bool,
     pub press: Option<Press>,
     pub canvas: Option<web_sys::HtmlCanvasElement>,
-    /// Per-node index into `styles` (distinct type styles), cached.
-    pub styles: Vec<sgui_core::TypeStyle>,
+    /// Looks (colour + shape) of the node types present, and the per-node index into it.
+    pub looks: Vec<Look>,
     pub node_style: Vec<u16>,
     /// Keep the view fitted while the layout settles (until the user pans, zooms or drags).
     pub auto_fit: bool,
@@ -135,14 +123,31 @@ pub struct Sim {
     pub cache: Option<(web_sys::HtmlCanvasElement, Ctx2d)>,
     pub cache_ok: bool,
     pub cache_epoch: u64,
+    /// Edge bundling on/off, and the cached routes (`None` = stale, edges are drawn straight meanwhile).
+    pub bundle_on: bool,
+    pub bundle: Option<Bundle>,
+    pub index: SearchIndex,
 }
 
 impl Sim {
     pub fn new(graph: Graph, mapping: Mapping, params: Params) -> Self {
         // The layout settles incrementally in the frame loop (time-sliced), so loading never blocks the page.
         let layout = Layout::new(&graph, params);
-        let mut sim = Sim {
-            mask: vec![true; graph.nodes.len()],
+        let n = graph.nodes.len();
+        let (looks, node_style) = look::assign(&graph, &mapping);
+        Sim {
+            adj: graph.adjacency(),
+            index: SearchIndex::new(&graph, &mapping),
+            mask: vec![true; n],
+            filter_mask: vec![true; n],
+            search_mask: None,
+            depth: 0,
+            depth_auto: false,
+            depth_manual: false,
+            hop: vec![],
+            hop_parent: vec![],
+            mode: Mode::Inspector,
+            radial: Radial::default(),
             graph,
             mapping,
             layout,
@@ -154,47 +159,28 @@ impl Sim {
             selected: None,
             hover: None,
             dark: false,
-            style: Style::default(),
             hl_nodes: vec![],
             hl_edges: vec![],
-            metric: vec![],
             dirty: true,
             needs_fit: true,
+            fit_pending: false,
             press: None,
             canvas: None,
-            styles: vec![],
-            node_style: vec![],
+            looks,
+            node_style,
             auto_fit: true,
             dirty_live: false,
             draw_ms: 0.0,
             cache: None,
             cache_ok: false,
             cache_epoch: 0,
-        };
-        sim.refresh_styles();
-        sim
-    }
-    /// Cache per-node type styles (avoids per-frame lookups/allocations in the renderer).
-    pub fn refresh_styles(&mut self) {
-        let mut styles: Vec<sgui_core::TypeStyle> = vec![];
-        let mut names: Vec<&str> = vec![];
-        let mut idx = Vec::with_capacity(self.graph.nodes.len());
-        for n in &self.graph.nodes {
-            let t = match names.iter().position(|&x| x == n.ty) {
-                Some(t) => t,
-                None => {
-                    names.push(&n.ty);
-                    styles.push(self.mapping.style(&n.ty));
-                    names.len() - 1
-                }
-            };
-            idx.push(t as u16);
+            bundle_on: true,
+            bundle: None,
         }
-        self.styles = styles;
-        self.node_style = idx;
     }
     /// The layout moved: redraw only the live region while a local simulation runs, else everything.
     pub fn mark_moved(&mut self) {
+        self.bundle = None;
         if self.layout.live().is_empty() {
             self.dirty = true;
         } else {
@@ -208,18 +194,7 @@ impl Sim {
         [(x - self.view.tx) / self.view.k, (y - self.view.ty) / self.view.k]
     }
     pub fn radius(&self, i: usize) -> f64 {
-        let m = if self.style.size_by_metric {
-            0.7 + 1.3 * self.metric.get(i).copied().unwrap_or(0.0)
-        } else {
-            1.0
-        };
-        self.layout.radii[i] * self.style.node_scale * m
-    }
-    /// Recompute the cached metric from `style.metric` (call after the graph or style changed).
-    pub fn refresh_metric(&mut self) {
-        self.metric = self.style.metric.map(|f| f(&self.graph)).unwrap_or_default();
-        self.refresh_styles();
-        self.dirty = true;
+        self.layout.radii[i]
     }
     /// Topmost visible node under canvas-relative pixel (x, y).
     pub fn hit(&self, x: f64, y: f64) -> Option<usize> {
@@ -254,6 +229,60 @@ impl Sim {
         };
         self.dirty = true;
     }
+
+    /// Recompute the visible set from filter, search and depth; re-layout if it changed. Returns whether the
+    /// visible set changed. A selection hidden by filter/search is dropped.
+    pub fn recompute(&mut self) -> bool {
+        let n = self.graph.nodes.len();
+        let base: Vec<bool> = (0..n)
+            .map(|i| self.filter_mask[i] && self.search_mask.as_ref().is_none_or(|m| m[i]))
+            .collect();
+        if self.selected.is_some_and(|i| !base[i]) {
+            self.selected = None;
+        }
+        self.hop.clear();
+        self.hop_parent.clear();
+        let mut mask = base.clone();
+        if let Some(c) = self.selected {
+            if self.depth > 0 || self.mode == Mode::Radial {
+                let (d, p) = graphops::hops(&self.adj, c, &base);
+                if self.depth > 0 {
+                    for i in 0..n {
+                        mask[i] = base[i] && d[i] <= self.depth;
+                    }
+                }
+                self.hop = d;
+                self.hop_parent = p;
+            }
+        }
+        let changed = mask != self.mask;
+        self.mask = mask;
+        if changed {
+            self.layout.set_visible(&self.mask);
+            self.bundle = None;
+            self.fit_pending = true;
+            self.dirty = true;
+        }
+        radial::update(self);
+        self.dirty = true;
+        changed
+    }
+
+    /// Radial auto depth: the deepest ring count (1..=4) that keeps the focus view to <= 70 nodes.
+    fn auto_depth(&self) -> usize {
+        let within = |d: usize| self.hop.iter().filter(|&&x| x <= d).count();
+        let deepest = self
+            .hop
+            .iter()
+            .filter(|&&x| x != usize::MAX)
+            .max()
+            .copied()
+            .unwrap_or(1);
+        (1..=4.min(deepest.max(1)))
+            .rev()
+            .find(|&d| within(d) <= 70)
+            .unwrap_or(1)
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -265,7 +294,18 @@ pub struct Ctx {
     pub total: RwSignal<usize>,
     pub visible: RwSignal<usize>,
     pub selected: RwSignal<String>,
-    pub selected_json: RwSignal<String>,
+    pub mode: RwSignal<Mode>,
+    pub depth: RwSignal<usize>,
+    pub bundle: RwSignal<bool>,
+    pub looks: RwSignal<Vec<Look>>,
+    /// Edge types used for ancestors/descendants.
+    pub sandwich_types: RwSignal<Vec<String>>,
+    pub search_open: RwSignal<bool>,
+    /// Active "filter to matches" query (empty = none) and its match count.
+    pub search_filter: RwSignal<String>,
+    pub search_count: RwSignal<usize>,
+    pub search_query: RwSignal<String>,
+    pub search_filter_on: RwSignal<bool>,
     pub params: RwSignal<Params>,
     pub node_ids: RwSignal<Vec<String>>,
     pub edge_types: RwSignal<Vec<String>>,
@@ -292,7 +332,13 @@ impl Default for Ctx {
 
 impl Ctx {
     pub fn new() -> Self {
-        let sim = Sim::new(Graph::default(), Mapping::generic(), Params::default());
+        let mut sim = Sim::new(Graph::default(), Mapping::generic(), Params::default());
+        let mode = ui::get_str("mode")
+            .and_then(|m| Mode::parse(&m))
+            .unwrap_or(Mode::Inspector);
+        let bundle = ui::get_bool("bundle").unwrap_or(true);
+        sim.mode = mode;
+        sim.bundle_on = bundle;
         Ctx {
             sim: StoredValue::new_local(sim),
             theme_pref: RwSignal::new("auto".to_owned()),
@@ -301,7 +347,16 @@ impl Ctx {
             total: RwSignal::new(0),
             visible: RwSignal::new(0),
             selected: RwSignal::new(String::new()),
-            selected_json: RwSignal::new(String::new()),
+            mode: RwSignal::new(mode),
+            depth: RwSignal::new(0),
+            bundle: RwSignal::new(bundle),
+            looks: RwSignal::new(vec![]),
+            sandwich_types: RwSignal::new(vec![]),
+            search_open: RwSignal::new(false),
+            search_filter: RwSignal::new(String::new()),
+            search_count: RwSignal::new(0),
+            search_query: RwSignal::new(String::new()),
+            search_filter_on: RwSignal::new(false),
             params: RwSignal::new(Params::default()),
             node_ids: RwSignal::new(vec![]),
             edge_types: RwSignal::new(vec![]),
@@ -336,12 +391,12 @@ impl Ctx {
             Mapping::generic()
         };
         let g = load(&v, &mapping)?;
-        let (style, dark, canvas) = self.sim.with_value(|s| (s.style, s.dark, s.canvas.clone()));
+        let (dark, canvas, mode, bundle_on) = self.sim.with_value(|s| (s.dark, s.canvas.clone(), s.mode, s.bundle_on));
         let mut sim = Sim::new(g, mapping, self.params.get_untracked());
-        sim.style = style;
         sim.dark = dark;
         sim.canvas = canvas;
-        sim.refresh_metric();
+        sim.mode = mode;
+        sim.bundle_on = bundle_on;
         let r = &sim.graph.rules;
         let has = (!r.constrains.is_empty() && sim.graph.edges.iter().any(|e| e.ty == r.constrains))
             || (!r.field.is_empty()
@@ -365,10 +420,18 @@ impl Ctx {
                 .collect(),
         );
         self.node_types.set(sim.graph.node_types().into_iter().collect());
+        self.sandwich_types
+            .set(graphops::default_sandwich_types(&sim.graph, &sim.mapping));
+        self.looks.set(sim.looks.clone());
         self.sim.set_value(sim);
         self.filter_text.set(String::new());
         self.filter_error.set(String::new());
         self.path_info.set(String::new());
+        self.depth.set(0);
+        self.search_filter.set(String::new());
+        self.search_count.set(0);
+        self.search_query.set(String::new());
+        self.search_filter_on.set(false);
         self.select(None);
         self.ready.set(true);
         Ok(())
@@ -431,24 +494,105 @@ impl Ctx {
         });
     }
 
-    pub fn select(&self, i: Option<usize>) {
-        let (id, json) = self
+    /// Re-derive the visible set (filter AND search AND depth) and re-layout; syncs the UI signals.
+    pub fn refresh_mask(&self) {
+        let (visible, sel, depth) = self
             .sim
             .try_update_value(|s| {
-                s.selected = i;
-                s.dirty = true;
-                i.map(|i| {
-                    (
-                        s.graph.nodes[i].id.clone(),
-                        serde_json::to_string_pretty(&s.graph.nodes[i].data).unwrap_or_default(),
-                    )
-                })
+                s.recompute();
+                if s.mode == Mode::Radial && s.selected.is_some() && s.depth == 0 && !s.depth_manual {
+                    s.depth = s.auto_depth();
+                    s.depth_auto = true;
+                    s.recompute();
+                }
+                (
+                    s.mask.iter().filter(|&&b| b).count(),
+                    s.selected.map(|i| s.graph.nodes[i].id.clone()).unwrap_or_default(),
+                    s.depth,
+                )
             })
-            .flatten()
             .unwrap_or_default();
-        self.selected.set(id);
-        self.selected_json.set(json);
+        self.visible.set(visible);
+        self.depth.set(depth);
+        if self.selected.get_untracked() != sel {
+            self.selected.set(sel);
+        }
         self.refresh_constraint_hl();
+    }
+
+    pub fn select(&self, i: Option<usize>) {
+        let same = self.sim.with_value(|s| s.selected == i)
+            && self.sim.with_value(|s| {
+                s.selected.map(|i| s.graph.nodes[i].id.clone()).unwrap_or_default() == self.selected.get_untracked()
+            });
+        if same {
+            return;
+        }
+        self.sim.update_value(|s| s.selected = i);
+        self.refresh_mask();
+    }
+
+    /// Pan so node `i` is in the middle of the canvas (keeps the zoom, at least 0.6).
+    pub fn centre_on(&self, i: usize) {
+        self.sim.update_value(|s| {
+            if s.needs_fit || s.fit_pending {
+                return;
+            }
+            let Some(c) = s.canvas.clone() else { return };
+            let (w, h) = (c.client_width() as f64, c.client_height() as f64);
+            s.auto_fit = false;
+            s.view.k = s.view.k.max(0.6);
+            let p = s.layout.pos[i];
+            s.view.tx = w / 2.0 - p[0] * s.view.k;
+            s.view.ty = h / 2.0 - p[1] * s.view.k;
+            s.dirty = true;
+        });
+    }
+
+    pub fn set_mode(&self, m: Mode) {
+        self.sim.update_value(|s| {
+            s.mode = m;
+            if m == Mode::Inspector && s.depth_auto {
+                s.depth = 0;
+                s.depth_auto = false;
+            }
+            s.fit_pending = true;
+        });
+        self.mode.set(m);
+        ui::set("mode", json!(m.as_str()));
+        self.refresh_mask();
+    }
+
+    pub fn set_depth(&self, n: usize) {
+        self.sim.update_value(|s| {
+            s.depth = n;
+            s.depth_manual = true;
+            s.depth_auto = false;
+        });
+        self.refresh_mask();
+    }
+
+    pub fn set_bundle(&self, on: bool) {
+        self.sim.update_value(|s| {
+            s.bundle_on = on;
+            s.bundle = None;
+            s.dirty = true;
+        });
+        self.bundle.set(on);
+        ui::set("bundle", json!(on));
+    }
+
+    /// Restrict the graph to `matches` (`None` = clear); `query` is shown in the toolbar chip.
+    pub fn set_search_filter(&self, query: &str, matches: Option<Vec<bool>>) {
+        self.search_count
+            .set(matches.as_ref().map_or(0, |m| m.iter().filter(|&&b| b).count()));
+        self.search_filter.set(if matches.is_some() {
+            query.to_owned()
+        } else {
+            String::new()
+        });
+        self.sim.update_value(|s| s.search_mask = matches);
+        self.refresh_mask();
     }
 
     /// Apply a DSL filter given as JSON text (empty = clear).
@@ -462,20 +606,11 @@ impl Ctx {
         match filter {
             Err(e) => self.filter_error.set(e),
             Ok(f) => {
-                let n = self.sim.try_update_value(|s| {
-                    s.mask = f.eval(&s.graph);
-                    s.layout.set_visible(&s.mask);
-                    if s.selected.is_some_and(|i| !s.mask[i]) {
-                        s.selected = None;
-                    }
-                    s.dirty = true;
-                    s.needs_fit = true;
-                    s.mask.iter().filter(|&&b| b).count()
+                self.sim.update_value(|s| {
+                    s.filter_mask = f.eval(&s.graph);
+                    s.fit_pending = true;
                 });
-                self.visible.set(n.unwrap_or(0));
-                if self.sim.with_value(|s| s.selected.is_none()) {
-                    self.select(None);
-                }
+                self.refresh_mask();
             }
         }
     }

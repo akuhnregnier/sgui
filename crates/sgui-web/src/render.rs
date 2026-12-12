@@ -1,5 +1,9 @@
 //! Shared canvas2D renderer: draw loop, pan/zoom, select, drag, hover, and the `window.__sgui` test hook.
-use crate::ctx::{Ctx, Labels, Press, Sim, Style};
+use crate::{
+    bundle,
+    ctx::{Ctx, Press, Sim},
+    look,
+};
 use leptos::html;
 use leptos::prelude::*;
 #[cfg(feature = "test-hooks")]
@@ -13,75 +17,46 @@ struct Palette {
     edge_hi: &'static str,
     text: &'static str,
     ring: &'static str,
-    grid: &'static str,
+    outline: &'static str,
+    accent: &'static str,
 }
 
 const LIGHT: Palette = Palette {
-    edge: "#b6bcc8",
+    edge: "#9aa2b2",
     edge_hi: "#3b6fd4",
     text: "#1d2230",
     ring: "#000000",
-    grid: "#e6e8ee",
+    outline: "rgba(20,24,33,0.55)",
+    accent: "#3b6fd4",
 };
 const DARK: Palette = Palette {
-    edge: "#4a5060",
+    edge: "#5d6577",
     edge_hi: "#6b9bff",
     text: "#e6e8ee",
     ring: "#ffffff",
-    grid: "#23262e",
+    outline: "rgba(240,242,248,0.6)",
+    accent: "#6b9bff",
 };
 
-fn append_polygon(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, n: u32, rot: f64) {
-    for k in 0..n {
-        let a = rot + 2.0 * PI * k as f64 / n as f64;
-        let (px, py) = (x + r * a.cos(), y + r * a.sin());
-        if k == 0 {
-            c.move_to(px, py);
-        } else {
-            c.line_to(px, py);
-        }
-    }
-    c.close_path();
-}
-
-/// Append a mapping shape to the current path (no `begin_path`), so many shapes can be filled in one call.
+/// Append a look shape (see `look::unit`) to the current path (no `begin_path`), so many shapes fill in one call.
 fn append_shape(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, shape: &str) {
-    match shape {
-        "square" => append_polygon(c, x, y, r * 1.3, 4, PI / 4.0),
-        "diamond" => append_polygon(c, x, y, r * 1.3, 4, 0.0),
-        "hexagon" => append_polygon(c, x, y, r * 1.1, 6, 0.0),
-        _ => {
+    match look::unit(shape) {
+        [] => {
             c.move_to(x + r, y);
             let _ = c.arc(x, y, r, 0.0, 2.0 * PI);
         }
-    }
-}
-
-/// Path of a mapping shape ("square" | "diamond" | "hexagon" | circle) at screen position `(x, y)`, radius `r`.
-pub fn shape_path(c: &CanvasRenderingContext2d, x: f64, y: f64, r: f64, shape: &str) {
-    c.begin_path();
-    match shape {
-        "square" | "diamond" | "hexagon" => append_shape(c, x, y, r, shape),
-        _ => {
-            let _ = c.arc(x, y, r, 0.0, 2.0 * PI);
+        pts => {
+            for (k, (px, py)) in pts.iter().enumerate() {
+                let (qx, qy) = (x + r * px, y + r * py);
+                if k == 0 {
+                    c.move_to(qx, qy);
+                } else {
+                    c.line_to(qx, qy);
+                }
+            }
+            c.close_path();
         }
     }
-}
-
-fn round_rect(c: &CanvasRenderingContext2d, x: f64, y: f64, w: f64, h: f64, r: f64) {
-    c.begin_path();
-    c.move_to(x + r, y);
-    let _ = c.arc_to(x + w, y, x + w, y + h, r);
-    let _ = c.arc_to(x + w, y + h, x, y + h, r);
-    let _ = c.arc_to(x, y + h, x, y, r);
-    let _ = c.arc_to(x, y, x + w, y, r);
-    c.close_path();
-}
-
-/// `hsl` colour ramp for a 0..=1 metric (pale to saturated blue).
-fn metric_color(m: f64, dark: bool) -> String {
-    let l = if dark { 30.0 + 40.0 * m } else { 82.0 - 42.0 * m };
-    format!("hsl(215, 75%, {l:.0}%)")
 }
 
 /// Which part of the scene to draw: everything, the frozen rest (cached while dragging) or the live region.
@@ -110,30 +85,52 @@ impl Part {
     }
 }
 
+/// Smooth route through bundle control points (quadratic curves through the midpoints).
+fn bundled_path(c: &CanvasRenderingContext2d, s: &Sim, pts: &[[f32; 2]]) {
+    let sp = |p: &[f32; 2]| s.to_screen([p[0] as f64, p[1] as f64]);
+    let (x, y) = sp(&pts[0]);
+    c.move_to(x, y);
+    let m = pts.len();
+    if m == 2 {
+        let (x, y) = sp(&pts[1]);
+        c.line_to(x, y);
+        return;
+    }
+    for i in 1..m - 1 {
+        let (cx, cy) = sp(&pts[i]);
+        let (nx, ny) = sp(&pts[i + 1]);
+        let (mx, my) = if i + 1 == m - 1 {
+            (nx, ny)
+        } else {
+            ((cx + nx) / 2.0, (cy + ny) / 2.0)
+        };
+        c.quadratic_curve_to(cx, cy, mx, my);
+    }
+}
+
 fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
     let pal = if s.dark { &DARK } else { &LIGHT };
     if part != Part::Live {
         c.clear_rect(0.0, 0.0, w, h);
-        if s.style.grid {
-            c.set_stroke_style_str(pal.grid);
-            c.set_line_width(1.0);
-            let step = 40.0 * s.view.k;
-            c.begin_path();
-            let (mut x, mut y) = (s.view.tx.rem_euclid(step), s.view.ty.rem_euclid(step));
-            while x < w {
-                c.move_to(x, 0.0);
-                c.line_to(x, h);
-                x += step;
+        if s.radial.active {
+            // Focus rings.
+            let (cx, cy) = s.to_screen(s.layout.pos[s.radial.centre]);
+            c.set_stroke_style_str(pal.accent);
+            c.set_fill_style_str(pal.accent);
+            c.set_global_alpha(0.4);
+            c.set_line_width(1.2);
+            c.set_font("10px system-ui, sans-serif");
+            c.set_text_align("center");
+            let _ = c.set_line_dash(&dash(true));
+            for (d, r) in &s.radial.rings {
+                let rr = r * s.view.k;
+                c.begin_path();
+                let _ = c.arc(cx, cy, rr, 0.0, 2.0 * PI);
+                c.stroke();
+                let _ = c.fill_text(&format!("DEPTH {d}"), cx, cy - rr - 4.0);
             }
-            while y < h {
-                c.move_to(0.0, y);
-                c.line_to(w, y);
-                y += step;
-            }
-            c.stroke();
-        }
-        if let Some(f) = s.style.painter.backdrop {
-            f(s, c, w, h);
+            let _ = c.set_line_dash(&dash(false));
+            c.set_global_alpha(1.0);
         }
     }
     let focus = s.selected.or(s.hover);
@@ -142,145 +139,135 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
     let edge_hi = |ei: usize, e: &sgui_core::Edge| {
         focus.is_some_and(|f| e.from == f || e.to == f) || s.hl_edges.get(ei).copied().unwrap_or(false)
     };
-    let edge_on =
-        |e: &sgui_core::Edge| e.from != e.to && (s.style.dim || (s.mask[e.from] && s.mask[e.to])) && part.edge(s, e);
-    // Edges
-    if let Some(f) = s.style.painter.edge {
-        for (ei, e) in g.edges.iter().enumerate().filter(|(_, e)| edge_on(e)) {
-            let faded = !(s.mask[e.from] && s.mask[e.to]);
-            c.set_global_alpha(if faded { 0.08 } else { 1.0 });
-            f(
-                s,
-                c,
-                e,
-                s.to_screen(s.layout.pos[e.from]),
-                s.to_screen(s.layout.pos[e.to]),
-                edge_hi(ei, e),
-            );
-        }
-    } else {
-        // Batched: one path + one stroke per (faded | normal | highlighted) group.
-        let arrows = s.style.arrows && k >= 0.3;
-        for group in 0..3u8 {
-            let (col, lw, alpha) = match group {
-                0 => (pal.edge, 1.0, 1.0),
-                1 => (pal.edge_hi, 2.0, 1.0),
-                _ => (pal.edge, 1.0, 0.08),
-            };
-            c.set_global_alpha(alpha);
-            c.set_stroke_style_str(col);
-            c.set_line_width(lw);
-            c.begin_path();
-            let mut any = false;
-            for (ei, e) in g.edges.iter().enumerate().filter(|(_, e)| edge_on(e)) {
-                let faded = !(s.mask[e.from] && s.mask[e.to]);
-                let grp = if faded {
-                    2
-                } else if edge_hi(ei, e) {
-                    1
+    let edge_on = |e: &sgui_core::Edge| e.from != e.to && s.mask[e.from] && s.mask[e.to] && part.edge(s, e);
+    let bundle = s.bundle.as_ref().filter(|_| s.bundle_on);
+    // Edges: one path + one stroke per (normal | highlighted) group; highlighted ones are always straight.
+    let arrows = k >= 0.3;
+    for group in 0..2u8 {
+        let (col, lw, alpha) = if group == 0 {
+            (
+                pal.edge,
+                1.0,
+                if bundle.is_none() {
+                    1.0
+                } else if g.edges.len() > 2000 {
+                    0.4
                 } else {
-                    0
-                };
-                if grp != group {
-                    continue;
-                }
-                let (ax, ay) = s.to_screen(s.layout.pos[e.from]);
-                let (bx, by) = s.to_screen(s.layout.pos[e.to]);
-                if (ax < -20.0 && bx < -20.0)
-                    || (ay < -20.0 && by < -20.0)
-                    || (ax > w + 20.0 && bx > w + 20.0)
-                    || (ay > h + 20.0 && by > h + 20.0)
-                {
+                    0.7
+                },
+            )
+        } else {
+            (pal.edge_hi, 2.0, 1.0)
+        };
+        c.set_global_alpha(alpha);
+        c.set_stroke_style_str(col);
+        c.set_line_width(lw);
+        c.begin_path();
+        let mut any = false;
+        for (ei, e) in g.edges.iter().enumerate().filter(|(_, e)| edge_on(e)) {
+            if edge_hi(ei, e) as u8 != group {
+                continue;
+            }
+            let bp = bundle.filter(|_| group == 0).map(|b| (b.path(ei), b.bbox[ei]));
+            if let Some((pts, bb)) = bp.filter(|(p, _)| p.len() >= 2) {
+                let (x0, y0) = s.to_screen([bb[0] as f64, bb[1] as f64]);
+                let (x1, y1) = s.to_screen([bb[2] as f64, bb[3] as f64]);
+                if x1 < -20.0 || y1 < -20.0 || x0 > w + 20.0 || y0 > h + 20.0 {
                     continue;
                 }
                 any = true;
-                c.move_to(ax, ay);
-                if s.style.curved {
-                    let (mx, my) = ((ax + bx) / 2.0 - (by - ay) * 0.15, (ay + by) / 2.0 + (bx - ax) * 0.15);
-                    c.quadratic_curve_to(mx, my, bx, by);
-                } else {
-                    c.line_to(bx, by);
+                bundled_path(c, s, pts);
+                continue;
+            }
+            let (ax, ay) = s.to_screen(s.layout.pos[e.from]);
+            let (bx, by) = s.to_screen(s.layout.pos[e.to]);
+            if (ax < -20.0 && bx < -20.0)
+                || (ay < -20.0 && by < -20.0)
+                || (ax > w + 20.0 && bx > w + 20.0)
+                || (ay > h + 20.0 && by > h + 20.0)
+            {
+                continue;
+            }
+            any = true;
+            c.move_to(ax, ay);
+            c.line_to(bx, by);
+        }
+        if any {
+            c.stroke();
+        }
+        // Arrowheads on bundled normal edges only for small graphs (they clutter bundles).
+        let arrows_here = arrows && (group == 1 || bundle.is_none() || g.edges.len() <= 1500);
+        if arrows_here && any {
+            c.set_fill_style_str(col);
+            c.begin_path();
+            let mut cnt = 0;
+            for (ei, e) in g.edges.iter().enumerate().filter(|(_, e)| edge_on(e)) {
+                if edge_hi(ei, e) as u8 != group {
+                    continue;
+                }
+                let (bx, by) = s.to_screen(s.layout.pos[e.to]);
+                let from = match bundle.filter(|_| group == 0).map(|b| b.path(ei)) {
+                    Some(p) if p.len() >= 2 => s.to_screen([p[p.len() - 2][0] as f64, p[p.len() - 2][1] as f64]),
+                    _ => s.to_screen(s.layout.pos[e.from]),
+                };
+                let (ax, ay) = from;
+                if ax.min(bx) > w || ax.max(bx) < 0.0 || ay.min(by) > h || ay.max(by) < 0.0 {
+                    continue;
+                }
+                let rb = s.radius(e.to) * k;
+                let a = (by - ay).atan2(bx - ax);
+                let (tx, ty) = (bx - rb * a.cos(), by - rb * a.sin());
+                c.move_to(tx, ty);
+                c.line_to(tx - 7.0 * (a - 0.4).cos(), ty - 7.0 * (a - 0.4).sin());
+                c.line_to(tx - 7.0 * (a + 0.4).cos(), ty - 7.0 * (a + 0.4).sin());
+                c.close_path();
+                cnt += 1;
+                // One huge filled path is very slow to rasterise; fill in small chunks.
+                if cnt % 24 == 0 {
+                    c.fill();
+                    c.begin_path();
                 }
             }
-            if any {
-                c.stroke();
-            }
-            if arrows && any && group != 2 {
-                c.set_fill_style_str(col);
-                c.begin_path();
-                let mut cnt = 0;
-                for (ei, e) in g.edges.iter().enumerate().filter(|(_, e)| edge_on(e)) {
-                    if !(s.mask[e.from] && s.mask[e.to]) || (edge_hi(ei, e) as u8) != group {
-                        continue;
-                    }
-                    let (ax, ay) = s.to_screen(s.layout.pos[e.from]);
-                    let (bx, by) = s.to_screen(s.layout.pos[e.to]);
-                    if ax.min(bx) > w || ax.max(bx) < 0.0 || ay.min(by) > h || ay.max(by) < 0.0 {
-                        continue;
-                    }
-                    let rb = s.radius(e.to) * k;
-                    let a = (by - ay).atan2(bx - ax);
-                    let (tx, ty) = (bx - rb * a.cos(), by - rb * a.sin());
-                    c.move_to(tx, ty);
-                    c.line_to(tx - 7.0 * (a - 0.4).cos(), ty - 7.0 * (a - 0.4).sin());
-                    c.line_to(tx - 7.0 * (a + 0.4).cos(), ty - 7.0 * (a + 0.4).sin());
-                    c.close_path();
-                    cnt += 1;
-                    // One huge filled path is very slow to rasterise; fill in small chunks.
-                    if cnt % 24 == 0 {
-                        c.fill();
-                        c.begin_path();
-                    }
-                }
-                c.fill();
-            }
+            c.fill();
         }
     }
     c.set_global_alpha(1.0);
-    // Nodes
-    c.set_font(s.style.painter.label_font.unwrap_or("11px system-ui, sans-serif"));
+    // Nodes: batched per look (one path, one fill, one outline); active ones are drawn individually after.
+    c.set_font("11px system-ui, sans-serif");
     c.set_text_align("center");
     let in_view = |x: f64, y: f64, r: f64| !(x < -r - 50.0 || y < -r - 50.0 || x > w + r + 50.0 || y > h + r + 50.0);
     let is_active =
         |i: usize| Some(i) == s.selected || Some(i) == s.hover || s.hl_nodes.get(i).copied().unwrap_or(false);
-    let simple = s.style.painter.node.is_none() && !s.style.card && !s.style.color_by_metric;
-    if simple {
-        // Batched: one path + one fill per (type style, visible | dimmed).
-        for (ti, st) in s.styles.iter().enumerate() {
-            for vis in [true, false] {
-                if !vis && !s.style.dim {
-                    continue;
-                }
-                c.set_global_alpha(if vis { 1.0 } else { 0.12 });
-                c.set_fill_style_str(&st.color);
-                c.begin_path();
-                let mut any = false;
-                for i in 0..g.nodes.len() {
-                    if s.node_style[i] as usize != ti || s.mask[i] != vis || !part.node(s, i) || is_active(i) {
-                        continue;
-                    }
-                    let (x, y) = s.to_screen(s.layout.pos[i]);
-                    let r = s.radius(i) * k;
-                    if in_view(x, y, r) {
-                        any = true;
-                        append_shape(c, x, y, r, &st.shape);
-                    }
-                }
-                if any {
-                    c.fill();
-                }
+    c.set_line_width(1.0);
+    c.set_stroke_style_str(pal.outline);
+    for (ti, lk) in s.looks.iter().enumerate() {
+        c.set_fill_style_str(lk.color(s.dark));
+        c.begin_path();
+        let mut any = false;
+        for i in 0..g.nodes.len() {
+            if s.node_style[i] as usize != ti || !s.mask[i] || !part.node(s, i) || is_active(i) {
+                continue;
+            }
+            let (x, y) = s.to_screen(s.layout.pos[i]);
+            let r = s.radius(i) * k;
+            if in_view(x, y, r) {
+                any = true;
+                append_shape(c, x, y, r, lk.shape);
             }
         }
-        c.set_global_alpha(1.0);
+        if any {
+            c.fill();
+            c.stroke();
+        }
     }
-    let labels_on = s.style.labels == Labels::Always && k > 0.5;
+    let labels_on = k > 0.5;
     for (i, n) in g.nodes.iter().enumerate() {
-        if !(s.style.dim || s.mask[i]) || !part.node(s, i) {
+        if !s.mask[i] || !part.node(s, i) {
             continue;
         }
         let active = is_active(i);
-        let show = (labels_on && s.mask[i]) || Some(i) == s.selected || Some(i) == s.hover;
-        if simple && !active && !show {
+        let show = labels_on || Some(i) == s.selected || Some(i) == s.hover;
+        if !active && !show {
             continue;
         }
         let (x, y) = s.to_screen(s.layout.pos[i]);
@@ -288,38 +275,22 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
         if !in_view(x, y, r) {
             continue;
         }
-        c.set_global_alpha(if s.mask[i] { 1.0 } else { 0.12 });
-        if !simple || active {
-            let st = &s.styles[s.node_style[i] as usize];
-            match (s.style.color_by_metric, s.metric.get(i)) {
-                (true, Some(&m)) => c.set_fill_style_str(&metric_color(m, s.dark)),
-                _ => c.set_fill_style_str(&st.color),
-            }
+        if active {
+            let lk = &s.looks[s.node_style[i] as usize];
             let hl = s.hl_nodes.get(i).copied().unwrap_or(false);
-            if let Some(f) = s.style.painter.node {
-                f(s, c, i, x, y, r, active);
+            c.begin_path();
+            append_shape(c, x, y, r * 1.1, lk.shape);
+            c.set_fill_style_str(lk.color(s.dark));
+            c.fill();
+            c.set_stroke_style_str(if hl && Some(i) != s.selected && Some(i) != s.hover {
+                pal.edge_hi
             } else {
-                if s.style.card {
-                    round_rect(c, x - r * 1.2, y - r * 0.8, r * 2.4, r * 1.6, r * 0.35);
-                } else {
-                    shape_path(c, x, y, r, &st.shape);
-                }
-                c.fill();
-                if s.style.card {
-                    c.set_stroke_style_str(pal.edge);
-                    c.set_line_width(1.0);
-                    c.stroke();
-                }
-                if active {
-                    c.set_stroke_style_str(if hl && Some(i) != s.selected && Some(i) != s.hover {
-                        pal.edge_hi
-                    } else {
-                        pal.ring
-                    });
-                    c.set_line_width(2.5);
-                    c.stroke();
-                }
-            }
+                pal.ring
+            });
+            c.set_line_width(2.5);
+            c.stroke();
+            c.set_stroke_style_str(pal.outline);
+            c.set_line_width(1.0);
         }
         if show {
             c.set_fill_style_str(pal.text);
@@ -327,6 +298,15 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
         }
     }
     c.set_global_alpha(1.0);
+}
+
+fn dash(on: bool) -> wasm_bindgen::JsValue {
+    let a = js_sys::Array::new();
+    if on {
+        a.push(&4.0.into());
+        a.push(&6.0.into());
+    }
+    a.into()
 }
 
 fn now() -> f64 {
@@ -353,7 +333,7 @@ fn offscreen(w: u32, h: u32) -> Option<(HtmlCanvasElement, CanvasRenderingContex
 /// Paint the scene. While a drag (or its cool-down) simulates only a local region, the frozen rest is drawn once
 /// into an offscreen canvas and just blitted each frame, so per-frame cost scales with the live region only.
 fn render(s: &mut Sim, c: &CanvasRenderingContext2d, canvas: &HtmlCanvasElement, dpr: f64, w: f64, h: f64) {
-    let cached = !s.layout.live().is_empty() && !s.style.painter.animate;
+    let cached = !s.layout.live().is_empty();
     if !cached {
         s.cache_ok = false;
         let _ = c.set_transform(dpr, 0.0, 0.0, dpr, 0.0, 0.0);
@@ -399,6 +379,10 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
         if resized {
             s.dirty = true;
         }
+        if s.fit_pending && s.press.is_none() {
+            s.fit_pending = false;
+            s.needs_fit = true;
+        }
         if s.needs_fit && w > 0.0 {
             s.needs_fit = false;
             s.auto_fit = true;
@@ -427,7 +411,14 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
             }
             s.mark_moved();
         }
-        s.dirty |= s.style.painter.animate;
+        let calm =
+            s.layout.is_settled() && s.layout.live().is_empty() && s.press.as_ref().is_none_or(|p| p.node.is_none());
+        if s.bundle_on && s.bundle.is_none() && calm && !s.graph.edges.is_empty() {
+            // Settled: route all edges once (cached until the layout or visible set changes).
+            s.bundle = Some(bundle::build(&s.layout.pos, &s.mask, &s.graph.edges, 0.85));
+            s.dirty = true;
+            s.cache_ok = false;
+        }
         if s.dirty || s.dirty_live {
             if s.dirty {
                 s.cache_ok = false;
@@ -486,7 +477,8 @@ pub fn install_debug_hook(ctx: Ctx) {
                     let p = s.layout.pos[i];
                     let (sx, sy) = s.to_screen(p);
                     json!({"id": n.id, "type": n.ty, "x": p[0], "y": p[1], "r": s.layout.radii[i],
-                           "sx": sx + ox, "sy": sy + oy, "visible": s.mask[i]})
+                           "sx": sx + ox, "sy": sy + oy, "visible": s.mask[i],
+                           "shape": s.looks[s.node_style[i] as usize].shape})
                 })
                 .collect();
             let edges: Vec<_> = s
@@ -498,7 +490,10 @@ pub fn install_debug_hook(ctx: Ctx) {
             json!({"ready": ctx.ready.get_untracked(), "nodes": nodes, "edges": edges,
                    "overlaps": s.layout.overlaps(), "settled": s.layout.is_settled(),
                    "selected": s.selected.map(|i| s.graph.nodes[i].id.clone()),
-                   "visibleCount": s.mask.iter().filter(|&&b| b).count(), "k": s.view.k})
+                   "visibleCount": s.mask.iter().filter(|&&b| b).count(), "k": s.view.k,
+                   "mode": s.mode.as_str(), "depth": s.depth, "bundled": s.bundle.is_some() && s.bundle_on,
+                   "bundleOn": s.bundle_on, "rings": s.radial.rings.len(),
+                   "centre": if s.radial.active { json!(s.graph.nodes[s.radial.centre].id) } else { json!(null) }})
         });
         js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
     });
@@ -518,16 +513,14 @@ pub fn install_debug_hook(ctx: Ctx) {
     }
 }
 
-/// The shared canvas; variants only pick a `Style`.
+/// The shared canvas.
 #[component]
-pub fn GraphCanvas(style: Style) -> impl IntoView {
+pub fn GraphCanvas() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let node_ref = NodeRef::<html::Canvas>::new();
     Effect::new(move |_| {
         if let Some(canvas) = node_ref.get() {
             ctx.sim.update_value(|s| {
-                s.style = style;
-                s.refresh_metric();
                 s.canvas = Some(canvas.clone());
                 s.needs_fit = true;
                 s.dirty = true;
@@ -542,6 +535,9 @@ pub fn GraphCanvas(style: Style) -> impl IntoView {
             let _ = t.set_pointer_capture(ev.pointer_id());
         }
         let hit = ctx.sim.with_value(|s| s.hit(x, y));
+        if hit.is_some() {
+            ctx.select(hit); // may re-layout (radial / depth filter), so before the drag starts
+        }
         ctx.sim.update_value(|s| {
             s.auto_fit = false;
             s.press = Some(Press {
@@ -553,9 +549,6 @@ pub fn GraphCanvas(style: Style) -> impl IntoView {
                 s.layout.drag_start(i);
             }
         });
-        if hit.is_some() {
-            ctx.select(hit);
-        }
     };
     let mv = move |ev: web_sys::PointerEvent| {
         let (x, y) = pos(&ev);
@@ -587,13 +580,21 @@ pub fn GraphCanvas(style: Style) -> impl IntoView {
         });
     };
     let up = move |_ev: web_sys::PointerEvent| {
-        let clicked_bg = ctx.sim.try_update_value(|s| {
-            s.layout.drag_end();
-            let p = s.press.take();
-            p.is_some_and(|p| p.node.is_none() && !p.moved)
-        });
-        if clicked_bg == Some(true) {
+        let (clicked_bg, dragged) = ctx
+            .sim
+            .try_update_value(|s| {
+                s.layout.drag_end();
+                let p = s.press.take();
+                (
+                    p.as_ref().is_some_and(|p| p.node.is_none() && !p.moved),
+                    p.is_some_and(|p| p.node.is_some() && p.moved),
+                )
+            })
+            .unwrap_or_default();
+        if clicked_bg {
             ctx.select(None);
+        } else if dragged && ctx.sim.with_value(|s| s.radial.active) {
+            ctx.refresh_mask(); // snap the rings back after a drag
         }
     };
     let wheel = move |ev: web_sys::WheelEvent| {

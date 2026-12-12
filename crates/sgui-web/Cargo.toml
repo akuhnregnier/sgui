@@ -7,7 +7,7 @@ edition = "2021"
 sgui-core = { path = "../sgui-core" }
 leptos = { version = "0.8", features = ["csr"] }
 wasm-bindgen = "0.2"
-js-sys = { version = "0.3", optional = true }
+js-sys = "0.3"
 wasm-bindgen-futures = "0.4"
 gloo-net = { version = "0.8", default-features = false, features = ["http", "json"] }
 serde = { version = "1", features = ["derive"] }
@@ -15,10 +15,11 @@ serde_json = "1"
 web-sys = { version = "0.3", features = [
   "Window", "Performance", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "CanvasRenderingContext2d",
   "PointerEvent", "MouseEvent", "WheelEvent", "MediaQueryList", "MediaQueryListEvent",
-  "Location", "DomRect", "Event", "EventTarget", "File", "FileList", "HtmlInputElement",
+  "Location", "DomRect", "Event", "EventTarget", "File", "FileList", "HtmlInputElement", "Storage",
+  "KeyboardEvent", "HtmlTextAreaElement", "HtmlSelectElement",
 ] }
 nucleo-matcher = "0.3.1"
 
 [features]
 # Exposes `window.__sgui` for e2e tests. Off by default; never enable in a shipped build.
-test-hooks = ["dep:js-sys"]
+test-hooks = []

@@ -2136,18 +2136,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sgui-variants"
-version = "0.1.0"
-dependencies = [
- "leptos",
- "serde_json",
- "sgui-core",
- "sgui-web",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
 name = "sgui-web"
 version = "0.1.0"
 dependencies = [

@@ -38,6 +38,7 @@ pub fn init() -> Ctx {
             s.layout.params = p;
             s.layout.reheat();
             s.dirty = true;
+            crate::radial::update(s);
         });
     });
     settings::load(ctx);

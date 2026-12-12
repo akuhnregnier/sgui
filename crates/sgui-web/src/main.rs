@@ -1,12 +1,7 @@
-//! Runtime viewer: loads one graph from `?graph=<url>` or a file picker. No variants, no sample data.
+//! Runtime viewer: loads the served specgraph, `?graph=<url>` or a picked file into the two-mode `Workbench`.
+//! No sample data.
 use leptos::prelude::*;
-use sgui_web::{
-    api,
-    chrome::{init, StatusControls},
-    ctx::Ctx,
-    ctx::Style,
-    shell::default_shell,
-};
+use sgui_web::{api, app::Workbench, chrome::init, ctx::Ctx};
 use wasm_bindgen::JsCast;
 
 #[component]
@@ -52,16 +47,10 @@ fn Viewer() -> impl IntoView {
         });
     };
     view! {
-        <div class="app">
-            <div class="header">
-                <strong>"sgui"</strong>
-                <label>"Open graph "<input type="file" accept=".json" data-testid="graph-file" on:change=on_file/></label>
-                <span class="err">{move || error.get()}</span>
-                <span class="grow"></span>
-                <StatusControls/>
-            </div>
-            {default_shell(Style::default())}
-        </div>
+        <Workbench>
+            <label>"Open graph "<input type="file" accept=".json" data-testid="graph-file" on:change=on_file/></label>
+            <span class="err" data-testid="load-error">{move || error.get()}</span>
+        </Workbench>
     }
 }
 

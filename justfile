@@ -1,40 +1,28 @@
 set shell := ["bash", "-cu"]
 
-demo := "demos/sgui-variants"
 upstream_ref := env_var_or_default("SPECGRAPH_REF", "/tmp/specgraph-ref-sgui")
 
-# Copy example graph bundles + manifest (owned by the data agent) into the demo's static dir.
-stage:
-    mkdir -p {{demo}}/static/example-graphs
-    rm -f {{demo}}/static/example-graphs/*.json
-    cp web/example-graphs/*.json {{demo}}/static/example-graphs/
-
-# Release builds of everything (no test hooks).
-build: stage
+# Release builds (no test hooks): server binary + viewer.
+build:
     cargo build --release -p sgui-server
     cd crates/sgui-web && trunk build --release
-    cd {{demo}} && trunk build --release
 
 build-viewer:
     cd crates/sgui-web && trunk build
 
+# Viewer with the `window.__sgui` test hooks, for Playwright only (never serve this to users).
+build-e2e:
+    cd crates/sgui-web && trunk build --features test-hooks --dist ../../target/e2e-dist
+
 build-server:
     cargo build -p sgui-server
 
-# Runtime viewer on :8082. `just serve-viewer project=PATH`: PATH = a specgraph dir (holds graph.json) or a repo
-# root holding specgraph/; it is auto-loaded (flattened by the server at /api/graph) and project settings go to
+# Run the viewer on :8082. `just serve PATH` (or `just serve project=PATH`): PATH = a specgraph dir (holds graph.json) or a repo root
+# holding specgraph/; it is auto-loaded (flattened by the server at /api/graph) and project settings go to
 # .sgui/config.toml under the repo root. Fails if PATH is not a specgraph. No project: file picker only.
-serve-viewer project="": build-viewer
-    cargo run -q -p sgui-server -- serve {{ if project == "" { "." } else { project } }} --assets crates/sgui-web/dist {{ if project == "" { "" } else { "--require-graph" } }}
-
-# Demo (10 variants) behind `sgui serve` on :8080: settings, persisted theme and LLM proxy work.
-serve project=".": stage
-    cd {{demo}} && trunk build
-    cargo run -q -p sgui-server -- serve {{project}} --assets {{demo}}/dist --addr 127.0.0.1:8080
-
-# Demo with `test-hooks` (window.__sgui); used by Playwright only (it picks a random port per run).
-serve-e2e port="8081": stage
-    cd {{demo}} && trunk serve --no-autoreload --features test-hooks --address 127.0.0.1 --port {{port}}
+# Try the bundled examples with e.g. `just serve example-graphs/03-layered-webapp`.
+serve project="": build-viewer
+    p="{{project}}"; p="${p#project=}"; if [ -z "$p" ]; then cargo run -q -p sgui-server -- serve . --assets crates/sgui-web/dist; else cargo run -q -p sgui-server -- serve "$p" --assets crates/sgui-web/dist --require-graph; fi
 
 test: test-core test-e2e
 
@@ -48,14 +36,14 @@ upstream:
 test-core: upstream
     SGUI_REQUIRE_UPSTREAM=1 cargo test -p sgui-core -p sgui-server
 
-test-e2e: stage build-viewer build-server
+test-e2e: build-e2e build-server
     cd e2e && npx playwright test
 
 lint:
     cargo fmt --all --check
     cargo clippy -p sgui-core -p sgui-server --all-targets -- -D warnings
-    cargo clippy -p sgui-web -p sgui-variants --target wasm32-unknown-unknown -- -D warnings
-    cargo clippy -p sgui-variants --features test-hooks --target wasm32-unknown-unknown -- -D warnings
+    cargo clippy -p sgui-web --target wasm32-unknown-unknown -- -D warnings
+    cargo clippy -p sgui-web --features test-hooks --target wasm32-unknown-unknown -- -D warnings
     cd e2e && npx tsc --noEmit
 
 fmt:
