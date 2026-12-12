@@ -71,7 +71,7 @@ async fn llm(State(p): Shared, Json(a): Json<Ask>) -> Reply<Value> {
     let text = llm::complete(&provider, &a.system, &turns)
         .await
         .map_err(|e| err(StatusCode::BAD_GATEWAY, e))?;
-    Ok(Json(json!({ "text": text })))
+    Ok(Json(json!({ "text": text, "model": provider.model })))
 }
 
 /// Split the `serve` argument into (project dir for `.sgui/config.toml`, specgraph dir if any).

@@ -3,6 +3,7 @@
 use gloo_net::http::Request;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use sgui_core::nl_filter::{Msg, Role};
 
 #[derive(Clone, Debug, Deserialize, PartialEq)]
 pub struct Setting {
@@ -68,18 +69,27 @@ pub async fn get_graph() -> Result<Option<String>, String> {
     r.text().await.map(Some).map_err(|e| e.to_string())
 }
 
-/// One completion through the server's configured provider; returns the assistant text.
-pub async fn llm_complete(system: &str, user: &str) -> Result<String, String> {
+/// One completion through the server's configured provider; returns (assistant text, model name).
+/// `messages` alternate user/assistant and end with a user message.
+pub async fn llm_complete(system: &str, messages: &[Msg]) -> Result<(String, String), String> {
+    let msgs: Vec<Value> = messages
+        .iter()
+        .map(|m| {
+            let role = match m.role {
+                Role::User => "user",
+                Role::Assistant => "assistant",
+            };
+            json!({"role": role, "content": m.content})
+        })
+        .collect();
     let r = Request::post("/api/llm")
-        .json(&json!({"system": system, "user": user}))
+        .json(&json!({"system": system, "messages": msgs}))
         .map_err(|e| e.to_string())?
         .send()
         .await
         .map_err(|e| e.to_string())?;
     json_reply::<Value>(r).await.and_then(|v| {
-        v["text"]
-            .as_str()
-            .map(str::to_owned)
-            .ok_or_else(|| "no text in reply".into())
+        let text = v["text"].as_str().ok_or("no text in reply")?.to_owned();
+        Ok((text, v["model"].as_str().unwrap_or_default().to_owned()))
     })
 }

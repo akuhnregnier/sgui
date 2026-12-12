@@ -371,7 +371,7 @@ for (const mode of MODES) {
       await expect(item.getByTestId('constraint-path')).toBeVisible();
     });
 
-    test('LLM filter (mocked /api/llm)', async ({ app, mockLlm }) => {
+    test('LLM filter (mocked /api/llm): applied at once into the filter box, model shown, clear', async ({ app, mockLlm }) => {
       await app.expand('llm');
       const s = await app.snap();
       const ty = s.nodes[0].type;
@@ -380,10 +380,68 @@ for (const mode of MODES) {
       await app.tid('llm-input').fill(`only ${ty} nodes`);
       await app.tid('llm-run').click();
       await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
-      await app.expand('filter');
       await expect(app.tid('filter-input')).toHaveValue(new RegExp(ty));
+      await expect(app.tid('llm-status')).toHaveAttribute('data-state', 'done');
+      await expect(app.tid('llm-status')).toContainText('1/3');
+      await expect(app.tid('llm-model')).toHaveText('mock-model');
       expect(mockLlm.requests.length).toBe(1);
       expect(mockLlm.requests[0]).toContain(`only ${ty} nodes`);
+      expect(JSON.parse(mockLlm.requests[0]).messages[0].role).toBe('user');
+      await app.tid('llm-clear').click();
+      await expect(app.tid('llm-input')).toHaveValue('');
+      await expect(app.tid('llm-status')).toHaveAttribute('data-state', 'idle');
+    });
+
+    test('LLM filter: an invalid first reply is repaired with the error fed back', async ({ app, mockLlm }) => {
+      await app.expand('llm');
+      const s = await app.snap();
+      const ty = s.nodes[0].type;
+      const want = s.nodes.filter((n) => n.type === ty).length;
+      mockLlm.script(['{"op":"nope"}']);
+      mockLlm.reply({ op: 'type', types: [ty] });
+      await app.tid('llm-input').fill(`only ${ty} nodes`);
+      await app.tid('llm-run').click();
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      await expect(app.tid('llm-status')).toContainText('2/3');
+      expect(mockLlm.requests.length).toBe(2);
+      const second = JSON.parse(mockLlm.requests[1]).messages;
+      expect(second.map((m: { role: string }) => m.role)).toEqual(['user', 'assistant', 'user']);
+      expect(second[1].content).toContain('nope');
+      expect(second[2].content).toContain('problems');
+    });
+
+    test('LLM filter: failure shows the errors and keeps the current filter', async ({ app, mockLlm }) => {
+      await app.expand('llm');
+      const s = await app.snap();
+      mockLlm.script(['{"op":"nope"}', '{"op":"nope"}', '{"op":"nope"}']);
+      await app.tid('llm-input').fill('whatever');
+      await app.tid('llm-run').click();
+      await expect(app.tid('llm-status')).toHaveAttribute('data-state', 'failed');
+      await expect(app.tid('llm-status')).toContainText('3 attempt');
+      await expect(app.tid('llm-error')).not.toHaveText('');
+      expect(mockLlm.requests.length).toBe(3);
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
+      // a transport failure fails at once
+      mockLlm.fail('provider down');
+      await app.tid('llm-run').click();
+      await expect(app.tid('llm-error')).toHaveText('provider down');
+      expect(mockLlm.requests.length).toBe(4);
+    });
+
+    test('filter box: hand edits re-apply on change; invalid JSON keeps the last good filter', async ({ app }) => {
+      const s = await app.snap();
+      const ty = s.nodes[0].type;
+      const want = s.nodes.filter((n) => n.type === ty).length;
+      await app.expand('filter');
+      await app.tid('filter-input').fill(JSON.stringify({ op: 'type', types: [ty] }));
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      await expect(app.tid('filter-error')).toHaveText('');
+      await app.tid('filter-input').fill('{"op":"type","types":[');
+      await expect(app.tid('filter-error')).not.toHaveText('');
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
+      await app.tid('filter-input').fill('{"op":"all"}');
+      await expect(app.tid('filter-error')).toHaveText('');
+      await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
     });
   });
 }

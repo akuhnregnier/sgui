@@ -1220,28 +1220,69 @@ pub fn omissions(g: &Graph, query: &str, f: &Filter) -> Vec<String> {
     out
 }
 
-/// Ask the model, validate, and on failure feed the exact errors back (up to `max_repairs` extra
-/// calls). `complete(system, messages)` takes the system prompt and an alternating
-/// user/assistant list ending with a user message, and returns the assistant text.
-pub fn resolve(
-    g: &Graph,
-    mut complete: impl FnMut(&str, &[Msg]) -> Result<String, String>,
-    query: &str,
+/// What to do after a reply was fed to a [`Session`].
+#[derive(Debug)]
+pub enum Step {
+    /// The reply was unusable; `errors` is what the model is told. Send [`Session::messages`] again.
+    Retry {
+        errors: Vec<String>,
+    },
+    Done(Resolved),
+    Failed(Failure),
+}
+
+/// The repair loop as a state machine, so sync and async callers share one implementation:
+/// send `system()` + `messages()` to the model, pass the outcome to `feed`, repeat while it says `Retry`.
+pub struct Session {
+    system: String,
+    query: String,
+    msgs: Vec<Msg>,
+    attempts: usize,
     max_repairs: usize,
-) -> Result<Resolved, Failure> {
-    let system = system_prompt_for(g, query);
-    let mut msgs = vec![Msg {
-        role: Role::User,
-        content: format!("Request: {query}\nFilter:"),
-    }];
-    let mut attempts = 0;
-    loop {
-        attempts += 1;
-        let reply = complete(&system, &msgs).map_err(|e| Failure {
-            attempts,
-            errors: vec![e],
-            reply: String::new(),
-        })?;
+}
+
+impl Session {
+    pub fn new(g: &Graph, query: &str, max_repairs: usize) -> Self {
+        Session {
+            system: system_prompt_for(g, query),
+            query: query.to_string(),
+            msgs: vec![Msg {
+                role: Role::User,
+                content: format!("Request: {query}\nFilter:"),
+            }],
+            attempts: 0,
+            max_repairs,
+        }
+    }
+    pub fn system(&self) -> &str {
+        &self.system
+    }
+    /// Alternating user/assistant list ending with a user message.
+    pub fn messages(&self) -> &[Msg] {
+        &self.msgs
+    }
+    /// Model calls made so far.
+    pub fn attempts(&self) -> usize {
+        self.attempts
+    }
+    /// Total model calls allowed.
+    pub fn max_attempts(&self) -> usize {
+        self.max_repairs + 1
+    }
+    /// Feed the outcome of the last model call (`Err` = transport error, which ends the session).
+    pub fn feed(&mut self, g: &Graph, reply: Result<String, String>) -> Step {
+        self.attempts += 1;
+        let attempts = self.attempts;
+        let reply = match reply {
+            Ok(r) => r,
+            Err(e) => {
+                return Step::Failed(Failure {
+                    attempts,
+                    errors: vec![e],
+                    reply: String::new(),
+                })
+            }
+        };
         let checked = match extract_json(&reply) {
             None => Err(vec![
                 "no JSON object found in the reply; reply with one JSON object only".to_string(),
@@ -1250,10 +1291,10 @@ pub fn resolve(
         };
         let errors = match checked {
             Ok(f) => {
-                let soft = omissions(g, query, &f);
-                if soft.is_empty() || attempts > max_repairs {
+                let soft = omissions(g, &self.query, &f);
+                if soft.is_empty() || attempts > self.max_repairs {
                     let json = op_first(&serde_json::to_value(&f).unwrap());
-                    return Ok(Resolved {
+                    return Step::Done(Resolved {
                         filter: f,
                         json,
                         attempts,
@@ -1263,24 +1304,45 @@ pub fn resolve(
             }
             Err(e) => e,
         };
-        if attempts > max_repairs {
-            return Err(Failure {
+        if attempts > self.max_repairs {
+            return Step::Failed(Failure {
                 attempts,
                 errors,
                 reply,
             });
         }
-        msgs.push(Msg {
+        self.msgs.push(Msg {
             role: Role::Assistant,
             content: reply,
         });
-        msgs.push(Msg {
+        self.msgs.push(Msg {
             role: Role::User,
             content: format!(
                 "That filter has problems:\n{}\nFix them (if the filter is already right, say so by repeating it) and reply with the corrected JSON object only.",
                 errors.iter().map(|e| format!("- {e}")).collect::<Vec<_>>().join("\n")
             ),
         });
+        Step::Retry { errors }
+    }
+}
+
+/// Ask the model, validate, and on failure feed the exact errors back (up to `max_repairs` extra
+/// calls). `complete(system, messages)` takes the system prompt and an alternating
+/// user/assistant list ending with a user message, and returns the assistant text.
+pub fn resolve(
+    g: &Graph,
+    mut complete: impl FnMut(&str, &[Msg]) -> Result<String, String>,
+    query: &str,
+    max_repairs: usize,
+) -> Result<Resolved, Failure> {
+    let mut s = Session::new(g, query, max_repairs);
+    loop {
+        let reply = complete(s.system(), s.messages());
+        match s.feed(g, reply) {
+            Step::Retry { .. } => {}
+            Step::Done(r) => return Ok(r),
+            Step::Failed(f) => return Err(f),
+        }
     }
 }
 

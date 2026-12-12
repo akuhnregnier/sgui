@@ -132,7 +132,7 @@ test('LLM through the Anthropic Messages provider', async ({ app, backend }) => 
   expect(seen[0].path).toBe('/v1/messages');
   expect(seen[0].headers['x-api-key']).toBe('anthropic-key-9999');
   expect(seen[0].headers['anthropic-version']).toBeTruthy();
-  expect(seen[0].body.messages[0].content).toBe(ASK);
+  expect(seen[0].body.messages[0].content).toContain(ASK);
   expect(typeof seen[0].body.system).toBe('string');
 });
 

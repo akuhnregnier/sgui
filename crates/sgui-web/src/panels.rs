@@ -2,6 +2,7 @@
 use crate::{api, ctx::Ctx, ui::Panel};
 use leptos::prelude::*;
 use serde_json::{json, Value};
+use sgui_core::nl_filter::{Session, Step};
 use sgui_core::{find_paths, Filter, PathOpts};
 
 fn range(name: &str) -> (f64, f64, f64) {
@@ -66,30 +67,60 @@ pub fn ParamsPanel() -> impl IntoView {
     <button data-testid="params-reset" on:click=move |_| ctx.params.set(Default::default())>"Reset"</button></div></Panel> }
 }
 
+/// Delay before a hand-edited filter is applied (only the latest edit applies).
+const FILTER_DEBOUNCE_MS: u64 = 400;
+
 #[component]
 pub fn FilterPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    let edits = StoredValue::new(0u32);
+    // Hand edits re-apply after a short pause; invalid JSON shows an error and keeps the last good filter.
+    let on_input = move |ev| {
+        ctx.filter_text.set(event_target_value(&ev));
+        let n = edits.get_value() + 1;
+        edits.set_value(n);
+        set_timeout(
+            move || {
+                if edits.get_value() == n {
+                    ctx.apply_filter(&ctx.filter_text.get_untracked());
+                }
+            },
+            std::time::Duration::from_millis(FILTER_DEBOUNCE_MS),
+        );
+    };
     view! {
         <Panel id="filter" title="Filter (DSL)">
             <textarea data-testid="filter-input" placeholder=r#"{"op":"type","types":["behavior"]}"#
-                prop:value=move || ctx.filter_text.get()
-                on:input=move |ev| ctx.filter_text.set(event_target_value(&ev))></textarea>
+                prop:value=move || ctx.filter_text.get() on:input=on_input></textarea>
             <button data-testid="filter-apply" on:click=move |_| ctx.apply_filter(&ctx.filter_text.get_untracked())>"Apply"</button>
-            <button data-testid="filter-clear" on:click=move |_| { ctx.filter_text.set(String::new()); ctx.apply_filter(""); }>"Clear"</button>
+            <button data-testid="filter-clear" on:click=move |_| { edits.update_value(|n| *n += 1); ctx.filter_text.set(String::new()); ctx.apply_filter(""); }>"Clear"</button>
             <div class="err" data-testid="filter-error">{move || ctx.filter_error.get()}</div>
         </Panel>
     }
 }
 
-const SYSTEM_PROMPT: &str = r#"You translate a natural-language request into a JSON graph filter. Reply with ONLY one JSON object.
-Grammar (field "op"): {"op":"all"} | {"op":"type","types":[..]} | {"op":"text","text":".."} | {"op":"edge_type","types":[..]}
-| {"op":"neighbourhood","id":"ID","depth":N} | {"op":"path","from":"ID","to":"ID","edge_types":[..],"max_len":N,"shortest_only":bool}
-| {"op":"constrained_by","id":"ID"} (nodes the constraint node ID applies to) | {"op":"has_constraints"}
-| {"op":"and","args":[..]} | {"op":"or","args":[..]} | {"op":"not","arg":{..}}."#;
+/// Repairs allowed after the first model call (so up to 3 calls).
+const MAX_REPAIRS: usize = 2;
 
 #[component]
 pub fn LlmPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
+    // idle | thinking | repairing | failed | done
+    let state = RwSignal::new("idle");
+    let status = RwSignal::new(String::new());
+    let model = RwSignal::new(String::new());
+    leptos::task::spawn_local(async move {
+        if let Ok(s) = api::get_config().await {
+            let get = |k: &str| {
+                s.iter()
+                    .find(|x| x.key == k)
+                    .and_then(|x| x.value.as_str().map(str::to_owned))
+                    .unwrap_or_default()
+            };
+            let m = get("llm.model");
+            model.set(if m.is_empty() { get("llm.provider") } else { m });
+        }
+    });
     let run = move |_| {
         let q = ctx.llm_input.get_untracked();
         if q.trim().is_empty() || ctx.llm_busy.get_untracked() {
@@ -97,44 +128,66 @@ pub fn LlmPanel() -> impl IntoView {
         }
         ctx.llm_busy.set(true);
         ctx.llm_error.set(String::new());
-        let system = format!(
-            "{SYSTEM_PROMPT}\nNode types: {:?}\nEdge types: {:?}\nExample node ids: {:?}",
-            ctx.node_types.get_untracked(),
-            ctx.edge_types.get_untracked(),
-            ctx.node_ids.get_untracked().into_iter().take(20).collect::<Vec<_>>()
-        );
+        state.set("thinking");
+        status.set("Thinking\u{2026}".into());
+        let mut session = ctx.sim.with_value(|s| Session::new(&s.graph, &q, MAX_REPAIRS));
         leptos::task::spawn_local(async move {
-            match api::llm_complete(&system, &q).await {
-                Err(e) => ctx.llm_error.set(e),
-                Ok(text) => {
-                    let json = extract_json(&text);
-                    match Filter::parse(&json) {
-                        Ok(_) => {
-                            ctx.filter_text.set(json.clone());
-                            ctx.apply_filter(&json);
-                        }
-                        Err(e) => ctx.llm_error.set(format!("invalid filter from LLM: {e}")),
+            loop {
+                let reply = api::llm_complete(session.system(), session.messages()).await;
+                let reply = reply.map(|(text, m)| {
+                    if !m.is_empty() {
+                        model.set(m);
+                    }
+                    text
+                });
+                match ctx.sim.with_value(|s| session.feed(&s.graph, reply)) {
+                    Step::Retry { errors } => {
+                        state.set("repairing");
+                        status.set(format!(
+                            "Attempt {}/{}: repairing, the model is told: {}",
+                            session.attempts() + 1,
+                            session.max_attempts(),
+                            errors.join("; ")
+                        ));
+                    }
+                    Step::Done(r) => {
+                        ctx.filter_text.set(r.json.clone());
+                        ctx.apply_filter(&r.json);
+                        state.set("done");
+                        status.set(format!("Applied (attempt {}/{})", r.attempts, session.max_attempts()));
+                        break;
+                    }
+                    Step::Failed(f) => {
+                        state.set("failed");
+                        status.set(format!(
+                            "Failed after {} attempt(s): {}",
+                            f.attempts,
+                            f.errors.join("; ")
+                        ));
+                        ctx.llm_error.set(f.errors.join("; "));
+                        break;
                     }
                 }
             }
             ctx.llm_busy.set(false);
         });
     };
+    let clear = move |_| {
+        ctx.llm_input.set(String::new());
+        ctx.llm_error.set(String::new());
+        state.set("idle");
+        status.set(String::new());
+    };
     view! {
         <Panel id="llm" title="Ask (LLM filter)" open=false>
             <textarea data-testid="llm-input" placeholder="e.g. all behaviors that depend on a decision"
                 prop:value=move || ctx.llm_input.get() on:input=move |ev| ctx.llm_input.set(event_target_value(&ev))></textarea>
             <button data-testid="llm-run" on:click=run prop:disabled=move || ctx.llm_busy.get()>"Ask"</button>
+            <button data-testid="llm-clear" on:click=clear>"Clear"</button>
+            <div class="muted" data-testid="llm-model">{move || model.get()}</div>
+            <div class="muted" data-testid="llm-status" data-state=move || state.get()>{move || status.get()}</div>
             <div class="err" data-testid="llm-error">{move || ctx.llm_error.get()}</div>
         </Panel>
-    }
-}
-
-/// First `{...}` block of an LLM reply (tolerates code fences and prose).
-fn extract_json(t: &str) -> String {
-    match (t.find('{'), t.rfind('}')) {
-        (Some(a), Some(b)) if b > a => t[a..=b].to_string(),
-        _ => t.trim().to_string(),
     }
 }
 

@@ -164,7 +164,7 @@ export class Backend {
 /** Example graph bundle for the file picker. */
 export const exampleGraph = () => resolve(__dirname, '..', 'web', 'example-graphs', readdirSync(resolve(__dirname, '..', 'web', 'example-graphs')).filter((f) => f.endsWith('.json') && f !== 'manifest.json').sort()[0]);
 
-export const test = base.extend<{ app: App; mockLlm: { reply: (dsl: object) => void; requests: string[] }; backend: Backend }>({
+export const test = base.extend<{ app: App; mockLlm: { reply: (dsl: object) => void; script: (replies: string[]) => void; fail: (message: string) => void; requests: string[] }; backend: Backend }>({
   app: async ({ page, backend }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -174,12 +174,20 @@ export const test = base.extend<{ app: App; mockLlm: { reply: (dsl: object) => v
   // Intercepts `/api/llm` (the api.rs boundary) so tests do not need a configured provider.
   mockLlm: async ({ page }, use) => {
     let dsl: object = { op: 'all' };
+    let scripted: string[] = [];
+    let failure: string | null = null;
     const requests: string[] = [];
     await page.route('**/api/llm', async (route) => {
       requests.push(route.request().postData() ?? '');
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: 'Here you go:\n```json\n' + JSON.stringify(dsl) + '\n```' }) });
+      if (failure !== null) {
+        await route.fulfill({ status: 502, contentType: 'application/json', body: JSON.stringify({ error: failure }) });
+        return;
+      }
+      // scripted raw replies are consumed first (e.g. an invalid one to force a repair), then the fenced `reply` filter
+      const text = scripted.length ? scripted.shift()! : 'Here you go:\n```json\n' + JSON.stringify(dsl) + '\n```';
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text, model: 'mock-model' }) });
     });
-    await use({ reply: (d) => { dsl = d; }, requests });
+    await use({ reply: (d) => { dsl = d; }, script: (r) => { scripted = [...r]; }, fail: (m) => { failure = m; }, requests });
   },
   // Real `sgui serve` (viewer built with test hooks) on temp HOME/config dirs, plus a fake LLM provider.
   backend: async ({}, use) => {
