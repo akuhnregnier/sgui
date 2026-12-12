@@ -1,0 +1,22 @@
+[package]
+name = "sgui-server"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sgui_server"
+
+[[bin]]
+name = "sgui"
+path = "src/main.rs"
+
+[dependencies]
+sgui-core = { path = "../sgui-core" }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+tower-http = { version = "0.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+clap = { version = "4", features = ["derive"] }

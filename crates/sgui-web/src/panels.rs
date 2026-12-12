@@ -102,9 +102,8 @@ pub fn LlmPanel() -> impl IntoView {
             ctx.edge_types.get_untracked(),
             ctx.node_ids.get_untracked().into_iter().take(20).collect::<Vec<_>>()
         );
-        let settings = ctx.llm.get_untracked();
         leptos::task::spawn_local(async move {
-            match api::llm_complete(&settings, &system, &q).await {
+            match api::llm_complete(&system, &q).await {
                 Err(e) => ctx.llm_error.set(e),
                 Ok(text) => {
                     let json = extract_json(&text);
@@ -120,27 +119,12 @@ pub fn LlmPanel() -> impl IntoView {
             ctx.llm_busy.set(false);
         });
     };
-    let field = |tid: &'static str,
-                 label: &'static str,
-                 get: fn(&api::LlmSettings) -> String,
-                 set: fn(&mut api::LlmSettings, String),
-                 secret: bool| {
-        let ctx = expect_context::<Ctx>();
-        view! { <label>{label}<input type=if secret { "password" } else { "text" } data-testid=tid
-        prop:value=move || get(&ctx.llm.get())
-        on:input=move |ev| ctx.llm.update(|s| set(s, event_target_value(&ev))) /></label> }
-    };
     view! {
         <details open><summary>"Ask (LLM filter)"</summary>
             <textarea data-testid="llm-input" placeholder="e.g. all behaviors that depend on a decision"
                 prop:value=move || ctx.llm_input.get() on:input=move |ev| ctx.llm_input.set(event_target_value(&ev))></textarea>
             <button data-testid="llm-run" on:click=run prop:disabled=move || ctx.llm_busy.get()>"Ask"</button>
             <div class="err" data-testid="llm-error">{move || ctx.llm_error.get()}</div>
-            <details><summary>"LLM settings"</summary>
-                {field("llm-endpoint", "Endpoint", |s| s.endpoint.clone(), |s, v| s.endpoint = v, false)}
-                {field("llm-key", "API key", |s| s.key.clone(), |s, v| s.key = v, true)}
-                {field("llm-model", "Model", |s| s.model.clone(), |s, v| s.model = v, false)}
-            </details>
         </details>
     }
 }

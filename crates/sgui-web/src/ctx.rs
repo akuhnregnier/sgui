@@ -1,5 +1,5 @@
 //! Shared app state: reactive signals for UI, and a non-reactive `Sim` for the hot canvas path.
-use crate::api::{self, LlmSettings};
+use crate::api::Setting;
 use leptos::prelude::*;
 use serde_json::Value;
 use sgui_core::{load, Filter, Graph, Layout, Mapping, Params};
@@ -146,36 +146,40 @@ pub struct Ctx {
     pub node_types: RwSignal<Vec<String>>,
     pub filter_text: RwSignal<String>,
     pub filter_error: RwSignal<String>,
-    pub llm: RwSignal<LlmSettings>,
+    pub settings: RwSignal<Vec<Setting>>,
+    pub settings_status: RwSignal<String>,
     pub llm_input: RwSignal<String>,
     pub llm_busy: RwSignal<bool>,
     pub llm_error: RwSignal<String>,
     pub path_info: RwSignal<String>,
 }
 
+impl Default for Ctx {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Ctx {
-    pub fn new(s: api::Settings) -> Self {
-        let sim = Sim::new(
-            Graph::default(),
-            Mapping::generic(),
-            s.params.clone().unwrap_or_default(),
-        );
+    pub fn new() -> Self {
+        let sim = Sim::new(Graph::default(), Mapping::generic(), Params::default());
         Ctx {
             sim: StoredValue::new_local(sim),
-            theme_pref: RwSignal::new(s.theme),
+            theme_pref: RwSignal::new("auto".to_owned()),
             system_dark: RwSignal::new(false),
             ready: RwSignal::new(false),
             total: RwSignal::new(0),
             visible: RwSignal::new(0),
             selected: RwSignal::new(String::new()),
             selected_json: RwSignal::new(String::new()),
-            params: RwSignal::new(s.params.unwrap_or_default()),
+            params: RwSignal::new(Params::default()),
             node_ids: RwSignal::new(vec![]),
             edge_types: RwSignal::new(vec![]),
             node_types: RwSignal::new(vec![]),
             filter_text: RwSignal::new(String::new()),
             filter_error: RwSignal::new(String::new()),
-            llm: RwSignal::new(s.llm),
+            settings: RwSignal::new(vec![]),
+            settings_status: RwSignal::new(String::new()),
             llm_input: RwSignal::new(String::new()),
             llm_busy: RwSignal::new(false),
             llm_error: RwSignal::new(String::new()),

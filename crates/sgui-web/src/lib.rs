@@ -5,5 +5,6 @@ pub mod chrome;
 pub mod ctx;
 pub mod panels;
 pub mod render;
+pub mod settings;
 pub mod shell;
 pub mod variant;

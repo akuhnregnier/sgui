@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/sgui-core", "crates/sgui-web", "demos/sgui-variants"]
+members = ["crates/sgui-core", "crates/sgui-web", "demos/sgui-variants", "crates/sgui-server"]
 
 [profile.release]
 opt-level = 3

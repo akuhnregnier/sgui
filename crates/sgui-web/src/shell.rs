@@ -2,6 +2,7 @@ use crate::{
     ctx::Style,
     panels::{FilterPanel, LlmPanel, ParamsPanel, PathPanel, SelectionPanel},
     render::GraphCanvas,
+    settings::SettingsPanel,
 };
 use leptos::prelude::*;
 
@@ -9,7 +10,7 @@ use leptos::prelude::*;
 pub fn default_shell(style: Style) -> AnyView {
     view! {
         <div class="body">
-            <div class="side"><ParamsPanel/><FilterPanel/></div>
+            <div class="side"><SettingsPanel/><ParamsPanel/><FilterPanel/></div>
             <div class="stage"><GraphCanvas style=style/></div>
             <div class="side right"><LlmPanel/><PathPanel/><SelectionPanel/></div>
         </div>

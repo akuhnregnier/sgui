@@ -1,14 +1,11 @@
 //! App-level wiring shared by every app built on this library: context, theme, persistence.
-use crate::{
-    api::{self, Settings},
-    ctx::Ctx,
-};
+use crate::{ctx::Ctx, settings};
 use leptos::prelude::*;
 use wasm_bindgen::{prelude::*, JsCast};
 
-/// Create and provide the shared `Ctx`, wire system theme, persistence and layout params.
+/// Create and provide the shared `Ctx`, wire system theme, layout params and load the persisted config.
 pub fn init() -> Ctx {
-    let ctx = Ctx::new(api::load_settings());
+    let ctx = Ctx::new();
     provide_context(ctx);
     #[cfg(feature = "test-hooks")]
     crate::render::install_debug_hook(ctx);
@@ -36,13 +33,6 @@ pub fn init() -> Ctx {
         });
     });
     Effect::new(move |_| {
-        api::save_settings(&Settings {
-            llm: ctx.llm.get(),
-            theme: ctx.theme_pref.get(),
-            params: Some(ctx.params.get()),
-        });
-    });
-    Effect::new(move |_| {
         let p = ctx.params.get();
         ctx.sim.update_value(|s| {
             s.layout.params = p;
@@ -50,6 +40,7 @@ pub fn init() -> Ctx {
             s.dirty = true;
         });
     });
+    settings::load(ctx);
     ctx
 }
 

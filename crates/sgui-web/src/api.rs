@@ -1,59 +1,50 @@
-//! The ONLY place that touches persistence and LLM transport.
-//! Today: localStorage + direct OpenAI-compatible fetch. Later: swap for `/api/*` on the native server.
+//! The ONLY place that talks to the backend (`sgui serve`): `/api/config`, `/api/llm`, plus plain file fetch.
+//! No persistence or sample data lives in the browser.
 use gloo_net::http::Request;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use serde_json::{json, Value};
-use sgui_core::Params;
 
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
-#[serde(default)]
-pub struct LlmSettings {
-    /// Full chat-completions URL, or a base URL ending in `/v1`.
-    pub endpoint: String,
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+pub struct Setting {
     pub key: String,
-    pub model: String,
+    pub value: Value,
+    /// "default" | "global" | "project"
+    pub origin: String,
 }
 
-impl Default for LlmSettings {
-    fn default() -> Self {
-        LlmSettings {
-            endpoint: "http://localhost:11434/v1".into(),
-            key: String::new(),
-            model: "llama3.1".into(),
-        }
+#[derive(Deserialize)]
+struct ConfigReply {
+    settings: Vec<Setting>,
+}
+
+async fn json_reply<T: for<'de> Deserialize<'de>>(r: gloo_net::http::Response) -> Result<T, String> {
+    if !r.ok() {
+        let status = r.status();
+        let msg = r
+            .json::<Value>()
+            .await
+            .ok()
+            .and_then(|v| v["error"].as_str().map(str::to_owned));
+        return Err(msg.unwrap_or_else(|| format!("HTTP {status}")));
     }
+    r.json().await.map_err(|e| e.to_string())
 }
 
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Settings {
-    pub llm: LlmSettings,
-    /// "auto" | "light" | "dark"
-    pub theme: String,
-    pub params: Option<Params>,
+/// Effective settings with origin. Err when there is no backend (e.g. a static dev server).
+pub async fn get_config() -> Result<Vec<Setting>, String> {
+    let r = Request::get("/api/config").send().await.map_err(|e| e.to_string())?;
+    json_reply::<ConfigReply>(r).await.map(|c| c.settings)
 }
 
-const KEY: &str = "sgui.settings";
-
-fn storage() -> Option<web_sys::Storage> {
-    web_sys::window()?.local_storage().ok()?
-}
-
-pub fn load_settings() -> Settings {
-    let mut s: Settings = storage()
-        .and_then(|st| st.get_item(KEY).ok().flatten())
-        .and_then(|t| serde_json::from_str(&t).ok())
-        .unwrap_or_default();
-    if s.theme.is_empty() {
-        s.theme = "auto".into();
-    }
-    s
-}
-
-pub fn save_settings(s: &Settings) {
-    if let (Some(st), Ok(t)) = (storage(), serde_json::to_string(s)) {
-        let _ = st.set_item(KEY, &t);
-    }
+/// Persist `values` (key -> scalar, null removes) into `scope` ("project" | "global"); returns the new effective view.
+pub async fn put_config(scope: &str, values: Value) -> Result<Vec<Setting>, String> {
+    let r = Request::put("/api/config")
+        .json(&json!({"scope": scope, "values": values}))
+        .map_err(|e| e.to_string())?
+        .send()
+        .await
+        .map_err(|e| e.to_string())?;
+    json_reply::<ConfigReply>(r).await.map(|c| c.settings)
 }
 
 pub async fn fetch_text(url: &str) -> Result<String, String> {
@@ -64,31 +55,18 @@ pub async fn fetch_text(url: &str) -> Result<String, String> {
     r.text().await.map_err(|e| e.to_string())
 }
 
-/// One chat completion; returns the assistant message text.
-pub async fn llm_complete(s: &LlmSettings, system: &str, user: &str) -> Result<String, String> {
-    let url = if s.endpoint.ends_with("/chat/completions") {
-        s.endpoint.clone()
-    } else {
-        format!("{}/chat/completions", s.endpoint.trim_end_matches('/'))
-    };
-    let body = json!({"model": s.model, "temperature": 0,
-        "messages": [{"role":"system","content":system},{"role":"user","content":user}]});
-    let mut req = Request::post(&url);
-    if !s.key.is_empty() {
-        req = req.header("Authorization", &format!("Bearer {}", s.key));
-    }
-    let r = req
-        .json(&body)
+/// One completion through the server's configured provider; returns the assistant text.
+pub async fn llm_complete(system: &str, user: &str) -> Result<String, String> {
+    let r = Request::post("/api/llm")
+        .json(&json!({"system": system, "user": user}))
         .map_err(|e| e.to_string())?
         .send()
         .await
         .map_err(|e| e.to_string())?;
-    if !r.ok() {
-        return Err(format!("LLM HTTP {}", r.status()));
-    }
-    let v: Value = r.json().await.map_err(|e| e.to_string())?;
-    v["choices"][0]["message"]["content"]
-        .as_str()
-        .map(str::to_owned)
-        .ok_or_else(|| "no content in LLM reply".into())
+    json_reply::<Value>(r).await.and_then(|v| {
+        v["text"]
+            .as_str()
+            .map(str::to_owned)
+            .ok_or_else(|| "no text in reply".into())
+    })
 }

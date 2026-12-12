@@ -14,9 +14,10 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 web-sys = { version = "0.3", features = [
   "Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "CanvasRenderingContext2d",
-  "PointerEvent", "MouseEvent", "WheelEvent", "Storage", "MediaQueryList", "MediaQueryListEvent",
+  "PointerEvent", "MouseEvent", "WheelEvent", "MediaQueryList", "MediaQueryListEvent",
   "Location", "DomRect", "Event", "EventTarget", "File", "FileList", "HtmlInputElement",
 ] }
+nucleo-matcher = "0.3.1"
 
 [features]
 # Exposes `window.__sgui` for e2e tests. Off by default; never enable in a shipped build.

@@ -44,7 +44,7 @@ for (const [idx, v] of VARIANTS.entries()) {
       await expect(app.tid('graph-select')).toHaveValue(other);
     });
 
-    test('theme: auto follows prefers-color-scheme, toggle overrides and persists', async ({ app, page }) => {
+    test('theme: auto follows prefers-color-scheme, toggle overrides', async ({ app, page }) => {
       const html = page.locator('html');
       await page.emulateMedia({ colorScheme: 'dark' });
       await expect(html).toHaveAttribute('data-theme', 'dark');
@@ -52,8 +52,8 @@ for (const [idx, v] of VARIANTS.entries()) {
       await expect(html).toHaveAttribute('data-theme', 'light');
       await app.tid('theme-toggle').click();
       await expect(html).toHaveAttribute('data-theme', 'dark');
-      await page.reload();
-      await expect(html).toHaveAttribute('data-theme', 'dark'); // override persisted over light system theme
+      await page.emulateMedia({ colorScheme: 'light' }); // override wins over the system theme
+      await expect(html).toHaveAttribute('data-theme', 'dark');
       await app.tid('theme-auto').click();
       await expect(html).toHaveAttribute('data-theme', 'light');
     });
@@ -125,9 +125,7 @@ for (const [idx, v] of VARIANTS.entries()) {
       await expect(app.tid('filter-input')).toHaveValue(/"op":"path"/);
     });
 
-    test('LLM filter (mocked endpoint)', async ({ app, page, mockLlm }) => {
-      await page.reload(); // init script (registered by the fixture) points the app at the mock endpoint
-      await app.waitStable();
+    test('LLM filter (mocked /api/llm)', async ({ app, mockLlm }) => {
       const s = await app.snap();
       const ty = s.nodes[0].type;
       const want = s.nodes.filter((n) => n.type === ty).length;
