@@ -120,6 +120,68 @@ fn drag_pulls_neighbours_without_overlap() {
     assert_eq!(l.overlaps(), 0);
 }
 
+fn chain(n: usize) -> Graph {
+    let es: Vec<_> = (1..n)
+        .map(|i| (i - 1, i))
+        .chain((0..n).step_by(7).map(|i| (i, (i * 13 + 5) % n)))
+        .collect();
+    dense_graph(n, &es)
+}
+
+#[test]
+fn incremental_settle_is_deterministic_and_overlap_free() {
+    let run = || {
+        let g = chain(600);
+        let mut l = Layout::new(&g, Params::default());
+        let mut ticks = 0;
+        while !l.is_settled() && ticks < 2000 {
+            l.tick();
+            ticks += 1;
+        }
+        assert!(l.is_settled());
+        assert_eq!(l.overlaps(), 0);
+        l.pos.clone()
+    };
+    assert_eq!(run(), run());
+}
+
+#[test]
+fn big_drag_only_moves_a_local_region() {
+    let g = chain(600);
+    let mut l = Layout::new(&g, Params::default());
+    l.settle(300);
+    let before = l.pos.clone();
+    let d = 300;
+    l.drag_start(d);
+    assert!(l.live().iter().filter(|&&b| b).count() < 400, "local region");
+    for s in 1..=40 {
+        l.drag_to(d, before[d][0] + 4.0 * s as f64, before[d][1]);
+        l.tick();
+    }
+    let moved = (0..600).filter(|&i| l.pos[i] != before[i]).count();
+    assert!(moved < 450, "most of the graph stays frozen ({moved} moved)");
+    assert!(moved > 1);
+    l.drag_end();
+    l.settle(200);
+    assert_eq!(l.overlaps(), 0);
+}
+
+#[test]
+fn hidden_nodes_are_frozen_and_excluded() {
+    let g = chain(200);
+    let mut l = Layout::new(&g, Params::default());
+    l.settle(300);
+    let before = l.pos.clone();
+    let mask: Vec<bool> = (0..200).map(|i| i < 100).collect();
+    l.set_visible(&mask);
+    l.settle(200);
+    assert!((100..200).all(|i| l.pos[i] == before[i]), "hidden nodes do not move");
+    assert_eq!(l.overlaps(), 0);
+    l.set_visible(&[true; 200]);
+    l.settle(200);
+    assert_eq!(l.overlaps(), 0);
+}
+
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(24))]
     #[test]

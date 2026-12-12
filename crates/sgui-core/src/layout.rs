@@ -1,6 +1,6 @@
 //! Force layout on top of `fjadra` (d3-force port) with collision and neighbour-coupled drag.
 use crate::model::Graph;
-use fjadra::{Center, Collide, Link, ManyBody, Node, SimulationBuilder};
+use fjadra::{Center, Link, ManyBody, Node, SimulationBuilder};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
@@ -43,15 +43,34 @@ impl Default for Params {
     }
 }
 
+/// Above this many visible nodes a drag only simulates a local region (the rest stays frozen).
+const LOCAL_MIN: usize = 300;
+/// Nodes in the local region of a drag (nearest to the dragged node, plus all its neighbours).
+const LOCAL_NODES: usize = 220;
+
 pub struct Layout {
     pub params: Params,
     pub pos: Vec<[f64; 2]>,
     pub radii: Vec<f64>,
     links: Vec<(usize, usize)>,
     adj: Vec<Vec<usize>>,
+    /// Hidden (filtered-out) nodes are frozen and take no part in forces, collisions or separation.
+    visible: Vec<bool>,
+    /// Local simulation region (empty = all visible nodes are simulated). Others are frozen obstacles.
+    live: Vec<bool>,
+    live_epoch: u64,
+    region: ([f64; 2], f64),
     alpha: f64,
+    /// Extra separation passes still allowed while cooling down (bounds the final convergence).
+    sep_left: usize,
     dragged: Option<usize>,
+    head: Vec<u32>,
+    next: Vec<u32>,
 }
+
+/// Separation passes allowed after the simulation has cooled, before giving up on perfect convergence.
+const SEP_BUDGET: usize = 400;
+const NIL: u32 = u32::MAX;
 
 impl Layout {
     pub fn new(g: &Graph, params: Params) -> Self {
@@ -81,8 +100,15 @@ impl Layout {
             radii,
             links,
             adj,
+            visible: vec![true; n],
+            live: vec![],
+            live_epoch: 0,
+            region: ([0.0; 2], 0.0),
             alpha: 1.0,
+            sep_left: SEP_BUDGET,
             dragged: None,
+            head: vec![],
+            next: vec![],
         }
     }
 
@@ -92,13 +118,70 @@ impl Layout {
     pub fn is_settled(&self) -> bool {
         self.dragged.is_none() && self.alpha < 0.002
     }
+    /// Local simulation region (`len == n`) while a drag or its cool-down is running; empty = everything.
+    pub fn live(&self) -> &[bool] {
+        &self.live
+    }
+    /// Changes whenever the local region is recomputed (renderers cache the frozen rest per epoch).
+    pub fn live_epoch(&self) -> u64 {
+        self.live_epoch
+    }
     /// Re-energise (call after parameter changes).
     pub fn reheat(&mut self) {
         self.alpha = 1.0;
+        self.sep_left = SEP_BUDGET;
+        self.live.clear();
         let r = self.params.node_radius;
         for (i, a) in self.adj.iter().enumerate() {
             self.radii[i] = r + 1.5 * (a.len() as f64).sqrt();
         }
+    }
+
+    /// Restrict the simulation to visible nodes; hidden ones are frozen. Re-separates and gently reheats.
+    pub fn set_visible(&mut self, mask: &[bool]) {
+        if mask.len() != self.visible.len() || mask == self.visible.as_slice() {
+            return;
+        }
+        self.visible.copy_from_slice(mask);
+        self.live.clear();
+        self.live_epoch += 1;
+        self.alpha = self.alpha.max(0.3);
+        self.sep_left = SEP_BUDGET;
+        if self.params.collide {
+            self.separate(50);
+        }
+    }
+
+    fn free(&self, i: usize) -> bool {
+        self.visible[i] && (self.live.is_empty() || self.live[i])
+    }
+
+    /// Recompute the local region around the dragged node `d` (small graphs: everything).
+    fn set_local(&mut self, d: usize) {
+        self.live_epoch += 1;
+        let vis: Vec<usize> = (0..self.pos.len()).filter(|&i| self.visible[i]).collect();
+        if vis.len() <= LOCAL_MIN {
+            self.live.clear();
+            return;
+        }
+        let c = self.pos[d];
+        let d2 = |i: usize| (self.pos[i][0] - c[0]).powi(2) + (self.pos[i][1] - c[1]).powi(2);
+        let mut by: Vec<(f64, usize)> = vis.iter().map(|&i| (d2(i), i)).collect();
+        let m = LOCAL_NODES.min(by.len() - 1);
+        by.select_nth_unstable_by(m, |a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let mut live = vec![false; self.pos.len()];
+        for &(_, i) in &by[..=m] {
+            live[i] = true;
+        }
+        let r = by[m].0.sqrt();
+        live[d] = true;
+        for &a in &self.adj[d] {
+            if self.visible[a] {
+                live[a] = true;
+            }
+        }
+        self.live = live;
+        self.region = (c, r);
     }
 
     fn run(&mut self, iters: usize) {
@@ -108,8 +191,42 @@ impl Layout {
         }
         let p = self.params.clone();
         let fixed = self.dragged;
-        let nodes = self.pos.iter().enumerate().map(|(i, q)| {
-            if Some(i) == fixed {
+        // Simulated nodes: free ones, plus frozen link neighbours of free nodes (as fixed anchors).
+        let mut ids: Vec<usize> = Vec::new();
+        let mut local = vec![usize::MAX; n];
+        let mut is_free = Vec::new();
+        for (i, l) in local.iter_mut().enumerate() {
+            if self.free(i) {
+                *l = ids.len();
+                ids.push(i);
+                is_free.push(true);
+            }
+        }
+        if !self.live.is_empty() {
+            for k in 0..ids.len() {
+                for &j in &self.adj[ids[k]] {
+                    if self.visible[j] && local[j] == usize::MAX {
+                        local[j] = ids.len();
+                        ids.push(j);
+                        is_free.push(false);
+                    }
+                }
+            }
+        }
+        if ids.is_empty() {
+            return;
+        }
+        let links: Vec<(usize, usize)> = self
+            .links
+            .iter()
+            .filter(|&&(a, b)| {
+                local[a] != usize::MAX && local[b] != usize::MAX && (is_free[local[a]] || is_free[local[b]])
+            })
+            .map(|&(a, b)| (local[a], local[b]))
+            .collect();
+        let nodes = ids.iter().zip(&is_free).map(|(&i, &f)| {
+            let q = self.pos[i];
+            if Some(i) == fixed || !f {
                 Node::default().fixed_position(q[0], q[1])
             } else {
                 Node::default().position(q[0], q[1])
@@ -122,48 +239,69 @@ impl Layout {
             .build(nodes)
             .add_force(
                 "link",
-                Link::new(self.links.clone())
-                    .distance(p.link_distance)
-                    .strength(p.link_strength),
+                Link::new(links).distance(p.link_distance).strength(p.link_strength),
             )
             .add_force("charge", ManyBody::new().strength(p.charge))
             .add_force("center", Center::new().strength(p.center_strength));
-        if p.collide {
-            let radii: Vec<f64> = self.radii.iter().map(|r| r + p.padding / 2.0).collect();
-            sim = sim.add_force("collide", Collide::new().radius(move |i| radii[i]).iterations(3));
-        }
-        if let Some(d) = fixed {
-            let pairs: Vec<_> = self.adj[d].iter().map(|&j| (d, j)).collect();
+        if let Some(d) = fixed.filter(|&d| local[d] != usize::MAX) {
+            let pairs: Vec<_> = self.adj[d]
+                .iter()
+                .filter(|&&j| local[j] != usize::MAX)
+                .map(|&j| (local[d], local[j]))
+                .collect();
             sim = sim.add_force(
                 "drag",
                 Link::new(pairs).distance(p.drag_distance).strength(p.drag_coupling),
             );
         }
         sim.tick(iters);
-        for (dst, src) in self.pos.iter_mut().zip(sim.positions()) {
-            *dst = src;
+        for ((&i, &f), src) in ids.iter().zip(&is_free).zip(sim.positions()) {
+            if f {
+                self.pos[i] = src;
+            }
         }
         for _ in 0..iters {
             self.alpha += (0.0 - self.alpha) * p.alpha_decay;
         }
         if p.collide {
-            self.separate(30);
+            // Small sims are kept overlap-free every step; big ones converge over the following steps
+            // (and are fully separated once settled).
+            let passes = match (ids.len() <= 400, self.alpha < 0.05) {
+                (true, _) => 30,
+                (_, true) => 12,
+                _ => 3,
+            };
+            self.separate(passes);
         }
     }
 
     /// One animation step (cheap enough for per-frame use). While dragging, alpha is kept warm.
+    /// Callers may call this repeatedly within a time budget to settle incrementally.
     pub fn tick(&mut self) {
         if self.dragged.is_some() {
             self.alpha = self.alpha.max(0.3);
         }
         if !self.is_settled() {
             self.run(1);
+            // Cooled down: keep separating (in small steps) until no overlap is left, then settle.
+            if self.alpha < 0.002 && self.dragged.is_none() && self.params.collide && self.sep_left > 0 {
+                self.sep_left = self.sep_left.saturating_sub(10);
+                if self.separate(10) {
+                    self.alpha = 0.002;
+                }
+            }
+            if self.is_settled() {
+                self.live.clear();
+                self.live_epoch += 1;
+            }
         }
     }
 
     /// Run until settled (or `max_iters`), then guarantee no overlap.
     pub fn settle(&mut self, max_iters: usize) {
         self.dragged = None;
+        self.live.clear();
+        self.live_epoch += 1;
         self.alpha = self.alpha.max(0.5);
         let mut left = max_iters;
         while left > 0 && !self.is_settled() {
@@ -179,28 +317,59 @@ impl Layout {
     pub fn drag_start(&mut self, i: usize) {
         if i < self.pos.len() {
             self.dragged = Some(i);
+            self.set_local(i);
         }
     }
     pub fn drag_to(&mut self, i: usize, x: f64, y: f64) {
         if i < self.pos.len() {
-            self.dragged = Some(i);
+            if self.dragged != Some(i) {
+                self.dragged = Some(i);
+                self.set_local(i);
+            }
             self.pos[i] = [x, y];
+            let (c, r) = self.region;
+            if !self.live.is_empty() && (x - c[0]).hypot(y - c[1]) > 0.5 * r {
+                self.set_local(i);
+            }
         }
     }
     pub fn drag_end(&mut self) {
         self.dragged = None;
+        self.alpha = self.alpha.min(0.3);
+        self.sep_left = SEP_BUDGET;
     }
     pub fn dragged(&self) -> Option<usize> {
         self.dragged
     }
 
-    /// Number of node pairs closer than the sum of their radii.
+    /// Number of visible node pairs closer than the sum of their radii.
     pub fn overlaps(&self) -> usize {
+        let (mut head, mut next) = (vec![], vec![]);
+        let cs = self.grid(&mut head, &mut next);
+        let size = head.len();
         let mut c = 0;
+        let mut seen: Vec<usize> = Vec::with_capacity(9);
         for i in 0..self.pos.len() {
-            for j in i + 1..self.pos.len() {
-                if self.dist(i, j) < self.radii[i] + self.radii[j] - 0.5 {
-                    c += 1;
+            if !self.visible[i] {
+                continue;
+            }
+            let (cx, cy) = Self::cell_of(self.pos[i], cs);
+            seen.clear();
+            for dx in -1..=1i64 {
+                for dy in -1..=1i64 {
+                    let h = Self::cell([((cx + dx) as f64 + 0.5) * cs, ((cy + dy) as f64 + 0.5) * cs], cs, size);
+                    if seen.contains(&h) {
+                        continue;
+                    }
+                    seen.push(h);
+                    let mut jn = head[h];
+                    while jn != NIL {
+                        let j = jn as usize;
+                        jn = next[j];
+                        if j > i && self.dist(i, j) < self.radii[i] + self.radii[j] - 0.5 {
+                            c += 1;
+                        }
+                    }
                 }
             }
         }
@@ -212,42 +381,109 @@ impl Layout {
         ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt()
     }
 
-    /// Hard pairwise separation; the dragged node is pinned.
-    fn separate(&mut self, passes: usize) {
+    fn grid(&self, head: &mut Vec<u32>, next: &mut Vec<u32>) -> f64 {
+        let n = self.pos.len();
+        let cs = 2.0 * self.radii.iter().cloned().fold(1.0, f64::max) + self.params.padding.max(1.0) + 1.0;
+        let size = (2 * n).next_power_of_two().max(16);
+        head.clear();
+        head.resize(size, NIL);
+        next.clear();
+        next.resize(n, NIL);
+        for (i, nx) in next.iter_mut().enumerate() {
+            if self.visible[i] {
+                let h = Self::cell(self.pos[i], cs, size);
+                *nx = head[h];
+                head[h] = i as u32;
+            }
+        }
+        cs
+    }
+
+    fn build_grid(&mut self) -> f64 {
+        let (mut h, mut n) = (std::mem::take(&mut self.head), std::mem::take(&mut self.next));
+        let cs = self.grid(&mut h, &mut n);
+        (self.head, self.next) = (h, n);
+        cs
+    }
+
+    fn cell(p: [f64; 2], cs: f64, size: usize) -> usize {
+        let (cx, cy) = ((p[0] / cs).floor() as i64, (p[1] / cs).floor() as i64);
+        ((cx.wrapping_mul(73856093) ^ cy.wrapping_mul(19349663)) as u64 as usize) & (size - 1)
+    }
+
+    fn cell_of(p: [f64; 2], cs: f64) -> (i64, i64) {
+        ((p[0] / cs).floor() as i64, (p[1] / cs).floor() as i64)
+    }
+
+    /// Hard pairwise separation among visible nodes; frozen nodes and the dragged node are pinned obstacles.
+    /// Returns whether the last pass still moved something (not converged).
+    fn separate(&mut self, passes: usize) -> bool {
         let n = self.pos.len();
         let pad = self.params.padding.max(1.0);
+        let mut moved = false;
         for _ in 0..passes {
-            let mut moved = false;
+            moved = false;
+            let cs = self.build_grid();
+            let size = self.head.len();
+            let mut seen: Vec<usize> = Vec::with_capacity(9);
             for i in 0..n {
-                for j in i + 1..n {
-                    let want = self.radii[i] + self.radii[j] + pad;
-                    let (dx, dy) = (self.pos[j][0] - self.pos[i][0], self.pos[j][1] - self.pos[i][1]);
-                    let d = (dx * dx + dy * dy).sqrt();
-                    if d >= want {
-                        continue;
+                if !self.free(i) {
+                    continue;
+                }
+                let (cx, cy) = Self::cell_of(self.pos[i], cs);
+                seen.clear();
+                for dx in -1..=1i64 {
+                    for dy in -1..=1i64 {
+                        let h = Self::cell([((cx + dx) as f64 + 0.5) * cs, ((cy + dy) as f64 + 0.5) * cs], cs, size);
+                        if seen.contains(&h) {
+                            continue;
+                        }
+                        seen.push(h);
+                        let mut jn = self.head[h];
+                        while jn != NIL {
+                            let j = jn as usize;
+                            jn = self.next[j];
+                            // Each pair once: from its lower index, or from the free side if the other is frozen.
+                            if j == i || (j < i && self.free(j)) {
+                                continue;
+                            }
+                            let (dx_, dy_) = (self.pos[j][0] - self.pos[i][0], self.pos[j][1] - self.pos[i][1]);
+                            let want = self.radii[i] + self.radii[j] + pad;
+                            if dx_.abs() >= want || dy_.abs() >= want {
+                                continue;
+                            }
+                            let d = (dx_ * dx_ + dy_ * dy_).sqrt();
+                            if d >= want {
+                                continue;
+                            }
+                            let mi = self.free(i) && self.dragged != Some(i);
+                            let mj = self.free(j) && self.dragged != Some(j);
+                            let (wi, wj) = match (mi, mj) {
+                                (true, true) => (0.5, 0.5),
+                                (true, false) => (1.0, 0.0),
+                                (false, true) => (0.0, 1.0),
+                                _ => continue,
+                            };
+                            moved = true;
+                            let (ux, uy) = if d < 1e-9 {
+                                let a = (i * 31 + j) as f64;
+                                (a.cos(), a.sin())
+                            } else {
+                                (dx_ / d, dy_ / d)
+                            };
+                            let push = want - d;
+                            self.pos[i][0] -= ux * push * wi;
+                            self.pos[i][1] -= uy * push * wi;
+                            self.pos[j][0] += ux * push * wj;
+                            self.pos[j][1] += uy * push * wj;
+                        }
                     }
-                    moved = true;
-                    let (ux, uy) = if d < 1e-9 {
-                        let a = (i * 31 + j) as f64;
-                        (a.cos(), a.sin())
-                    } else {
-                        (dx / d, dy / d)
-                    };
-                    let push = want - d;
-                    let (wi, wj) = match self.dragged {
-                        Some(k) if k == i => (0.0, 1.0),
-                        Some(k) if k == j => (1.0, 0.0),
-                        _ => (0.5, 0.5),
-                    };
-                    self.pos[i][0] -= ux * push * wi;
-                    self.pos[i][1] -= uy * push * wi;
-                    self.pos[j][0] += ux * push * wj;
-                    self.pos[j][1] += uy * push * wj;
                 }
             }
             if !moved {
                 break;
             }
         }
+        moved
     }
 }
