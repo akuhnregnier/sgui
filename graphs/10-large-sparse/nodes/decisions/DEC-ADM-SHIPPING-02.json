@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-SHIPPING-02",
+  "type": "decision",
+  "category": "interface",
+  "title": "Admin Shipping Cursor Pagination",
+  "statement": "Admin Shipping list endpoints use opaque cursors instead of page numbers.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-SHIPPING-02"
+  ],
+  "metadata": {
+    "rationale": "Offsets become slow and unstable on large, changing collections."
+  },
+  "links": {
+    "constrains": [
+      "ADM-SHIPPING",
+      "ADM-SHIPPING-21"
+    ],
+    "supersedes": [
+      "DEC-ADM-SHIPPING-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-07",
+  "type": "behavior",
+  "title": "Watch Translation",
+  "expectation": "When a user watches the translation, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-LOCALE-07",
+  "links": {
+    "depends_on": [
+      "ADM-LOCALE-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PAYROLL-25",
+  "type": "behavior",
+  "title": "Share Pay Run",
+  "expectation": "When a user shares the pay run with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADM-PAYROLL-25",
+  "links": {
+    "depends_on": [
+      "ADM-PAYROLL-01"
+    ],
+    "implements": [
+      "DOM-ADM-PAYROLL-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS-26",
+  "type": "behavior",
+  "title": "Export Delivery Data",
+  "expectation": "When a user requests an export of delivery data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-WEBHOOKS-26",
+  "links": {
+    "depends_on": [
+      "ADM-WEBHOOKS-02"
+    ]
+  }
+}

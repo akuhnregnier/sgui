@@ -1,0 +1,32 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-LOAD",
+  "type": "pipeline",
+  "title": "Load Test",
+  "statement": "The load test stage runs after integ and fails the pipeline on any error.",
+  "constraints": [
+    "Stage output is stored as an immutable run artifact",
+    "Retries are limited to two and recorded"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make stage-load",
+      "timeoutSeconds": 1800
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-K6",
+      "sha256": "a09277dcca767717530889fe2a66ad41f4f70e798ce67fbd496844a2ca18b8ed"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "PIPE-INTEG"
+    ],
+    "derived_from": [
+      "ART-K6"
+    ]
+  }
+}

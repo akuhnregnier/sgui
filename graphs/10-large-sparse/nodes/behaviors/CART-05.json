@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART-05",
+  "type": "behavior",
+  "title": "Tag Coupon",
+  "expectation": "When a user adds a tag to the coupon, the coupon appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep CART-05",
+  "links": {
+    "depends_on": [
+      "CART-02"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-05",
+  "type": "behavior",
+  "title": "View Firmware Release Details",
+  "expectation": "When a user opens the firmware release, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-DEVICES-05",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-02"
+    ]
+  }
+}

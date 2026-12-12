@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-03",
+  "type": "behavior",
+  "title": "Create On-Call Schedule",
+  "expectation": "When a user submits the new on-call schedule form with valid data, the system stores the on-call schedule and shows it in the list.",
+  "verification": "npm test -- --grep ADM-ALERTS-03"
+}

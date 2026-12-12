@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-25",
+  "type": "behavior",
+  "title": "Cache Article Lookups",
+  "expectation": "When the article is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep HELP-25",
+  "links": {
+    "depends_on": [
+      "HELP-01"
+    ]
+  }
+}

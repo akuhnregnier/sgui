@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-02",
+  "type": "behavior",
+  "title": "Create Milestone",
+  "expectation": "When a user submits the new milestone form with valid data, the system stores the milestone and shows it in the list.",
+  "verification": "npm test -- --grep PROJECTS-02",
+  "links": {
+    "depends_on": [
+      "NOTIFY-10",
+      "SEARCH-09",
+      "MESSAGING-07"
+    ],
+    "implements": [
+      "DOM-PROJECTS-02"
+    ]
+  }
+}

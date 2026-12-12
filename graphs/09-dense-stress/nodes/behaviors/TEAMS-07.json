@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-07",
+  "type": "behavior",
+  "title": "Watch Team",
+  "expectation": "When a user watches the team, they are notified about every later change to it.",
+  "verification": "npm test -- --grep TEAMS-07",
+  "links": {
+    "depends_on": [
+      "TEAMS-01",
+      "REPORTS-13",
+      "PROJECTS-03"
+    ],
+    "implements": [
+      "DOM-TEAMS-01",
+      "API-TEAMS-01"
+    ]
+  }
+}

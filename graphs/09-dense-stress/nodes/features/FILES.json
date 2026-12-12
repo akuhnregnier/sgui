@@ -1,0 +1,31 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES",
+  "type": "feature",
+  "title": "File Storage",
+  "description": "File Storage capability: file, upload, share link.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "CATALOG",
+      "ORDERS"
+    ],
+    "contains": [
+      "FILES-01",
+      "FILES-02",
+      "FILES-03",
+      "FILES-04",
+      "FILES-05",
+      "FILES-06",
+      "FILES-07",
+      "FILES-08",
+      "FILES-09",
+      "FILES-10",
+      "FILES-11",
+      "FILES-12",
+      "FILES-13",
+      "FILES-14",
+      "FILES-15"
+    ]
+  }
+}

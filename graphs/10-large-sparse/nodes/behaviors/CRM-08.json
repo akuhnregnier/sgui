@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-08",
+  "type": "behavior",
+  "title": "Rate Limit Deal Writes",
+  "expectation": "When a client exceeds 60 deal writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep CRM-08",
+  "links": {
+    "depends_on": [
+      "CRM-02"
+    ]
+  }
+}

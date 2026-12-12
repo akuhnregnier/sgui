@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-01",
+  "type": "behavior",
+  "title": "Create Order",
+  "expectation": "When a user submits the new order form with valid data, the system stores the order and shows it in the list.",
+  "verification": "npm test -- --grep CHECKOUT-01",
+  "links": {
+    "depends_on": [
+      "CART-12",
+      "CART-09"
+    ],
+    "implements": [
+      "DOM-CHECKOUT-01"
+    ]
+  }
+}

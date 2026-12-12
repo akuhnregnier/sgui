@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SERVING-05",
+  "type": "behavior",
+  "title": "Tag Materialised View",
+  "expectation": "When a user adds a tag to the materialised view, the materialised view appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep SERVING-05",
+  "links": {
+    "depends_on": [
+      "SERVING-02"
+    ]
+  }
+}

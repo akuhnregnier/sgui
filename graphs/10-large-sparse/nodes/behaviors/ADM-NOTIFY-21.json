@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-21",
+  "type": "behavior",
+  "title": "Authorise Channel Changes",
+  "expectation": "When a user without the required role modifies the channel, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-NOTIFY-21",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-03"
+    ],
+    "implements": [
+      "DOM-ADM-NOTIFY-03"
+    ]
+  }
+}

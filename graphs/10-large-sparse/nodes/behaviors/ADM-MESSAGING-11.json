@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-11",
+  "type": "behavior",
+  "title": "Cache Thread Lookups",
+  "expectation": "When the thread is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-MESSAGING-11",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-02",
+      "ADM-MESSAGING-10"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

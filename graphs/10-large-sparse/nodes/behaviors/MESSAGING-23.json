@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-23",
+  "type": "behavior",
+  "title": "Edit Thread",
+  "expectation": "When a user saves changes to the thread, the system validates the input and updates the stored thread.",
+  "verification": "npm test -- --grep MESSAGING-23",
+  "links": {
+    "depends_on": [
+      "MESSAGING-02",
+      "MESSAGING-22"
+    ],
+    "implements": [
+      "DOM-MESSAGING-02"
+    ]
+  }
+}

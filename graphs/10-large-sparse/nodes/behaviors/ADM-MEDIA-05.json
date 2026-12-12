@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-05",
+  "type": "behavior",
+  "title": "View Album Details",
+  "expectation": "When a user opens the album, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-MEDIA-05",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-02"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-26",
+  "type": "behavior",
+  "title": "Export Leave Request Data",
+  "expectation": "When a user requests an export of leave request data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep PEOPLE-26",
+  "links": {
+    "depends_on": [
+      "PEOPLE-02"
+    ],
+    "implements": [
+      "DOM-PEOPLE-02"
+    ]
+  }
+}

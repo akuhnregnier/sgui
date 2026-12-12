@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-IDENTITY-08",
+  "type": "behavior",
+  "title": "Rate Limit Session Writes",
+  "expectation": "When a client exceeds 60 session writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-IDENTITY-08",
+  "links": {
+    "depends_on": [
+      "ADM-IDENTITY-02",
+      "ADM-FILES-02"
+    ]
+  }
+}

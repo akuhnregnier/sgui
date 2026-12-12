@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-LOG-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "No Secrets In Logs",
+  "statement": "Logs and traces must not contain credentials, account numbers or tokens.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-LOG-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "GOVERNANCE"
+    ]
+  }
+}

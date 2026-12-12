@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INGEST-03",
+  "type": "behavior",
+  "title": "Map To Ledger Account",
+  "expectation": "When a transaction matches a mapping rule, a posting command for the mapped account is issued.",
+  "verification": "npm test -- --grep INGEST-03",
+  "links": {
+    "implements": [
+      "DOM-TXN-01"
+    ],
+    "depends_on": [
+      "INGEST-02",
+      "LEDGER-01"
+    ]
+  }
+}

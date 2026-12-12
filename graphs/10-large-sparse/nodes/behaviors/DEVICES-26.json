@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-26",
+  "type": "behavior",
+  "title": "Export Firmware Release Data",
+  "expectation": "When a user requests an export of firmware release data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep DEVICES-26",
+  "links": {
+    "depends_on": [
+      "DEVICES-02",
+      "TASKS-10"
+    ]
+  }
+}

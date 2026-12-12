@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-14",
+  "type": "behavior",
+  "title": "Validate Collection Input",
+  "expectation": "When the collection form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep HELP-14",
+  "links": {
+    "depends_on": [
+      "HELP-02",
+      "HELP-13"
+    ],
+    "implements": [
+      "DOM-HELP-02"
+    ]
+  }
+}

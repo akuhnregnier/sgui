@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-PCI-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "No Card Numbers At Rest",
+  "statement": "Primary account numbers must never be persisted in any store.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-PCI-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "INGEST"
+    ],
+    "verified_by": [
+      "DEC-SEC-01"
+    ]
+  }
+}

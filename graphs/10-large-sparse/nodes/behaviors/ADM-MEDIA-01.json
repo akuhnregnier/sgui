@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-01",
+  "type": "behavior",
+  "title": "Create Image",
+  "expectation": "When a user submits the new image form with valid data, the system stores the image and shows it in the list.",
+  "verification": "npm test -- --grep ADM-MEDIA-01",
+  "links": {
+    "implements": [
+      "API-ADM-MEDIA-01"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

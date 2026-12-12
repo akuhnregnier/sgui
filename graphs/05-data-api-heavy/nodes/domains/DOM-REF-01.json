@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-REF-01",
+  "type": "domain",
+  "title": "Referral",
+  "statement": "A referral asks another provider to see a patient and carries the referring provider and reason.",
+  "verification": [
+    "npm test -- --grep DOM-REF-01"
+  ]
+}

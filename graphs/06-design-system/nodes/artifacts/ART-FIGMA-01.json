@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-FIGMA-01",
+  "type": "artifact",
+  "title": "Figma Token Export (Pinned)",
+  "statement": "Pinned export of the Figma variable collections.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-FIGMA-01"
+  ],
+  "artifact": {
+    "sha256": "c79c99e135a16ae2df4cb20aa1c8add3b69d59b60a5232bb80c118632e03f050",
+    "source": "figma://file/design-system?node-id=variables",
+    "format": "tokens-studio-json"
+  }
+}

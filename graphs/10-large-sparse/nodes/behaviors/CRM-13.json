@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-13",
+  "type": "behavior",
+  "title": "Reorder Contact",
+  "expectation": "When a user drags the contact to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep CRM-13",
+  "links": {
+    "depends_on": [
+      "CRM-01",
+      "CONNECT-06"
+    ]
+  }
+}

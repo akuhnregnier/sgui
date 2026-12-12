@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-12",
+  "type": "behavior",
+  "title": "Notify On Feedback Entry Change",
+  "expectation": "When the feedback entry changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep HELP-12",
+  "links": {
+    "depends_on": [
+      "HELP-03",
+      "CALENDAR-15",
+      "ADMIN-12",
+      "DEC-HELP-01"
+    ],
+    "implements": [
+      "DOM-HELP-03"
+    ]
+  }
+}

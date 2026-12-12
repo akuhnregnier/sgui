@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-06",
+  "type": "behavior",
+  "title": "Restore Retention Rule",
+  "expectation": "When a user restores an archived retention rule, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep BACKUP-06",
+  "links": {
+    "depends_on": [
+      "BACKUP-03",
+      "BACKUP-05",
+      "PEOPLE-10",
+      "ALERTS-10"
+    ],
+    "implements": [
+      "DOM-BACKUP-03",
+      "API-BACKUP-01",
+      "DOM-PAYROLL-01"
+    ]
+  }
+}

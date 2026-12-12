@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-REPORTS-11",
+  "type": "behavior",
+  "title": "Delete Dashboard",
+  "expectation": "When a user confirms deletion of the dashboard, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-REPORTS-11",
+  "links": {
+    "depends_on": [
+      "ADM-REPORTS-02"
+    ],
+    "implements": [
+      "API-ADM-REPORTS-01"
+    ]
+  }
+}

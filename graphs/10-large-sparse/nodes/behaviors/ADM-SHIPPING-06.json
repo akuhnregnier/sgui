@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-06",
+  "type": "behavior",
+  "title": "Authorise Tracking Event Changes",
+  "expectation": "When a user without the required role modifies the tracking event, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-SHIPPING-06",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-03",
+      "ADM-COMMENTS-21"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-03"
+    ]
+  }
+}

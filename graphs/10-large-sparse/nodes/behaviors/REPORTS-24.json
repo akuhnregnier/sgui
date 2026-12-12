@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-24",
+  "type": "behavior",
+  "title": "Paginate Scheduled Report List",
+  "expectation": "When a user scrolls to the end of the scheduled report list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep REPORTS-24",
+  "links": {
+    "depends_on": [
+      "REPORTS-03"
+    ]
+  }
+}

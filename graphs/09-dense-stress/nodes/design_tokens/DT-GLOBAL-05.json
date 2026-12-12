@@ -1,0 +1,27 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-GLOBAL-05",
+  "type": "design_token",
+  "title": "Motion Timing",
+  "statement": "The motion timing is defined once in the token source and consumed as CSS custom properties.",
+  "constraints": [
+    "No component hard-codes values covered by this token"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "CSS audit finds no literals duplicating motion timing"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-TOKENS-01",
+      "sha256": "d05ad5d4414ed58c160a6b1608cdbb17c117aae0548b85be01465e640429f801"
+    }
+  ],
+  "links": {
+    "derived_from": [
+      "ART-TOKENS-01"
+    ]
+  }
+}

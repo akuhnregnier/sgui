@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-03",
+  "type": "behavior",
+  "title": "Edit Profile",
+  "expectation": "When a cook saves a new display name or avatar, the profile is updated across all pages.",
+  "verification": "npm test -- --grep ACCOUNTS-03",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-02"
+    ]
+  }
+}

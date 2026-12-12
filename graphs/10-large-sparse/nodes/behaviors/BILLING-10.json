@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-10",
+  "type": "behavior",
+  "title": "Paginate Payment Method List",
+  "expectation": "When a user scrolls to the end of the payment method list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep BILLING-10",
+  "links": {
+    "depends_on": [
+      "BILLING-02"
+    ],
+    "implements": [
+      "DOM-BILLING-02"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-11",
+  "type": "behavior",
+  "title": "Delete Delivery",
+  "expectation": "When a user confirms deletion of the delivery, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep WEBHOOKS-11",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-02",
+      "WEBHOOKS-10",
+      "IDENTITY-12",
+      "IDENTITY-08",
+      "IDENTITY-07"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-02"
+    ]
+  }
+}

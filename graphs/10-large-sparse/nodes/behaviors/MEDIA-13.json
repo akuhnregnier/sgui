@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-13",
+  "type": "behavior",
+  "title": "Search Image",
+  "expectation": "When a user types in the image search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep MEDIA-13",
+  "links": {
+    "depends_on": [
+      "MEDIA-01"
+    ],
+    "implements": [
+      "DOM-MEDIA-01"
+    ]
+  }
+}

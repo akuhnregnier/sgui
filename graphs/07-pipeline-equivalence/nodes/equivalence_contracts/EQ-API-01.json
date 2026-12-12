@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EQ-API-01",
+  "type": "equivalence_contract",
+  "title": "API Equivalence",
+  "statement": "Every operation in the pinned OpenAPI document returns responses that validate against its schema.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make equivalence-api"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-CONTRACT"
+    ]
+  }
+}

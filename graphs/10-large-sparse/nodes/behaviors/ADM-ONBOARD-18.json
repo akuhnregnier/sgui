@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ONBOARD-18",
+  "type": "behavior",
+  "title": "Merge Sample Dataset",
+  "expectation": "When a user merges two sample dataset entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-ONBOARD-18",
+  "links": {
+    "depends_on": [
+      "ADM-ONBOARD-03",
+      "ADM-ONBOARD-17"
+    ],
+    "implements": [
+      "DOM-ADM-ONBOARD-03"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-STEPPER-01",
+  "type": "ui_contract",
+  "title": "Stepper Contract",
+  "statement": "Steppers show completed, current and upcoming steps and are keyboard navigable.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stepper stories render all states without console errors"
+    },
+    "npm run test:a11y -- stepper"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

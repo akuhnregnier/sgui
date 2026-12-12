@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-01",
+  "type": "behavior",
+  "title": "Create Expense",
+  "expectation": "When a user submits the new expense form with valid data, the system stores the expense and shows it in the list.",
+  "verification": "npm test -- --grep ADM-EXPENSES-01"
+}

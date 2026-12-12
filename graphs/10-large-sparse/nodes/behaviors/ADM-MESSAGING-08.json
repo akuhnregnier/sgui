@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-08",
+  "type": "behavior",
+  "title": "Rate Limit Thread Writes",
+  "expectation": "When a client exceeds 60 thread writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-MESSAGING-08",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-02"
+    ]
+  }
+}

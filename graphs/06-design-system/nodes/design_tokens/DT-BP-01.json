@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-BP-01",
+  "type": "design_token",
+  "title": "Breakpoints",
+  "statement": "Breakpoints are 480, 768, 1024 and 1440 px.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating breakpoints"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "UI-NAVBAR-01"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-06",
+  "type": "behavior",
+  "title": "View Timesheet Details",
+  "expectation": "When a user opens the timesheet, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep PEOPLE-06",
+  "links": {
+    "depends_on": [
+      "PEOPLE-03",
+      "NOTIFY-18"
+    ],
+    "implements": [
+      "DOM-PEOPLE-03"
+    ]
+  }
+}

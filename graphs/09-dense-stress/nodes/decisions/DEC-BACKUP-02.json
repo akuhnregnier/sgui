@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-BACKUP-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Backup Runs As A Service",
+  "statement": "The Backup capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-BACKUP-02"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "BACKUP",
+      "BACKUP-01"
+    ],
+    "supersedes": [
+      "DEC-BACKUP-01"
+    ]
+  }
+}

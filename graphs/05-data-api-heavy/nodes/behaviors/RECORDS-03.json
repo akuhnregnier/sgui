@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RECORDS-03",
+  "type": "behavior",
+  "title": "Issue Prescription",
+  "expectation": "When a provider issues a prescription, it is stored and sent to the selected pharmacy.",
+  "verification": "npm test -- --grep RECORDS-03",
+  "links": {
+    "implements": [
+      "API-PRESCRIPTION"
+    ]
+  }
+}

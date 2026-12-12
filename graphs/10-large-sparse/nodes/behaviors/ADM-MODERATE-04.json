@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MODERATE-04",
+  "type": "behavior",
+  "title": "Restore Report",
+  "expectation": "When a user restores an archived report, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-MODERATE-04",
+  "links": {
+    "depends_on": [
+      "ADM-MODERATE-01",
+      "DEC-ADM-MODERATE-01"
+    ]
+  }
+}

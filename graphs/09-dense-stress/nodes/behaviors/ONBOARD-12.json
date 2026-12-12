@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-12",
+  "type": "behavior",
+  "title": "Cache Sample Dataset Lookups",
+  "expectation": "When the sample dataset is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ONBOARD-12",
+  "links": {
+    "depends_on": [
+      "ONBOARD-03",
+      "BOOKING-06",
+      "IDENTITY-13",
+      "DEVICES-14"
+    ],
+    "implements": [
+      "DOM-ONBOARD-03"
+    ]
+  }
+}

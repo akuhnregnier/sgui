@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-02",
+  "type": "behavior",
+  "title": "Create Incident",
+  "expectation": "When a user submits the new incident form with valid data, the system stores the incident and shows it in the list.",
+  "verification": "npm test -- --grep ALERTS-02",
+  "links": {
+    "depends_on": [
+      "MODERATE-14"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

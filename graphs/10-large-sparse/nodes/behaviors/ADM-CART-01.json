@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-01",
+  "type": "behavior",
+  "title": "Create Cart Item",
+  "expectation": "When a user submits the new cart item form with valid data, the system stores the cart item and shows it in the list.",
+  "verification": "npm test -- --grep ADM-CART-01",
+  "links": {
+    "implements": [
+      "DOM-ADM-CART-01"
+    ]
+  }
+}

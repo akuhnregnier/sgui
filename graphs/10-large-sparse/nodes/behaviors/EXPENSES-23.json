@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-23",
+  "type": "behavior",
+  "title": "Watch Receipt",
+  "expectation": "When a user watches the receipt, they are notified about every later change to it.",
+  "verification": "npm test -- --grep EXPENSES-23",
+  "links": {
+    "depends_on": [
+      "EXPENSES-02",
+      "CRM-02"
+    ],
+    "implements": [
+      "DOM-EXPENSES-02",
+      "API-EXPENSES-01"
+    ]
+  }
+}

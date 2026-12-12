@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-10",
+  "type": "behavior",
+  "title": "Cache File Lookups",
+  "expectation": "When the file is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep FILES-10",
+  "links": {
+    "depends_on": [
+      "FILES-01",
+      "DEC-FILES-01"
+    ]
+  }
+}

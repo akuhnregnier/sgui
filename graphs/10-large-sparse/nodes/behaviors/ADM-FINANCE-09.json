@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FINANCE-09",
+  "type": "behavior",
+  "title": "Watch Reconciliation",
+  "expectation": "When a user watches the reconciliation, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-FINANCE-09",
+  "links": {
+    "depends_on": [
+      "ADM-FINANCE-03"
+    ],
+    "implements": [
+      "DOM-ADM-FINANCE-03"
+    ]
+  }
+}

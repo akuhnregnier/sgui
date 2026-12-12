@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-12",
+  "type": "behavior",
+  "title": "Cache Attachment Lookups",
+  "expectation": "When the attachment is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep MESSAGING-12",
+  "links": {
+    "depends_on": [
+      "MESSAGING-03",
+      "CART-10",
+      "NOTIFY-13",
+      "INVENTORY-07"
+    ],
+    "implements": [
+      "DOM-MESSAGING-03",
+      "API-MESSAGING-01"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

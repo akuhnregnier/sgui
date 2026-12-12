@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-A11Y-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Colour Contrast AA",
+  "statement": "Text and interactive boundaries meet WCAG AA contrast against their backgrounds.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npx axe-core-cli http://localhost:6006"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DS-INPUT",
+      "DS-OVERLAY",
+      "DS-LAYOUT"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-23",
+  "type": "behavior",
+  "title": "Edit Deal",
+  "expectation": "When a user saves changes to the deal, the system validates the input and updates the stored deal.",
+  "verification": "npm test -- --grep ADM-CRM-23",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-02"
+    ]
+  }
+}

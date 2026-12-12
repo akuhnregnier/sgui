@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CAN-01",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Canary Before Promotion",
+  "statement": "Production releases serve 5 percent of traffic for 30 minutes before full promotion.",
+  "verification": [
+    "npm test -- --grep DEC-CAN-01"
+  ],
+  "metadata": {
+    "rationale": "Limits blast radius."
+  },
+  "links": {
+    "constrains": [
+      "RELMGT"
+    ],
+    "depends_on": [
+      "DEC-ENV-01"
+    ]
+  }
+}

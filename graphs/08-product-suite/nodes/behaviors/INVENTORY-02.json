@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-02",
+  "type": "behavior",
+  "title": "Create Warehouse",
+  "expectation": "When a user submits the new warehouse form with valid data, the system stores the warehouse and shows it in the list.",
+  "verification": "npm test -- --grep INVENTORY-02",
+  "links": {
+    "implements": [
+      "DOM-INVENTORY-02"
+    ],
+    "depends_on": [
+      "DEC-INVENTORY-01"
+    ]
+  }
+}

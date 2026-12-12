@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-05",
+  "type": "behavior",
+  "title": "Sort Warehouse List",
+  "expectation": "When a user clicks a column header in the warehouse list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep INVENTORY-05",
+  "links": {
+    "depends_on": [
+      "INVENTORY-02",
+      "INVENTORY-04",
+      "DEC-INVENTORY-01"
+    ],
+    "implements": [
+      "DOM-INVENTORY-02"
+    ]
+  }
+}

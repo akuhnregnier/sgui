@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-DOCS-01",
+  "type": "ui_contract",
+  "title": "Documents Document List",
+  "statement": "The document list renders loading, empty, error and populated states, with keyboard-reachable row actions.",
+  "constraints": [
+    "Empty state offers a primary create action"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "The document list shows all four states in Storybook"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

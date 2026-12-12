@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-01",
+  "type": "behavior",
+  "title": "Create Snapshot",
+  "expectation": "When a user submits the new snapshot form with valid data, the system stores the snapshot and shows it in the list.",
+  "verification": "npm test -- --grep BACKUP-01",
+  "links": {
+    "depends_on": [
+      "HELP-12",
+      "LOYALTY-02"
+    ],
+    "implements": [
+      "DOM-BACKUP-01",
+      "API-BACKUP-01"
+    ]
+  }
+}

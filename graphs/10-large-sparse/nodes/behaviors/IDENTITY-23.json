@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-23",
+  "type": "behavior",
+  "title": "Edit Session",
+  "expectation": "When a user saves changes to the session, the system validates the input and updates the stored session.",
+  "verification": "npm test -- --grep IDENTITY-23",
+  "links": {
+    "depends_on": [
+      "IDENTITY-02",
+      "IDENTITY-22"
+    ],
+    "implements": [
+      "DOM-IDENTITY-02",
+      "API-IDENTITY-01"
+    ]
+  }
+}

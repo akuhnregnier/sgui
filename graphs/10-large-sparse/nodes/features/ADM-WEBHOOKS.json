@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS",
+  "type": "feature",
+  "title": "Admin Webhooks",
+  "description": "Admin Webhooks capability: webhook endpoint, delivery, event type.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-WEBHOOKS-01",
+      "ADM-WEBHOOKS-02",
+      "ADM-WEBHOOKS-03",
+      "ADM-WEBHOOKS-04",
+      "ADM-WEBHOOKS-05",
+      "ADM-WEBHOOKS-06",
+      "ADM-WEBHOOKS-07",
+      "ADM-WEBHOOKS-08",
+      "ADM-WEBHOOKS-09",
+      "ADM-WEBHOOKS-10",
+      "ADM-WEBHOOKS-11",
+      "ADM-WEBHOOKS-12",
+      "ADM-WEBHOOKS-13",
+      "ADM-WEBHOOKS-14",
+      "ADM-WEBHOOKS-15",
+      "ADM-WEBHOOKS-16",
+      "ADM-WEBHOOKS-17",
+      "ADM-WEBHOOKS-18",
+      "ADM-WEBHOOKS-19",
+      "ADM-WEBHOOKS-20",
+      "ADM-WEBHOOKS-21",
+      "ADM-WEBHOOKS-22",
+      "ADM-WEBHOOKS-23",
+      "ADM-WEBHOOKS-24",
+      "ADM-WEBHOOKS-25",
+      "ADM-WEBHOOKS-26"
+    ]
+  }
+}

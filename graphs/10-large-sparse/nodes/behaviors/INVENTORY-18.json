@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-18",
+  "type": "behavior",
+  "title": "Archive Stock Transfer",
+  "expectation": "When a user archives the stock transfer, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep INVENTORY-18",
+  "links": {
+    "depends_on": [
+      "INVENTORY-03"
+    ]
+  }
+}

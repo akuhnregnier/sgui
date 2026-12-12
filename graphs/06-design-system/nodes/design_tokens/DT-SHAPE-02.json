@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-SHAPE-02",
+  "type": "design_token",
+  "title": "Border Widths",
+  "statement": "Borders are 1 px; focus and selection use 2 px.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating border widths"
+    }
+  ]
+}

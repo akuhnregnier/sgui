@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PEOPLE-22",
+  "type": "behavior",
+  "title": "Paginate Employee List",
+  "expectation": "When a user scrolls to the end of the employee list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-PEOPLE-22",
+  "links": {
+    "depends_on": [
+      "ADM-PEOPLE-01",
+      "ADM-PEOPLE-21"
+    ],
+    "implements": [
+      "DOM-ADM-PEOPLE-01"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-03",
+  "type": "behavior",
+  "title": "Create Telemetry Stream",
+  "expectation": "When a user submits the new telemetry stream form with valid data, the system stores the telemetry stream and shows it in the list.",
+  "verification": "npm test -- --grep DEVICES-03",
+  "links": {
+    "depends_on": [
+      "DEVICES-02",
+      "LOYALTY-09",
+      "MODERATE-12",
+      "DEC-DEVICES-01"
+    ],
+    "implements": [
+      "DOM-DEVICES-03"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

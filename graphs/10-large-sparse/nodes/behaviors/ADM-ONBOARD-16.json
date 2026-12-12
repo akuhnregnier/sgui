@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ONBOARD-16",
+  "type": "behavior",
+  "title": "Merge Checklist",
+  "expectation": "When a user merges two checklist entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-ONBOARD-16",
+  "links": {
+    "depends_on": [
+      "ADM-ONBOARD-01",
+      "ADM-REPORTS-14"
+    ]
+  }
+}

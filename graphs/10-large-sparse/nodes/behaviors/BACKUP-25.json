@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-25",
+  "type": "behavior",
+  "title": "Notify On Snapshot Change",
+  "expectation": "When the snapshot changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep BACKUP-25",
+  "links": {
+    "depends_on": [
+      "BACKUP-01",
+      "EXPENSES-21"
+    ]
+  }
+}

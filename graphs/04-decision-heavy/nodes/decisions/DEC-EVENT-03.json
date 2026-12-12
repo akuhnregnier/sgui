@@ -1,0 +1,29 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-EVENT-03",
+  "type": "decision",
+  "category": "stack",
+  "title": "Kafka As Event Broker",
+  "statement": "Kafka is the event broker; one topic per aggregate type, keyed by aggregate id.",
+  "verification": [
+    "npm test -- --grep DEC-EVENT-03"
+  ],
+  "metadata": {
+    "rationale": "Per-key ordering is required and Kafka is already offered as a managed service.",
+    "rejected_alternatives": [
+      {
+        "title": "RabbitMQ",
+        "reason": "No per-key ordering guarantee across consumers without sharding."
+      }
+    ]
+  },
+  "links": {
+    "constrains": [
+      "INGEST",
+      "LEDGER"
+    ],
+    "depends_on": [
+      "DEC-EVENT-01"
+    ]
+  }
+}

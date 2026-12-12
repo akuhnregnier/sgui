@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-KIT",
+  "type": "layer",
+  "title": "UI Kit",
+  "description": "Shared visual language and components.",
+  "links": {
+    "contains": [
+      "DEC-UI-01",
+      "ART-TOKENS-01",
+      "DT-GLOBAL-01",
+      "DT-GLOBAL-02",
+      "DT-GLOBAL-03",
+      "DT-GLOBAL-04",
+      "DT-GLOBAL-05",
+      "DT-GLOBAL-06"
+    ],
+    "depends_on": [
+      "PLATFORM"
+    ]
+  }
+}

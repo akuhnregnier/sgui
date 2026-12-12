@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-GOLD3",
+  "type": "artifact",
+  "title": "Golden Dataset Events (Pinned)",
+  "statement": "Pinned input: golden dataset events.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-GOLD3"
+  ],
+  "artifact": {
+    "sha256": "c160c5bd4944f912cc45a036e99f0f4c0a6e5f98aa1334b302da778527b25f28",
+    "source": "s3://golden/events-v4.parquet",
+    "format": "parquet"
+  }
+}

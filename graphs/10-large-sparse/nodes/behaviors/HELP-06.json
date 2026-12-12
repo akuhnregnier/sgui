@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-06",
+  "type": "behavior",
+  "title": "Tag Feedback Entry",
+  "expectation": "When a user adds a tag to the feedback entry, the feedback entry appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep HELP-06",
+  "links": {
+    "depends_on": [
+      "HELP-03",
+      "TEAMS-14"
+    ],
+    "implements": [
+      "DOM-HELP-03"
+    ]
+  }
+}

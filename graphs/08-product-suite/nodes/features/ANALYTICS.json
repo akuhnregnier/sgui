@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS",
+  "type": "feature",
+  "title": "Analytics",
+  "description": "Analytics capability: metric, funnel, cohort.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ANALYTICS-01",
+      "ANALYTICS-02",
+      "ANALYTICS-03",
+      "ANALYTICS-04",
+      "ANALYTICS-05",
+      "ANALYTICS-06",
+      "ANALYTICS-07",
+      "ANALYTICS-08",
+      "ANALYTICS-09"
+    ]
+  }
+}

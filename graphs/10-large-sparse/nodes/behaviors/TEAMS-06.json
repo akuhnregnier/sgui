@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-06",
+  "type": "behavior",
+  "title": "Tag Membership",
+  "expectation": "When a user adds a tag to the membership, the membership appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep TEAMS-06",
+  "links": {
+    "depends_on": [
+      "TEAMS-03",
+      "TEAMS-05"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-22",
+  "type": "behavior",
+  "title": "Duplicate Metric",
+  "expectation": "When a user duplicates the metric, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ANALYTICS-22",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-01"
+    ]
+  }
+}

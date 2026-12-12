@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-14",
+  "type": "behavior",
+  "title": "Search Profile",
+  "expectation": "When a user types in the profile search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ACCOUNTS-14",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-02",
+      "DEC-ACCOUNTS-01"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-02"
+    ]
+  }
+}

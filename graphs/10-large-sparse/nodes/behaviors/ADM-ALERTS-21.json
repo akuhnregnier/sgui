@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-21",
+  "type": "behavior",
+  "title": "Restore On-Call Schedule",
+  "expectation": "When a user restores an archived on-call schedule, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-ALERTS-21",
+  "links": {
+    "depends_on": [
+      "ADM-ALERTS-03"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS",
+  "type": "feature",
+  "title": "Alerting",
+  "description": "Alerting capability: alert rule, incident, on-call schedule.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT",
+      "INVENTORY",
+      "NOTIFY"
+    ],
+    "contains": [
+      "ALERTS-01",
+      "ALERTS-02",
+      "ALERTS-03",
+      "ALERTS-04",
+      "ALERTS-05",
+      "ALERTS-06",
+      "ALERTS-07",
+      "ALERTS-08",
+      "ALERTS-09",
+      "ALERTS-10",
+      "ALERTS-11",
+      "ALERTS-12",
+      "ALERTS-13",
+      "ALERTS-14",
+      "ALERTS-15"
+    ]
+  }
+}

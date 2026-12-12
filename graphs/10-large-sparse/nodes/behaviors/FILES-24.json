@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-24",
+  "type": "behavior",
+  "title": "Edit Share Link",
+  "expectation": "When a user saves changes to the share link, the system validates the input and updates the stored share link.",
+  "verification": "npm test -- --grep FILES-24",
+  "links": {
+    "depends_on": [
+      "FILES-03",
+      "ORDERS-06"
+    ]
+  }
+}

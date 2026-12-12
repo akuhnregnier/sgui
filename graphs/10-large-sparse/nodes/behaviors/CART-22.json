@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART-22",
+  "type": "behavior",
+  "title": "Rate Limit Cart Item Writes",
+  "expectation": "When a client exceeds 60 cart item writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep CART-22",
+  "links": {
+    "depends_on": [
+      "CART-01",
+      "CATALOG-15"
+    ],
+    "implements": [
+      "DOM-CART-01"
+    ]
+  }
+}

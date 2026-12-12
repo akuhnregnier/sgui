@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-01",
+  "type": "behavior",
+  "title": "Create File",
+  "expectation": "When a user submits the new file form with valid data, the system stores the file and shows it in the list.",
+  "verification": "npm test -- --grep ADM-FILES-01",
+  "links": {
+    "implements": [
+      "DOM-ADM-FILES-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-01",
+  "type": "behavior",
+  "title": "Generate Invoice",
+  "expectation": "When an appointment is marked complete, an invoice for the service price is generated.",
+  "verification": "npm test -- --grep BILLING-01",
+  "links": {
+    "implements": [
+      "API-INVOICE"
+    ],
+    "depends_on": [
+      "SCHED-01"
+    ]
+  }
+}

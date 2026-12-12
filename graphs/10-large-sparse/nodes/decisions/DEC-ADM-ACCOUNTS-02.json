@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ADM-ACCOUNTS-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Admin Accounts Emits Domain Events",
+  "statement": "Admin Accounts state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-ADM-ACCOUNTS-02"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "ADM-ACCOUNTS",
+      "ADM-ACCOUNTS-26"
+    ],
+    "supersedes": [
+      "DEC-ADM-ACCOUNTS-01"
+    ]
+  }
+}

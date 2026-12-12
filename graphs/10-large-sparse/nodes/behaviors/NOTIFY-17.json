@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-17",
+  "type": "behavior",
+  "title": "Audit Template History",
+  "expectation": "When an administrator opens the template history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep NOTIFY-17",
+  "links": {
+    "depends_on": [
+      "NOTIFY-02"
+    ]
+  }
+}

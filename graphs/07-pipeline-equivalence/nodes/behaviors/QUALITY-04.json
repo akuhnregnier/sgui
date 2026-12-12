@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "QUALITY-04",
+  "type": "behavior",
+  "title": "Sort Expectation List",
+  "expectation": "When a user clicks a column header in the expectation list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep QUALITY-04",
+  "links": {
+    "depends_on": [
+      "QUALITY-01"
+    ],
+    "verified_by": [
+      "PIPE-GOLDEN"
+    ]
+  }
+}

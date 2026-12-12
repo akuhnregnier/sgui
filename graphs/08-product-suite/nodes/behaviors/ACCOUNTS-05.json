@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-05",
+  "type": "behavior",
+  "title": "View Profile Details",
+  "expectation": "When a user opens the profile, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ACCOUNTS-05",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-02"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-02"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-SEARCH-01",
+  "type": "decision",
+  "category": "interface",
+  "title": "Search Cursor Pagination",
+  "statement": "Search list endpoints use opaque cursors instead of page numbers.",
+  "verification": [
+    "npm test -- --grep DEC-SEARCH-01"
+  ],
+  "metadata": {
+    "rationale": "Offsets become slow and unstable on large, changing collections."
+  },
+  "links": {
+    "constrains": [
+      "SEARCH",
+      "SEARCH-05"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-24",
+  "type": "behavior",
+  "title": "Duplicate Checklist Item",
+  "expectation": "When a user duplicates the checklist item, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep TASKS-24",
+  "links": {
+    "depends_on": [
+      "TASKS-03"
+    ]
+  }
+}

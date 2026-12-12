@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-03",
+  "type": "behavior",
+  "title": "Create Shipment",
+  "expectation": "When a user submits the new shipment form with valid data, the system stores the shipment and shows it in the list.",
+  "verification": "npm test -- --grep ORDERS-03",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-20"
+    ],
+    "implements": [
+      "DOM-ORDERS-03"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

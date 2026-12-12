@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-02",
+  "type": "behavior",
+  "title": "Create Leave Request",
+  "expectation": "When a user submits the new leave request form with valid data, the system stores the leave request and shows it in the list.",
+  "verification": "npm test -- --grep PEOPLE-02",
+  "links": {
+    "implements": [
+      "DOM-PEOPLE-02"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

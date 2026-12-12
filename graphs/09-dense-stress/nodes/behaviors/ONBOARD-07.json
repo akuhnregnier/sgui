@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-07",
+  "type": "behavior",
+  "title": "Rate Limit Checklist Writes",
+  "expectation": "When a client exceeds 60 checklist writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ONBOARD-07",
+  "links": {
+    "depends_on": [
+      "ONBOARD-01",
+      "ONBOARD-06",
+      "HELP-07",
+      "MODERATE-14",
+      "LOCALE-06",
+      "DEC-ONBOARD-01"
+    ],
+    "implements": [
+      "DOM-ONBOARD-01",
+      "API-ONBOARD-01"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-02",
+  "type": "behavior",
+  "title": "Create Deal",
+  "expectation": "When a user submits the new deal form with valid data, the system stores the deal and shows it in the list.",
+  "verification": "npm test -- --grep CRM-02",
+  "links": {
+    "depends_on": [
+      "CRM-01",
+      "NOTIFY-08",
+      "FILES-13",
+      "DEC-CRM-01"
+    ],
+    "implements": [
+      "DOM-CRM-02"
+    ]
+  }
+}

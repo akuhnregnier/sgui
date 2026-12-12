@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-CART-02",
+  "type": "domain",
+  "title": "Coupon",
+  "statement": "A coupon belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Shopping Cart capability.",
+  "constraints": [
+    "A coupon is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-CART-02"
+  ],
+  "links": {
+    "constrains": [
+      "CART"
+    ]
+  }
+}

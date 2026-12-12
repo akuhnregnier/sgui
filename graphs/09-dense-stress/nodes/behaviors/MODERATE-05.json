@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-05",
+  "type": "behavior",
+  "title": "Restore Case",
+  "expectation": "When a user restores an archived case, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep MODERATE-05",
+  "links": {
+    "depends_on": [
+      "MODERATE-02",
+      "COMMENTS-05",
+      "MEDIA-03"
+    ],
+    "implements": [
+      "DOM-MODERATE-02",
+      "DOM-CRM-01"
+    ]
+  }
+}

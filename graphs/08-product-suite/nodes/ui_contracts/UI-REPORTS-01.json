@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-REPORTS-01",
+  "type": "ui_contract",
+  "title": "Reports Report List",
+  "statement": "The report list renders loading, empty, error and populated states, with keyboard-reachable row actions.",
+  "constraints": [
+    "Empty state offers a primary create action"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "The report list shows all four states in Storybook"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

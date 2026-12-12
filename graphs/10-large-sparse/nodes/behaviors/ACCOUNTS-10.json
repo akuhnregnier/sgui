@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-10",
+  "type": "behavior",
+  "title": "Delete Account",
+  "expectation": "When a user confirms deletion of the account, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ACCOUNTS-10",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-01"
+    ],
+    "implements": [
+      "DOM-ACCOUNTS-01"
+    ]
+  }
+}

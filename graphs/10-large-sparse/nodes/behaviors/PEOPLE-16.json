@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-16",
+  "type": "behavior",
+  "title": "Filter Employee List",
+  "expectation": "When a user applies a filter to the employee list, only matching entries remain visible.",
+  "verification": "npm test -- --grep PEOPLE-16",
+  "links": {
+    "depends_on": [
+      "PEOPLE-01",
+      "PEOPLE-15"
+    ]
+  }
+}

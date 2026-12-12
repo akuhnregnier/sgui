@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-05",
+  "type": "behavior",
+  "title": "Authorise Thread Changes",
+  "expectation": "When a user without the required role modifies the thread, the system rejects the request with 403.",
+  "verification": "npm test -- --grep MESSAGING-05",
+  "links": {
+    "depends_on": [
+      "MESSAGING-02",
+      "CATALOG-12",
+      "ORDERS-09"
+    ],
+    "implements": [
+      "DOM-MESSAGING-02"
+    ]
+  }
+}

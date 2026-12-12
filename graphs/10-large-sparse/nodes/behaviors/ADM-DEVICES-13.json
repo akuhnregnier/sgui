@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-13",
+  "type": "behavior",
+  "title": "Search Device",
+  "expectation": "When a user types in the device search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ADM-DEVICES-13",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-01"
+    ],
+    "implements": [
+      "DOM-ADM-DEVICES-01"
+    ]
+  }
+}

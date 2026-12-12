@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORCH-06",
+  "type": "behavior",
+  "title": "View Schedule Details",
+  "expectation": "When a user opens the schedule, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ORCH-06",
+  "links": {
+    "depends_on": [
+      "ORCH-03"
+    ],
+    "verified_by": [
+      "PIPE-CONTRACT"
+    ]
+  }
+}

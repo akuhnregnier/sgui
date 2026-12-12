@@ -1,0 +1,34 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-STAGE",
+  "type": "pipeline",
+  "title": "Deploy To Staging",
+  "statement": "The deploy to staging stage runs after sign and golden and contract and fails the pipeline on any error.",
+  "constraints": [
+    "Stage output is stored as an immutable run artifact",
+    "Retries are limited to two and recorded"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make stage-stage",
+      "timeoutSeconds": 1800
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-TFPLAN",
+      "sha256": "7f8419ddee207aca4d078739f16a6d12670bfdf265fe9d418a5e21ca32a86ece"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "PIPE-SIGN",
+      "PIPE-GOLDEN",
+      "PIPE-CONTRACT"
+    ],
+    "derived_from": [
+      "ART-TFPLAN"
+    ]
+  }
+}

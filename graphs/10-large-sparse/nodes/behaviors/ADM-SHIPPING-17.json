@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-17",
+  "type": "behavior",
+  "title": "Merge Label",
+  "expectation": "When a user merges two label entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-SHIPPING-17",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-02"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-02"
+    ]
+  }
+}

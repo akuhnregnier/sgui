@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-19",
+  "type": "behavior",
+  "title": "Tag Expense",
+  "expectation": "When a user adds a tag to the expense, the expense appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-EXPENSES-19",
+  "links": {
+    "depends_on": [
+      "ADM-EXPENSES-01",
+      "DEC-ADM-EXPENSES-01"
+    ]
+  }
+}

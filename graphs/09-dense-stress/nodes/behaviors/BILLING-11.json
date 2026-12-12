@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-11",
+  "type": "behavior",
+  "title": "Paginate Subscription List",
+  "expectation": "When a user scrolls to the end of the subscription list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep BILLING-11",
+  "links": {
+    "depends_on": [
+      "BILLING-03",
+      "BILLING-10",
+      "ACCOUNTS-12",
+      "ACCOUNTS-06"
+    ],
+    "implements": [
+      "DOM-BILLING-03"
+    ]
+  }
+}

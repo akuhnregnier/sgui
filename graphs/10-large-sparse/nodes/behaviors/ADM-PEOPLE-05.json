@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PEOPLE-05",
+  "type": "behavior",
+  "title": "View Leave Request Details",
+  "expectation": "When a user opens the leave request, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-PEOPLE-05",
+  "links": {
+    "depends_on": [
+      "ADM-PEOPLE-02",
+      "ADM-ADMIN-06"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-08",
+  "type": "behavior",
+  "title": "Duplicate Case",
+  "expectation": "When a user duplicates the case, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep MODERATE-08",
+  "links": {
+    "depends_on": [
+      "MODERATE-02",
+      "MODERATE-07",
+      "HELP-01",
+      "PEOPLE-10",
+      "DEC-MODERATE-01"
+    ],
+    "implements": [
+      "DOM-MODERATE-02"
+    ]
+  }
+}

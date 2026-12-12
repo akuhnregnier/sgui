@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-06",
+  "type": "behavior",
+  "title": "Restore Audit Entry",
+  "expectation": "When a user restores an archived audit entry, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADMIN-06",
+  "links": {
+    "depends_on": [
+      "ADMIN-03"
+    ],
+    "implements": [
+      "DOM-ADMIN-03"
+    ]
+  }
+}

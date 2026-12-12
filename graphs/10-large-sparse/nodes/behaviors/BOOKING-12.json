@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-12",
+  "type": "behavior",
+  "title": "Cache Waitlist Entry Lookups",
+  "expectation": "When the waitlist entry is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep BOOKING-12",
+  "links": {
+    "depends_on": [
+      "BOOKING-03"
+    ]
+  }
+}

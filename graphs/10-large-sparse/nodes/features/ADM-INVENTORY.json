@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-INVENTORY",
+  "type": "feature",
+  "title": "Admin Inventory",
+  "description": "Admin Inventory capability: stock item, warehouse, stock transfer.",
+  "links": {
+    "depends_on": [
+      "PLATFORM"
+    ],
+    "contains": [
+      "ADM-INVENTORY-01",
+      "ADM-INVENTORY-02",
+      "ADM-INVENTORY-03",
+      "ADM-INVENTORY-04",
+      "ADM-INVENTORY-05",
+      "ADM-INVENTORY-06",
+      "ADM-INVENTORY-07",
+      "ADM-INVENTORY-08",
+      "ADM-INVENTORY-09",
+      "ADM-INVENTORY-10",
+      "ADM-INVENTORY-11",
+      "ADM-INVENTORY-12",
+      "ADM-INVENTORY-13",
+      "ADM-INVENTORY-14",
+      "ADM-INVENTORY-15",
+      "ADM-INVENTORY-16",
+      "ADM-INVENTORY-17",
+      "ADM-INVENTORY-18",
+      "ADM-INVENTORY-19",
+      "ADM-INVENTORY-20",
+      "ADM-INVENTORY-21",
+      "ADM-INVENTORY-22",
+      "ADM-INVENTORY-23",
+      "ADM-INVENTORY-24",
+      "ADM-INVENTORY-25",
+      "ADM-INVENTORY-26",
+      "ADM-INVENTORY-27"
+    ]
+  }
+}

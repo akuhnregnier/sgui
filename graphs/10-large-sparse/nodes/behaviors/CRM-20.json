@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-20",
+  "type": "behavior",
+  "title": "View Deal Details",
+  "expectation": "When a user opens the deal, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep CRM-20",
+  "links": {
+    "depends_on": [
+      "CRM-02"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LINEAGE-09",
+  "type": "behavior",
+  "title": "Duplicate Lineage Edge",
+  "expectation": "When a user duplicates the lineage edge, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep LINEAGE-09",
+  "links": {
+    "depends_on": [
+      "LINEAGE-03",
+      "QUALITY-07"
+    ]
+  }
+}

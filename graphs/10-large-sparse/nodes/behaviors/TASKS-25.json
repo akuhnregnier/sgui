@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-25",
+  "type": "behavior",
+  "title": "Share Task",
+  "expectation": "When a user shares the task with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep TASKS-25",
+  "links": {
+    "depends_on": [
+      "TASKS-01",
+      "DEC-TASKS-01"
+    ],
+    "implements": [
+      "DOM-TASKS-01"
+    ]
+  }
+}

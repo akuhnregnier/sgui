@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-12",
+  "type": "behavior",
+  "title": "Delete Board",
+  "expectation": "When a user confirms deletion of the board, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-PROJECTS-12",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-03",
+      "ADM-PROJECTS-11"
+    ]
+  }
+}

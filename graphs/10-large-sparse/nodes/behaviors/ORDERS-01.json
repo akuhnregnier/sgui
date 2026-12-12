@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-01",
+  "type": "behavior",
+  "title": "Create Order",
+  "expectation": "When a user submits the new order form with valid data, the system stores the order and shows it in the list.",
+  "verification": "npm test -- --grep ORDERS-01"
+}

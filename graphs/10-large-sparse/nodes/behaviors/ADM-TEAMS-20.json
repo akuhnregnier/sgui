@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-20",
+  "type": "behavior",
+  "title": "Authorise Invitation Changes",
+  "expectation": "When a user without the required role modifies the invitation, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-TEAMS-20",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-02",
+      "CONNECT-02"
+    ]
+  }
+}

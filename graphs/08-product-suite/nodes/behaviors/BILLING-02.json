@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-02",
+  "type": "behavior",
+  "title": "Create Payment Method",
+  "expectation": "When a user submits the new payment method form with valid data, the system stores the payment method and shows it in the list.",
+  "verification": "npm test -- --grep BILLING-02",
+  "links": {
+    "depends_on": [
+      "ACCOUNTS-06",
+      "DEC-BILLING-01"
+    ],
+    "implements": [
+      "DOM-BILLING-02"
+    ]
+  }
+}

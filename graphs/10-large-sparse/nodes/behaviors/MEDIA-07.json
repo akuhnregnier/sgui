@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-07",
+  "type": "behavior",
+  "title": "Edit Image",
+  "expectation": "When a user saves changes to the image, the system validates the input and updates the stored image.",
+  "verification": "npm test -- --grep MEDIA-07",
+  "links": {
+    "depends_on": [
+      "MEDIA-01"
+    ],
+    "implements": [
+      "DOM-MEDIA-01"
+    ]
+  }
+}

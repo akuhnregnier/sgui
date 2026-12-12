@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-12",
+  "type": "behavior",
+  "title": "Notify On Channel Change",
+  "expectation": "When the channel changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-NOTIFY-12",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-03"
+    ],
+    "implements": [
+      "DOM-ADM-NOTIFY-03"
+    ]
+  }
+}

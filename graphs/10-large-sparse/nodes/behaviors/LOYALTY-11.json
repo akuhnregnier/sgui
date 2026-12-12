@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-11",
+  "type": "behavior",
+  "title": "Notify On Points Balance Change",
+  "expectation": "When the points balance changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep LOYALTY-11",
+  "links": {
+    "depends_on": [
+      "LOYALTY-02"
+    ]
+  }
+}

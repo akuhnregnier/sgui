@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHOPPING-02",
+  "type": "behavior",
+  "title": "Check Off Item",
+  "expectation": "When a cook taps an item, it is marked as bought and moves to the bottom.",
+  "verification": "npm test -- --grep SHOPPING-02",
+  "links": {
+    "depends_on": [
+      "SHOPPING-01"
+    ],
+    "implements": [
+      "DOM-LIST-01"
+    ]
+  }
+}

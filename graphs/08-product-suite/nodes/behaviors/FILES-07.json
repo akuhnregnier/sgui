@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-07",
+  "type": "behavior",
+  "title": "Rate Limit File Writes",
+  "expectation": "When a client exceeds 60 file writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep FILES-07",
+  "links": {
+    "depends_on": [
+      "FILES-01",
+      "DOCS-04"
+    ],
+    "implements": [
+      "DOM-FILES-01"
+    ]
+  }
+}

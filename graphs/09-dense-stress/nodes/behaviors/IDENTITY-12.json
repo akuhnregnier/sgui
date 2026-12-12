@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-12",
+  "type": "behavior",
+  "title": "Cache Api Key Lookups",
+  "expectation": "When the api key is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep IDENTITY-12",
+  "links": {
+    "depends_on": [
+      "IDENTITY-03",
+      "IDENTITY-11",
+      "NOTIFY-02",
+      "ANALYTICS-05"
+    ],
+    "implements": [
+      "DOM-IDENTITY-03"
+    ]
+  }
+}

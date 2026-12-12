@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-11",
+  "type": "behavior",
+  "title": "Export Funnel Data",
+  "expectation": "When a user requests an export of funnel data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ANALYTICS-11",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-02"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE-26",
+  "type": "behavior",
+  "title": "Cache Locale Lookups",
+  "expectation": "When the locale is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-LOCALE-26",
+  "links": {
+    "depends_on": [
+      "ADM-LOCALE-02",
+      "DEC-ADM-LOCALE-01"
+    ]
+  }
+}

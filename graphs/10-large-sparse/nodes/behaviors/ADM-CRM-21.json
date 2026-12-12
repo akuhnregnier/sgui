@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-21",
+  "type": "behavior",
+  "title": "View Pipeline Stage Details",
+  "expectation": "When a user opens the pipeline stage, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-CRM-21",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-03",
+      "ADM-CRM-20"
+    ],
+    "implements": [
+      "DOM-ADM-CRM-03"
+    ]
+  }
+}

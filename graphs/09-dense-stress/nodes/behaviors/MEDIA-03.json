@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-03",
+  "type": "behavior",
+  "title": "Create Transcode Job",
+  "expectation": "When a user submits the new transcode job form with valid data, the system stores the transcode job and shows it in the list.",
+  "verification": "npm test -- --grep MEDIA-03",
+  "links": {
+    "depends_on": [
+      "MEDIA-02",
+      "IDENTITY-14",
+      "WEBHOOKS-05"
+    ],
+    "implements": [
+      "DOM-MEDIA-03"
+    ]
+  }
+}

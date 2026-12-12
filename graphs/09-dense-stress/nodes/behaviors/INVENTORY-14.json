@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-14",
+  "type": "behavior",
+  "title": "Import Warehouse Data",
+  "expectation": "When a user uploads a CSV of warehouse records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep INVENTORY-14",
+  "links": {
+    "depends_on": [
+      "INVENTORY-02",
+      "INVENTORY-13",
+      "ORDERS-08",
+      "ORDERS-11",
+      "DEC-INVENTORY-01"
+    ],
+    "implements": [
+      "DOM-INVENTORY-02"
+    ]
+  }
+}

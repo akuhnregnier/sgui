@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-03",
+  "type": "behavior",
+  "title": "Create Audit Entry",
+  "expectation": "When a user submits the new audit entry form with valid data, the system stores the audit entry and shows it in the list.",
+  "verification": "npm test -- --grep ADM-ADMIN-03",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-02"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ONBOARD-19",
+  "type": "behavior",
+  "title": "View Checklist Details",
+  "expectation": "When a user opens the checklist, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-ONBOARD-19",
+  "links": {
+    "depends_on": [
+      "ADM-ONBOARD-01",
+      "DEC-ADM-ONBOARD-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-11",
+  "type": "behavior",
+  "title": "Share Macro",
+  "expectation": "When a user shares the macro with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep SUPPORT-11",
+  "links": {
+    "depends_on": [
+      "SUPPORT-02"
+    ]
+  }
+}

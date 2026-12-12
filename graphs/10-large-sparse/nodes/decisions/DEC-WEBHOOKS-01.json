@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-WEBHOOKS-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "Webhooks Cache In Redis",
+  "statement": "Webhooks read paths use Redis with explicit TTLs and invalidation on write.",
+  "verification": [
+    "npm test -- --grep DEC-WEBHOOKS-01"
+  ],
+  "metadata": {
+    "rationale": "Read traffic is two orders of magnitude above writes."
+  },
+  "links": {
+    "constrains": [
+      "WEBHOOKS",
+      "WEBHOOKS-18"
+    ]
+  }
+}

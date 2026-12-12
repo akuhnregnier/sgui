@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOYALTY-24",
+  "type": "behavior",
+  "title": "Rate Limit Tier Writes",
+  "expectation": "When a client exceeds 60 tier writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-LOYALTY-24",
+  "links": {
+    "depends_on": [
+      "ADM-LOYALTY-03"
+    ],
+    "implements": [
+      "DOM-ADM-LOYALTY-03"
+    ]
+  }
+}

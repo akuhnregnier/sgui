@@ -1,0 +1,191 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/graph.schema.json",
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "PLATFORM",
+      "path": "nodes/layers/PLATFORM.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "DATA",
+      "path": "nodes/layers/DATA.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "UI-KIT",
+      "path": "nodes/layers/UI-KIT.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "ACCOUNTS",
+      "path": "nodes/features/ACCOUNTS.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "RECIPES",
+      "path": "nodes/features/RECIPES.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "SEARCH",
+      "path": "nodes/features/SEARCH.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "SHOPPING",
+      "path": "nodes/features/SHOPPING.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "SHARING",
+      "path": "nodes/features/SHARING.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "DEC-PLAT-01",
+      "path": "nodes/decisions/DEC-PLAT-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-DATA-01",
+      "path": "nodes/decisions/DEC-DATA-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-UI-01",
+      "path": "nodes/decisions/DEC-UI-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "FND-REPO-01",
+      "path": "nodes/foundations/FND-REPO-01.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-DB-01",
+      "path": "nodes/foundations/FND-DB-01.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "POL-SEC-01",
+      "path": "nodes/policies/POL-SEC-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-PERF-01",
+      "path": "nodes/policies/POL-PERF-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "DOM-RECIPE-01",
+      "path": "nodes/domains/DOM-RECIPE-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-LIST-01",
+      "path": "nodes/domains/DOM-LIST-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DT-KITCHEN-01",
+      "path": "nodes/design_tokens/DT-KITCHEN-01.json",
+      "expectedType": "design_token"
+    },
+    {
+      "id": "API-RECIPES-01",
+      "path": "nodes/api_contracts/API-RECIPES-01.json",
+      "expectedType": "api_contract"
+    },
+    {
+      "id": "ACCOUNTS-01",
+      "path": "nodes/behaviors/ACCOUNTS-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "ACCOUNTS-02",
+      "path": "nodes/behaviors/ACCOUNTS-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "ACCOUNTS-03",
+      "path": "nodes/behaviors/ACCOUNTS-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-01",
+      "path": "nodes/behaviors/RECIPES-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-02",
+      "path": "nodes/behaviors/RECIPES-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-03",
+      "path": "nodes/behaviors/RECIPES-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-04",
+      "path": "nodes/behaviors/RECIPES-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-05",
+      "path": "nodes/behaviors/RECIPES-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "RECIPES-06",
+      "path": "nodes/behaviors/RECIPES-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-01",
+      "path": "nodes/behaviors/SEARCH-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-02",
+      "path": "nodes/behaviors/SEARCH-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SEARCH-03",
+      "path": "nodes/behaviors/SEARCH-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHOPPING-01",
+      "path": "nodes/behaviors/SHOPPING-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHOPPING-02",
+      "path": "nodes/behaviors/SHOPPING-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHOPPING-03",
+      "path": "nodes/behaviors/SHOPPING-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHARING-01",
+      "path": "nodes/behaviors/SHARING-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHARING-02",
+      "path": "nodes/behaviors/SHARING-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "SHARING-03",
+      "path": "nodes/behaviors/SHARING-03.json",
+      "expectedType": "behavior"
+    }
+  ]
+}

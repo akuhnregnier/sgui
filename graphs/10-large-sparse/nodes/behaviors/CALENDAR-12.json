@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CALENDAR-12",
+  "type": "behavior",
+  "title": "Share Availability Slot",
+  "expectation": "When a user shares the availability slot with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep CALENDAR-12",
+  "links": {
+    "depends_on": [
+      "CALENDAR-03"
+    ]
+  }
+}

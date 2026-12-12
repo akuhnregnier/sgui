@@ -1,0 +1,28 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-MOTION-01",
+  "type": "design_token",
+  "title": "Durations",
+  "statement": "Durations are 100, 200 and 300 ms.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating durations"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "UI-SWITCH-01",
+      "UI-MODAL-01",
+      "UI-DRAWER-01",
+      "UI-TOAST-01",
+      "UI-TABS-01",
+      "UI-ACCORD-01",
+      "UI-SPINNER-01",
+      "UI-SKELETON-01"
+    ]
+  }
+}

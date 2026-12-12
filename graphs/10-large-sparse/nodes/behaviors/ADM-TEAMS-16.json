@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-16",
+  "type": "behavior",
+  "title": "Audit Team History",
+  "expectation": "When an administrator opens the team history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep ADM-TEAMS-16",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-01"
+    ],
+    "implements": [
+      "DOM-ADM-TEAMS-01"
+    ]
+  }
+}

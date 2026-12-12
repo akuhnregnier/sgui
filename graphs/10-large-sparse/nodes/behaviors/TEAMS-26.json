@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-26",
+  "type": "behavior",
+  "title": "Cache Invitation Lookups",
+  "expectation": "When the invitation is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep TEAMS-26",
+  "links": {
+    "depends_on": [
+      "TEAMS-02",
+      "TEAMS-25"
+    ],
+    "implements": [
+      "DOM-TEAMS-02"
+    ]
+  }
+}

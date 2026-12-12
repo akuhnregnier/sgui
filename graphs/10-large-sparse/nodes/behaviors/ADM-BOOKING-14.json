@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BOOKING-14",
+  "type": "behavior",
+  "title": "Reorder Resource",
+  "expectation": "When a user drags the resource to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep ADM-BOOKING-14",
+  "links": {
+    "depends_on": [
+      "ADM-BOOKING-02",
+      "FINANCE-02",
+      "DEC-ADM-BOOKING-01"
+    ]
+  }
+}

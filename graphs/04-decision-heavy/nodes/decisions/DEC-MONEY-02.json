@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-MONEY-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Banker Rounding For FX",
+  "statement": "Currency conversion rounds half to even at the final step only.",
+  "verification": [
+    "npm test -- --grep DEC-MONEY-02"
+  ],
+  "metadata": {
+    "rationale": "Avoids systematic bias across millions of conversions."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER"
+    ],
+    "depends_on": [
+      "DEC-MONEY-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-COMMENTS-11",
+  "type": "behavior",
+  "title": "Export Reaction Data",
+  "expectation": "When a user requests an export of reaction data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-COMMENTS-11",
+  "links": {
+    "depends_on": [
+      "ADM-COMMENTS-02"
+    ]
+  }
+}

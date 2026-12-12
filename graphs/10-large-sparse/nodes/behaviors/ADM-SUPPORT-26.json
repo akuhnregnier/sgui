@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SUPPORT-26",
+  "type": "behavior",
+  "title": "Notify On Macro Change",
+  "expectation": "When the macro changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-SUPPORT-26",
+  "links": {
+    "depends_on": [
+      "ADM-SUPPORT-02"
+    ],
+    "implements": [
+      "DOM-ADM-SUPPORT-02"
+    ]
+  }
+}

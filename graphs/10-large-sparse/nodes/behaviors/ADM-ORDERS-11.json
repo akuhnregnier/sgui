@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ORDERS-11",
+  "type": "behavior",
+  "title": "Delete Return",
+  "expectation": "When a user confirms deletion of the return, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-ORDERS-11",
+  "links": {
+    "depends_on": [
+      "ADM-ORDERS-02",
+      "ADM-ACCOUNTS-21",
+      "DEC-ADM-ORDERS-01"
+    ]
+  }
+}

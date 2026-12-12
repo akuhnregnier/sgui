@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CATALOG-10",
+  "type": "behavior",
+  "title": "Duplicate Category",
+  "expectation": "When a user duplicates the category, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep CATALOG-10",
+  "links": {
+    "depends_on": [
+      "CATALOG-02",
+      "BILLING-14",
+      "BILLING-10",
+      "BILLING-13"
+    ],
+    "implements": [
+      "DOM-CATALOG-02"
+    ]
+  }
+}

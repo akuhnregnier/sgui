@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CATALOG-05",
+  "type": "behavior",
+  "title": "Restore Product",
+  "expectation": "When a user restores an archived product, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-CATALOG-05",
+  "links": {
+    "depends_on": [
+      "ADM-CATALOG-01",
+      "ADM-CATALOG-04"
+    ]
+  }
+}

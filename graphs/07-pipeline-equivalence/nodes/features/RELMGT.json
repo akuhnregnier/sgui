@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RELMGT",
+  "type": "feature",
+  "title": "Release Management",
+  "description": "Promoting platform versions.",
+  "links": {
+    "depends_on": [
+      "BUILD",
+      "DGOV"
+    ],
+    "contains": [
+      "RELMGT-01",
+      "RELMGT-02",
+      "RELMGT-03",
+      "RELMGT-04",
+      "RELMGT-05",
+      "RELMGT-06",
+      "RELMGT-07",
+      "RELMGT-08",
+      "RELMGT-09"
+    ]
+  }
+}

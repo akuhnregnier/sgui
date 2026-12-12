@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FINANCE-22",
+  "type": "behavior",
+  "title": "Rate Limit Journal Entry Writes",
+  "expectation": "When a client exceeds 60 journal entry writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-FINANCE-22",
+  "links": {
+    "depends_on": [
+      "ADM-FINANCE-01"
+    ]
+  }
+}

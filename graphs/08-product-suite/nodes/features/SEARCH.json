@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH",
+  "type": "feature",
+  "title": "Search",
+  "description": "Search capability: saved search, search index, suggestion.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT",
+      "BILLING"
+    ],
+    "contains": [
+      "SEARCH-01",
+      "SEARCH-02",
+      "SEARCH-03",
+      "SEARCH-04",
+      "SEARCH-05",
+      "SEARCH-06",
+      "SEARCH-07",
+      "SEARCH-08",
+      "SEARCH-09"
+    ]
+  }
+}

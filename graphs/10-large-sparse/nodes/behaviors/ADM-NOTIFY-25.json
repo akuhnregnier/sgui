@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-25",
+  "type": "behavior",
+  "title": "Cache Notification Lookups",
+  "expectation": "When the notification is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-NOTIFY-25",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-01"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

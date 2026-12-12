@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-DB-01",
+  "type": "foundation",
+  "title": "Migration Tooling",
+  "statement": "A migrations/ directory holds ordered SQL files applied by `npm run migrate`.",
+  "verification": [
+    "test -d migrations",
+    "npm run migrate -- --dry-run"
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-DATA-01"
+    ]
+  }
+}

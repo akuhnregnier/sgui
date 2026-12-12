@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-12",
+  "type": "behavior",
+  "title": "Delete Transcode Job",
+  "expectation": "When a user confirms deletion of the transcode job, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep MEDIA-12",
+  "links": {
+    "depends_on": [
+      "MEDIA-03"
+    ]
+  }
+}

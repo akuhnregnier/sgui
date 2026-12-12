@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-22",
+  "type": "behavior",
+  "title": "Duplicate Comment",
+  "expectation": "When a user duplicates the comment, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep COMMENTS-22",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01",
+      "COMMENTS-21",
+      "DEC-COMMENTS-01"
+    ]
+  }
+}

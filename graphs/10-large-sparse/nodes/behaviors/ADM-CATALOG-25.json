@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CATALOG-25",
+  "type": "behavior",
+  "title": "Tag Product",
+  "expectation": "When a user adds a tag to the product, the product appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-CATALOG-25",
+  "links": {
+    "depends_on": [
+      "ADM-CATALOG-01",
+      "PEOPLE-08",
+      "DEC-ADM-CATALOG-01"
+    ]
+  }
+}

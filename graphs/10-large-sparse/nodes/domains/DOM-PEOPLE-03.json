@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-PEOPLE-03",
+  "type": "domain",
+  "title": "Timesheet",
+  "statement": "A timesheet belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the People capability.",
+  "constraints": [
+    "A timesheet is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-PEOPLE-03"
+  ],
+  "links": {
+    "constrains": [
+      "PEOPLE"
+    ]
+  }
+}

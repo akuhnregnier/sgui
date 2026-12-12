@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING-23",
+  "type": "behavior",
+  "title": "Archive Subscription",
+  "expectation": "When a user archives the subscription, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep ADM-BILLING-23",
+  "links": {
+    "depends_on": [
+      "ADM-BILLING-03"
+    ]
+  }
+}

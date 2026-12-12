@@ -1,0 +1,27 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EQ-SYS-01",
+  "type": "equivalence_contract",
+  "title": "System Equivalence",
+  "statement": "Two releases are the same system when every equivalence contract above holds and all hard policies pass.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make equivalence"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "EQ-BUILD-01",
+      "EQ-DATA-01",
+      "EQ-API-01",
+      "EQ-PERF-01",
+      "EQ-SEC-01",
+      "EQ-OPS-01",
+      "EQ-SCHEMA-01"
+    ],
+    "verified_by": [
+      "PIPE-ARCHIVE"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CONNECT",
+  "type": "feature",
+  "title": "Admin Integrations",
+  "description": "Admin Integrations capability: connector, sync job, field mapping.",
+  "links": {
+    "depends_on": [
+      "PLATFORM"
+    ],
+    "contains": [
+      "ADM-CONNECT-01",
+      "ADM-CONNECT-02",
+      "ADM-CONNECT-03",
+      "ADM-CONNECT-04",
+      "ADM-CONNECT-05",
+      "ADM-CONNECT-06",
+      "ADM-CONNECT-07",
+      "ADM-CONNECT-08",
+      "ADM-CONNECT-09",
+      "ADM-CONNECT-10",
+      "ADM-CONNECT-11",
+      "ADM-CONNECT-12",
+      "ADM-CONNECT-13",
+      "ADM-CONNECT-14",
+      "ADM-CONNECT-15",
+      "ADM-CONNECT-16",
+      "ADM-CONNECT-17",
+      "ADM-CONNECT-18",
+      "ADM-CONNECT-19",
+      "ADM-CONNECT-20",
+      "ADM-CONNECT-21",
+      "ADM-CONNECT-22",
+      "ADM-CONNECT-23",
+      "ADM-CONNECT-24",
+      "ADM-CONNECT-25",
+      "ADM-CONNECT-26"
+    ]
+  }
+}

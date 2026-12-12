@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-09",
+  "type": "behavior",
+  "title": "Edit Board",
+  "expectation": "When a user saves changes to the board, the system validates the input and updates the stored board.",
+  "verification": "npm test -- --grep PROJECTS-09",
+  "links": {
+    "depends_on": [
+      "PROJECTS-03",
+      "PROJECTS-08"
+    ],
+    "implements": [
+      "DOM-PROJECTS-03"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

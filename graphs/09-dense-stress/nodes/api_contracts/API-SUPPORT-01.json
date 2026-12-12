@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "API-SUPPORT-01",
+  "type": "api_contract",
+  "title": "Ticket API",
+  "statement": "GET /api/v1/tickets lists, POST creates, and GET/PATCH/DELETE /api/v1/tickets/{id} read, update and delete ticket resources.",
+  "constraints": [
+    "List responses are cursor paginated",
+    "Unknown ids return 404"
+  ],
+  "verification": [
+    {
+      "kind": "http",
+      "method": "GET",
+      "url": "http://localhost:3000/api/v1/tickets",
+      "expectStatus": 200
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "DM-SUPPORT-01"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-PERF-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "API Latency Objective",
+  "statement": "The 95th percentile latency of every public endpoint stays below 400 ms.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:latency"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "UI-KIT",
+      "ADM-ORDERS",
+      "CRM",
+      "SEARCH",
+      "ADM-HELP",
+      "ADM-TEAMS",
+      "ADM-BILLING",
+      "WEBHOOKS",
+      "ONBOARD",
+      "ADM-ALERTS",
+      "ACCOUNTS",
+      "ADMIN",
+      "CART",
+      "HELP",
+      "REPORTS"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-PRIV-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Personal Data Minimisation",
+  "statement": "Only personal data required for a documented purpose is collected and stored.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:privacy"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DATA",
+      "TASKS",
+      "ADM-SEARCH",
+      "PAYROLL",
+      "PEOPLE",
+      "DEVICES",
+      "NOTIFY",
+      "ADM-CRM",
+      "BACKUP",
+      "CRM",
+      "MEDIA",
+      "LOCALE",
+      "CALENDAR",
+      "ADMIN",
+      "LOYALTY",
+      "ADM-LOYALTY",
+      "COMMENTS",
+      "ADM-CALENDAR",
+      "ADM-EXPENSES"
+    ]
+  }
+}

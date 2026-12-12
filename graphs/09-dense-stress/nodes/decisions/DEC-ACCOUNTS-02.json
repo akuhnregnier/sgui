@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-ACCOUNTS-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Accounts Emits Domain Events",
+  "statement": "Accounts state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-ACCOUNTS-02"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "ACCOUNTS",
+      "ACCOUNTS-08"
+    ]
+  }
+}

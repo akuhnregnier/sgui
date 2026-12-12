@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-14",
+  "type": "behavior",
+  "title": "Validate Invitation Input",
+  "expectation": "When the invitation form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep TEAMS-14",
+  "links": {
+    "depends_on": [
+      "TEAMS-02",
+      "PROJECTS-01"
+    ],
+    "implements": [
+      "DOM-TEAMS-02"
+    ]
+  }
+}

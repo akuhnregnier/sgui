@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ONBOARD",
+  "type": "feature",
+  "title": "Admin Onboarding",
+  "description": "Admin Onboarding capability: checklist, tour step, sample dataset.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-ONBOARD-01",
+      "ADM-ONBOARD-02",
+      "ADM-ONBOARD-03",
+      "ADM-ONBOARD-04",
+      "ADM-ONBOARD-05",
+      "ADM-ONBOARD-06",
+      "ADM-ONBOARD-07",
+      "ADM-ONBOARD-08",
+      "ADM-ONBOARD-09",
+      "ADM-ONBOARD-10",
+      "ADM-ONBOARD-11",
+      "ADM-ONBOARD-12",
+      "ADM-ONBOARD-13",
+      "ADM-ONBOARD-14",
+      "ADM-ONBOARD-15",
+      "ADM-ONBOARD-16",
+      "ADM-ONBOARD-17",
+      "ADM-ONBOARD-18",
+      "ADM-ONBOARD-19",
+      "ADM-ONBOARD-20",
+      "ADM-ONBOARD-21",
+      "ADM-ONBOARD-22",
+      "ADM-ONBOARD-23",
+      "ADM-ONBOARD-24",
+      "ADM-ONBOARD-25",
+      "ADM-ONBOARD-26"
+    ]
+  }
+}

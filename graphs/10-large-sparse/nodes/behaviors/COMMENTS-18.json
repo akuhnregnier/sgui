@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-18",
+  "type": "behavior",
+  "title": "Archive Mention",
+  "expectation": "When a user archives the mention, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep COMMENTS-18",
+  "links": {
+    "depends_on": [
+      "COMMENTS-03",
+      "DEC-COMMENTS-01"
+    ]
+  }
+}

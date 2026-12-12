@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-16",
+  "type": "behavior",
+  "title": "Merge File",
+  "expectation": "When a user merges two file entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-FILES-16",
+  "links": {
+    "depends_on": [
+      "ADM-FILES-01"
+    ],
+    "implements": [
+      "DOM-ADM-FILES-01"
+    ]
+  }
+}

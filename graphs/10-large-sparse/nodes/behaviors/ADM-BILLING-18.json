@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING-18",
+  "type": "behavior",
+  "title": "Import Payment Method Data",
+  "expectation": "When a user uploads a CSV of payment method records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ADM-BILLING-18",
+  "links": {
+    "depends_on": [
+      "ADM-BILLING-02"
+    ]
+  }
+}

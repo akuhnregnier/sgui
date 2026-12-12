@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-ADM-ALERTS-01",
+  "type": "ui_contract",
+  "title": "Admin Alerting Alert Rule List",
+  "statement": "The alert rule list renders loading, empty, error and populated states, with keyboard-reachable row actions.",
+  "constraints": [
+    "Empty state offers a primary create action"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "The alert rule list shows all four states in Storybook"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-14",
+  "type": "behavior",
+  "title": "Comment On Search Index",
+  "expectation": "When a user posts a comment on the search index, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADM-SEARCH-14",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-02"
+    ]
+  }
+}

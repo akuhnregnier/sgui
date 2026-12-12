@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-07",
+  "type": "behavior",
+  "title": "Edit Project",
+  "expectation": "When a user saves changes to the project, the system validates the input and updates the stored project.",
+  "verification": "npm test -- --grep ADM-PROJECTS-07",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-01"
+    ]
+  }
+}

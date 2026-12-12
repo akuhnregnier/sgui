@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-PLAT-01",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Modular Monolith",
+  "statement": "The backend is a single deployable with one module per feature; modules talk only through exported interfaces.",
+  "constraints": [
+    "Cross-module imports outside index files fail lint"
+  ],
+  "verification": [
+    "npm test -- --grep DEC-PLAT-01"
+  ],
+  "metadata": {
+    "rationale": "One team, one deploy unit keeps operations cheap while boundaries stay explicit."
+  },
+  "links": {
+    "constrains": [
+      "PLATFORM"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RECORDS-04",
+  "type": "behavior",
+  "title": "Order Lab Panel",
+  "expectation": "When a provider orders a lab panel, a lab order is created with status ordered.",
+  "verification": "npm test -- --grep RECORDS-04",
+  "links": {
+    "implements": [
+      "API-LAB-ORDER"
+    ]
+  }
+}

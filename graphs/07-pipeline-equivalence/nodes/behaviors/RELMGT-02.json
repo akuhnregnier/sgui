@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RELMGT-02",
+  "type": "behavior",
+  "title": "Create Environment",
+  "expectation": "When a user submits the new environment form with valid data, the system stores the environment and shows it in the list.",
+  "verification": "npm test -- --grep RELMGT-02"
+}

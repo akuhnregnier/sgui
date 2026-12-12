@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-18",
+  "type": "behavior",
+  "title": "Bulk Update Satisfaction Survey",
+  "expectation": "When a user selects several satisfaction survey entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep SUPPORT-18",
+  "links": {
+    "depends_on": [
+      "SUPPORT-03"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-TOOLTIP-01",
+  "type": "ui_contract",
+  "title": "Tooltip Contract",
+  "statement": "Tooltips appear after 400 ms of hover or on focus and never contain interactive content.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Tooltip stories render all states without console errors"
+    },
+    "npm run test:a11y -- tooltip"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CALENDAR-06",
+  "type": "behavior",
+  "title": "Restore Availability Slot",
+  "expectation": "When a user restores an archived availability slot, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep CALENDAR-06",
+  "links": {
+    "depends_on": [
+      "CALENDAR-03",
+      "PROJECTS-03"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

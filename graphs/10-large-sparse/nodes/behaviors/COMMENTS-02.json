@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-02",
+  "type": "behavior",
+  "title": "Create Reaction",
+  "expectation": "When a user submits the new reaction form with valid data, the system stores the reaction and shows it in the list.",
+  "verification": "npm test -- --grep COMMENTS-02"
+}

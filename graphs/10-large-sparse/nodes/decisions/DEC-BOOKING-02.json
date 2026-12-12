@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-BOOKING-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Booking Runs As A Service",
+  "statement": "The Booking capability is deployed as its own service with a dedicated database schema.",
+  "verification": [
+    "npm test -- --grep DEC-BOOKING-02"
+  ],
+  "metadata": {
+    "rationale": "The owning team releases on its own cadence."
+  },
+  "links": {
+    "constrains": [
+      "BOOKING",
+      "BOOKING-02"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PORTAL",
+  "type": "feature",
+  "title": "Patient Portal",
+  "description": "Self-service access for patients.",
+  "links": {
+    "depends_on": [
+      "DATA",
+      "SCHED",
+      "RECORDS"
+    ],
+    "contains": [
+      "PORTAL-01",
+      "PORTAL-02",
+      "PORTAL-03",
+      "PORTAL-04"
+    ]
+  }
+}

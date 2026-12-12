@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-12",
+  "type": "behavior",
+  "title": "Cache Tax Quote Lookups",
+  "expectation": "When the tax quote is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-12",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-03"
+    ]
+  }
+}

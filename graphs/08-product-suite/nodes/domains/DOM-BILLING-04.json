@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-BILLING-04",
+  "type": "domain",
+  "title": "Refund",
+  "statement": "A refund belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Billing capability.",
+  "constraints": [
+    "A refund is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-BILLING-04"
+  ],
+  "links": {
+    "constrains": [
+      "BILLING"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DOCS-22",
+  "type": "behavior",
+  "title": "Rate Limit Document Writes",
+  "expectation": "When a client exceeds 60 document writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-DOCS-22",
+  "links": {
+    "depends_on": [
+      "ADM-DOCS-01"
+    ],
+    "implements": [
+      "DOM-ADM-DOCS-01"
+    ]
+  }
+}

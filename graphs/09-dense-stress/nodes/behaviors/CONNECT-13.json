@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-13",
+  "type": "behavior",
+  "title": "Import Connector Data",
+  "expectation": "When a user uploads a CSV of connector records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep CONNECT-13",
+  "links": {
+    "depends_on": [
+      "CONNECT-01",
+      "IDENTITY-09",
+      "FILES-11",
+      "ADMIN-03"
+    ],
+    "implements": [
+      "DOM-CONNECT-01",
+      "API-CONNECT-01"
+    ]
+  }
+}

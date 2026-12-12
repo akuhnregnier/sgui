@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-11",
+  "type": "behavior",
+  "title": "Notify On Template Change",
+  "expectation": "When the template changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep NOTIFY-11",
+  "links": {
+    "depends_on": [
+      "NOTIFY-02"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

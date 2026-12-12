@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-20",
+  "type": "behavior",
+  "title": "View Tour Step Details",
+  "expectation": "When a user opens the tour step, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ONBOARD-20",
+  "links": {
+    "depends_on": [
+      "ONBOARD-02"
+    ],
+    "implements": [
+      "DOM-ONBOARD-02"
+    ]
+  }
+}

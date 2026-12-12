@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS-27",
+  "type": "behavior",
+  "title": "Export Preference Data",
+  "expectation": "When a user requests an export of preference data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-ACCOUNTS-27",
+  "links": {
+    "depends_on": [
+      "ADM-ACCOUNTS-03"
+    ],
+    "implements": [
+      "DOM-ADM-ACCOUNTS-03"
+    ]
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/graph.schema.json",
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "GOVERNANCE",
+      "path": "nodes/layers/GOVERNANCE.json",
+      "expectedType": "layer"
+    },
+    {
+      "id": "LEDGER",
+      "path": "nodes/features/LEDGER.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "INGEST",
+      "path": "nodes/features/INGEST.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "REPORTING",
+      "path": "nodes/features/REPORTING.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "DEC-STORE-01",
+      "path": "nodes/decisions/DEC-STORE-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-STORE-02",
+      "path": "nodes/decisions/DEC-STORE-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-STORE-03",
+      "path": "nodes/decisions/DEC-STORE-03.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-EVENT-01",
+      "path": "nodes/decisions/DEC-EVENT-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-EVENT-02",
+      "path": "nodes/decisions/DEC-EVENT-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-EVENT-03",
+      "path": "nodes/decisions/DEC-EVENT-03.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-EVENT-04",
+      "path": "nodes/decisions/DEC-EVENT-04.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-ARCH-01",
+      "path": "nodes/decisions/DEC-ARCH-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-ARCH-02",
+      "path": "nodes/decisions/DEC-ARCH-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-ARCH-03",
+      "path": "nodes/decisions/DEC-ARCH-03.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-API-01",
+      "path": "nodes/decisions/DEC-API-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-API-02",
+      "path": "nodes/decisions/DEC-API-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-API-03",
+      "path": "nodes/decisions/DEC-API-03.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-MONEY-01",
+      "path": "nodes/decisions/DEC-MONEY-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-MONEY-02",
+      "path": "nodes/decisions/DEC-MONEY-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-SEC-01",
+      "path": "nodes/decisions/DEC-SEC-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-OBS-01",
+      "path": "nodes/decisions/DEC-OBS-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-DEP-01",
+      "path": "nodes/decisions/DEC-DEP-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-DEP-02",
+      "path": "nodes/decisions/DEC-DEP-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-TEN-01",
+      "path": "nodes/decisions/DEC-TEN-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-TEN-02",
+      "path": "nodes/decisions/DEC-TEN-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-CACHE-01",
+      "path": "nodes/decisions/DEC-CACHE-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-QUEUE-01",
+      "path": "nodes/decisions/DEC-QUEUE-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-QUEUE-02",
+      "path": "nodes/decisions/DEC-QUEUE-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AUTHN-01",
+      "path": "nodes/decisions/DEC-AUTHN-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AUTHZ-01",
+      "path": "nodes/decisions/DEC-AUTHZ-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-FMT-01",
+      "path": "nodes/decisions/DEC-FMT-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AUD-01",
+      "path": "nodes/decisions/DEC-AUD-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "POL-PCI-01",
+      "path": "nodes/policies/POL-PCI-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-RET-01",
+      "path": "nodes/policies/POL-RET-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-SLO-01",
+      "path": "nodes/policies/POL-SLO-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-SLO-02",
+      "path": "nodes/policies/POL-SLO-02.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-DEP-01",
+      "path": "nodes/policies/POL-DEP-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "POL-LOG-01",
+      "path": "nodes/policies/POL-LOG-01.json",
+      "expectedType": "policy"
+    },
+    {
+      "id": "FND-GOV-01",
+      "path": "nodes/foundations/FND-GOV-01.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-GOV-02",
+      "path": "nodes/foundations/FND-GOV-02.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "FND-GOV-03",
+      "path": "nodes/foundations/FND-GOV-03.json",
+      "expectedType": "foundation"
+    },
+    {
+      "id": "DOM-ACCT-01",
+      "path": "nodes/domains/DOM-ACCT-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-JE-01",
+      "path": "nodes/domains/DOM-JE-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-TXN-01",
+      "path": "nodes/domains/DOM-TXN-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "LEDGER-01",
+      "path": "nodes/behaviors/LEDGER-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEDGER-02",
+      "path": "nodes/behaviors/LEDGER-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEDGER-03",
+      "path": "nodes/behaviors/LEDGER-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEDGER-04",
+      "path": "nodes/behaviors/LEDGER-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LEDGER-05",
+      "path": "nodes/behaviors/LEDGER-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "INGEST-01",
+      "path": "nodes/behaviors/INGEST-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "INGEST-02",
+      "path": "nodes/behaviors/INGEST-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "INGEST-03",
+      "path": "nodes/behaviors/INGEST-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "INGEST-04",
+      "path": "nodes/behaviors/INGEST-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "REPORTING-01",
+      "path": "nodes/behaviors/REPORTING-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "REPORTING-02",
+      "path": "nodes/behaviors/REPORTING-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "REPORTING-03",
+      "path": "nodes/behaviors/REPORTING-03.json",
+      "expectedType": "behavior"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-10",
+  "type": "behavior",
+  "title": "Share User Role",
+  "expectation": "When a user shares the user role with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADMIN-10",
+  "links": {
+    "depends_on": [
+      "ADMIN-01"
+    ],
+    "implements": [
+      "DOM-ADMIN-01"
+    ]
+  }
+}

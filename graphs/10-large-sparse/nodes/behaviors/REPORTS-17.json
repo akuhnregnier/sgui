@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-17",
+  "type": "behavior",
+  "title": "Filter Dashboard List",
+  "expectation": "When a user applies a filter to the dashboard list, only matching entries remain visible.",
+  "verification": "npm test -- --grep REPORTS-17",
+  "links": {
+    "depends_on": [
+      "REPORTS-02"
+    ]
+  }
+}

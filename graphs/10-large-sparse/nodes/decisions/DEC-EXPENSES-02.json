@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-EXPENSES-02",
+  "type": "decision",
+  "category": "stack",
+  "title": "Expenses Persistence On PostgreSQL",
+  "statement": "Expenses data is stored in PostgreSQL accessed through a typed query layer.",
+  "verification": [
+    "npm test -- --grep DEC-EXPENSES-02"
+  ],
+  "metadata": {
+    "rationale": "PostgreSQL is already operated by the team."
+  },
+  "links": {
+    "constrains": [
+      "EXPENSES",
+      "EXPENSES-16"
+    ],
+    "supersedes": [
+      "DEC-EXPENSES-01"
+    ]
+  }
+}

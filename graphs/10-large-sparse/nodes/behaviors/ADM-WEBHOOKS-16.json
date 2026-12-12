@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-WEBHOOKS-16",
+  "type": "behavior",
+  "title": "Filter Webhook Endpoint List",
+  "expectation": "When a user applies a filter to the webhook endpoint list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ADM-WEBHOOKS-16",
+  "links": {
+    "depends_on": [
+      "ADM-WEBHOOKS-01"
+    ]
+  }
+}

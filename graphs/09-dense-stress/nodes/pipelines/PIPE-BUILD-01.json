@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-BUILD-01",
+  "type": "pipeline",
+  "title": "Build Stage",
+  "statement": "The build stage runs on every merge and must pass before the next stage starts.",
+  "verification": [
+    "make build"
+  ],
+  "links": {
+    "depends_on": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

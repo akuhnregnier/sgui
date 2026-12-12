@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOYALTY-04",
+  "type": "behavior",
+  "title": "Tag Reward",
+  "expectation": "When a user adds a tag to the reward, the reward appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-LOYALTY-04",
+  "links": {
+    "depends_on": [
+      "ADM-LOYALTY-01"
+    ]
+  }
+}

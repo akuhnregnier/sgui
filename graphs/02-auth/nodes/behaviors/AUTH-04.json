@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "AUTH-04",
+  "type": "behavior",
+  "title": "Failed Login",
+  "expectation": "When a user submits invalid credentials, the system shows a generic error without revealing which field was wrong.",
+  "verification": "npm test -- --grep AUTH-04",
+  "links": {
+    "depends_on": [
+      "AUTH-03"
+    ],
+    "implements": [
+      "DOM-USER-01"
+    ]
+  }
+}

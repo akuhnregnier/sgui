@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-15",
+  "type": "behavior",
+  "title": "Comment On Ban",
+  "expectation": "When a user posts a comment on the ban, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep MODERATE-15",
+  "links": {
+    "depends_on": [
+      "MODERATE-03",
+      "MESSAGING-06",
+      "TASKS-11"
+    ],
+    "implements": [
+      "DOM-MODERATE-03"
+    ]
+  }
+}

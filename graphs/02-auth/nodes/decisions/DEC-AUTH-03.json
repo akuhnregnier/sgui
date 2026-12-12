@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-AUTH-03",
+  "type": "decision",
+  "category": "stack",
+  "title": "Argon2id Password Hashing",
+  "statement": "Passwords are hashed with argon2id (memory 64 MiB, 3 iterations), replacing bcrypt.",
+  "verification": [
+    "grep -q argon2 package.json"
+  ],
+  "metadata": {
+    "rationale": "Argon2id resists GPU cracking better and is the current OWASP first choice."
+  },
+  "links": {
+    "supersedes": [
+      "DEC-AUTH-01"
+    ],
+    "constrains": [
+      "AUTH-01",
+      "AUTH-03",
+      "AUTH-09"
+    ]
+  }
+}

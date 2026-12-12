@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-10",
+  "type": "behavior",
+  "title": "Cache Checklist Lookups",
+  "expectation": "When the checklist is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ONBOARD-10",
+  "links": {
+    "depends_on": [
+      "ONBOARD-01"
+    ]
+  }
+}

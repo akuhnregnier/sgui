@@ -1,0 +1,31 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-DOC-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Public API Documented",
+  "statement": "Every public endpoint appears in the OpenAPI document with examples.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run docs:check"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "TASKS",
+      "ADM-CONNECT",
+      "COMMENTS",
+      "ADM-REPORTS",
+      "ADM-SHIPPING",
+      "ADM-SEARCH",
+      "DOCS",
+      "ADM-HELP",
+      "ANALYTICS",
+      "ADM-WEBHOOKS",
+      "DEVICES",
+      "CRM",
+      "CATALOG"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CLIN-04",
+  "type": "decision",
+  "category": "pattern",
+  "title": "UTC Timestamps",
+  "statement": "All timestamps are stored in UTC and rendered in the location timezone.",
+  "verification": [
+    "npm test -- --grep DEC-CLIN-04"
+  ],
+  "metadata": {
+    "rationale": "Clinics in several timezones book against each other."
+  },
+  "links": {
+    "constrains": [
+      "DM-APPOINTMENT",
+      "DM-LOCATION"
+    ]
+  }
+}

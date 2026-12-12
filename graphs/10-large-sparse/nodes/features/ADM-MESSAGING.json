@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING",
+  "type": "feature",
+  "title": "Admin Messaging",
+  "description": "Admin Messaging capability: message, thread, attachment.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-MESSAGING-01",
+      "ADM-MESSAGING-02",
+      "ADM-MESSAGING-03",
+      "ADM-MESSAGING-04",
+      "ADM-MESSAGING-05",
+      "ADM-MESSAGING-06",
+      "ADM-MESSAGING-07",
+      "ADM-MESSAGING-08",
+      "ADM-MESSAGING-09",
+      "ADM-MESSAGING-10",
+      "ADM-MESSAGING-11",
+      "ADM-MESSAGING-12",
+      "ADM-MESSAGING-13",
+      "ADM-MESSAGING-14",
+      "ADM-MESSAGING-15",
+      "ADM-MESSAGING-16",
+      "ADM-MESSAGING-17",
+      "ADM-MESSAGING-18",
+      "ADM-MESSAGING-19",
+      "ADM-MESSAGING-20",
+      "ADM-MESSAGING-21",
+      "ADM-MESSAGING-22",
+      "ADM-MESSAGING-23",
+      "ADM-MESSAGING-24",
+      "ADM-MESSAGING-25",
+      "ADM-MESSAGING-26",
+      "ADM-MESSAGING-27"
+    ]
+  }
+}

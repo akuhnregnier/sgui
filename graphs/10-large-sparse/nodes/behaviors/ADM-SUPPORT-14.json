@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SUPPORT-14",
+  "type": "behavior",
+  "title": "Comment On Macro",
+  "expectation": "When a user posts a comment on the macro, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADM-SUPPORT-14",
+  "links": {
+    "depends_on": [
+      "ADM-SUPPORT-02",
+      "DEC-ADM-SUPPORT-01"
+    ],
+    "implements": [
+      "DOM-ADM-SUPPORT-02"
+    ]
+  }
+}

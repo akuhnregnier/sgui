@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-19",
+  "type": "behavior",
+  "title": "Authorise Document Changes",
+  "expectation": "When a user without the required role modifies the document, the system rejects the request with 403.",
+  "verification": "npm test -- --grep DOCS-19",
+  "links": {
+    "depends_on": [
+      "DOCS-01"
+    ]
+  }
+}

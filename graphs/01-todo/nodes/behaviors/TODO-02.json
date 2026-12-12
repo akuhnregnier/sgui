@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TODO-02",
+  "type": "behavior",
+  "title": "Complete Todo Item",
+  "expectation": "When the user clicks the checkbox of an open item, the item is marked complete and shown struck through.",
+  "constraints": [
+    "Completed items remain in the list"
+  ],
+  "verification": "npm test -- --grep TODO-02",
+  "links": {
+    "depends_on": [
+      "TODO-01"
+    ]
+  }
+}

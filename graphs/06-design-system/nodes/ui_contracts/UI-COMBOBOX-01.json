@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-COMBOBOX-01",
+  "type": "ui_contract",
+  "title": "Combobox Contract",
+  "statement": "Comboboxes filter options as the user types and announce result counts.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Combobox stories render all states without console errors"
+    },
+    "npm run test:a11y -- combobox"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-INPUT-01",
+      "UI-POPOVER-01",
+      "TOKENS"
+    ]
+  }
+}

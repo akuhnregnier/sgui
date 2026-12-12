@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-19",
+  "type": "behavior",
+  "title": "Restore Metric",
+  "expectation": "When a user restores an archived metric, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ANALYTICS-19",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-01"
+    ]
+  }
+}

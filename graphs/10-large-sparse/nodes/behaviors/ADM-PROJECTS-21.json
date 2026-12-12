@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PROJECTS-21",
+  "type": "behavior",
+  "title": "Sort Board List",
+  "expectation": "When a user clicks a column header in the board list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-PROJECTS-21",
+  "links": {
+    "depends_on": [
+      "ADM-PROJECTS-03"
+    ],
+    "verified_by": [
+      "PIPE-STAGING-01"
+    ]
+  }
+}

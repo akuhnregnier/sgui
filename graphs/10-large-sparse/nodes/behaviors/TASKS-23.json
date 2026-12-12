@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-23",
+  "type": "behavior",
+  "title": "Duplicate Label",
+  "expectation": "When a user duplicates the label, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep TASKS-23",
+  "links": {
+    "depends_on": [
+      "TASKS-02"
+    ]
+  }
+}

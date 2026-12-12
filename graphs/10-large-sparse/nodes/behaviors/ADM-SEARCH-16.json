@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-16",
+  "type": "behavior",
+  "title": "Bulk Update Saved Search",
+  "expectation": "When a user selects several saved search entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-SEARCH-16",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-01"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

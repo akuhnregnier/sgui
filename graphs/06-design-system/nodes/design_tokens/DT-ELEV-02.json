@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-ELEV-02",
+  "type": "design_token",
+  "title": "Shadow Medium",
+  "statement": "Medium shadow is 0 4px 12px rgba(0,0,0,0.12).",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating shadow medium"
+    }
+  ]
+}

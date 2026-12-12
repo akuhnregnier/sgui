@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CHECKOUT-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "Checkout Persistence On PostgreSQL",
+  "statement": "Checkout data is stored in PostgreSQL accessed through a typed query layer.",
+  "verification": [
+    "npm test -- --grep DEC-CHECKOUT-01"
+  ],
+  "metadata": {
+    "rationale": "PostgreSQL is already operated by the team."
+  },
+  "links": {
+    "constrains": [
+      "CHECKOUT",
+      "CHECKOUT-01"
+    ]
+  }
+}

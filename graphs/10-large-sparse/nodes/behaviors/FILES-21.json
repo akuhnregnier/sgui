@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-21",
+  "type": "behavior",
+  "title": "View Share Link Details",
+  "expectation": "When a user opens the share link, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep FILES-21",
+  "links": {
+    "depends_on": [
+      "FILES-03"
+    ]
+  }
+}

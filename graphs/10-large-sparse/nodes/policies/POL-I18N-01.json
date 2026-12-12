@@ -1,0 +1,40 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-I18N-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "No Hard-Coded Strings",
+  "statement": "User-visible text is read from translation catalogs, never inlined.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run lint:i18n"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "ADM-ALERTS",
+      "COMMENTS",
+      "ADM-PAYROLL",
+      "ADM-BOOKING",
+      "SEARCH",
+      "PAYROLL",
+      "ADM-SUPPORT",
+      "BACKUP",
+      "ADM-MEDIA",
+      "ADM-LOYALTY",
+      "ADM-IDENTITY",
+      "ADM-EXPENSES",
+      "MEDIA",
+      "EXPENSES",
+      "ADM-PEOPLE",
+      "ADM-SHIPPING",
+      "ADM-ADMIN",
+      "DOCS",
+      "ADM-CRM",
+      "ADM-WEBHOOKS",
+      "ADM-NOTIFY",
+      "ALERTS"
+    ]
+  }
+}

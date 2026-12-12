@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-18",
+  "type": "behavior",
+  "title": "Merge Tax Quote",
+  "expectation": "When a user merges two tax quote entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-18",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-03"
+    ]
+  }
+}

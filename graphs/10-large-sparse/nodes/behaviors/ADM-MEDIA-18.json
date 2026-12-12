@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MEDIA-18",
+  "type": "behavior",
+  "title": "Filter Transcode Job List",
+  "expectation": "When a user applies a filter to the transcode job list, only matching entries remain visible.",
+  "verification": "npm test -- --grep ADM-MEDIA-18",
+  "links": {
+    "depends_on": [
+      "ADM-MEDIA-03",
+      "ADM-MEDIA-17",
+      "ADM-INVENTORY-01"
+    ],
+    "implements": [
+      "DOM-ADM-MEDIA-03"
+    ]
+  }
+}

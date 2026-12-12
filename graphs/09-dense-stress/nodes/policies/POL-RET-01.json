@@ -1,0 +1,27 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-RET-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Data Retention Limits",
+  "statement": "Personal data is deleted or anonymised within 30 days of account closure.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:retention"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "BILLING",
+      "FILES",
+      "CHECKOUT",
+      "FINANCE",
+      "CONNECT",
+      "REPORTS",
+      "ORDERS",
+      "NOTIFY",
+      "DEVICES"
+    ]
+  }
+}

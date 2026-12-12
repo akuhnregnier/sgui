@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-BUNDLE-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Component Bundle Budget",
+  "statement": "Each component adds less than 6 kB gzipped to a consuming bundle.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run size-limit"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DS-LAYOUT"
+    ]
+  }
+}

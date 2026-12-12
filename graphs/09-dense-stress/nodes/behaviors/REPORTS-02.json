@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-02",
+  "type": "behavior",
+  "title": "Create Dashboard",
+  "expectation": "When a user submits the new dashboard form with valid data, the system stores the dashboard and shows it in the list.",
+  "verification": "npm test -- --grep REPORTS-02",
+  "links": {
+    "depends_on": [
+      "FILES-12",
+      "CATALOG-04"
+    ],
+    "implements": [
+      "DOM-REPORTS-02"
+    ]
+  }
+}

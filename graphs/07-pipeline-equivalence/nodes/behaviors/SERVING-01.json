@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SERVING-01",
+  "type": "behavior",
+  "title": "Create Query",
+  "expectation": "When a user submits the new query form with valid data, the system stores the query and shows it in the list.",
+  "verification": "npm test -- --grep SERVING-01",
+  "links": {
+    "depends_on": [
+      "LINEAGE-01"
+    ]
+  }
+}

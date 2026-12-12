@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-OBS-01",
+  "type": "decision",
+  "category": "stack",
+  "title": "OpenTelemetry Everywhere",
+  "statement": "All services emit traces, metrics and logs through the OpenTelemetry SDK to a single collector.",
+  "verification": [
+    "npm test -- --grep DEC-OBS-01"
+  ],
+  "metadata": {
+    "rationale": "One instrumentation story for every language in use."
+  },
+  "links": {
+    "constrains": [
+      "INGEST",
+      "LEDGER",
+      "REPORTING"
+    ]
+  }
+}

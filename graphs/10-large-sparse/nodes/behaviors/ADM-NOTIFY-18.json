@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-NOTIFY-18",
+  "type": "behavior",
+  "title": "Audit Channel History",
+  "expectation": "When an administrator opens the channel history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep ADM-NOTIFY-18",
+  "links": {
+    "depends_on": [
+      "ADM-NOTIFY-03",
+      "ONBOARD-19"
+    ],
+    "implements": [
+      "DOM-ADM-NOTIFY-03"
+    ]
+  }
+}

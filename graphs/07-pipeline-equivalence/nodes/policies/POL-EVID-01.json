@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-EVID-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Evidence Retained",
+  "statement": "Every release stores its evidence bundle for two years.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-EVID-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "RELEASE"
+    ]
+  }
+}

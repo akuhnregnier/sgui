@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-25",
+  "type": "behavior",
+  "title": "Notify On Saved Search Change",
+  "expectation": "When the saved search changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-SEARCH-25",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-01"
+    ]
+  }
+}

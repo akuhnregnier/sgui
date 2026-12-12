@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-02",
+  "type": "behavior",
+  "title": "Create Shipping Address",
+  "expectation": "When a user submits the new shipping address form with valid data, the system stores the shipping address and shows it in the list.",
+  "verification": "npm test -- --grep CHECKOUT-02",
+  "links": {
+    "implements": [
+      "DOM-CHECKOUT-02",
+      "API-CHECKOUT-01"
+    ]
+  }
+}

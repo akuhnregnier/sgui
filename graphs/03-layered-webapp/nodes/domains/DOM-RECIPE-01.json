@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-RECIPE-01",
+  "type": "domain",
+  "title": "Recipe",
+  "statement": "A recipe has a title, ordered steps, a list of ingredient lines with quantity and unit, a yield and zero or more tags.",
+  "constraints": [
+    "Quantities are stored as exact fractions, not floats"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-RECIPE-01"
+  ]
+}

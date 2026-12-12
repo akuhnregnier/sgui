@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-15",
+  "type": "behavior",
+  "title": "Import On-Call Schedule Data",
+  "expectation": "When a user uploads a CSV of on-call schedule records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep ALERTS-15",
+  "links": {
+    "depends_on": [
+      "ALERTS-03",
+      "ALERTS-14",
+      "COMMENTS-15",
+      "LOYALTY-09"
+    ],
+    "implements": [
+      "DOM-ALERTS-03",
+      "API-ALERTS-01"
+    ]
+  }
+}

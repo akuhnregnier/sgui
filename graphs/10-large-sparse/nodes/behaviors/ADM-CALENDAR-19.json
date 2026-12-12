@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CALENDAR-19",
+  "type": "behavior",
+  "title": "Tag Event",
+  "expectation": "When a user adds a tag to the event, the event appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-CALENDAR-19",
+  "links": {
+    "depends_on": [
+      "ADM-CALENDAR-01"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-MOTION-04",
+  "type": "design_token",
+  "title": "Skeleton Shimmer",
+  "statement": "Skeleton shimmer cycles every 1.4 s and stops under reduced motion.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating skeleton shimmer"
+    }
+  ]
+}

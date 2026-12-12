@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CART-07",
+  "type": "behavior",
+  "title": "Watch Cart Item",
+  "expectation": "When a user watches the cart item, they are notified about every later change to it.",
+  "verification": "npm test -- --grep CART-07",
+  "links": {
+    "depends_on": [
+      "CART-01"
+    ],
+    "implements": [
+      "DOM-CART-01"
+    ]
+  }
+}

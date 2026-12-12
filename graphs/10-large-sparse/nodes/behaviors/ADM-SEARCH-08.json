@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH-08",
+  "type": "behavior",
+  "title": "Duplicate Search Index",
+  "expectation": "When a user duplicates the search index, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-SEARCH-08",
+  "links": {
+    "depends_on": [
+      "ADM-SEARCH-02",
+      "ADM-SEARCH-07",
+      "ANALYTICS-12"
+    ]
+  }
+}

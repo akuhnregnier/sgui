@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MODERATE-25",
+  "type": "behavior",
+  "title": "Notify On Report Change",
+  "expectation": "When the report changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-MODERATE-25",
+  "links": {
+    "depends_on": [
+      "ADM-MODERATE-01"
+    ]
+  }
+}

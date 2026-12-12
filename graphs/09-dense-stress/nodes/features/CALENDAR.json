@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CALENDAR",
+  "type": "feature",
+  "title": "Calendar",
+  "description": "Calendar capability: event, reminder, availability slot.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "MESSAGING",
+      "TASKS"
+    ],
+    "contains": [
+      "CALENDAR-01",
+      "CALENDAR-02",
+      "CALENDAR-03",
+      "CALENDAR-04",
+      "CALENDAR-05",
+      "CALENDAR-06",
+      "CALENDAR-07",
+      "CALENDAR-08",
+      "CALENDAR-09",
+      "CALENDAR-10",
+      "CALENDAR-11",
+      "CALENDAR-12",
+      "CALENDAR-13",
+      "CALENDAR-14",
+      "CALENDAR-15"
+    ]
+  }
+}

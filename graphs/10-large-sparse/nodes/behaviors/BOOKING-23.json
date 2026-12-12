@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-23",
+  "type": "behavior",
+  "title": "Edit Resource",
+  "expectation": "When a user saves changes to the resource, the system validates the input and updates the stored resource.",
+  "verification": "npm test -- --grep BOOKING-23",
+  "links": {
+    "depends_on": [
+      "BOOKING-02",
+      "BOOKING-22"
+    ]
+  }
+}

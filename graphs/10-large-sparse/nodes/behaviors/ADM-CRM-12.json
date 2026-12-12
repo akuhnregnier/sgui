@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-12",
+  "type": "behavior",
+  "title": "Cache Pipeline Stage Lookups",
+  "expectation": "When the pipeline stage is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-CRM-12",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-03",
+      "DEC-ADM-CRM-01"
+    ],
+    "implements": [
+      "DOM-ADM-CRM-03"
+    ]
+  }
+}

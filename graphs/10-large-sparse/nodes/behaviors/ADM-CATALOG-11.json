@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CATALOG-11",
+  "type": "behavior",
+  "title": "Duplicate Variant",
+  "expectation": "When a user duplicates the variant, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-CATALOG-11",
+  "links": {
+    "depends_on": [
+      "ADM-CATALOG-03"
+    ]
+  }
+}

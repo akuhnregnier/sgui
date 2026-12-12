@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PEOPLE-01",
+  "type": "behavior",
+  "title": "Create Employee",
+  "expectation": "When a user submits the new employee form with valid data, the system stores the employee and shows it in the list.",
+  "verification": "npm test -- --grep PEOPLE-01",
+  "links": {
+    "depends_on": [
+      "IDENTITY-14",
+      "HELP-10"
+    ],
+    "implements": [
+      "DOM-PEOPLE-01",
+      "API-PEOPLE-01"
+    ]
+  }
+}

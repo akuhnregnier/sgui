@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SEARCH",
+  "type": "feature",
+  "title": "Admin Search",
+  "description": "Admin Search capability: saved search, search index, suggestion.",
+  "links": {
+    "depends_on": [
+      "PLATFORM"
+    ],
+    "contains": [
+      "ADM-SEARCH-01",
+      "ADM-SEARCH-02",
+      "ADM-SEARCH-03",
+      "ADM-SEARCH-04",
+      "ADM-SEARCH-05",
+      "ADM-SEARCH-06",
+      "ADM-SEARCH-07",
+      "ADM-SEARCH-08",
+      "ADM-SEARCH-09",
+      "ADM-SEARCH-10",
+      "ADM-SEARCH-11",
+      "ADM-SEARCH-12",
+      "ADM-SEARCH-13",
+      "ADM-SEARCH-14",
+      "ADM-SEARCH-15",
+      "ADM-SEARCH-16",
+      "ADM-SEARCH-17",
+      "ADM-SEARCH-18",
+      "ADM-SEARCH-19",
+      "ADM-SEARCH-20",
+      "ADM-SEARCH-21",
+      "ADM-SEARCH-22",
+      "ADM-SEARCH-23",
+      "ADM-SEARCH-24",
+      "ADM-SEARCH-25",
+      "ADM-SEARCH-26",
+      "ADM-SEARCH-27"
+    ]
+  }
+}

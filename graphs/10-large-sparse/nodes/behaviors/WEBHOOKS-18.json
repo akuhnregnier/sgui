@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-18",
+  "type": "behavior",
+  "title": "Filter Event Type List",
+  "expectation": "When a user applies a filter to the event type list, only matching entries remain visible.",
+  "verification": "npm test -- --grep WEBHOOKS-18",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-03"
+    ]
+  }
+}

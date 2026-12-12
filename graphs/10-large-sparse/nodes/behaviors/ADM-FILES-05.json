@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-05",
+  "type": "behavior",
+  "title": "Authorise Upload Changes",
+  "expectation": "When a user without the required role modifies the upload, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-FILES-05",
+  "links": {
+    "depends_on": [
+      "ADM-FILES-02"
+    ]
+  }
+}

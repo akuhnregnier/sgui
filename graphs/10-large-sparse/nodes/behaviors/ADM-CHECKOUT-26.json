@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CHECKOUT-26",
+  "type": "behavior",
+  "title": "Delete Shipping Address",
+  "expectation": "When a user confirms deletion of the shipping address, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-CHECKOUT-26",
+  "links": {
+    "depends_on": [
+      "ADM-CHECKOUT-02"
+    ]
+  }
+}

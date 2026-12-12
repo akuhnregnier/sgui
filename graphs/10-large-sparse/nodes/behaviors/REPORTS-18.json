@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-18",
+  "type": "behavior",
+  "title": "Filter Scheduled Report List",
+  "expectation": "When a user applies a filter to the scheduled report list, only matching entries remain visible.",
+  "verification": "npm test -- --grep REPORTS-18",
+  "links": {
+    "depends_on": [
+      "REPORTS-03"
+    ]
+  }
+}

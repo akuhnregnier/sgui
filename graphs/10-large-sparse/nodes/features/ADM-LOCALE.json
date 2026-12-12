@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOCALE",
+  "type": "feature",
+  "title": "Admin Localisation",
+  "description": "Admin Localisation capability: translation, locale, currency rate.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-LOCALE-01",
+      "ADM-LOCALE-02",
+      "ADM-LOCALE-03",
+      "ADM-LOCALE-04",
+      "ADM-LOCALE-05",
+      "ADM-LOCALE-06",
+      "ADM-LOCALE-07",
+      "ADM-LOCALE-08",
+      "ADM-LOCALE-09",
+      "ADM-LOCALE-10",
+      "ADM-LOCALE-11",
+      "ADM-LOCALE-12",
+      "ADM-LOCALE-13",
+      "ADM-LOCALE-14",
+      "ADM-LOCALE-15",
+      "ADM-LOCALE-16",
+      "ADM-LOCALE-17",
+      "ADM-LOCALE-18",
+      "ADM-LOCALE-19",
+      "ADM-LOCALE-20",
+      "ADM-LOCALE-21",
+      "ADM-LOCALE-22",
+      "ADM-LOCALE-23",
+      "ADM-LOCALE-24",
+      "ADM-LOCALE-25",
+      "ADM-LOCALE-26"
+    ]
+  }
+}

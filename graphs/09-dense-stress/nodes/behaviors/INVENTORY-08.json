@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INVENTORY-08",
+  "type": "behavior",
+  "title": "Paginate Warehouse List",
+  "expectation": "When a user scrolls to the end of the warehouse list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep INVENTORY-08",
+  "links": {
+    "depends_on": [
+      "INVENTORY-02",
+      "INVENTORY-07",
+      "CHECKOUT-02",
+      "CART-14"
+    ],
+    "implements": [
+      "DOM-INVENTORY-02"
+    ]
+  }
+}

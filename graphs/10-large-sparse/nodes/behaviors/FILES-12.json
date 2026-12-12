@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-12",
+  "type": "behavior",
+  "title": "Cache Share Link Lookups",
+  "expectation": "When the share link is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep FILES-12",
+  "links": {
+    "depends_on": [
+      "FILES-03",
+      "TASKS-22",
+      "DEC-FILES-01"
+    ]
+  }
+}

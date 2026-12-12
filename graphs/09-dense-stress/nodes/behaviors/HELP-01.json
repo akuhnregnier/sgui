@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-01",
+  "type": "behavior",
+  "title": "Create Article",
+  "expectation": "When a user submits the new article form with valid data, the system stores the article and shows it in the list.",
+  "verification": "npm test -- --grep HELP-01",
+  "links": {
+    "depends_on": [
+      "SUPPORT-01",
+      "CALENDAR-01"
+    ],
+    "implements": [
+      "DOM-HELP-01"
+    ]
+  }
+}

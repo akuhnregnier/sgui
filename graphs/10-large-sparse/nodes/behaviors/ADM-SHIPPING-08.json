@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-08",
+  "type": "behavior",
+  "title": "Rate Limit Label Writes",
+  "expectation": "When a client exceeds 60 label writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-SHIPPING-08",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-02"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-02"
+    ]
+  }
+}

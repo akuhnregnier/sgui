@@ -1,0 +1,42 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ACCOUNTS",
+  "type": "feature",
+  "title": "Admin Accounts",
+  "description": "Admin Accounts capability: account, profile, preference.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-ACCOUNTS-01",
+      "ADM-ACCOUNTS-02",
+      "ADM-ACCOUNTS-03",
+      "ADM-ACCOUNTS-04",
+      "ADM-ACCOUNTS-05",
+      "ADM-ACCOUNTS-06",
+      "ADM-ACCOUNTS-07",
+      "ADM-ACCOUNTS-08",
+      "ADM-ACCOUNTS-09",
+      "ADM-ACCOUNTS-10",
+      "ADM-ACCOUNTS-11",
+      "ADM-ACCOUNTS-12",
+      "ADM-ACCOUNTS-13",
+      "ADM-ACCOUNTS-14",
+      "ADM-ACCOUNTS-15",
+      "ADM-ACCOUNTS-16",
+      "ADM-ACCOUNTS-17",
+      "ADM-ACCOUNTS-18",
+      "ADM-ACCOUNTS-19",
+      "ADM-ACCOUNTS-20",
+      "ADM-ACCOUNTS-21",
+      "ADM-ACCOUNTS-22",
+      "ADM-ACCOUNTS-23",
+      "ADM-ACCOUNTS-24",
+      "ADM-ACCOUNTS-25",
+      "ADM-ACCOUNTS-26",
+      "ADM-ACCOUNTS-27"
+    ]
+  }
+}

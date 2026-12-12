@@ -1,0 +1,44 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS",
+  "type": "feature",
+  "title": "Documents",
+  "description": "Documents capability: document, revision, folder.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "ACCOUNTS"
+    ],
+    "contains": [
+      "DOCS-01",
+      "DOCS-02",
+      "DOCS-03",
+      "DOCS-04",
+      "DOCS-05",
+      "DOCS-06",
+      "DOCS-07",
+      "DOCS-08",
+      "DOCS-09",
+      "DOCS-10",
+      "DOCS-11",
+      "DOCS-12",
+      "DOCS-13",
+      "DOCS-14",
+      "DOCS-15",
+      "DOCS-16",
+      "DOCS-17",
+      "DOCS-18",
+      "DOCS-19",
+      "DOCS-20",
+      "DOCS-21",
+      "DOCS-22",
+      "DOCS-23",
+      "DOCS-24",
+      "DOCS-25",
+      "DOCS-26",
+      "DOCS-27"
+    ]
+  }
+}

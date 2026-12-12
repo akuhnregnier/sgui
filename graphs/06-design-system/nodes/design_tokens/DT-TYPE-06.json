@@ -1,0 +1,27 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-TYPE-06",
+  "type": "design_token",
+  "title": "Code Block Style",
+  "statement": "Code blocks use mono at 13 px on neutral-100 with 8 px radius.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating code block style"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-FIGMA-01",
+      "sha256": "c79c99e135a16ae2df4cb20aa1c8add3b69d59b60a5232bb80c118632e03f050"
+    }
+  ],
+  "links": {
+    "derived_from": [
+      "ART-FIGMA-01"
+    ]
+  }
+}

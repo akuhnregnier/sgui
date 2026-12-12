@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ORDERS-24",
+  "type": "behavior",
+  "title": "Paginate Shipment List",
+  "expectation": "When a user scrolls to the end of the shipment list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-ORDERS-24",
+  "links": {
+    "depends_on": [
+      "ADM-ORDERS-03"
+    ],
+    "implements": [
+      "DOM-ADM-ORDERS-03"
+    ]
+  }
+}

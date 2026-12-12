@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-FILES-01",
+  "type": "decision",
+  "category": "architecture",
+  "title": "File Storage Is A Module",
+  "statement": "The File Storage capability is a module with a public interface; no other module reads its tables directly.",
+  "verification": [
+    "npm test -- --grep DEC-FILES-01"
+  ],
+  "metadata": {
+    "rationale": "Explicit boundaries keep the monolith splittable later."
+  },
+  "links": {
+    "constrains": [
+      "FILES",
+      "FILES-09"
+    ]
+  }
+}

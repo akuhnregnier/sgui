@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-27",
+  "type": "behavior",
+  "title": "Cache Tier Lookups",
+  "expectation": "When the tier is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep LOYALTY-27",
+  "links": {
+    "depends_on": [
+      "LOYALTY-03"
+    ]
+  }
+}

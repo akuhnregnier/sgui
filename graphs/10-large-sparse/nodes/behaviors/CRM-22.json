@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM-22",
+  "type": "behavior",
+  "title": "Edit Contact",
+  "expectation": "When a user saves changes to the contact, the system validates the input and updates the stored contact.",
+  "verification": "npm test -- --grep CRM-22",
+  "links": {
+    "depends_on": [
+      "CRM-01"
+    ]
+  }
+}

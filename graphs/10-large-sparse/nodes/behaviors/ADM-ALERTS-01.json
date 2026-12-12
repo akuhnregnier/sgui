@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ALERTS-01",
+  "type": "behavior",
+  "title": "Create Alert Rule",
+  "expectation": "When a user submits the new alert rule form with valid data, the system stores the alert rule and shows it in the list.",
+  "verification": "npm test -- --grep ADM-ALERTS-01"
+}

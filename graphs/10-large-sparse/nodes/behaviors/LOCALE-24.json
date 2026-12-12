@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-24",
+  "type": "behavior",
+  "title": "Rate Limit Currency Rate Writes",
+  "expectation": "When a client exceeds 60 currency rate writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep LOCALE-24",
+  "links": {
+    "depends_on": [
+      "LOCALE-03"
+    ],
+    "implements": [
+      "DOM-LOCALE-03"
+    ]
+  }
+}

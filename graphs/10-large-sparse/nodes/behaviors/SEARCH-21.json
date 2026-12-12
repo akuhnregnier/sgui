@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-21",
+  "type": "behavior",
+  "title": "Tag Suggestion",
+  "expectation": "When a user adds a tag to the suggestion, the suggestion appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep SEARCH-21",
+  "links": {
+    "depends_on": [
+      "SEARCH-03",
+      "DEC-SEARCH-01"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-20",
+  "type": "behavior",
+  "title": "Sort Dashboard List",
+  "expectation": "When a user clicks a column header in the dashboard list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep REPORTS-20",
+  "links": {
+    "depends_on": [
+      "REPORTS-02",
+      "REPORTS-19"
+    ]
+  }
+}

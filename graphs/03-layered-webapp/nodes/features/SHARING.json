@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHARING",
+  "type": "feature",
+  "title": "Sharing",
+  "description": "Share recipes and collections with other people.",
+  "links": {
+    "contains": [
+      "SHARING-01",
+      "SHARING-02",
+      "SHARING-03"
+    ],
+    "depends_on": [
+      "PLATFORM",
+      "RECIPES"
+    ]
+  }
+}

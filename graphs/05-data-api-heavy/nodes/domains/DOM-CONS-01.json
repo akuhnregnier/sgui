@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-CONS-01",
+  "type": "domain",
+  "title": "Consent",
+  "statement": "Consent records which data categories a patient allowed which parties to see, with validity dates.",
+  "verification": [
+    "npm test -- --grep DOM-CONS-01"
+  ]
+}

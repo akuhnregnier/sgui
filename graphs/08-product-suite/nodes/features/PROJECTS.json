@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS",
+  "type": "feature",
+  "title": "Projects",
+  "description": "Projects capability: project, milestone, board.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "UI-KIT",
+      "ACCOUNTS"
+    ],
+    "contains": [
+      "PROJECTS-01",
+      "PROJECTS-02",
+      "PROJECTS-03",
+      "PROJECTS-04",
+      "PROJECTS-05",
+      "PROJECTS-06",
+      "PROJECTS-07",
+      "PROJECTS-08",
+      "PROJECTS-09"
+    ]
+  }
+}

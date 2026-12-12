@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-15",
+  "type": "behavior",
+  "title": "Import Checklist Item Data",
+  "expectation": "When a user uploads a CSV of checklist item records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep TASKS-15",
+  "links": {
+    "depends_on": [
+      "TASKS-03"
+    ]
+  }
+}

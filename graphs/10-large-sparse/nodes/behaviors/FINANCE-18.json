@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-18",
+  "type": "behavior",
+  "title": "Audit Reconciliation History",
+  "expectation": "When an administrator opens the reconciliation history, every change is listed with author and timestamp.",
+  "verification": "npm test -- --grep FINANCE-18",
+  "links": {
+    "depends_on": [
+      "FINANCE-03",
+      "CRM-09"
+    ],
+    "implements": [
+      "DOM-FINANCE-03",
+      "API-FINANCE-01"
+    ]
+  }
+}

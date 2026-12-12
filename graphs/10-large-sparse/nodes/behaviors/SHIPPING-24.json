@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-24",
+  "type": "behavior",
+  "title": "Edit Tracking Event",
+  "expectation": "When a user saves changes to the tracking event, the system validates the input and updates the stored tracking event.",
+  "verification": "npm test -- --grep SHIPPING-24",
+  "links": {
+    "depends_on": [
+      "SHIPPING-03"
+    ]
+  }
+}

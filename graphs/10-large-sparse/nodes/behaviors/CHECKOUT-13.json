@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CHECKOUT-13",
+  "type": "behavior",
+  "title": "Reorder Order",
+  "expectation": "When a user drags the order to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep CHECKOUT-13",
+  "links": {
+    "depends_on": [
+      "CHECKOUT-01"
+    ]
+  }
+}

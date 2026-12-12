@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DS-INPUT",
+  "type": "feature",
+  "title": "Input Components",
+  "description": "Form controls and fields.",
+  "links": {
+    "contains": [
+      "UI-BUTTON-01",
+      "UI-ICONBTN-01",
+      "UI-INPUT-01",
+      "UI-TEXTAREA-01",
+      "UI-SELECT-01",
+      "UI-CHECKBOX-01",
+      "UI-RADIO-01",
+      "UI-SWITCH-01",
+      "UI-SLIDER-01",
+      "UI-FIELD-01",
+      "UI-COMBOBOX-01",
+      "UI-DATEPICK-01",
+      "UI-UPLOAD-01",
+      "UI-CALENDAR-01",
+      "UI-RATING-01",
+      "UI-SEGMENT-01",
+      "DS-INPUT-01",
+      "DS-INPUT-02",
+      "DS-INPUT-03"
+    ],
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

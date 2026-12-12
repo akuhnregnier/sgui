@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-06",
+  "type": "behavior",
+  "title": "Restore Approval",
+  "expectation": "When a user restores an archived approval, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep EXPENSES-06",
+  "links": {
+    "depends_on": [
+      "EXPENSES-03",
+      "PAYROLL-25"
+    ]
+  }
+}

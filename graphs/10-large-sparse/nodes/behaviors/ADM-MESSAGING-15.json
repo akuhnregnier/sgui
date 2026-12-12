@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-15",
+  "type": "behavior",
+  "title": "Reorder Attachment",
+  "expectation": "When a user drags the attachment to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep ADM-MESSAGING-15",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-03"
+    ]
+  }
+}

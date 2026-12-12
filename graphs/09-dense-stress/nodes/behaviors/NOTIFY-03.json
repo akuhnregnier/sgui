@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-03",
+  "type": "behavior",
+  "title": "Create Channel",
+  "expectation": "When a user submits the new channel form with valid data, the system stores the channel and shows it in the list.",
+  "verification": "npm test -- --grep NOTIFY-03",
+  "links": {
+    "depends_on": [
+      "INVENTORY-07",
+      "SEARCH-15",
+      "DEC-NOTIFY-01"
+    ],
+    "implements": [
+      "DOM-NOTIFY-03"
+    ]
+  }
+}

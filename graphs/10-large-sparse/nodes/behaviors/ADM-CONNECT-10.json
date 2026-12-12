@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CONNECT-10",
+  "type": "behavior",
+  "title": "Export Connector Data",
+  "expectation": "When a user requests an export of connector data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ADM-CONNECT-10",
+  "links": {
+    "depends_on": [
+      "ADM-CONNECT-01"
+    ]
+  }
+}

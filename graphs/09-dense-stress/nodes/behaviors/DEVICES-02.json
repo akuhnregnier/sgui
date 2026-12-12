@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-02",
+  "type": "behavior",
+  "title": "Create Firmware Release",
+  "expectation": "When a user submits the new firmware release form with valid data, the system stores the firmware release and shows it in the list.",
+  "verification": "npm test -- --grep DEVICES-02",
+  "links": {
+    "depends_on": [
+      "MODERATE-02",
+      "CONNECT-06"
+    ],
+    "implements": [
+      "DOM-DEVICES-02"
+    ],
+    "verified_by": [
+      "PIPE-LINT-01"
+    ]
+  }
+}

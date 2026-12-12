@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-19",
+  "type": "behavior",
+  "title": "View Message Details",
+  "expectation": "When a user opens the message, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-MESSAGING-19",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-01"
+    ],
+    "implements": [
+      "DOM-ADM-MESSAGING-01"
+    ]
+  }
+}

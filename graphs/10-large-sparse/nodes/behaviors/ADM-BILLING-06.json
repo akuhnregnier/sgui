@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BILLING-06",
+  "type": "behavior",
+  "title": "Sort Payment Method List",
+  "expectation": "When a user clicks a column header in the payment method list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-BILLING-06",
+  "links": {
+    "depends_on": [
+      "ADM-BILLING-02",
+      "ADM-BILLING-05"
+    ]
+  }
+}

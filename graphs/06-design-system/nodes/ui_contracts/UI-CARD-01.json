@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-CARD-01",
+  "type": "ui_contract",
+  "title": "Card Contract",
+  "statement": "Cards group related content with optional header, media and footer slots.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Card stories render all states without console errors"
+    },
+    "npm run test:a11y -- card"
+  ],
+  "links": {
+    "depends_on": [
+      "TOKENS"
+    ]
+  }
+}

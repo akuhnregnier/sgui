@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-15",
+  "type": "behavior",
+  "title": "Comment On Retention Rule",
+  "expectation": "When a user posts a comment on the retention rule, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep BACKUP-15",
+  "links": {
+    "depends_on": [
+      "BACKUP-03"
+    ],
+    "implements": [
+      "DOM-BACKUP-03"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CRM",
+  "type": "feature",
+  "title": "Customer Relations",
+  "description": "Customer Relations capability: contact, deal, pipeline stage.",
+  "links": {
+    "depends_on": [
+      "PLATFORM"
+    ],
+    "contains": [
+      "CRM-01",
+      "CRM-02",
+      "CRM-03",
+      "CRM-04",
+      "CRM-05",
+      "CRM-06",
+      "CRM-07",
+      "CRM-08",
+      "CRM-09",
+      "CRM-10",
+      "CRM-11",
+      "CRM-12",
+      "CRM-13",
+      "CRM-14",
+      "CRM-15",
+      "CRM-16",
+      "CRM-17",
+      "CRM-18",
+      "CRM-19",
+      "CRM-20",
+      "CRM-21",
+      "CRM-22",
+      "CRM-23",
+      "CRM-24",
+      "CRM-25",
+      "CRM-26",
+      "CRM-27"
+    ]
+  }
+}

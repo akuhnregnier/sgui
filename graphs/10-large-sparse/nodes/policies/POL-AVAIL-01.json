@@ -1,0 +1,39 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-AVAIL-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Availability Target",
+  "statement": "Monthly availability of customer-facing services is at least 99.9 percent.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:slo"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "ADM-CHECKOUT",
+      "SUPPORT",
+      "ADM-BACKUP",
+      "ADM-MEDIA",
+      "LOCALE",
+      "CALENDAR",
+      "ADM-TASKS",
+      "ADM-PEOPLE",
+      "ADM-FINANCE",
+      "MESSAGING",
+      "ADM-CATALOG",
+      "ADM-SEARCH",
+      "ADM-REPORTS",
+      "PAYROLL",
+      "HELP",
+      "TASKS",
+      "ADMIN",
+      "ADM-BILLING",
+      "ADM-NOTIFY",
+      "ADM-DOCS",
+      "ADM-LOCALE"
+    ]
+  }
+}

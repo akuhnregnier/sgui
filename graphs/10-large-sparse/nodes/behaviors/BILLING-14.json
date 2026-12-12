@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-14",
+  "type": "behavior",
+  "title": "Export Payment Method Data",
+  "expectation": "When a user requests an export of payment method data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep BILLING-14",
+  "links": {
+    "depends_on": [
+      "BILLING-02"
+    ],
+    "implements": [
+      "DOM-BILLING-02"
+    ]
+  }
+}

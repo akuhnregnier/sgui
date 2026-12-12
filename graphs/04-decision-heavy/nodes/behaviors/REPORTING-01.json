@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTING-01",
+  "type": "behavior",
+  "title": "Trial Balance",
+  "expectation": "When a user requests a trial balance for a date, the report lists each account balance and the totals match.",
+  "verification": "npm test -- --grep REPORTING-01",
+  "links": {
+    "implements": [
+      "DOM-ACCT-01"
+    ],
+    "depends_on": [
+      "LEDGER-01"
+    ]
+  }
+}

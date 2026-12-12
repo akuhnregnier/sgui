@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-04",
+  "type": "behavior",
+  "title": "Restore Expense",
+  "expectation": "When a user restores an archived expense, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-EXPENSES-04",
+  "links": {
+    "depends_on": [
+      "ADM-EXPENSES-01"
+    ]
+  }
+}

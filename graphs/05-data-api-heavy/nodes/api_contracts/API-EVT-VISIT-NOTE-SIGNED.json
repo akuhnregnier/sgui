@@ -1,0 +1,22 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "API-EVT-VISIT-NOTE-SIGNED",
+  "type": "api_contract",
+  "title": "Visit Note Signed Event",
+  "statement": "The visit note signed event is published as JSON with fields id, tenant_id, occurred_at and the visit note id.",
+  "constraints": [
+    "Events are delivered at least once",
+    "Payloads never include free-text clinical content"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:contract -- visit-note-signed"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "DM-VISIT-NOTE"
+    ]
+  }
+}

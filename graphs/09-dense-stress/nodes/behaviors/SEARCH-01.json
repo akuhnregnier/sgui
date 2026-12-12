@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-01",
+  "type": "behavior",
+  "title": "Create Saved Search",
+  "expectation": "When a user submits the new saved search form with valid data, the system stores the saved search and shows it in the list.",
+  "verification": "npm test -- --grep SEARCH-01",
+  "links": {
+    "depends_on": [
+      "INVENTORY-11",
+      "CART-13"
+    ],
+    "implements": [
+      "DOM-SEARCH-01",
+      "API-SEARCH-01"
+    ]
+  }
+}

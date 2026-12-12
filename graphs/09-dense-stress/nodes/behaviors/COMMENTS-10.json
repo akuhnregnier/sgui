@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-10",
+  "type": "behavior",
+  "title": "Export Comment Data",
+  "expectation": "When a user requests an export of comment data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep COMMENTS-10",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01",
+      "MEDIA-09",
+      "PAYROLL-11"
+    ],
+    "implements": [
+      "DOM-COMMENTS-01",
+      "API-COMMENTS-01"
+    ]
+  }
+}

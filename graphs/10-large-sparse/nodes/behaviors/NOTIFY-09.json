@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-09",
+  "type": "behavior",
+  "title": "Watch Channel",
+  "expectation": "When a user watches the channel, they are notified about every later change to it.",
+  "verification": "npm test -- --grep NOTIFY-09",
+  "links": {
+    "depends_on": [
+      "NOTIFY-03"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

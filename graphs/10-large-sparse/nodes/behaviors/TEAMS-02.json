@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-02",
+  "type": "behavior",
+  "title": "Create Invitation",
+  "expectation": "When a user submits the new invitation form with valid data, the system stores the invitation and shows it in the list.",
+  "verification": "npm test -- --grep TEAMS-02",
+  "links": {
+    "implements": [
+      "DOM-TEAMS-02"
+    ]
+  }
+}

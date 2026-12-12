@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-12",
+  "type": "behavior",
+  "title": "Export Deduction Data",
+  "expectation": "When a user requests an export of deduction data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep PAYROLL-12",
+  "links": {
+    "depends_on": [
+      "PAYROLL-03"
+    ]
+  }
+}

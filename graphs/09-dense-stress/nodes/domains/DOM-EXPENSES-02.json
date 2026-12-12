@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-EXPENSES-02",
+  "type": "domain",
+  "title": "Receipt",
+  "statement": "A receipt belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Expenses capability.",
+  "constraints": [
+    "A receipt is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-EXPENSES-02"
+  ],
+  "links": {
+    "constrains": [
+      "EXPENSES"
+    ]
+  }
+}

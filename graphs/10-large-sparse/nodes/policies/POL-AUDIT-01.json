@@ -1,0 +1,30 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-AUDIT-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Security Event Auditing",
+  "statement": "Logins, permission changes and exports are written to the audit log.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:audit"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "SHIPPING",
+      "MEDIA",
+      "ADM-CALENDAR",
+      "ONBOARD",
+      "ADM-CHECKOUT",
+      "BOOKING",
+      "CONNECT",
+      "BACKUP",
+      "EXPENSES",
+      "CATALOG",
+      "ADM-LOYALTY",
+      "ADM-FINANCE"
+    ]
+  }
+}

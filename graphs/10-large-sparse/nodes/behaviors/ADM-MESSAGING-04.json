@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MESSAGING-04",
+  "type": "behavior",
+  "title": "Authorise Message Changes",
+  "expectation": "When a user without the required role modifies the message, the system rejects the request with 403.",
+  "verification": "npm test -- --grep ADM-MESSAGING-04",
+  "links": {
+    "depends_on": [
+      "ADM-MESSAGING-01",
+      "ADM-SEARCH-03",
+      "DEC-ADM-MESSAGING-01"
+    ],
+    "implements": [
+      "DOM-ADM-MESSAGING-01"
+    ]
+  }
+}

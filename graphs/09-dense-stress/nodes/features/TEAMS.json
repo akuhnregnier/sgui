@@ -1,0 +1,33 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS",
+  "type": "feature",
+  "title": "Teams",
+  "description": "Teams capability: team, invitation, membership.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "SEARCH",
+      "NOTIFY"
+    ],
+    "contains": [
+      "TEAMS-01",
+      "TEAMS-02",
+      "TEAMS-03",
+      "TEAMS-04",
+      "TEAMS-05",
+      "TEAMS-06",
+      "TEAMS-07",
+      "TEAMS-08",
+      "TEAMS-09",
+      "TEAMS-10",
+      "TEAMS-11",
+      "TEAMS-12",
+      "TEAMS-13",
+      "TEAMS-14",
+      "TEAMS-15"
+    ]
+  }
+}

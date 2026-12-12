@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ORDERS-12",
+  "type": "behavior",
+  "title": "Delete Shipment",
+  "expectation": "When a user confirms deletion of the shipment, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ORDERS-12",
+  "links": {
+    "depends_on": [
+      "ORDERS-03"
+    ],
+    "implements": [
+      "DOM-ORDERS-03"
+    ],
+    "verified_by": [
+      "PIPE-PROD-01"
+    ]
+  }
+}

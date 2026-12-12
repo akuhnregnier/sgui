@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-TFPLAN",
+  "type": "artifact",
+  "title": "Terraform Plan Baseline (Pinned)",
+  "statement": "Pinned input: terraform plan baseline.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-TFPLAN"
+  ],
+  "artifact": {
+    "sha256": "7f8419ddee207aca4d078739f16a6d12670bfdf265fe9d418a5e21ca32a86ece",
+    "source": "infra/plan.baseline.json",
+    "format": "terraform-plan"
+  }
+}

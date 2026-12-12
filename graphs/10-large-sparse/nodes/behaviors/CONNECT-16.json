@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "CONNECT-16",
+  "type": "behavior",
+  "title": "Archive Connector",
+  "expectation": "When a user archives the connector, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep CONNECT-16",
+  "links": {
+    "depends_on": [
+      "CONNECT-01"
+    ]
+  }
+}

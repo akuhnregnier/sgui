@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-03",
+  "type": "behavior",
+  "title": "Create Event Type",
+  "expectation": "When a user submits the new event type form with valid data, the system stores the event type and shows it in the list.",
+  "verification": "npm test -- --grep WEBHOOKS-03",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-02",
+      "IDENTITY-13",
+      "REPORTS-04"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-03"
+    ]
+  }
+}

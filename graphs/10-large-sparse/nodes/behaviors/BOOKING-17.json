@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-17",
+  "type": "behavior",
+  "title": "Merge Resource",
+  "expectation": "When a user merges two resource entries, references to both are redirected to the surviving entry.",
+  "verification": "npm test -- --grep BOOKING-17",
+  "links": {
+    "depends_on": [
+      "BOOKING-02"
+    ]
+  }
+}

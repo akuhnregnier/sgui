@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-09",
+  "type": "behavior",
+  "title": "Rate Limit Attachment Writes",
+  "expectation": "When a client exceeds 60 attachment writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep MESSAGING-09",
+  "links": {
+    "depends_on": [
+      "MESSAGING-03",
+      "MESSAGING-08",
+      "CART-01",
+      "NOTIFY-01"
+    ],
+    "implements": [
+      "DOM-MESSAGING-03",
+      "DOM-TASKS-01"
+    ]
+  }
+}

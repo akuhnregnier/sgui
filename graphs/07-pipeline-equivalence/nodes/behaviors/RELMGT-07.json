@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RELMGT-07",
+  "type": "behavior",
+  "title": "Edit Release",
+  "expectation": "When a user saves changes to the release, the system validates the input and updates the stored release.",
+  "verification": "npm test -- --grep RELMGT-07",
+  "links": {
+    "depends_on": [
+      "RELMGT-01"
+    ],
+    "verified_by": [
+      "PIPE-CONTRACT"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "COMMENTS-19",
+  "type": "behavior",
+  "title": "Restore Comment",
+  "expectation": "When a user restores an archived comment, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep COMMENTS-19",
+  "links": {
+    "depends_on": [
+      "COMMENTS-01"
+    ]
+  }
+}

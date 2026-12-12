@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "NOTIFY-24",
+  "type": "behavior",
+  "title": "Rate Limit Channel Writes",
+  "expectation": "When a client exceeds 60 channel writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep NOTIFY-24",
+  "links": {
+    "depends_on": [
+      "NOTIFY-03"
+    ]
+  }
+}

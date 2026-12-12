@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SUPPORT-06",
+  "type": "behavior",
+  "title": "Restore Satisfaction Survey",
+  "expectation": "When a user restores an archived satisfaction survey, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep SUPPORT-06",
+  "links": {
+    "depends_on": [
+      "SUPPORT-03",
+      "SUPPORT-05",
+      "IDENTITY-02",
+      "DOCS-11"
+    ],
+    "implements": [
+      "DOM-SUPPORT-03"
+    ]
+  }
+}

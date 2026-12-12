@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-04",
+  "type": "behavior",
+  "title": "View Webhook Endpoint Details",
+  "expectation": "When a user opens the webhook endpoint, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep WEBHOOKS-04",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-01",
+      "SEARCH-02",
+      "TASKS-01"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-01"
+    ]
+  }
+}

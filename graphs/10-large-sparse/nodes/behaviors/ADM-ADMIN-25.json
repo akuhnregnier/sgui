@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-25",
+  "type": "behavior",
+  "title": "Notify On User Role Change",
+  "expectation": "When the user role changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-ADMIN-25",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-01"
+    ]
+  }
+}

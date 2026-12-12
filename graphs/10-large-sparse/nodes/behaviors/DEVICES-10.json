@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-10",
+  "type": "behavior",
+  "title": "Delete Device",
+  "expectation": "When a user confirms deletion of the device, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep DEVICES-10",
+  "links": {
+    "depends_on": [
+      "DEVICES-01"
+    ]
+  }
+}

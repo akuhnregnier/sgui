@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOCALE-04",
+  "type": "behavior",
+  "title": "Tag Translation",
+  "expectation": "When a user adds a tag to the translation, the translation appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep LOCALE-04",
+  "links": {
+    "depends_on": [
+      "LOCALE-01",
+      "LOCALE-03",
+      "DEVICES-04",
+      "DEVICES-08"
+    ],
+    "implements": [
+      "DOM-LOCALE-01",
+      "API-LOCALE-01"
+    ]
+  }
+}

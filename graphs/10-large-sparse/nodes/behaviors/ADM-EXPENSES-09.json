@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-EXPENSES-09",
+  "type": "behavior",
+  "title": "Duplicate Approval",
+  "expectation": "When a user duplicates the approval, the system creates an independent copy named with a Copy suffix.",
+  "verification": "npm test -- --grep ADM-EXPENSES-09",
+  "links": {
+    "depends_on": [
+      "ADM-EXPENSES-03"
+    ]
+  }
+}

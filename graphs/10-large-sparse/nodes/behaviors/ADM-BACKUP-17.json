@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BACKUP-17",
+  "type": "behavior",
+  "title": "Bulk Update Restore Job",
+  "expectation": "When a user selects several restore job entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-BACKUP-17",
+  "links": {
+    "depends_on": [
+      "ADM-BACKUP-02"
+    ]
+  }
+}

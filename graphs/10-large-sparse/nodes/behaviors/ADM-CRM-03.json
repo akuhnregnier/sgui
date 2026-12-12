@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-03",
+  "type": "behavior",
+  "title": "Create Pipeline Stage",
+  "expectation": "When a user submits the new pipeline stage form with valid data, the system stores the pipeline stage and shows it in the list.",
+  "verification": "npm test -- --grep ADM-CRM-03",
+  "links": {
+    "implements": [
+      "DOM-ADM-CRM-03"
+    ]
+  }
+}

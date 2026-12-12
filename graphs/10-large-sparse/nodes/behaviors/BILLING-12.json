@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-12",
+  "type": "behavior",
+  "title": "Paginate Refund List",
+  "expectation": "When a user scrolls to the end of the refund list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep BILLING-12",
+  "links": {
+    "depends_on": [
+      "BILLING-04",
+      "DEC-BILLING-01"
+    ]
+  }
+}

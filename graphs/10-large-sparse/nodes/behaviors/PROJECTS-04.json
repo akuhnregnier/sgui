@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-04",
+  "type": "behavior",
+  "title": "View Project Details",
+  "expectation": "When a user opens the project, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep PROJECTS-04",
+  "links": {
+    "depends_on": [
+      "PROJECTS-01"
+    ],
+    "implements": [
+      "DOM-PROJECTS-01"
+    ]
+  }
+}

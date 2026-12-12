@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-REPO-01",
+  "type": "foundation",
+  "title": "Repository Scaffolding",
+  "statement": "The repository has src/, tests/ and a package.json with lint, test and build scripts.",
+  "verification": [
+    "test -d src",
+    "test -d tests",
+    "grep -q '\"test\"' package.json"
+  ],
+  "metadata": {
+    "rationale": "Agents need a stable layout to place generated code."
+  },
+  "links": {
+    "depends_on": [
+      "DEC-PLAT-01"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-13",
+  "type": "behavior",
+  "title": "Search Project",
+  "expectation": "When a user types in the project search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep PROJECTS-13",
+  "links": {
+    "depends_on": [
+      "PROJECTS-01",
+      "PROJECTS-12"
+    ],
+    "implements": [
+      "DOM-PROJECTS-01"
+    ]
+  }
+}

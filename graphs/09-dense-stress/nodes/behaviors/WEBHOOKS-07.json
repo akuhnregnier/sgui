@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "WEBHOOKS-07",
+  "type": "behavior",
+  "title": "Edit Webhook Endpoint",
+  "expectation": "When a user saves changes to the webhook endpoint, the system validates the input and updates the stored webhook endpoint.",
+  "verification": "npm test -- --grep WEBHOOKS-07",
+  "links": {
+    "depends_on": [
+      "WEBHOOKS-01",
+      "WEBHOOKS-06",
+      "MESSAGING-06",
+      "DOCS-13"
+    ],
+    "implements": [
+      "DOM-WEBHOOKS-01"
+    ]
+  }
+}

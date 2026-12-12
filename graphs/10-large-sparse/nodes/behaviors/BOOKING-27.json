@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-27",
+  "type": "behavior",
+  "title": "Delete Waitlist Entry",
+  "expectation": "When a user confirms deletion of the waitlist entry, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep BOOKING-27",
+  "links": {
+    "depends_on": [
+      "BOOKING-03",
+      "BOOKING-26"
+    ]
+  }
+}

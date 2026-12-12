@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DGOV-08",
+  "type": "behavior",
+  "title": "Rate Limit Access Grant Writes",
+  "expectation": "When a client exceeds 60 access grant writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep DGOV-08",
+  "links": {
+    "depends_on": [
+      "DGOV-02"
+    ]
+  }
+}

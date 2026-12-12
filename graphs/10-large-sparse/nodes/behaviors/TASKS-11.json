@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS-11",
+  "type": "behavior",
+  "title": "Export Label Data",
+  "expectation": "When a user requests an export of label data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep TASKS-11",
+  "links": {
+    "depends_on": [
+      "TASKS-02"
+    ]
+  }
+}

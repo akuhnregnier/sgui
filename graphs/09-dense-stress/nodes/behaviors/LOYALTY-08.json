@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-08",
+  "type": "behavior",
+  "title": "Watch Points Balance",
+  "expectation": "When a user watches the points balance, they are notified about every later change to it.",
+  "verification": "npm test -- --grep LOYALTY-08",
+  "links": {
+    "depends_on": [
+      "LOYALTY-02",
+      "LOYALTY-07",
+      "CRM-15",
+      "BOOKING-14",
+      "REPORTS-01"
+    ],
+    "implements": [
+      "DOM-LOYALTY-02",
+      "API-LOYALTY-01"
+    ]
+  }
+}

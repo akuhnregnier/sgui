@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-02",
+  "type": "behavior",
+  "title": "Filter By Tag",
+  "expectation": "When a cook selects a tag, the result list is restricted to recipes with that tag.",
+  "verification": "npm test -- --grep SEARCH-02",
+  "links": {
+    "depends_on": [
+      "SEARCH-01",
+      "RECIPES-04"
+    ]
+  }
+}

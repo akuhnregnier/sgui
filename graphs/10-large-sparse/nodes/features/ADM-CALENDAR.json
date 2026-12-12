@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CALENDAR",
+  "type": "feature",
+  "title": "Admin Calendar",
+  "description": "Admin Calendar capability: event, reminder, availability slot.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "ADM-CALENDAR-01",
+      "ADM-CALENDAR-02",
+      "ADM-CALENDAR-03",
+      "ADM-CALENDAR-04",
+      "ADM-CALENDAR-05",
+      "ADM-CALENDAR-06",
+      "ADM-CALENDAR-07",
+      "ADM-CALENDAR-08",
+      "ADM-CALENDAR-09",
+      "ADM-CALENDAR-10",
+      "ADM-CALENDAR-11",
+      "ADM-CALENDAR-12",
+      "ADM-CALENDAR-13",
+      "ADM-CALENDAR-14",
+      "ADM-CALENDAR-15",
+      "ADM-CALENDAR-16",
+      "ADM-CALENDAR-17",
+      "ADM-CALENDAR-18",
+      "ADM-CALENDAR-19",
+      "ADM-CALENDAR-20",
+      "ADM-CALENDAR-21",
+      "ADM-CALENDAR-22",
+      "ADM-CALENDAR-23",
+      "ADM-CALENDAR-24",
+      "ADM-CALENDAR-25",
+      "ADM-CALENDAR-26",
+      "ADM-CALENDAR-27"
+    ]
+  }
+}

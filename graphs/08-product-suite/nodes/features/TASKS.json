@@ -1,0 +1,25 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TASKS",
+  "type": "feature",
+  "title": "Tasks",
+  "description": "Tasks capability: task, label, checklist item.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "TASKS-01",
+      "TASKS-02",
+      "TASKS-03",
+      "TASKS-04",
+      "TASKS-05",
+      "TASKS-06",
+      "TASKS-07",
+      "TASKS-08",
+      "TASKS-09"
+    ]
+  }
+}

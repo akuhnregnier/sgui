@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SEARCH-03",
+  "type": "behavior",
+  "title": "Create Suggestion",
+  "expectation": "When a user submits the new suggestion form with valid data, the system stores the suggestion and shows it in the list.",
+  "verification": "npm test -- --grep SEARCH-03",
+  "links": {
+    "depends_on": [
+      "SEARCH-02",
+      "INVENTORY-14",
+      "INVENTORY-12",
+      "DEC-SEARCH-01"
+    ],
+    "implements": [
+      "DOM-SEARCH-03",
+      "API-SEARCH-01"
+    ]
+  }
+}

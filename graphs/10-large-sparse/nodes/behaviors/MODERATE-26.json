@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MODERATE-26",
+  "type": "behavior",
+  "title": "Notify On Case Change",
+  "expectation": "When the case changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep MODERATE-26",
+  "links": {
+    "depends_on": [
+      "MODERATE-02"
+    ]
+  }
+}

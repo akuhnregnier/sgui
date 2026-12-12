@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "SHIPPING-07",
+  "type": "behavior",
+  "title": "Rate Limit Carrier Writes",
+  "expectation": "When a client exceeds 60 carrier writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep SHIPPING-07",
+  "links": {
+    "depends_on": [
+      "SHIPPING-01",
+      "SHIPPING-06",
+      "CONNECT-13",
+      "EXPENSES-14",
+      "DEC-SHIPPING-01"
+    ],
+    "implements": [
+      "DOM-SHIPPING-01"
+    ]
+  }
+}

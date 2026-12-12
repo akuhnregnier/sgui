@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LEDGER",
+  "type": "feature",
+  "title": "Double-Entry Ledger",
+  "description": "Append-only ledger of balanced journal entries.",
+  "links": {
+    "contains": [
+      "LEDGER-01",
+      "LEDGER-02",
+      "LEDGER-03",
+      "LEDGER-04",
+      "LEDGER-05"
+    ],
+    "depends_on": [
+      "GOVERNANCE"
+    ]
+  }
+}

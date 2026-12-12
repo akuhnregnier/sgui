@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-BOOKING-01",
+  "type": "domain",
+  "title": "Reservation",
+  "statement": "A reservation belongs to exactly one tenant, has a stable identifier and a lifecycle managed by the Booking capability.",
+  "constraints": [
+    "A reservation is never shared across tenants"
+  ],
+  "verification": [
+    "npm test -- --grep DOM-BOOKING-01"
+  ],
+  "links": {
+    "constrains": [
+      "BOOKING"
+    ]
+  }
+}

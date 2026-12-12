@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-21",
+  "type": "behavior",
+  "title": "View Waitlist Entry Details",
+  "expectation": "When a user opens the waitlist entry, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep BOOKING-21",
+  "links": {
+    "depends_on": [
+      "BOOKING-03",
+      "BOOKING-20"
+    ]
+  }
+}

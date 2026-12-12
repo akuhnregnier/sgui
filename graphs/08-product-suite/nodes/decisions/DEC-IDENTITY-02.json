@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-IDENTITY-02",
+  "type": "decision",
+  "category": "stack",
+  "title": "Identity Persistence On PostgreSQL",
+  "statement": "Identity data is stored in PostgreSQL accessed through a typed query layer.",
+  "verification": [
+    "npm test -- --grep DEC-IDENTITY-02"
+  ],
+  "metadata": {
+    "rationale": "PostgreSQL is already operated by the team."
+  },
+  "links": {
+    "constrains": [
+      "IDENTITY",
+      "IDENTITY-04"
+    ]
+  }
+}

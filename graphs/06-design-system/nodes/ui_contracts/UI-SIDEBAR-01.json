@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-SIDEBAR-01",
+  "type": "ui_contract",
+  "title": "Sidebar Contract",
+  "statement": "The sidebar supports nested items and a collapsed icon-only mode.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Sidebar stories render all states without console errors"
+    },
+    "npm run test:a11y -- sidebar"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-ICONBTN-01",
+      "TOKENS"
+    ]
+  }
+}

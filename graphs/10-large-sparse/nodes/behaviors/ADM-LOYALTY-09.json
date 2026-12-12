@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOYALTY-09",
+  "type": "behavior",
+  "title": "Watch Tier",
+  "expectation": "When a user watches the tier, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-LOYALTY-09",
+  "links": {
+    "depends_on": [
+      "ADM-LOYALTY-03",
+      "DEC-ADM-LOYALTY-01"
+    ],
+    "implements": [
+      "DOM-ADM-LOYALTY-03"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

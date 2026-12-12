@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-LINT-01",
+  "type": "pipeline",
+  "title": "Lint Stage",
+  "statement": "The lint stage runs on every merge and must pass before the next stage starts.",
+  "verification": [
+    "make lint"
+  ]
+}

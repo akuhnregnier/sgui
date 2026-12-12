@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TASKS-19",
+  "type": "behavior",
+  "title": "Restore Task",
+  "expectation": "When a user restores an archived task, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-TASKS-19",
+  "links": {
+    "depends_on": [
+      "ADM-TASKS-01",
+      "ADM-TASKS-18"
+    ]
+  }
+}

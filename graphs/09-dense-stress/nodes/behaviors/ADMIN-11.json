@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-11",
+  "type": "behavior",
+  "title": "Share Feature Flag",
+  "expectation": "When a user shares the feature flag with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ADMIN-11",
+  "links": {
+    "depends_on": [
+      "ADMIN-02",
+      "ADMIN-10",
+      "SEARCH-13",
+      "FILES-14",
+      "ANALYTICS-12",
+      "DEC-ADMIN-01"
+    ],
+    "implements": [
+      "DOM-ADMIN-02",
+      "API-ADMIN-01",
+      "DOM-FILES-01"
+    ]
+  }
+}

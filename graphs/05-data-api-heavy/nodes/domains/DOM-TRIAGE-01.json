@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-TRIAGE-01",
+  "type": "domain",
+  "title": "Triage Level",
+  "statement": "Triage level is an ordinal urgency from 1 to 5 assigned at intake.",
+  "verification": [
+    "npm test -- --grep DOM-TRIAGE-01"
+  ]
+}

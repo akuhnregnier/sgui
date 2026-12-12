@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CRM-10",
+  "type": "behavior",
+  "title": "Cache Contact Lookups",
+  "expectation": "When the contact is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep ADM-CRM-10",
+  "links": {
+    "depends_on": [
+      "ADM-CRM-01"
+    ],
+    "implements": [
+      "API-ADM-CRM-01"
+    ]
+  }
+}

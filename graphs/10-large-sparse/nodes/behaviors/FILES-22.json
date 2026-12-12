@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FILES-22",
+  "type": "behavior",
+  "title": "Edit File",
+  "expectation": "When a user saves changes to the file, the system validates the input and updates the stored file.",
+  "verification": "npm test -- --grep FILES-22",
+  "links": {
+    "depends_on": [
+      "FILES-01"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-11",
+  "type": "behavior",
+  "title": "Export Incident Data",
+  "expectation": "When a user requests an export of incident data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep ALERTS-11",
+  "links": {
+    "depends_on": [
+      "ALERTS-02"
+    ],
+    "implements": [
+      "API-ALERTS-01"
+    ]
+  }
+}

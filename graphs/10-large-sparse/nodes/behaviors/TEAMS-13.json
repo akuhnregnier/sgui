@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-13",
+  "type": "behavior",
+  "title": "Validate Team Input",
+  "expectation": "When the team form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep TEAMS-13",
+  "links": {
+    "depends_on": [
+      "TEAMS-01"
+    ]
+  }
+}

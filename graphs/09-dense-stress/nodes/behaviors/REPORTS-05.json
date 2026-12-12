@@ -1,0 +1,20 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "REPORTS-05",
+  "type": "behavior",
+  "title": "View Dashboard Details",
+  "expectation": "When a user opens the dashboard, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep REPORTS-05",
+  "links": {
+    "depends_on": [
+      "REPORTS-02",
+      "MESSAGING-05",
+      "MESSAGING-10",
+      "DEC-REPORTS-01"
+    ],
+    "implements": [
+      "DOM-REPORTS-02",
+      "API-REPORTS-01"
+    ]
+  }
+}

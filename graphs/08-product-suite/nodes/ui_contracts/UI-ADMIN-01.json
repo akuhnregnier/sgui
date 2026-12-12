@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-ADMIN-01",
+  "type": "ui_contract",
+  "title": "Administration User Role List",
+  "statement": "The user role list renders loading, empty, error and populated states, with keyboard-reachable row actions.",
+  "constraints": [
+    "Empty state offers a primary create action"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "The user role list shows all four states in Storybook"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "01-todo",
+    "file": "01-todo.json",
+    "title": "Todo List",
+    "description": "Tiny single-feature todo app made of behaviors only.",
+    "nodeCount": 6,
+    "edgeCount": 9,
+    "nodeTypes": {
+      "feature": 1,
+      "behavior": 5
+    }
+  },
+  {
+    "id": "02-auth",
+    "file": "02-auth.json",
+    "title": "User Authentication",
+    "description": "One feature with nine behaviors, a domain concept, decisions with a supersedes link and a rate-limit policy.",
+    "nodeCount": 15,
+    "edgeCount": 36,
+    "nodeTypes": {
+      "feature": 1,
+      "behavior": 9,
+      "domain": 1,
+      "decision": 3,
+      "policy": 1
+    }
+  },
+  {
+    "id": "03-layered-webapp",
+    "file": "03-layered-webapp.json",
+    "title": "Recipe Box (layered web app)",
+    "description": "Layers (platform, data, UI kit) and five features with behaviors, decisions, policies and domain nodes.",
+    "nodeCount": 37,
+    "edgeCount": 76,
+    "nodeTypes": {
+      "layer": 3,
+      "feature": 5,
+      "decision": 3,
+      "foundation": 2,
+      "policy": 2,
+      "domain": 2,
+      "design_token": 1,
+      "api_contract": 1,
+      "behavior": 18
+    }
+  },
+  {
+    "id": "04-decision-heavy",
+    "file": "04-decision-heavy.json",
+    "title": "Ledger Platform Architecture",
+    "description": "Decision-dense architecture graph: supersedes chains, categories, policies, foundations and few behaviors.",
+    "nodeCount": 56,
+    "edgeCount": 114,
+    "nodeTypes": {
+      "layer": 1,
+      "feature": 3,
+      "decision": 28,
+      "policy": 6,
+      "foundation": 3,
+      "domain": 3,
+      "behavior": 12
+    }
+  },
+  {
+    "id": "05-data-api-heavy",
+    "file": "05-data-api-heavy.json",
+    "title": "Clinic Platform (data model and API heavy)",
+    "description": "Data models, REST and event contracts, domain concepts and behaviors for a clinic system.",
+    "nodeCount": 76,
+    "edgeCount": 144,
+    "nodeTypes": {
+      "layer": 1,
+      "decision": 5,
+      "data_model": 14,
+      "api_contract": 20,
+      "domain": 6,
+      "feature": 4,
+      "behavior": 21,
+      "policy": 3,
+      "foundation": 2
+    }
+  },
+  {
+    "id": "06-design-system",
+    "file": "06-design-system.json",
+    "title": "Design System (tokens and UI contracts)",
+    "description": "Design tokens derived from pinned artifacts, 40 UI component contracts and accessibility behaviors.",
+    "nodeCount": 100,
+    "edgeCount": 295,
+    "nodeTypes": {
+      "layer": 1,
+      "feature": 3,
+      "artifact": 2,
+      "design_token": 33,
+      "ui_contract": 44,
+      "behavior": 10,
+      "policy": 4,
+      "decision": 3
+    }
+  },
+  {
+    "id": "07-pipeline-equivalence",
+    "file": "07-pipeline-equivalence.json",
+    "title": "Data Platform Delivery (pipelines, artifacts, equivalence)",
+    "description": "Pinned artifacts, a DAG of pipeline stages derived from them and equivalence contracts verified by stages.",
+    "nodeCount": 151,
+    "edgeCount": 286,
+    "nodeTypes": {
+      "layer": 2,
+      "artifact": 28,
+      "pipeline": 29,
+      "equivalence_contract": 8,
+      "feature": 6,
+      "behavior": 54,
+      "decision": 8,
+      "policy": 10,
+      "foundation": 6
+    }
+  },
+  {
+    "id": "08-product-suite",
+    "file": "08-product-suite.json",
+    "title": "Product Suite (multi-feature)",
+    "description": "Large multi-feature SaaS product with all node types and moderate cross-feature coupling.",
+    "nodeCount": 400,
+    "edgeCount": 1022,
+    "nodeTypes": {
+      "layer": 4,
+      "decision": 43,
+      "foundation": 3,
+      "artifact": 1,
+      "design_token": 6,
+      "pipeline": 6,
+      "equivalence_contract": 1,
+      "policy": 12,
+      "feature": 22,
+      "domain": 57,
+      "data_model": 18,
+      "api_contract": 19,
+      "ui_contract": 13,
+      "behavior": 195
+    }
+  },
+  {
+    "id": "09-dense-stress",
+    "file": "09-dense-stress.json",
+    "title": "Dense Stress Graph",
+    "description": "Highly connected stress graph: many cross-feature dependencies and implements edges.",
+    "nodeCount": 1000,
+    "edgeCount": 4533,
+    "nodeTypes": {
+      "layer": 4,
+      "decision": 84,
+      "foundation": 3,
+      "artifact": 1,
+      "design_token": 6,
+      "pipeline": 6,
+      "equivalence_contract": 1,
+      "policy": 20,
+      "feature": 40,
+      "domain": 122,
+      "data_model": 40,
+      "api_contract": 40,
+      "ui_contract": 30,
+      "behavior": 603
+    }
+  },
+  {
+    "id": "10-large-sparse",
+    "file": "10-large-sparse.json",
+    "title": "Large Sparse Graph",
+    "description": "Very large mostly-behavior graph with sparse cross-links.",
+    "nodeCount": 2500,
+    "edgeCount": 6336,
+    "nodeTypes": {
+      "layer": 4,
+      "decision": 113,
+      "foundation": 3,
+      "artifact": 1,
+      "design_token": 6,
+      "pipeline": 6,
+      "equivalence_contract": 1,
+      "policy": 16,
+      "feature": 80,
+      "domain": 68,
+      "ui_contract": 21,
+      "api_contract": 20,
+      "data_model": 22,
+      "behavior": 2139
+    }
+  }
+]

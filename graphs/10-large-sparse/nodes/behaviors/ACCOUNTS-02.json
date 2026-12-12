@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ACCOUNTS-02",
+  "type": "behavior",
+  "title": "Create Profile",
+  "expectation": "When a user submits the new profile form with valid data, the system stores the profile and shows it in the list.",
+  "verification": "npm test -- --grep ACCOUNTS-02",
+  "links": {
+    "implements": [
+      "DOM-ACCOUNTS-02"
+    ],
+    "depends_on": [
+      "DEC-ACCOUNTS-01"
+    ]
+  }
+}

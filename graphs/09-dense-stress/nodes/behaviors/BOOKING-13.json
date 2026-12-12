@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BOOKING-13",
+  "type": "behavior",
+  "title": "Reorder Reservation",
+  "expectation": "When a user drags the reservation to a new position, the new order is saved and persists after reload.",
+  "verification": "npm test -- --grep BOOKING-13",
+  "links": {
+    "depends_on": [
+      "BOOKING-01",
+      "ORDERS-06",
+      "FINANCE-08"
+    ],
+    "implements": [
+      "DOM-BOOKING-01"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

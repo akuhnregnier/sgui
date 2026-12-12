@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-24",
+  "type": "behavior",
+  "title": "Watch Audit Entry",
+  "expectation": "When a user watches the audit entry, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADMIN-24",
+  "links": {
+    "depends_on": [
+      "ADMIN-03",
+      "ADMIN-23",
+      "CHECKOUT-17"
+    ]
+  }
+}

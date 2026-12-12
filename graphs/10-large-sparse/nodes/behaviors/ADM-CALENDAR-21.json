@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CALENDAR-21",
+  "type": "behavior",
+  "title": "Tag Availability Slot",
+  "expectation": "When a user adds a tag to the availability slot, the availability slot appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-CALENDAR-21",
+  "links": {
+    "depends_on": [
+      "ADM-CALENDAR-03"
+    ],
+    "implements": [
+      "API-ADM-CALENDAR-01"
+    ]
+  }
+}

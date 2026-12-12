@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-TEN-02",
+  "type": "decision",
+  "category": "architecture",
+  "title": "Row-Level Security Per Tenant",
+  "statement": "All tenants share tables; PostgreSQL row-level security enforces tenant isolation.",
+  "verification": [
+    "npm test -- --grep DEC-TEN-02"
+  ],
+  "metadata": {
+    "rationale": "Thousands of schemas made migrations take hours."
+  },
+  "links": {
+    "constrains": [
+      "LEDGER",
+      "REPORTING"
+    ],
+    "supersedes": [
+      "DEC-TEN-01"
+    ]
+  }
+}

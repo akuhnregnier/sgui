@@ -1,0 +1,43 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES",
+  "type": "feature",
+  "title": "Devices",
+  "description": "Devices capability: device, firmware release, telemetry stream.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT"
+    ],
+    "contains": [
+      "DEVICES-01",
+      "DEVICES-02",
+      "DEVICES-03",
+      "DEVICES-04",
+      "DEVICES-05",
+      "DEVICES-06",
+      "DEVICES-07",
+      "DEVICES-08",
+      "DEVICES-09",
+      "DEVICES-10",
+      "DEVICES-11",
+      "DEVICES-12",
+      "DEVICES-13",
+      "DEVICES-14",
+      "DEVICES-15",
+      "DEVICES-16",
+      "DEVICES-17",
+      "DEVICES-18",
+      "DEVICES-19",
+      "DEVICES-20",
+      "DEVICES-21",
+      "DEVICES-22",
+      "DEVICES-23",
+      "DEVICES-24",
+      "DEVICES-25",
+      "DEVICES-26",
+      "DEVICES-27"
+    ]
+  }
+}

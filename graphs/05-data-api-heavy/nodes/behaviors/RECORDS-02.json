@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "RECORDS-02",
+  "type": "behavior",
+  "title": "Sign Visit Note",
+  "expectation": "When a provider signs a visit note, it becomes immutable and a note signed event is emitted.",
+  "verification": "npm test -- --grep RECORDS-02",
+  "links": {
+    "implements": [
+      "API-EVT-VISIT-NOTE-SIGNED",
+      "DOM-ENC-01"
+    ]
+  }
+}

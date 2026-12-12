@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "AUTH-07",
+  "type": "behavior",
+  "title": "Session Expiry",
+  "expectation": "When a session has been idle for 30 minutes, the next request is rejected and the user is redirected to login.",
+  "verification": "npm test -- --grep AUTH-07",
+  "links": {
+    "depends_on": [
+      "AUTH-03"
+    ],
+    "implements": [
+      "DOM-USER-01"
+    ]
+  }
+}

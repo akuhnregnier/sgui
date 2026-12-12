@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-MOTION-01",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Motion Is Optional",
+  "statement": "No information is conveyed by motion alone and all motion honours prefers-reduced-motion.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:motion"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "DS-OVERLAY"
+    ]
+  }
+}

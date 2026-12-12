@@ -1,0 +1,31 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-SEC-02",
+  "type": "policy",
+  "severity": "hard",
+  "title": "Dependency Vulnerability Gate",
+  "statement": "Builds fail when a dependency has a known critical vulnerability.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm audit --audit-level=critical"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "OPS",
+      "CONNECT",
+      "SUPPORT",
+      "ADM-MODERATE",
+      "ADM-EXPENSES",
+      "IDENTITY",
+      "ADM-FINANCE",
+      "ADM-PAYROLL",
+      "LOCALE",
+      "ADM-CATALOG",
+      "SEARCH",
+      "ORDERS",
+      "CATALOG"
+    ]
+  }
+}

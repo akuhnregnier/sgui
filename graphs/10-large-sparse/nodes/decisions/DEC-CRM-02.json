@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-CRM-02",
+  "type": "decision",
+  "category": "pattern",
+  "title": "Customer Relations Emits Domain Events",
+  "statement": "Customer Relations state changes are published as immutable domain events via a transactional outbox.",
+  "verification": [
+    "npm test -- --grep DEC-CRM-02"
+  ],
+  "metadata": {
+    "rationale": "Other capabilities react without coupling to internals."
+  },
+  "links": {
+    "constrains": [
+      "CRM",
+      "CRM-13"
+    ],
+    "supersedes": [
+      "DEC-CRM-01"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ART-FIXT",
+  "type": "artifact",
+  "title": "Test Fixtures (Pinned)",
+  "statement": "Pinned input: test fixtures.",
+  "verification": [
+    "specgraph verify-artifacts --id ART-FIXT"
+  ],
+  "artifact": {
+    "sha256": "9106afec5bbd11fa745b46e561f7bfc6a4368a7018d655854f8e9242ed4e55a9",
+    "source": "tests/fixtures.tar.zst",
+    "format": "tar.zst"
+  }
+}

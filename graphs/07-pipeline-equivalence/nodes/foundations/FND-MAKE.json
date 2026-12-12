@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-MAKE",
+  "type": "foundation",
+  "title": "Makefile Entry Points",
+  "statement": "A Makefile exposes one target per pipeline stage.",
+  "verification": [
+    "make -n stage-lint"
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-ENV-01"
+    ]
+  }
+}

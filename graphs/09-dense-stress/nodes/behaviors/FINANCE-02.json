@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-02",
+  "type": "behavior",
+  "title": "Create Account Code",
+  "expectation": "When a user submits the new account code form with valid data, the system stores the account code and shows it in the list.",
+  "verification": "npm test -- --grep FINANCE-02",
+  "links": {
+    "depends_on": [
+      "FINANCE-01",
+      "SUPPORT-11",
+      "CHECKOUT-04",
+      "DEC-FINANCE-01"
+    ],
+    "implements": [
+      "DOM-FINANCE-02"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MEDIA-11",
+  "type": "behavior",
+  "title": "Delete Album",
+  "expectation": "When a user confirms deletion of the album, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep MEDIA-11",
+  "links": {
+    "depends_on": [
+      "MEDIA-02",
+      "BOOKING-06"
+    ],
+    "implements": [
+      "API-MEDIA-01"
+    ]
+  }
+}

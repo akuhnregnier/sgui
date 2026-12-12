@@ -1,0 +1,10 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOM-JE-01",
+  "type": "domain",
+  "title": "Journal Entry",
+  "statement": "A journal entry is an immutable set of two or more lines whose debits equal credits per currency.",
+  "verification": [
+    "npm test -- --grep DOM-JE-01"
+  ]
+}

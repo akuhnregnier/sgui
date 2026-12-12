@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-BOOKING-22",
+  "type": "behavior",
+  "title": "Edit Reservation",
+  "expectation": "When a user saves changes to the reservation, the system validates the input and updates the stored reservation.",
+  "verification": "npm test -- --grep ADM-BOOKING-22",
+  "links": {
+    "depends_on": [
+      "ADM-BOOKING-01",
+      "ADM-BOOKING-21"
+    ]
+  }
+}

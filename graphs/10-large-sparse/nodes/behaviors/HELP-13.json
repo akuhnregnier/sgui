@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "HELP-13",
+  "type": "behavior",
+  "title": "Validate Article Input",
+  "expectation": "When the article form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep HELP-13",
+  "links": {
+    "depends_on": [
+      "HELP-01"
+    ]
+  }
+}

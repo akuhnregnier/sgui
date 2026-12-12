@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "MESSAGING-10",
+  "type": "behavior",
+  "title": "Cache Message Lookups",
+  "expectation": "When the message is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep MESSAGING-10",
+  "links": {
+    "depends_on": [
+      "MESSAGING-01",
+      "MESSAGING-09"
+    ]
+  }
+}

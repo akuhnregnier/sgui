@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-06",
+  "type": "behavior",
+  "title": "Tag Folder",
+  "expectation": "When a user adds a tag to the folder, the folder appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep DOCS-06",
+  "links": {
+    "depends_on": [
+      "DOCS-03",
+      "PROJECTS-26"
+    ]
+  }
+}

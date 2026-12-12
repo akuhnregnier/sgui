@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "LOYALTY-02",
+  "type": "behavior",
+  "title": "Create Points Balance",
+  "expectation": "When a user submits the new points balance form with valid data, the system stores the points balance and shows it in the list.",
+  "verification": "npm test -- --grep LOYALTY-02",
+  "links": {
+    "depends_on": [
+      "CRM-06",
+      "SUPPORT-08",
+      "DEC-LOYALTY-01"
+    ],
+    "implements": [
+      "DOM-LOYALTY-02",
+      "API-LOYALTY-01"
+    ]
+  }
+}

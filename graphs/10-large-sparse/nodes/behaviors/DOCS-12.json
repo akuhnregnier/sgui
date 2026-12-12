@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-12",
+  "type": "behavior",
+  "title": "Notify On Folder Change",
+  "expectation": "When the folder changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep DOCS-12",
+  "links": {
+    "depends_on": [
+      "DOCS-03"
+    ]
+  }
+}

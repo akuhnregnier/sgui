@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-15",
+  "type": "behavior",
+  "title": "Comment On Audit Entry",
+  "expectation": "When a user posts a comment on the audit entry, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep ADM-ADMIN-15",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-03"
+    ]
+  }
+}

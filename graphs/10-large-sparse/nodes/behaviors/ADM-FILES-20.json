@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-FILES-20",
+  "type": "behavior",
+  "title": "View Upload Details",
+  "expectation": "When a user opens the upload, the system displays its full details within 300 ms.",
+  "verification": "npm test -- --grep ADM-FILES-20",
+  "links": {
+    "depends_on": [
+      "ADM-FILES-02"
+    ]
+  }
+}

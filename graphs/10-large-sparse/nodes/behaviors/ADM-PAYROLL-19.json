@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PAYROLL-19",
+  "type": "behavior",
+  "title": "Restore Pay Run",
+  "expectation": "When a user restores an archived pay run, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-PAYROLL-19",
+  "links": {
+    "depends_on": [
+      "ADM-PAYROLL-01"
+    ],
+    "implements": [
+      "DOM-ADM-PAYROLL-01"
+    ]
+  }
+}

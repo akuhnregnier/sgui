@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-15",
+  "type": "behavior",
+  "title": "Validate Membership Input",
+  "expectation": "When the membership form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep TEAMS-15",
+  "links": {
+    "depends_on": [
+      "TEAMS-03"
+    ]
+  }
+}

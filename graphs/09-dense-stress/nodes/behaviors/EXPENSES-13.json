@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EXPENSES-13",
+  "type": "behavior",
+  "title": "Comment On Expense",
+  "expectation": "When a user posts a comment on the expense, it is appended to the discussion and visible to collaborators.",
+  "verification": "npm test -- --grep EXPENSES-13",
+  "links": {
+    "depends_on": [
+      "EXPENSES-01",
+      "EXPENSES-12",
+      "TASKS-05",
+      "HELP-02",
+      "DEC-EXPENSES-01"
+    ],
+    "implements": [
+      "DOM-EXPENSES-01",
+      "DOM-WEBHOOKS-01"
+    ]
+  }
+}

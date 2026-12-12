@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-03",
+  "type": "behavior",
+  "title": "Create Cohort",
+  "expectation": "When a user submits the new cohort form with valid data, the system stores the cohort and shows it in the list.",
+  "verification": "npm test -- --grep ANALYTICS-03",
+  "links": {
+    "depends_on": [
+      "DOCS-03",
+      "MESSAGING-08",
+      "REPORTS-11",
+      "DEC-ANALYTICS-01"
+    ],
+    "implements": [
+      "DOM-ANALYTICS-03"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "IDENTITY-26",
+  "type": "behavior",
+  "title": "Delete Session",
+  "expectation": "When a user confirms deletion of the session, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep IDENTITY-26",
+  "links": {
+    "depends_on": [
+      "IDENTITY-02"
+    ],
+    "implements": [
+      "DOM-IDENTITY-02"
+    ]
+  }
+}

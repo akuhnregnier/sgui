@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ANALYTICS-26",
+  "type": "behavior",
+  "title": "Share Funnel",
+  "expectation": "When a user shares the funnel with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ANALYTICS-26",
+  "links": {
+    "depends_on": [
+      "ANALYTICS-02"
+    ]
+  }
+}

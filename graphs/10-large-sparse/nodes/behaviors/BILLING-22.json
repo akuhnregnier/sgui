@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BILLING-22",
+  "type": "behavior",
+  "title": "Archive Payment Method",
+  "expectation": "When a user archives the payment method, it disappears from default views but stays retrievable.",
+  "verification": "npm test -- --grep BILLING-22",
+  "links": {
+    "depends_on": [
+      "BILLING-02"
+    ],
+    "implements": [
+      "DOM-BILLING-02"
+    ]
+  }
+}

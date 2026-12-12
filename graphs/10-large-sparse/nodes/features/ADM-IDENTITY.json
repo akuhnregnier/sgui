@@ -1,0 +1,41 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-IDENTITY",
+  "type": "feature",
+  "title": "Admin Identity",
+  "description": "Admin Identity capability: identity provider, session, api key.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA"
+    ],
+    "contains": [
+      "ADM-IDENTITY-01",
+      "ADM-IDENTITY-02",
+      "ADM-IDENTITY-03",
+      "ADM-IDENTITY-04",
+      "ADM-IDENTITY-05",
+      "ADM-IDENTITY-06",
+      "ADM-IDENTITY-07",
+      "ADM-IDENTITY-08",
+      "ADM-IDENTITY-09",
+      "ADM-IDENTITY-10",
+      "ADM-IDENTITY-11",
+      "ADM-IDENTITY-12",
+      "ADM-IDENTITY-13",
+      "ADM-IDENTITY-14",
+      "ADM-IDENTITY-15",
+      "ADM-IDENTITY-16",
+      "ADM-IDENTITY-17",
+      "ADM-IDENTITY-18",
+      "ADM-IDENTITY-19",
+      "ADM-IDENTITY-20",
+      "ADM-IDENTITY-21",
+      "ADM-IDENTITY-22",
+      "ADM-IDENTITY-23",
+      "ADM-IDENTITY-24",
+      "ADM-IDENTITY-25",
+      "ADM-IDENTITY-26"
+    ]
+  }
+}

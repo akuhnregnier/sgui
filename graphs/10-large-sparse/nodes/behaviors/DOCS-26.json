@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-26",
+  "type": "behavior",
+  "title": "Cache Revision Lookups",
+  "expectation": "When the revision is requested repeatedly, the system serves it from cache until it changes.",
+  "verification": "npm test -- --grep DOCS-26",
+  "links": {
+    "depends_on": [
+      "DOCS-02"
+    ]
+  }
+}

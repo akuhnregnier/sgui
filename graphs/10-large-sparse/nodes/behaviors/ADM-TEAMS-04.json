@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-TEAMS-04",
+  "type": "behavior",
+  "title": "Tag Team",
+  "expectation": "When a user adds a tag to the team, the team appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-TEAMS-04",
+  "links": {
+    "depends_on": [
+      "ADM-TEAMS-01"
+    ],
+    "implements": [
+      "DOM-ADM-TEAMS-01"
+    ]
+  }
+}

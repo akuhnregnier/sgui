@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-FIELD-01",
+  "type": "ui_contract",
+  "title": "Form Field Contract",
+  "statement": "A form field pairs a label, control, hint and error message with correct aria wiring.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Form Field stories render all states without console errors"
+    },
+    "npm run test:a11y -- field"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-INPUT-01",
+      "TOKENS"
+    ]
+  }
+}

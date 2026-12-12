@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-PEOPLE-20",
+  "type": "behavior",
+  "title": "Sort Leave Request List",
+  "expectation": "When a user clicks a column header in the leave request list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-PEOPLE-20",
+  "links": {
+    "depends_on": [
+      "ADM-PEOPLE-02"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "EQ-BUILD-01",
+  "type": "equivalence_contract",
+  "title": "Reproducible Build",
+  "statement": "Two builds of the same commit produce byte-identical container image digests.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make equivalence-build"
+    }
+  ],
+  "links": {
+    "verified_by": [
+      "PIPE-IMAGE",
+      "PIPE-SIGN"
+    ]
+  }
+}

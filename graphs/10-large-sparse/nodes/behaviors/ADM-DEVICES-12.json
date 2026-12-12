@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-12",
+  "type": "behavior",
+  "title": "Delete Telemetry Stream",
+  "expectation": "When a user confirms deletion of the telemetry stream, the system removes it and records an audit entry.",
+  "verification": "npm test -- --grep ADM-DEVICES-12",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-03"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEC-LIN-01",
+  "type": "decision",
+  "category": "interface",
+  "title": "OpenLineage Events",
+  "statement": "Jobs emit OpenLineage events to a central collector.",
+  "verification": [
+    "npm test -- --grep DEC-LIN-01"
+  ],
+  "metadata": {
+    "rationale": "Vendor-neutral lineage."
+  },
+  "links": {
+    "constrains": [
+      "LINEAGE"
+    ]
+  }
+}

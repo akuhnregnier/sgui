@@ -1,0 +1,26 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN",
+  "type": "feature",
+  "title": "Administration",
+  "description": "Administration capability: user role, feature flag, audit entry.",
+  "links": {
+    "depends_on": [
+      "PLATFORM",
+      "DATA",
+      "UI-KIT",
+      "REPORTS"
+    ],
+    "contains": [
+      "ADMIN-01",
+      "ADMIN-02",
+      "ADMIN-03",
+      "ADMIN-04",
+      "ADMIN-05",
+      "ADMIN-06",
+      "ADMIN-07",
+      "ADMIN-08",
+      "ADMIN-09"
+    ]
+  }
+}

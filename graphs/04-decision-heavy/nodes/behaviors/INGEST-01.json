@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "INGEST-01",
+  "type": "behavior",
+  "title": "Import Bank File",
+  "expectation": "When a CAMT.053 file is uploaded, each statement line becomes an external transaction.",
+  "verification": "npm test -- --grep INGEST-01",
+  "links": {
+    "implements": [
+      "DOM-TXN-01"
+    ]
+  }
+}

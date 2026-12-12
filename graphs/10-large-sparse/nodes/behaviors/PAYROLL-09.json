@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-09",
+  "type": "behavior",
+  "title": "Paginate Deduction List",
+  "expectation": "When a user scrolls to the end of the deduction list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep PAYROLL-09",
+  "links": {
+    "depends_on": [
+      "PAYROLL-03"
+    ]
+  }
+}

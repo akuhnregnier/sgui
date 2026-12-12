@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DEVICES-18",
+  "type": "behavior",
+  "title": "Filter Telemetry Stream List",
+  "expectation": "When a user applies a filter to the telemetry stream list, only matching entries remain visible.",
+  "verification": "npm test -- --grep DEVICES-18",
+  "links": {
+    "depends_on": [
+      "DEVICES-03"
+    ]
+  }
+}

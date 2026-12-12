@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PROJECTS-08",
+  "type": "behavior",
+  "title": "Edit Milestone",
+  "expectation": "When a user saves changes to the milestone, the system validates the input and updates the stored milestone.",
+  "verification": "npm test -- --grep PROJECTS-08",
+  "links": {
+    "depends_on": [
+      "PROJECTS-02",
+      "PROJECTS-07",
+      "CART-01",
+      "INVENTORY-11",
+      "DEC-PROJECTS-01"
+    ],
+    "implements": [
+      "DOM-PROJECTS-02",
+      "DOM-ANALYTICS-01"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CART-11",
+  "type": "behavior",
+  "title": "Notify On Coupon Change",
+  "expectation": "When the coupon changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep ADM-CART-11",
+  "links": {
+    "depends_on": [
+      "ADM-CART-02"
+    ]
+  }
+}

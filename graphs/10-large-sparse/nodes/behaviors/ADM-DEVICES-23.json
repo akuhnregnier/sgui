@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-23",
+  "type": "behavior",
+  "title": "Paginate Firmware Release List",
+  "expectation": "When a user scrolls to the end of the firmware release list, the next page of 25 entries is loaded.",
+  "verification": "npm test -- --grep ADM-DEVICES-23",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-02"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-LOYALTY-06",
+  "type": "behavior",
+  "title": "Tag Tier",
+  "expectation": "When a user adds a tag to the tier, the tier appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-LOYALTY-06",
+  "links": {
+    "depends_on": [
+      "ADM-LOYALTY-03"
+    ],
+    "implements": [
+      "DOM-ADM-LOYALTY-03"
+    ]
+  }
+}

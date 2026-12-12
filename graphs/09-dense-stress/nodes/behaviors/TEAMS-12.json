@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TEAMS-12",
+  "type": "behavior",
+  "title": "Notify On Membership Change",
+  "expectation": "When the membership changes, each subscriber receives a notification within one minute.",
+  "verification": "npm test -- --grep TEAMS-12",
+  "links": {
+    "depends_on": [
+      "TEAMS-03",
+      "FILES-03",
+      "SEARCH-08",
+      "DEC-TEAMS-01"
+    ],
+    "implements": [
+      "DOM-TEAMS-03"
+    ]
+  }
+}

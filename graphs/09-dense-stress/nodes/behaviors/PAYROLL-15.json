@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-15",
+  "type": "behavior",
+  "title": "Import Deduction Data",
+  "expectation": "When a user uploads a CSV of deduction records, valid rows are stored and invalid rows are reported.",
+  "verification": "npm test -- --grep PAYROLL-15",
+  "links": {
+    "depends_on": [
+      "PAYROLL-03",
+      "PAYROLL-14",
+      "CRM-11",
+      "FILES-05",
+      "DEC-PAYROLL-01"
+    ],
+    "implements": [
+      "DOM-PAYROLL-03",
+      "DOM-ALERTS-01"
+    ]
+  }
+}

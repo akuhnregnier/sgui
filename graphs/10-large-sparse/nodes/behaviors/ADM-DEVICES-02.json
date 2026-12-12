@@ -1,0 +1,8 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-02",
+  "type": "behavior",
+  "title": "Create Firmware Release",
+  "expectation": "When a user submits the new firmware release form with valid data, the system stores the firmware release and shows it in the list.",
+  "verification": "npm test -- --grep ADM-DEVICES-02"
+}

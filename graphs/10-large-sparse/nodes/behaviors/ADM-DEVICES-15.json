@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DEVICES-15",
+  "type": "behavior",
+  "title": "Search Telemetry Stream",
+  "expectation": "When a user types in the telemetry stream search box, the system lists matching results ordered by relevance.",
+  "verification": "npm test -- --grep ADM-DEVICES-15",
+  "links": {
+    "depends_on": [
+      "ADM-DEVICES-03"
+    ]
+  }
+}

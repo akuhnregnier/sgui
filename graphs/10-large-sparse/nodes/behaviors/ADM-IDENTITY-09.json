@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-IDENTITY-09",
+  "type": "behavior",
+  "title": "Rate Limit Api Key Writes",
+  "expectation": "When a client exceeds 60 api key writes per minute, further writes are rejected with 429.",
+  "verification": "npm test -- --grep ADM-IDENTITY-09",
+  "links": {
+    "depends_on": [
+      "ADM-IDENTITY-03"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FND-REPO",
+  "type": "foundation",
+  "title": "Repository Layout",
+  "statement": "The repository has pipelines/, warehouse/, infra/ and ops/ directories.",
+  "verification": [
+    "test -d pipelines",
+    "test -d warehouse",
+    "test -d infra",
+    "test -d ops"
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-ORCH-01"
+    ]
+  }
+}

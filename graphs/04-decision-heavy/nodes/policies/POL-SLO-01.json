@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-SLO-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Posting Latency Objective",
+  "statement": "The 99th percentile latency of POST /journal-entries is below 300 ms over 30 days.",
+  "verification": [
+    {
+      "kind": "policy",
+      "ruleId": "POL-SLO-01"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "LEDGER"
+    ]
+  }
+}

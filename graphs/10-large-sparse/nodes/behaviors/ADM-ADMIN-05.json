@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ADMIN-05",
+  "type": "behavior",
+  "title": "Restore Feature Flag",
+  "expectation": "When a user restores an archived feature flag, it reappears in default views with its history intact.",
+  "verification": "npm test -- --grep ADM-ADMIN-05",
+  "links": {
+    "depends_on": [
+      "ADM-ADMIN-02",
+      "ADM-ADMIN-04"
+    ]
+  }
+}

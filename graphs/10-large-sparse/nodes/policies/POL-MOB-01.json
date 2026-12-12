@@ -1,0 +1,37 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "POL-MOB-01",
+  "type": "policy",
+  "severity": "soft",
+  "title": "Touch Target Size",
+  "statement": "Interactive elements are at least 44 by 44 CSS pixels on touch devices.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "npm run test:touch"
+    }
+  ],
+  "links": {
+    "constrains": [
+      "ADM-CHECKOUT",
+      "TEAMS",
+      "SEARCH",
+      "ADM-SHIPPING",
+      "ADM-FINANCE",
+      "ALERTS",
+      "ADM-NOTIFY",
+      "ANALYTICS",
+      "ADM-TEAMS",
+      "ADM-CRM",
+      "ADM-BILLING",
+      "ADM-EXPENSES",
+      "REPORTS",
+      "BACKUP",
+      "ADM-TASKS",
+      "ADM-ACCOUNTS",
+      "DOCS",
+      "MODERATE",
+      "INVENTORY"
+    ]
+  }
+}

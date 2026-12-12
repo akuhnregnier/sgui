@@ -1,0 +1,17 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-DOCS-06",
+  "type": "behavior",
+  "title": "Tag Folder",
+  "expectation": "When a user adds a tag to the folder, the folder appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep ADM-DOCS-06",
+  "links": {
+    "depends_on": [
+      "ADM-DOCS-03",
+      "ANALYTICS-26"
+    ],
+    "implements": [
+      "DOM-ADM-DOCS-03"
+    ]
+  }
+}

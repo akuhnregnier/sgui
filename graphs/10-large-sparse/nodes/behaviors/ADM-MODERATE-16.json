@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-MODERATE-16",
+  "type": "behavior",
+  "title": "Bulk Update Report",
+  "expectation": "When a user selects several report entries and applies a change, all selected entries are updated together.",
+  "verification": "npm test -- --grep ADM-MODERATE-16",
+  "links": {
+    "depends_on": [
+      "ADM-MODERATE-01"
+    ],
+    "verified_by": [
+      "PIPE-BUILD-01"
+    ]
+  }
+}

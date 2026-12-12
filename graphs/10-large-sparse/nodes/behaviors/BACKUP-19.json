@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "BACKUP-19",
+  "type": "behavior",
+  "title": "Tag Snapshot",
+  "expectation": "When a user adds a tag to the snapshot, the snapshot appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep BACKUP-19",
+  "links": {
+    "depends_on": [
+      "BACKUP-01",
+      "COMMENTS-08"
+    ]
+  }
+}

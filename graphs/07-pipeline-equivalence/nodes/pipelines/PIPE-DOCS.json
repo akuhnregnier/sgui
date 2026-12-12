@@ -1,0 +1,32 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PIPE-DOCS",
+  "type": "pipeline",
+  "title": "Build Documentation",
+  "statement": "The build documentation stage runs after build and fails the pipeline on any error.",
+  "constraints": [
+    "Stage output is stored as an immutable run artifact",
+    "Retries are limited to two and recorded"
+  ],
+  "verification": [
+    {
+      "kind": "command",
+      "command": "make stage-docs",
+      "timeoutSeconds": 1800
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-OPENAPI",
+      "sha256": "bc86429b51ac514e7ee36cc3a2db5a7e20d4c51a50f3e31cefbcd14a3621c700"
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "PIPE-BUILD"
+    ],
+    "derived_from": [
+      "ART-OPENAPI"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ALERTS-25",
+  "type": "behavior",
+  "title": "Share Alert Rule",
+  "expectation": "When a user shares the alert rule with a colleague, the colleague can open it from their own list.",
+  "verification": "npm test -- --grep ALERTS-25",
+  "links": {
+    "depends_on": [
+      "ALERTS-01"
+    ],
+    "implements": [
+      "DOM-ALERTS-01"
+    ]
+  }
+}

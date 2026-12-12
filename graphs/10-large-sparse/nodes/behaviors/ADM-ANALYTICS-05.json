@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ANALYTICS-05",
+  "type": "behavior",
+  "title": "Sort Funnel List",
+  "expectation": "When a user clicks a column header in the funnel list, the entries are reordered by that column.",
+  "verification": "npm test -- --grep ADM-ANALYTICS-05",
+  "links": {
+    "depends_on": [
+      "ADM-ANALYTICS-02",
+      "DEC-ADM-ANALYTICS-01"
+    ]
+  }
+}

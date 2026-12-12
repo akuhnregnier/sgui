@@ -1,0 +1,21 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "PAYROLL-11",
+  "type": "behavior",
+  "title": "Export Pay Slip Data",
+  "expectation": "When a user requests an export of pay slip data, the system produces a CSV file for download.",
+  "verification": "npm test -- --grep PAYROLL-11",
+  "links": {
+    "depends_on": [
+      "PAYROLL-02",
+      "PEOPLE-02",
+      "CONNECT-01",
+      "DEC-PAYROLL-01"
+    ],
+    "implements": [
+      "DOM-PAYROLL-02",
+      "API-PAYROLL-01",
+      "DOM-MEDIA-01"
+    ]
+  }
+}

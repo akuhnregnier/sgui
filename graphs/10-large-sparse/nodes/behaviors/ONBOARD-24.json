@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ONBOARD-24",
+  "type": "behavior",
+  "title": "Edit Sample Dataset",
+  "expectation": "When a user saves changes to the sample dataset, the system validates the input and updates the stored sample dataset.",
+  "verification": "npm test -- --grep ONBOARD-24",
+  "links": {
+    "depends_on": [
+      "ONBOARD-03"
+    ]
+  }
+}

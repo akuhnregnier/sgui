@@ -1,0 +1,81 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/graph.schema.json",
+  "specgraphVersion": "1.0.0",
+  "nodes": [
+    {
+      "id": "AUTH",
+      "path": "nodes/features/AUTH.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "AUTH-01",
+      "path": "nodes/behaviors/AUTH-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-02",
+      "path": "nodes/behaviors/AUTH-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-03",
+      "path": "nodes/behaviors/AUTH-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-04",
+      "path": "nodes/behaviors/AUTH-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-05",
+      "path": "nodes/behaviors/AUTH-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-06",
+      "path": "nodes/behaviors/AUTH-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-07",
+      "path": "nodes/behaviors/AUTH-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-08",
+      "path": "nodes/behaviors/AUTH-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "AUTH-09",
+      "path": "nodes/behaviors/AUTH-09.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DOM-USER-01",
+      "path": "nodes/domains/DOM-USER-01.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DEC-AUTH-01",
+      "path": "nodes/decisions/DEC-AUTH-01.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AUTH-02",
+      "path": "nodes/decisions/DEC-AUTH-02.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-AUTH-03",
+      "path": "nodes/decisions/DEC-AUTH-03.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "POL-AUTH-RATE-01",
+      "path": "nodes/policies/POL-AUTH-RATE-01.json",
+      "expectedType": "policy"
+    }
+  ]
+}

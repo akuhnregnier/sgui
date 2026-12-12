@@ -1,0 +1,29 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DATA",
+  "type": "layer",
+  "title": "Data Layer",
+  "description": "Relational schema for the clinic platform.",
+  "links": {
+    "contains": [
+      "DEC-DATA-01",
+      "DM-PATIENT",
+      "DM-PROVIDER",
+      "DM-LOCATION",
+      "DM-ROOM",
+      "DM-SERVICE",
+      "DM-APPOINTMENT",
+      "DM-INSURANCE-PLAN",
+      "DM-COVERAGE",
+      "DM-VISIT-NOTE",
+      "DM-MEDICATION",
+      "DM-PRESCRIPTION",
+      "DM-LAB-ORDER",
+      "DM-INVOICE",
+      "DM-PAYMENT"
+    ],
+    "depends_on": [
+      "FND-DB-01"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-CALENDAR-22",
+  "type": "behavior",
+  "title": "Watch Event",
+  "expectation": "When a user watches the event, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADM-CALENDAR-22",
+  "links": {
+    "depends_on": [
+      "ADM-CALENDAR-01",
+      "ADM-CALENDAR-21",
+      "DEC-ADM-CALENDAR-01"
+    ]
+  }
+}

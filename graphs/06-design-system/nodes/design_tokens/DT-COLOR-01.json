@@ -1,0 +1,64 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DT-COLOR-01",
+  "type": "design_token",
+  "title": "Brand Colours",
+  "statement": "Brand-500 is #3b5bdb, brand-600 #364fc7 and brand-100 #edf2ff.",
+  "constraints": [
+    "Components reference this token and never copy its literal values"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Stylelint reports no literals duplicating brand colours"
+    }
+  ],
+  "pins": [
+    {
+      "id": "ART-FIGMA-01",
+      "sha256": "c79c99e135a16ae2df4cb20aa1c8add3b69d59b60a5232bb80c118632e03f050"
+    }
+  ],
+  "links": {
+    "derived_from": [
+      "ART-FIGMA-01"
+    ],
+    "constrains": [
+      "UI-BUTTON-01",
+      "UI-ICONBTN-01",
+      "UI-INPUT-01",
+      "UI-TEXTAREA-01",
+      "UI-SELECT-01",
+      "UI-CHECKBOX-01",
+      "UI-RADIO-01",
+      "UI-SWITCH-01",
+      "UI-SLIDER-01",
+      "UI-COMBOBOX-01",
+      "UI-DATEPICK-01",
+      "UI-UPLOAD-01",
+      "UI-MODAL-01",
+      "UI-TOAST-01",
+      "UI-DROPDOWN-01",
+      "UI-ALERT-01",
+      "UI-CONFIRM-01",
+      "UI-TABLE-01",
+      "UI-TABS-01",
+      "UI-NAVBAR-01",
+      "UI-SIDEBAR-01",
+      "UI-BADGE-01",
+      "UI-AVATAR-01",
+      "UI-SPINNER-01",
+      "UI-SKELETON-01",
+      "UI-PROGRESS-01",
+      "UI-LINK-01",
+      "UI-TAG-01",
+      "UI-DIVIDER-01",
+      "UI-MENUBAR-01",
+      "UI-BANNER-01",
+      "UI-CALENDAR-01",
+      "UI-RATING-01",
+      "UI-SEGMENT-01",
+      "UI-STEPPER-01"
+    ]
+  }
+}

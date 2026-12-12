@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-ORDERS-09",
+  "type": "behavior",
+  "title": "Edit Shipment",
+  "expectation": "When a user saves changes to the shipment, the system validates the input and updates the stored shipment.",
+  "verification": "npm test -- --grep ADM-ORDERS-09",
+  "links": {
+    "depends_on": [
+      "ADM-ORDERS-03"
+    ],
+    "implements": [
+      "DOM-ADM-ORDERS-03"
+    ]
+  }
+}

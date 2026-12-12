@@ -1,0 +1,13 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "TODO-04",
+  "type": "behavior",
+  "title": "Delete Todo Item",
+  "expectation": "When the user clicks the delete icon on an item, the item is removed from the list.",
+  "verification": "npm test -- --grep TODO-04",
+  "links": {
+    "depends_on": [
+      "TODO-01"
+    ]
+  }
+}

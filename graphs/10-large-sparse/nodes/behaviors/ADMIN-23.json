@@ -1,0 +1,16 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADMIN-23",
+  "type": "behavior",
+  "title": "Watch Feature Flag",
+  "expectation": "When a user watches the feature flag, they are notified about every later change to it.",
+  "verification": "npm test -- --grep ADMIN-23",
+  "links": {
+    "depends_on": [
+      "ADMIN-02"
+    ],
+    "implements": [
+      "DOM-ADMIN-02"
+    ]
+  }
+}

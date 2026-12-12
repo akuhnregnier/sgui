@@ -1,0 +1,24 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "UI-PAGER-01",
+  "type": "ui_contract",
+  "title": "Pagination Contract",
+  "statement": "Pagination shows page links with ellipsis and previous/next buttons.",
+  "constraints": [
+    "All visual values come from design tokens",
+    "Every interactive state is reachable by keyboard"
+  ],
+  "verification": [
+    {
+      "kind": "observation",
+      "description": "Pagination stories render all states without console errors"
+    },
+    "npm run test:a11y -- pager"
+  ],
+  "links": {
+    "depends_on": [
+      "UI-BUTTON-01",
+      "TOKENS"
+    ]
+  }
+}

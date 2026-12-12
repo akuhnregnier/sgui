@@ -1,0 +1,23 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "API-RECIPES-01",
+  "type": "api_contract",
+  "title": "Recipes REST API",
+  "statement": "GET /api/recipes returns a paginated list; POST /api/recipes creates one and returns 201 with the stored recipe.",
+  "constraints": [
+    "Page size defaults to 20 and is capped at 100"
+  ],
+  "verification": [
+    {
+      "kind": "http",
+      "method": "GET",
+      "url": "http://localhost:3000/api/recipes",
+      "expectStatus": 200
+    }
+  ],
+  "links": {
+    "depends_on": [
+      "DOM-RECIPE-01"
+    ]
+  }
+}

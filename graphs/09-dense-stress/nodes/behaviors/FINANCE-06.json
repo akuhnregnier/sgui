@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-06",
+  "type": "behavior",
+  "title": "Tag Reconciliation",
+  "expectation": "When a user adds a tag to the reconciliation, the reconciliation appears under that tag in the tag filter.",
+  "verification": "npm test -- --grep FINANCE-06",
+  "links": {
+    "depends_on": [
+      "FINANCE-03",
+      "FILES-13",
+      "PAYROLL-06"
+    ],
+    "implements": [
+      "DOM-FINANCE-03",
+      "DOM-ORDERS-01"
+    ]
+  }
+}

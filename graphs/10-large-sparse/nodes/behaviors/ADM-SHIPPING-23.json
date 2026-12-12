@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "ADM-SHIPPING-23",
+  "type": "behavior",
+  "title": "Edit Label",
+  "expectation": "When a user saves changes to the label, the system validates the input and updates the stored label.",
+  "verification": "npm test -- --grep ADM-SHIPPING-23",
+  "links": {
+    "depends_on": [
+      "ADM-SHIPPING-02"
+    ],
+    "implements": [
+      "DOM-ADM-SHIPPING-02"
+    ],
+    "verified_by": [
+      "PIPE-UNIT-01"
+    ]
+  }
+}

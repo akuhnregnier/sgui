@@ -1,0 +1,14 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DOCS-14",
+  "type": "behavior",
+  "title": "Validate Revision Input",
+  "expectation": "When the revision form is submitted with invalid fields, the system highlights each field and explains the error.",
+  "verification": "npm test -- --grep DOCS-14",
+  "links": {
+    "depends_on": [
+      "DOCS-02",
+      "CALENDAR-05"
+    ]
+  }
+}

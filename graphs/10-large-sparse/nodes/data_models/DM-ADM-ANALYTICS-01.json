@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "DM-ADM-ANALYTICS-01",
+  "type": "data_model",
+  "title": "Metric Table",
+  "statement": "The metric entity is stored in table `metrics` with a uuid primary key, tenant_id, created_at and updated_at.",
+  "constraints": [
+    "All foreign keys are indexed",
+    "Deletes are soft deletes via deleted_at"
+  ],
+  "verification": [
+    "psql -c \"\\d metrics\""
+  ],
+  "links": {
+    "depends_on": [
+      "DATA"
+    ]
+  }
+}

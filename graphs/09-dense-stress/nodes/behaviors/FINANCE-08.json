@@ -1,0 +1,19 @@
+{
+  "$schema": "https://oco-adam.github.io/specgraph/schemas/node.schema.json",
+  "id": "FINANCE-08",
+  "type": "behavior",
+  "title": "Watch Account Code",
+  "expectation": "When a user watches the account code, they are notified about every later change to it.",
+  "verification": "npm test -- --grep FINANCE-08",
+  "links": {
+    "depends_on": [
+      "FINANCE-02",
+      "HELP-09",
+      "PEOPLE-09"
+    ],
+    "implements": [
+      "DOM-FINANCE-02",
+      "API-FINANCE-01"
+    ]
+  }
+}
