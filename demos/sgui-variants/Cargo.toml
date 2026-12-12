@@ -5,10 +5,10 @@ edition = "2021"
 
 [dependencies]
 sgui-web = { path = "../../crates/sgui-web" }
+sgui-core = { path = "../../crates/sgui-core" }
 leptos = { version = "0.8", features = ["csr"] }
 wasm-bindgen = "0.2"
 serde_json = "1"
-sgui-core = { path = "../../crates/sgui-core" }
 web-sys = { version = "0.3", features = ["Window", "Location", "Storage", "Event", "EventTarget", "CanvasRenderingContext2d"] }
 
 [features]
