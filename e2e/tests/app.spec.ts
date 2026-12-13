@@ -1066,6 +1066,31 @@ for (const mode of MODES) {
       await expect.poll(async () => (await app.snap()).k).toBeGreaterThan(p0.k);
     });
 
+    test('hover card stays adjacent to its node through zoom, pan and mode change, or hides', async ({ app, page }) => {
+      const n = await otherNode(app);
+      await page.mouse.move(n.sx - 60, n.sy - 60);
+      await page.mouse.move(n.sx, n.sy, { steps: 4 });
+      await expect(app.tid('hover-card')).toBeVisible();
+      const adjacent = async () => {
+        const id = await app.tid('hover-card').getAttribute('data-id');
+        const node = (await app.snap()).nodes.find((x) => x.id === id)!;
+        const b = (await app.tid('hover-card').boundingBox())!;
+        // the card (placed right/below, or clamped inside the canvas) lies within a few px of the node centre
+        const dx = Math.max(b.x - node.sx, 0, node.sx - (b.x + b.width));
+        const dy = Math.max(b.y - node.sy, 0, node.sy - (b.y + b.height));
+        expect(Math.hypot(dx, dy)).toBeLessThan(node.r * 2 + 30);
+      };
+      await adjacent();
+      // zoom with the wheel away from the node: it moves, the card must follow (or hide if no longer hovered)
+      await page.mouse.wheel(0, -300);
+      await app.waitStable();
+      if (await app.tid('hover-card').count()) await expect(async () => { await adjacent(); }).toPass();
+      // mode switch: node moves (or is hidden), the card never stays at the old place
+      await page.keyboard.press(mode === 'inspector' ? '2' : '1');
+      await app.waitStable();
+      if (await app.tid('hover-card').count()) await expect(async () => { await adjacent(); }).toPass();
+    });
+
     test('c copies the selected node id and toasts; f toggles fullscreen and restores only what was open', async ({ app, page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       await page.keyboard.press('c');

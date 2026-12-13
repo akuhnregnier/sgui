@@ -764,8 +764,11 @@ impl Ctx {
         });
     }
 
-    /// Set (or clear) the hover card for node `i` at its current screen position.
+    /// Set (or clear) the hover card for node `i` at its current screen position. The render loop calls this every
+    /// frame with the hovered node, so the anchor is always derived from live state; a node that is gone or
+    /// filtered out hides the card.
     pub fn set_hover(&self, i: Option<usize>) {
+        let i = i.filter(|&n| self.sim.with_value(|s| s.mask.get(n).copied().unwrap_or(false)));
         let h = i.map(|node| {
             self.sim.with_value(|s| {
                 let (x, y) = s.to_screen(s.layout.pos[node]);

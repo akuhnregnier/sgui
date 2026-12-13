@@ -538,6 +538,10 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
             s.dirty_live = false;
         }
     });
+    // The hover card anchor follows the node every frame (pan, zoom, settling, mode switch, filtering).
+    if let Some(h) = ctx.hover.get_untracked() {
+        ctx.set_hover(Some(h.node));
+    }
 }
 
 type RafCb = Rc<RefCell<Option<Closure<dyn FnMut()>>>>;
