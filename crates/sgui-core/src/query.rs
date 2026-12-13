@@ -42,12 +42,12 @@ pub fn reach_depths(
         if max_depth.is_some_and(|m| d >= m) {
             continue;
         }
-        let next = match dir {
-            Direction::Out => out[u].clone(),
-            Direction::In => inc[u].clone(),
-            Direction::Both => out[u].iter().chain(&inc[u]).copied().collect(),
+        let (a, b): (&[usize], &[usize]) = match dir {
+            Direction::Out => (&out[u], &[]),
+            Direction::In => (&inc[u], &[]),
+            Direction::Both => (&out[u], &inc[u]),
         };
-        for v in next {
+        for &v in a.iter().chain(b) {
             if depth[v].is_none() {
                 depth[v] = Some(d + 1);
                 q.push_back(v);

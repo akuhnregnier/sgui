@@ -42,7 +42,7 @@ fn extract_json_handles_fences_prose_and_braces_in_strings() {
 #[test]
 fn prompt_is_built_from_the_graph_and_the_dsl() {
     let g = g3();
-    let p = system_prompt(&g);
+    let p = system_prompt_for(&g, "");
     for t in g.node_types().iter().chain(g.edge_types().iter()) {
         assert!(p.contains(t.as_str()), "missing {t}");
     }
@@ -75,7 +75,7 @@ fn prompt_is_built_from_the_graph_and_the_dsl() {
     // every worked example is itself a valid filter for this graph, for each example graph
     for name in ["01-todo", "03-layered-webapp", "04-decision-heavy", "08-product-suite"] {
         let g = example(name);
-        let p = system_prompt(&g);
+        let p = system_prompt_for(&g, "");
         for line in p.lines().filter_map(|l| l.strip_prefix("Filter: ")) {
             let f = validate(&g, line).unwrap_or_else(|e| panic!("{name}: example {line} invalid: {e:?}"));
             assert!(
@@ -191,7 +191,7 @@ fn constraint_ops_rejected_when_graph_has_none() {
     assert!(!has_constraint_support(&g));
     let e = errs(&g, r#"{"op":"has_constraints"}"#);
     assert!(e.contains("no constraints"), "{e}");
-    assert!(!system_prompt(&g).contains("constrained_by"));
+    assert!(!system_prompt_for(&g, "").contains("constrained_by"));
 }
 
 fn scripted(replies: &[&str]) -> impl FnMut(&str, &[Msg]) -> Result<String, String> {

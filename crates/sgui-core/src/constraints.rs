@@ -375,6 +375,11 @@ impl<'a> Index<'a> {
                     }
                 }
             }
+            let by_distance = |layers: &[usize]| {
+                let mut vl = layers.to_vec();
+                vl.sort_by(|a, b| (dist_of[a], &g.nodes[*a].id).cmp(&(dist_of[b], &g.nodes[*b].id)));
+                vl
+            };
             let cand: HashSet<usize> = prop.keys().chain(dec.keys()).copied().collect();
             let mut superseded = HashSet::new();
             if !r.supersedes.is_empty() {
@@ -402,8 +407,7 @@ impl<'a> Index<'a> {
                     }
                 }
                 let (d, _, full) = best.unwrap();
-                let mut vl = layers.clone();
-                vl.sort_by(|a, b| (dist_of[a], &g.nodes[*a].id).cmp(&(dist_of[b], &g.nodes[*b].id)));
+                let vl = by_distance(layers);
                 if let Some(e) = nodes_part.iter_mut().find(|e| e.source == c) {
                     e.origin = Origin::DirectAndLayer;
                     e.via_layer = vl.first().copied();
@@ -425,8 +429,7 @@ impl<'a> Index<'a> {
                 if superseded.contains(&x) {
                     continue;
                 }
-                let mut vl = layers.clone();
-                vl.sort_by(|a, b| (dist_of[a], &g.nodes[*a].id).cmp(&(dist_of[b], &g.nodes[*b].id)));
+                let vl = by_distance(layers);
                 decisions.push(PropagatedDecision {
                     decision: x,
                     distance: dist_of[&vl[0]],

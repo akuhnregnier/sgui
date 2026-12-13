@@ -6,7 +6,6 @@ use crate::{
     query::{group_subgraph, reach_depths, search_text, Direction},
 };
 use serde::{Deserialize, Serialize};
-use std::collections::VecDeque;
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(tag = "op", rename_all = "snake_case")]
@@ -113,23 +112,11 @@ impl Filter {
                 m
             }
             Filter::Neighbourhood { id, depth } => {
-                let mut m = vec![false; n];
-                let Some(s) = g.index_of(id) else { return m };
-                let adj = g.adjacency();
-                let mut q = VecDeque::from([(s, 0usize)]);
-                m[s] = true;
-                while let Some((u, d)) = q.pop_front() {
-                    if d == *depth {
-                        continue;
-                    }
-                    for &v in &adj[u] {
-                        if !m[v] {
-                            m[v] = true;
-                            q.push_back((v, d + 1));
-                        }
-                    }
-                }
-                m
+                let Some(s) = g.index_of(id) else { return vec![false; n] };
+                reach_depths(g, s, &[], Direction::Both, Some(*depth))
+                    .iter()
+                    .map(Option::is_some)
+                    .collect()
             }
             Filter::Reach {
                 id,
@@ -138,16 +125,12 @@ impl Filter {
                 depth,
                 include_self,
             } => {
-                let mut m = vec![false; n];
-                if let Some(s) = g.index_of(id) {
-                    for (i, d) in reach_depths(g, s, edge_types, *direction, *depth)
-                        .into_iter()
-                        .enumerate()
-                    {
-                        m[i] = d.is_some() && (*include_self || i != s);
-                    }
-                }
-                m
+                let Some(s) = g.index_of(id) else { return vec![false; n] };
+                reach_depths(g, s, edge_types, *direction, *depth)
+                    .iter()
+                    .enumerate()
+                    .map(|(i, d)| d.is_some() && (*include_self || i != s))
+                    .collect()
             }
             Filter::Group { id } => {
                 let mut m = vec![false; n];

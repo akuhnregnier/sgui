@@ -236,11 +236,6 @@ fn graph_summary(g: &Graph) -> String {
     s
 }
 
-/// Breadth-first distances over any edge, both directions.
-fn hops(g: &Graph, from: usize) -> Vec<Option<usize>> {
-    reach_depths(g, from, &[], Direction::Both, None)
-}
-
 fn pick<T: Clone>(v: &[T], num: usize, den: usize) -> Option<T> {
     if v.is_empty() {
         None
@@ -380,7 +375,7 @@ fn examples(g: &Graph) -> Vec<(String, Filter)> {
     // path between two nodes
     let cand: Vec<usize> = (0..n).filter(|&i| deg[i] >= 2).collect();
     if let Some(a) = pick(&cand, 1, 5) {
-        let h = hops(g, a);
+        let h = reach_depths(g, a, &[], Direction::Both, None);
         let far: Vec<usize> = (0..n).filter(|&i| h[i] == Some(3)).collect();
         if let Some(b) = pick(&far, 1, 2) {
             ex.push((
@@ -571,12 +566,7 @@ fn mentioned(g: &Graph, query: &str, k: usize) -> Vec<usize> {
 }
 
 /// System prompt specialised to `g`: graph summary, DSL reference (derived from [`Filter`]), rules and
-/// worked examples drawn from the graph's own types and ids.
-pub fn system_prompt(g: &Graph) -> String {
-    system_prompt_for(g, "")
-}
-
-/// Like [`system_prompt`], plus the nodes (ids and titles) the request mentions, so the model can quote
+/// worked examples drawn from the graph's own types and ids, plus the nodes (ids and titles) the request mentions, so the model can quote
 /// their ids exactly even in graphs too large to list.
 pub fn system_prompt_for(g: &Graph, query: &str) -> String {
     let mut s = String::from(
