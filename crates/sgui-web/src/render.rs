@@ -542,7 +542,7 @@ fn start_loop(ctx: Ctx, canvas: HtmlCanvasElement) {
     }
 }
 
-/// Test hook: `window.__sgui.snapshot()` and `window.__sgui.settle()`. Only built with feature `test-hooks`.
+/// Test hook: `window.__sgui.snapshot()`, `.state()` (light) and `.settle()`. Only built with feature `test-hooks`.
 #[cfg(feature = "test-hooks")]
 pub fn install_debug_hook(ctx: Ctx) {
     let snapshot = Closure::<dyn Fn() -> JsValue>::new(move || {
@@ -578,6 +578,23 @@ pub fn install_debug_hook(ctx: Ctx) {
         });
         js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
     });
+    // Cheap state for sampling tools (browse-feedback `stateExpr`, ~10x/s): no edges, only visible nodes as {id,x,y} in page px.
+    let state = Closure::<dyn Fn() -> JsValue>::new(move || {
+        let v = ctx.sim.with_value(|s| {
+            let rect = s.canvas.as_ref().map(|c| c.get_bounding_client_rect());
+            let (ox, oy) = rect.map(|r| (r.left(), r.top())).unwrap_or((0.0, 0.0));
+            let nodes: Vec<_> = (0..s.graph.nodes.len())
+                .filter(|&i| s.mask[i])
+                .map(|i| {
+                    let (sx, sy) = s.to_screen(s.layout.pos[i]);
+                    json!({"id": s.graph.nodes[i].id, "x": (sx + ox).round(), "y": (sy + oy).round()})
+                })
+                .collect();
+            json!({"mode": s.mode.as_str(), "selected": s.selected.map(|i| s.graph.nodes[i].id.clone()), "depth": s.depth,
+                   "visibleCount": nodes.len(), "settled": s.layout.is_settled(), "nodes": nodes})
+        });
+        js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
+    });
     let settle = Closure::<dyn Fn()>::new(move || {
         ctx.sim.update_value(|s| {
             s.layout.settle(300);
@@ -587,7 +604,9 @@ pub fn install_debug_hook(ctx: Ctx) {
     let o = js_sys::Object::new();
     let _ = js_sys::Reflect::set(&o, &"snapshot".into(), snapshot.as_ref());
     let _ = js_sys::Reflect::set(&o, &"settle".into(), settle.as_ref());
+    let _ = js_sys::Reflect::set(&o, &"state".into(), state.as_ref());
     snapshot.forget();
+    state.forget();
     settle.forget();
     if let Some(w) = web_sys::window() {
         let _ = js_sys::Reflect::set(&w, &"__sgui".into(), &o);

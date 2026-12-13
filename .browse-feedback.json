@@ -1,0 +1,7 @@
+{
+  "serve": "just browse",
+  "urlFromOutput": "listening on (http://\\S+)",
+  "readyTimeout": 600,
+  "stateExpr": "(() => { const s = window.__sgui && window.__sgui.state(); if (!s) return null; const n = s.nodes.find(n => n.id === s.selected); s.selectedAt = n ? [n.x, n.y] : null; return s; })()",
+  "hitTestExpr": "({x, y, r}) => { const s = window.__sgui.snapshot(); const d = n => Math.hypot(n.sx - x, n.sy - y); const vis = s.nodes.filter(n => n.visible).map(n => ({ id: n.id, type: n.type, d: Math.round(d(n)), r: Math.round(n.r) })); const under = vis.filter(n => n.d <= n.r).sort((a, b) => a.d - b.d)[0] || null; const near = vis.filter(n => n.d <= r + n.r && (!under || n.id !== under.id)).sort((a, b) => a.d - b.d).slice(0, 5); return { node: under, near }; }"
+}

@@ -22,6 +22,10 @@ build-server:
 serve project="": build-viewer
     p="{{project}}"; p="${p#project=}"; if [ -z "$p" ]; then cargo run -q -p sgui-server -- serve . --assets crates/sgui-web/dist; else cargo run -q -p sgui-server -- serve "$p" --assets crates/sgui-web/dist --require-graph; fi
 
+# Serve the test-hooks viewer (window.__sgui) through the real server, for the browse-feedback skill (`.browse-feedback.json`); never for users.
+browse project="example-graphs/03-layered-webapp": build-e2e build-server
+    p="{{project}}"; p="${p#project=}"; exec target/debug/sgui serve "$p" --assets target/e2e-dist --addr 127.0.0.1:0 --require-graph
+
 test: test-core test-e2e
 
 test-core:
