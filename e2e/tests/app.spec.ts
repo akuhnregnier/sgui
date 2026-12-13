@@ -549,6 +549,58 @@ for (const mode of MODES) {
       await expect.poll(() => mockLlm.requests.length).toBe(2);
     });
 
+    test('placeholders are never clipped (also at the minimum sidebar width); contrast >= 4.5:1', async ({ app }) => {
+      await app.expand('llm');
+      await dragSplitter(app, 'left', -400, 0);
+      for (const id of ['llm-input', 'filter-input']) {
+        const r = await app.tid(id).evaluate((e: HTMLTextAreaElement) => {
+          const cs = getComputedStyle(e);
+          const m = document.createElement('div');
+          m.textContent = e.placeholder;
+          m.style.cssText = `position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:anywhere;box-sizing:border-box;width:${e.clientWidth}px;font:${cs.font};padding:${cs.padding}`;
+          document.body.appendChild(m);
+          const need = m.scrollHeight, have = e.clientHeight;
+          m.remove();
+          return { need, have };
+        });
+        expect(r.need, `${id} placeholder height`).toBeLessThanOrEqual(r.have);
+      }
+      const ratio = await app.tid('filter-input').evaluate((e) => {
+        const lum = (c: string) => { const v = c.match(/[\d.]+/g)!.slice(0, 3).map(Number).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+        const ph = getComputedStyle(e, '::placeholder'), cs = getComputedStyle(e);
+        const [a, b] = [lum(ph.color), lum(cs.backgroundColor)].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05) / (1 / Math.max(1, +ph.opacity || 1));
+      });
+      expect(ratio).toBeGreaterThanOrEqual(4.5);
+    });
+
+    test('canvas is exactly the free area between the panels; legend is outside the canvas; nothing is cut off', async ({ app, page }) => {
+      const check = async () => {
+        const cv = (await app.tid('canvas').boundingBox())!;
+        const l = (await app.tid('sidebar-left').boundingBox())!, r = (await app.tid('sidebar-right').boundingBox())!;
+        const b = (await app.tid('bottom-bar').boundingBox())!;
+        expect(Math.abs(cv.x - (l.x + l.width))).toBeLessThan(1.5);
+        expect(Math.abs(cv.x + cv.width - r.x)).toBeLessThan(1.5);
+        expect(Math.abs(cv.y + cv.height - b.y)).toBeLessThan(1.5);
+        const lg = (await app.tid('panel-legend').boundingBox())!;
+        expect(lg.x + lg.width <= cv.x + 1 || lg.x >= cv.x + cv.width - 1).toBe(true);
+        const s = await app.snap();
+        for (const n of s.nodes.filter((n) => n.visible)) {
+          expect(n.sx, n.id).toBeGreaterThanOrEqual(cv.x - 1);
+          expect(n.sx, n.id).toBeLessThanOrEqual(cv.x + cv.width + 1);
+          expect(n.sy, n.id).toBeGreaterThanOrEqual(cv.y - 1);
+          expect(n.sy, n.id).toBeLessThanOrEqual(cv.y + cv.height + 1);
+        }
+      };
+      await check();
+      await dragSplitter(app, 'left', 120, 0);
+      await app.waitStable();
+      await expect.poll(async () => { try { await check(); return true; } catch { return false; } }).toBe(true);
+      await dragSplitter(app, 'right', 100, 0);
+      await app.waitStable();
+      await expect.poll(async () => { try { await check(); return true; } catch { return false; } }).toBe(true);
+    });
+
     test('Ask and Filter boxes: fixed to the sidebar width at any sidebar width, not resizable, grow and shrink with content, placeholders', async ({ app }) => {
       await app.expand('llm');
       for (const id of ['llm-input', 'filter-input']) {
@@ -556,8 +608,7 @@ for (const mode of MODES) {
         await expect(ta).toHaveAttribute('placeholder', /.+/);
         expect(await ta.evaluate((e) => getComputedStyle(e).resize)).toBe('none');
       }
-      await expect(app.tid('llm-input')).toHaveAttribute('placeholder', /\((Ctrl|Cmd)\+Enter to run, Ctrl\+J to focus\)/);
-      await expect(app.tid('filter-input')).toHaveAttribute('placeholder', /applies as you type/);
+      await expect(app.tid('llm-hint')).toHaveText(/(Ctrl|Cmd)\+Enter to run, Ctrl\+J to focus/);
       for (const dx of [0, -90, 150]) {
         if (dx) await dragSplitter(app, 'left', dx, 0);
         for (const id of ['llm-input', 'filter-input']) {

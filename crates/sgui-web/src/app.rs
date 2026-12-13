@@ -1,5 +1,4 @@
-//! The app: header (search, mode toggle, bundling, theme), left sidebar (view/filter/tools), the canvas with the
-//! legend, the right details sidebar, the bottom ancestors/descendants bar, hotkeys. Both modes live here.
+//! The app: header (search, mode toggle, bundling, theme), left sidebar (view/filter/tools), the canvas, the legend (a left-sidebar panel, never over the graph), the right details sidebar, the bottom ancestors/descendants bar, hotkeys. Both modes live here.
 use crate::{
     bottom::BottomBar,
     chrome::StatusControls,
@@ -126,8 +125,8 @@ fn ViewPanel() -> impl IntoView {
 fn Legend() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     view! {
-        <div class="legend">
-            <Panel id="legend" title="Legend">
+        <Panel id="legend" title="Legend">
+            <div class="legend">
                 <ul data-testid="legend">
                     {move || ctx.looks.get().into_iter().map(|look| {
                         let (shape, count) = (look.shape, look.count);
@@ -138,8 +137,8 @@ fn Legend() -> impl IntoView {
                             <span>{name}</span><span class="muted">{count}</span></li> }
                     }).collect_view()}
                 </ul>
-            </Panel>
-        </div>
+            </div>
+        </Panel>
     }
 }
 
@@ -173,6 +172,7 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
             <div class="body">
                 <Sidebar id="left" right=false>
                     <ViewPanel/>
+                    <Legend/>
                     <FilterPanel/>
                     <PathPanel/>
                     <LlmPanel/>
@@ -182,7 +182,6 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 <div class="center">
                     <div class="stage">
                         <GraphCanvas/>
-                        <Legend/>
                         <div class="hint" data-testid="radial-hint"
                             hidden=move || ctx.mode.get() != Mode::Radial || !ctx.selected.get().is_empty()>
                             "Click a node to focus it"</div>

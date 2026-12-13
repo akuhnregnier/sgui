@@ -99,6 +99,44 @@ fn bundled_path(c: &CanvasRenderingContext2d, s: &Sim, pts: &[[f32; 2]]) {
     }
 }
 
+/// Occupied label rectangles bucketed into 64 x 16 px cells (screen space), for overlap tests.
+#[derive(Default)]
+struct LabelGrid {
+    cells: std::collections::HashMap<(i32, i32), Vec<[f64; 4]>>,
+}
+
+impl LabelGrid {
+    fn range(x: f64, y: f64, w: f64, h: f64) -> (i32, i32, i32, i32) {
+        (
+            (x / 64.0).floor() as i32,
+            (y / 16.0).floor() as i32,
+            ((x + w) / 64.0).floor() as i32,
+            ((y + h) / 16.0).floor() as i32,
+        )
+    }
+    /// Reserve the rectangle unless it overlaps a placed one; returns whether it was free.
+    fn place(&mut self, x: f64, y: f64, w: f64, h: f64) -> bool {
+        let (cx0, cy0, cx1, cy1) = Self::range(x, y, w, h);
+        for cx in cx0..=cx1 {
+            for cy in cy0..=cy1 {
+                let hit = self.cells.get(&(cx, cy)).is_some_and(|v| {
+                    v.iter()
+                        .any(|r| x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1])
+                });
+                if hit {
+                    return false;
+                }
+            }
+        }
+        for cx in cx0..=cx1 {
+            for cy in cy0..=cy1 {
+                self.cells.entry((cx, cy)).or_default().push([x, y, w, h]);
+            }
+        }
+        true
+    }
+}
+
 fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
     let pal = if s.dark { &DARK } else { &LIGHT };
     if part != Part::Live {
@@ -252,18 +290,43 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
         }
     }
     let labels_on = k > 0.5;
-    for (i, n) in g.nodes.iter().enumerate() {
-        if !s.mask[i] || !part.node(s, i) {
+    // Active (selected / hovered / highlighted) nodes first; their labels are always shown.
+    let mut cand: Vec<(u8, usize, f64, f64, f64)> = Vec::new();
+    for i in 0..g.nodes.len() {
+        if !s.mask[i] {
             continue;
         }
-        let active = is_active(i);
-        let show = labels_on || Some(i) == s.selected || Some(i) == s.hover;
-        if !active && !show {
+        let prio = if Some(i) == s.selected || Some(i) == s.hover {
+            2
+        } else if is_active(i) {
+            1
+        } else {
+            0
+        };
+        if !labels_on && prio == 0 {
             continue;
         }
         let (x, y) = s.to_screen(s.layout.pos[i]);
         let r = s.radius(i) * k;
-        if !in_view(x, y, r) {
+        if in_view(x, y, r) {
+            cand.push((prio, i, x, y, r));
+        }
+    }
+    // Labels placed greedily by priority (selection/hover, highlight, degree) into a coarse spatial grid: a label
+    // that would overlap an already placed one is skipped. Cost O(m log m + m) per frame, no pairwise scan.
+    cand.sort_by(|a, b| {
+        b.0.cmp(&a.0)
+            .then(s.adj[b.1].len().cmp(&s.adj[a.1].len()))
+            .then(a.1.cmp(&b.1))
+    });
+    let mut grid = LabelGrid::default();
+    for &(prio, i, x, y, r) in &cand {
+        let active = is_active(i);
+        let n = &g.nodes[i];
+        let (lw, ly) = (crate::ctx::label_width(&n.label), y + r + 12.0);
+        let free = grid.place(x - lw / 2.0, ly - 10.0, lw, 13.0);
+        let show = prio == 2 || (labels_on && free);
+        if !part.node(s, i) {
             continue;
         }
         if active {
@@ -285,7 +348,7 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
         }
         if show {
             c.set_fill_style_str(pal.text);
-            let _ = c.fill_text(&n.label, x, y + r + 12.0);
+            let _ = c.fill_text(&n.label, x, ly);
         }
     }
     c.set_global_alpha(1.0);
@@ -369,6 +432,18 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
     ctx.sim.update_value(|s| {
         if resized {
             s.dirty = true;
+        }
+        let (ow, oh) = s.canvas_size;
+        s.canvas_size = (w, h);
+        if (ow, oh) != (w, h) && ow > 0.0 && w > 0.0 && !s.needs_fit {
+            if !s.user_view {
+                s.fit_pending = true; // splitter / window resize: refit to the new free area
+            } else {
+                // The user placed the view: keep the graph centred where it was, no jump.
+                s.view.tx += (w - ow) / 2.0;
+                s.view.ty += (h - oh) / 2.0;
+                s.dirty = true;
+            }
         }
         if s.fit_pending && s.press.is_none() {
             s.fit_pending = false;
@@ -570,6 +645,7 @@ pub fn GraphCanvas() -> impl IntoView {
                         s.mark_moved();
                     }
                     None => {
+                        s.user_view = true;
                         s.view.tx += dx;
                         s.view.ty += dy;
                         s.dirty = true;
@@ -611,6 +687,7 @@ pub fn GraphCanvas() -> impl IntoView {
             let k = (s.view.k * f).clamp(0.05, 8.0);
             let w = s.to_world(x, y);
             s.auto_fit = false;
+            s.user_view = true;
             s.view.k = k;
             s.view.tx = x - w[0] * k;
             s.view.ty = y - w[1] * k;

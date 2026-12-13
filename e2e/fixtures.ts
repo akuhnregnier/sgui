@@ -55,12 +55,10 @@ export class App {
     await this.open(e.id, mode);
     return e.id;
   }
-  /** Visible nodes that can be clicked: inside the canvas (with margin) and not under the legend. */
+  /** Visible nodes that can be clicked: inside the canvas (with margin). */
   async clickable(s: Snap, margin = 40): Promise<SNode[]> {
     const box = (await this.tid('canvas').boundingBox())!;
-    const lg = await this.tid('panel-legend').boundingBox();
-    return s.nodes.filter((n) => n.visible && n.sx > box.x + margin && n.sx < box.x + box.width - margin && n.sy > box.y + 30 && n.sy < box.y + box.height - 30
-      && !(lg && n.sx > lg.x - 15 && n.sx < lg.x + lg.width + 15 && n.sy > lg.y - 15 && n.sy < lg.y + lg.height + 15));
+    return s.nodes.filter((n) => n.visible && n.sx > box.x + margin && n.sx < box.x + box.width - margin && n.sy > box.y + 30 && n.sy < box.y + box.height - 30);
   }
   /** Click visible nodes (fresh positions each time) until `sel` matches something in the panel; returns the node id. */
   async findNodeWith(sel: string): Promise<string | null> {

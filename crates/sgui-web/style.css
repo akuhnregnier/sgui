@@ -1,10 +1,10 @@
 :root {
-  --bg: #fafafa; --panel: #ffffff; --fg: #1d2230; --muted: #667085; --border: #d8dce5; --accent: #3b6fd4;
+  --bg: #fafafa; --panel: #ffffff; --fg: #1d2230; --muted: #5a6478; --border: #d8dce5; --accent: #2f5fc0; --on-accent: #ffffff;
   --hover: #eef1f7; --shadow: 0 6px 24px rgba(20, 24, 40, .18);
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #14161a; --panel: #1c1f26; --fg: #e6e8ee; --muted: #98a2b3; --border: #2e3340; --accent: #6b9bff;
+  --bg: #14161a; --panel: #1c1f26; --fg: #e6e8ee; --muted: #98a2b3; --border: #2e3340; --accent: #6b9bff; --on-accent: #10131a;
   --hover: #262a33; --shadow: 0 6px 24px rgba(0, 0, 0, .55);
   color-scheme: dark;
 }
@@ -47,7 +47,8 @@ input, select, textarea, button { font: inherit; color: var(--fg); background: v
   min-height: calc(var(--rows) * var(--lh) + 10px); max-height: calc(var(--max-rows) * var(--lh) + 10px); }
 .autota::after { content: attr(data-replica); visibility: hidden; pointer-events: none; overflow: hidden; }
 .autota > textarea { resize: none; overflow-y: auto; display: block; }
-.autota > textarea::placeholder { color: var(--muted); opacity: .75; }
+::placeholder { color: var(--muted); opacity: 1; }
+.ta-hint { margin: 0 0 4px; }
 input[type=text], input[type=password], select { width: 100%; }
 input[type=checkbox], input[type=range] { padding: 0; }
 button { cursor: pointer; }
@@ -89,8 +90,6 @@ h4 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spac
 .links .et { color: var(--muted); font-size: 11px; min-width: 62px; }
 .links .id { margin: 0 0 0 auto; font-family: ui-monospace, monospace; }
 
-.legend { position: absolute; left: 10px; bottom: 10px; z-index: 5; min-width: 170px; max-width: 260px; box-shadow: var(--shadow); border-radius: 6px; }
-.legend .panel { margin: 0; }
 .legend ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
 .legend li { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
 .legend li .muted { margin: 0 0 0 auto; }
@@ -121,8 +120,8 @@ h4 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spac
 .seg button { border-radius: 0; margin-left: -1px; display: inline-flex; gap: 6px; align-items: center; }
 .seg button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
 .seg button:last-child { border-radius: 0 4px 4px 0; }
-.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; z-index: 1; }
-.seg button.on kbd { color: #fff; border-color: rgba(255,255,255,.6); background: transparent; }
+.seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; z-index: 1; }
+.seg button.on kbd { color: var(--on-accent); border-color: currentColor; background: transparent; }
 
 /* Splitters: thin hit areas centred on the pane edge. */
 .splitter { position: absolute; z-index: 15; background: transparent; touch-action: none; }

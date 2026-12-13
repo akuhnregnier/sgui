@@ -63,6 +63,11 @@ pub struct ConstraintView {
 
 pub type Ctx2d = web_sys::CanvasRenderingContext2d;
 
+/// Estimated pixel width of a node label (11px sans-serif); cheap stand-in for `measureText`.
+pub fn label_width(label: &str) -> f64 {
+    label.chars().count() as f64 * 5.8
+}
+
 pub struct View {
     pub k: f64,
     pub tx: f64,
@@ -115,6 +120,10 @@ pub struct Sim {
     pub node_style: Vec<u16>,
     /// Keep the view fitted while the layout settles (until the user pans, zooms or drags).
     pub auto_fit: bool,
+    /// The user panned or zoomed since the last fit: canvas resizes then keep the view instead of refitting.
+    pub user_view: bool,
+    /// Canvas CSS size at the last frame (to detect splitter / window resizes).
+    pub canvas_size: (f64, f64),
     /// Only the live (locally simulated) region changed.
     pub dirty_live: bool,
     /// Smoothed draw time (ms), used to size the simulation slice.
@@ -171,6 +180,8 @@ impl Sim {
             looks,
             node_style,
             auto_fit: true,
+            user_view: false,
+            canvas_size: (0.0, 0.0),
             dirty_live: false,
             draw_ms: 0.0,
             cache: None,
@@ -209,28 +220,60 @@ impl Sim {
             (p[0] - w[0]).powi(2) + (p[1] - w[1]).powi(2) <= r * r
         })
     }
+    /// Fit the visible nodes (incl. their radius and, when labels are drawn, their label extents) into the
+    /// `w` x `h` canvas, which is exactly the free area between the panels.
     pub fn fit(&mut self, w: f64, h: f64) {
-        let pts: Vec<[f64; 2]> = (0..self.graph.nodes.len())
-            .filter(|&i| self.mask[i])
-            .map(|i| self.layout.pos[i])
-            .collect();
-        if pts.is_empty() || w <= 0.0 || h <= 0.0 {
+        let idx: Vec<usize> = (0..self.graph.nodes.len()).filter(|&i| self.mask[i]).collect();
+        if idx.is_empty() || w <= 0.0 || h <= 0.0 {
             return;
         }
         let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
-        for p in &pts {
+        let rmax = idx.iter().map(|&i| self.radius(i)).fold(0.0, f64::max);
+        for &i in &idx {
+            let p = self.layout.pos[i];
             x0 = x0.min(p[0]);
             x1 = x1.max(p[0]);
             y0 = y0.min(p[1]);
             y1 = y1.max(p[1]);
         }
-        let (bw, bh) = ((x1 - x0).max(1.0) + 80.0, (y1 - y0).max(1.0) + 80.0);
-        let k = (w / bw).min(h / bh).clamp(0.05, 1.5);
+        let (bw, bh) = ((x1 - x0).max(1.0), (y1 - y0).max(1.0));
+        const PAD: f64 = 14.0;
+        // Screen-pixel margins (left, right, top, bottom); start with the node radius only.
+        let mut m = [PAD + rmax * 0.5; 4];
+        let solve = |m: &[f64; 4]| {
+            ((w - m[0] - m[1]).max(1.0) / bw)
+                .min((h - m[2] - m[3]).max(1.0) / bh)
+                .clamp(0.05, 1.5)
+        };
+        let mut k = solve(&m);
+        if k > 0.5 {
+            // Labels are drawn (centred under the node): widen the margins by how far each label sticks out.
+            for _ in 0..3 {
+                m = [PAD; 4];
+                for &i in &idx {
+                    let p = self.layout.pos[i];
+                    let (r, hw) = (self.radius(i) * k, label_width(&self.graph.nodes[i].label) / 2.0);
+                    let (dl, dr) = ((p[0] - x0) * k, (x1 - p[0]) * k);
+                    m[0] = m[0].max(PAD + hw - dl).max(PAD + r - dl);
+                    m[1] = m[1].max(PAD + hw - dr).max(PAD + r - dr);
+                    m[2] = m[2].max(PAD + r - (p[1] - y0) * k);
+                    m[3] = m[3].max(PAD + r + 14.0 - (y1 - p[1]) * k);
+                }
+                let k2 = solve(&m);
+                if (k2 - k).abs() < 1e-3 {
+                    break;
+                }
+                k = k2;
+            }
+            k = k.min(solve(&m));
+        }
+        let (fw, fh) = (w - m[0] - m[1], h - m[2] - m[3]);
         self.view = View {
             k,
-            tx: w / 2.0 - k * (x0 + x1) / 2.0,
-            ty: h / 2.0 - k * (y0 + y1) / 2.0,
+            tx: m[0] + (fw - bw * k) / 2.0 - k * x0,
+            ty: m[2] + (fh - bh * k) / 2.0 - k * y0,
         };
+        self.user_view = false;
         self.dirty = true;
     }
 
@@ -546,6 +589,7 @@ impl Ctx {
             let Some(c) = s.canvas.clone() else { return };
             let (w, h) = (c.client_width() as f64, c.client_height() as f64);
             s.auto_fit = false;
+            s.user_view = true;
             s.view.k = s.view.k.max(0.6);
             let p = s.layout.pos[i];
             s.view.tx = w / 2.0 - p[0] * s.view.k;

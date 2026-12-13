@@ -94,8 +94,9 @@ pub fn FilterPanel() -> impl IntoView {
     };
     view! {
         <Panel id="filter" title="Filter (DSL)">
-            <AutoTextarea testid="filter-input" placeholder=r#"Filter JSON, e.g. {"op":"type","types":["behavior"]} (applies as you type)"#
+            <AutoTextarea testid="filter-input" placeholder=r#"{"op":"type","types":["behavior"]}"#
                 rows=3 value=Signal::derive(move || ctx.filter_text.get()) on_input=Callback::new(on_input)/>
+            <div class="muted ta-hint">"Filter JSON; applies as you type."</div>
             <button data-testid="filter-apply" on:click=move |_| ctx.apply_filter(&ctx.filter_text.get_untracked())>"Apply"</button>
             <button data-testid="filter-clear" on:click=move |_| { edits.update_value(|n| *n += 1); ctx.filter_text.set(String::new()); ctx.apply_filter(""); }>"Clear"</button>
             <div class="err" data-testid="filter-error">{move || ctx.filter_error.get()}</div>
@@ -185,7 +186,7 @@ pub fn LlmPanel() -> impl IntoView {
     };
     view! {
         <Panel id="llm" title="Ask (LLM filter)" open=false>
-            <AutoTextarea testid="llm-input" placeholder=format!("Ask in plain English\u{2026} ({}+Enter to run, Ctrl+J to focus)", ui::mod_key())
+            <AutoTextarea testid="llm-input" placeholder="Ask in plain English\u{2026}"
                 rows=3 value=Signal::derive(move || ctx.llm_input.get()) on_input=Callback::new(move |t| ctx.llm_input.set(t))
                 on_keydown=Callback::new(move |ev: web_sys::KeyboardEvent| {
                     if ev.key() == "Enter" && (ev.ctrl_key() || ev.meta_key()) {
@@ -193,6 +194,7 @@ pub fn LlmPanel() -> impl IntoView {
                         submit();
                     }
                 })/>
+            <div class="muted ta-hint" data-testid="llm-hint">{format!("{}+Enter to run, Ctrl+J to focus.", ui::mod_key())}</div>
             <button data-testid="llm-run" on:click=run prop:disabled=move || ctx.llm_busy.get()>"Ask"</button>
             <button data-testid="llm-clear" on:click=clear>"Clear"</button>
             <div class="muted" data-testid="llm-model">{move || model.get()}</div>
