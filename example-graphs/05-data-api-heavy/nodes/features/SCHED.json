@@ -6,7 +6,8 @@
   "description": "Booking and managing appointments.",
   "links": {
     "depends_on": [
-      "DATA"
+      "DATA",
+      "DOM-TRIAGE-01"
     ],
     "contains": [
       "SCHED-01",
@@ -15,7 +16,6 @@
       "SCHED-04",
       "SCHED-05",
       "SCHED-06",
-      "DOM-TRIAGE-01",
       "POL-API-01"
     ]
   }

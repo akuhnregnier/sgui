@@ -578,12 +578,12 @@ fn clinic() -> Graph {
     for (k, t, st) in CLINIC_DOM {
         g.add(con("domain", &format!("DOM-{k}-01"), t, st, o()));
     }
-    // triage urgency is assigned at intake: it governs scheduling
-    g.link("DOM-TRIAGE-01", "constrains", ["SCHED"]);
     for (c, t, d) in CLINIC_FE {
         g.add(grp("feature", c, t, d));
         g.link(c, "depends_on", ["DATA"]);
     }
+    // triage urgency is assigned at intake: scheduling needs the concept
+    g.link("SCHED", "depends_on", ["DOM-TRIAGE-01"]);
     g.link("RECORDS", "depends_on", ["SCHED"]);
     g.link("BILLING", "depends_on", ["SCHED"]);
     g.link("PORTAL", "depends_on", ["SCHED", "RECORDS"]);
