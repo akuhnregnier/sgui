@@ -10,5 +10,10 @@
       "command": "cargo fmt --all --check"
     },
     "grep -q \"max_width = 120\" rustfmt.toml"
-  ]
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-WORKSPACE"
+    ]
+  }
 }

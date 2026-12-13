@@ -9,5 +9,10 @@
       "kind": "command",
       "command": "just --summary"
     }
-  ]
+  ],
+  "links": {
+    "depends_on": [
+      "DEC-JUST"
+    ]
+  }
 }

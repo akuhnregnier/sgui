@@ -20,7 +20,8 @@
   ],
   "links": {
     "depends_on": [
-      "FND-JUSTFILE"
+      "FND-JUSTFILE",
+      "DEC-LEPTOS"
     ]
   }
 }
