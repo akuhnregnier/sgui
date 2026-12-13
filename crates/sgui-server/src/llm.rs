@@ -103,9 +103,8 @@ pub fn build_request(p: &Provider, system: &str, turns: &[Turn]) -> Request {
         .map(|t| json!({"role": t.role, "content": t.content}))
         .collect();
     let base = p.base_url.trim_end_matches('/');
-    let msgs: Vec<Value> = std::iter::once(json!({"role":"system","content":system}))
-        .chain(turns.iter().cloned())
-        .collect();
+    let mut msgs = vec![json!({"role":"system","content":system})];
+    msgs.extend(turns.iter().cloned());
     match p.kind {
         Kind::OpenAi => Request {
             url: if base.ends_with("/chat/completions") {

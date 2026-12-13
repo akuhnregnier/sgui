@@ -19,7 +19,7 @@ use std::{
 };
 use tower_http::{services::ServeDir, set_header::SetResponseHeaderLayer};
 
-type Shared = State<Arc<Paths>>;
+type Shared = State<Arc<AppState>>;
 type Reply<T> = Result<Json<T>, (StatusCode, Json<Value>)>;
 
 fn err(code: StatusCode, e: impl ToString) -> (StatusCode, Json<Value>) {
@@ -40,9 +40,9 @@ struct Put {
     values: Map<String, Value>,
 }
 
-async fn put_config(State(p): Shared, Json(b): Json<Put>) -> Reply<Value> {
-    config::update(&p, b.scope, b.values).map_err(|e| err(StatusCode::BAD_REQUEST, e))?;
-    view(&p)
+async fn put_config(State(s): Shared, Json(b): Json<Put>) -> Reply<Value> {
+    config::update(&s.paths, b.scope, b.values).map_err(|e| err(StatusCode::BAD_REQUEST, e))?;
+    view(&s.paths)
 }
 
 #[derive(Deserialize)]
@@ -55,8 +55,8 @@ struct Ask {
     messages: Vec<llm::Turn>,
 }
 
-async fn llm(State(p): Shared, Json(a): Json<Ask>) -> Reply<Value> {
-    let entries = config::effective(&p).map_err(|e| err(StatusCode::INTERNAL_SERVER_ERROR, e))?;
+async fn llm(State(s): Shared, Json(a): Json<Ask>) -> Reply<Value> {
+    let entries = config::effective(&s.paths).map_err(|e| err(StatusCode::INTERNAL_SERVER_ERROR, e))?;
     let provider = llm::resolve(&config::values(&entries), &|k| {
         std::env::var(k).ok().filter(|v| !v.is_empty())
     })
@@ -93,7 +93,7 @@ pub fn resolve_project(arg: &Path) -> (PathBuf, Option<PathBuf>) {
 }
 
 /// `GET /api/graph`: the specgraph flattened into the bundle format, re-read on every request (live edits).
-async fn graph(State(s): State<Arc<AppState>>) -> Reply<Value> {
+async fn graph(State(s): Shared) -> Reply<Value> {
     let dir = s.graph.as_ref().ok_or_else(|| {
         err(
             StatusCode::NOT_FOUND,
@@ -112,18 +112,15 @@ pub fn router(paths: Paths, assets: PathBuf) -> Router {
 
 /// Like [`router`], plus `/api/graph` serving the specgraph dir `graph` (see [`resolve_project`]).
 pub fn router_with_graph(paths: Paths, assets: PathBuf, graph: Option<PathBuf>) -> Router {
-    let graph_route = Router::new()
-        .route("/api/graph", get(self::graph))
-        .with_state(Arc::new(AppState { graph }));
     Router::new()
+        .route("/api/graph", get(self::graph))
         .route(
             "/api/config",
-            get(|State(p): Shared| async move { view(&p) }).put(put_config),
+            get(|State(s): Shared| async move { view(&s.paths) }).put(put_config),
         )
         .route("/api/llm", post(llm))
         .fallback_service(ServeDir::new(assets))
-        .with_state(Arc::new(paths))
-        .merge(graph_route)
+        .with_state(Arc::new(AppState { paths, graph }))
         // A rebuilt viewer must never be shadowed by a heuristically cached index.html / wasm in the browser.
         .layer(SetResponseHeaderLayer::overriding(
             CACHE_CONTROL,
@@ -132,5 +129,6 @@ pub fn router_with_graph(paths: Paths, assets: PathBuf, graph: Option<PathBuf>) 
 }
 
 struct AppState {
+    paths: Paths,
     graph: Option<PathBuf>,
 }
