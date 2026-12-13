@@ -171,7 +171,8 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
     let edge_on = |e: &sgui_core::Edge| e.from != e.to && s.mask[e.from] && s.mask[e.to] && part.edge(s, e);
     let bundle = s.bundle.as_ref().filter(|_| s.bundle_on);
     // Edges: one path + one stroke per (normal | highlighted) group; highlighted ones are always straight.
-    let arrows = k >= 0.3;
+    let arrows = k >= 0.3 && s.layout.params.arrow_size > 0.0;
+    let asz = s.layout.params.arrow_size;
     for group in 0..2u8 {
         let (col, lw, alpha) = if group == 0 {
             (
@@ -247,8 +248,8 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
                 let a = (by - ay).atan2(bx - ax);
                 let (tx, ty) = (bx - rb * a.cos(), by - rb * a.sin());
                 c.move_to(tx, ty);
-                c.line_to(tx - 7.0 * (a - 0.4).cos(), ty - 7.0 * (a - 0.4).sin());
-                c.line_to(tx - 7.0 * (a + 0.4).cos(), ty - 7.0 * (a + 0.4).sin());
+                c.line_to(tx - asz * (a - 0.4).cos(), ty - asz * (a - 0.4).sin());
+                c.line_to(tx - asz * (a + 0.4).cos(), ty - asz * (a + 0.4).sin());
                 c.close_path();
                 cnt += 1;
                 // One huge filled path is very slow to rasterise; fill in small chunks.
@@ -574,6 +575,7 @@ pub fn install_debug_hook(ctx: Ctx) {
                    "visibleCount": s.mask.iter().filter(|&&b| b).count(), "k": s.view.k,
                    "mode": s.mode.as_str(), "depth": s.depth, "bundled": s.bundle.is_some() && s.bundle_on,
                    "bundleOn": s.bundle_on, "rings": s.radial.rings.len(),
+                   "ringRadii": s.radial.rings.iter().map(|r| r.1).collect::<Vec<_>>(),
                    "centre": if s.radial.active { json!(s.graph.nodes[s.radial.centre].id) } else { json!(null) }})
         });
         js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
@@ -640,12 +642,15 @@ pub fn GraphCanvas() -> impl IntoView {
         }
         ctx.sim.update_value(|s| {
             s.auto_fit = false;
+            // Radial layouts are fixed: pressing a node only selects it, dragging pans like on the background.
+            let node = hit.filter(|_| !s.radial.active);
             s.press = Some(Press {
-                node: hit,
+                node,
+                on_bg: hit.is_none(),
                 last: (x, y),
                 moved: false,
             });
-            if let Some(i) = hit {
+            if let Some(i) = node {
                 s.layout.drag_start(i);
             }
         });
@@ -681,21 +686,15 @@ pub fn GraphCanvas() -> impl IntoView {
         });
     };
     let up = move |_ev: web_sys::PointerEvent| {
-        let (clicked_bg, dragged) = ctx
+        let clicked_bg = ctx
             .sim
             .try_update_value(|s| {
                 s.layout.drag_end();
-                let p = s.press.take();
-                (
-                    p.as_ref().is_some_and(|p| p.node.is_none() && !p.moved),
-                    p.is_some_and(|p| p.node.is_some() && p.moved),
-                )
+                s.press.take().is_some_and(|p| p.on_bg && !p.moved)
             })
             .unwrap_or_default();
         if clicked_bg {
             ctx.select(None);
-        } else if dragged && ctx.sim.with_value(|s| s.radial.active) {
-            ctx.refresh_mask(); // snap the rings back after a drag
         }
     };
     let wheel = move |ev: web_sys::WheelEvent| {

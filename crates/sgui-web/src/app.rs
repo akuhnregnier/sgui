@@ -104,6 +104,25 @@ fn install_hotkeys(ctx: Ctx) {
     cb.forget();
 }
 
+/// Depth slider: leftmost = 1 hop, rightmost (`DEPTH_MAX`) = no limit, which is depth 0 in `Ctx::depth` / `data-depth`.
+const DEPTH_MAX: usize = 11;
+
+fn depth_from_slider(v: usize) -> usize {
+    if v >= DEPTH_MAX {
+        0
+    } else {
+        v.max(1)
+    }
+}
+
+fn slider_value(depth: usize) -> usize {
+    if depth == 0 {
+        DEPTH_MAX
+    } else {
+        depth.min(DEPTH_MAX - 1)
+    }
+}
+
 #[component]
 fn ViewPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
@@ -111,11 +130,11 @@ fn ViewPanel() -> impl IntoView {
     view! {
         <Panel id="view" title="View">
             <label>"Depth filter: within N hops of the selection"
-                <input type="range" min="0" max="10" step="1" data-testid="depth-slider"
-                    prop:disabled=none prop:value=move || ctx.depth.get()
-                    on:input=move |ev| ctx.set_depth(event_target_value(&ev).parse().unwrap_or(0)) /></label>
+                <input type="range" min="1" max=DEPTH_MAX step="1" data-testid="depth-slider"
+                    prop:disabled=none prop:value=move || slider_value(ctx.depth.get())
+                    on:input=move |ev| ctx.set_depth(depth_from_slider(event_target_value(&ev).parse().unwrap_or(DEPTH_MAX))) /></label>
             <div class="muted" data-testid="depth-value" data-depth=move || ctx.depth.get()>
-                {move || if none() { "select a node to enable".to_string() } else if ctx.depth.get() == 0 { "off (all nodes)".to_string() } else { format!("{} hop(s)", ctx.depth.get()) }}
+                {move || if none() { "select a node to enable".to_string() } else if ctx.depth.get() == 0 { "no limit (all nodes)".to_string() } else { format!("{} hop(s)", ctx.depth.get()) }}
             </div>
         </Panel>
     }
@@ -176,7 +195,7 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                     <FilterPanel/>
                     <PathPanel/>
                     <LlmPanel/>
-                    <ParamsPanel/>
+                    {move || (ctx.mode.get() != Mode::Radial).then(|| view! { <ParamsPanel/> })}
                     <SettingsPanel/>
                 </Sidebar>
                 <div class="center">

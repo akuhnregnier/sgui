@@ -27,6 +27,25 @@ function closure(edges: [string, string, string][], start: string, types: string
   seen.delete(start);
   return seen;
 }
+/** The layout matches `mode`: inspector has no focus centre; radial centres the selection and puts every visible node exactly on a depth ring. */
+async function expectModeLayout(app: App, mode: string) {
+  await app.waitStable();
+  const s = await app.snap();
+  expect(s.mode).toBe(mode);
+  await expect(app.tid('app')).toHaveAttribute('data-mode', mode);
+  if (mode !== 'radial' || !s.selected) {
+    expect(s.centre).toBeNull();
+    expect(s.rings).toBe(0);
+    return;
+  }
+  expect(s.centre).toBe(s.selected);
+  const c = s.nodes.find((n) => n.id === s.selected)!;
+  expect(Math.hypot(c.x, c.y)).toBeLessThan(1e-6);
+  for (const n of s.nodes.filter((n) => n.visible && n.id !== s.selected)) {
+    const d = Math.hypot(n.x, n.y);
+    expect(s.ringRadii.some((r) => Math.abs(r - d) < 1e-6), `${n.id} at ${d} on a ring of ${s.ringRadii}`).toBe(true);
+  }
+}
 const hood = (app: App, s: Snap, id: string) => new Set([id, ...app.neighbours(s, id)]);
 
 for (const mode of MODES) {
@@ -89,7 +108,8 @@ for (const mode of MODES) {
       await expect(app.tid('selected-node')).toHaveText(target);
     });
 
-    test('drag pulls neighbours along without overlap', async ({ app, page }) => {
+    test('drag pulls neighbours along without overlap (inspector only: radial layouts are fixed, see below)', async ({ app, page }) => {
+      test.skip(mode === 'radial');
       const s = await app.snap();
       const n = await app.pick(s);
       const nb = app.neighbours(s, n.id);
@@ -152,6 +172,9 @@ for (const mode of MODES) {
       const n = await app.pick(s, 3);
       await select(app, n.id);
       await expect(slider).toBeEnabled();
+      // leftmost = 1 hop, rightmost = no limit (data-depth 0)
+      await expect(slider).toHaveAttribute('min', '1');
+      const max = Number(await slider.getAttribute('max'));
       const setDepth = (d: number) => slider.evaluate((el: HTMLInputElement, v) => { el.value = String(v); el.dispatchEvent(new Event('input', { bubbles: true })); }, d);
       await setDepth(1);
       await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(hood(app, s, n.id).size));
@@ -161,8 +184,12 @@ for (const mode of MODES) {
       const want = [...hood(app, s, n.id)].filter((id) => s.nodes.find((x) => x.id === id)!.type === ty).length;
       await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(want));
       await app.tid('filter-clear').click();
-      await setDepth(0);
+      await setDepth(max);
+      await expect(app.tid('depth-value')).toHaveAttribute('data-depth', '0');
       await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
+      await setDepth(1);
+      await expect(app.tid('depth-value')).toHaveAttribute('data-depth', '1');
+      await setDepth(max);
       // deselecting disables it again
       const box = (await app.tid('canvas').boundingBox())!;
       await app.page.mouse.click(box.x + box.width - 100, box.y + 8);
@@ -284,6 +311,33 @@ for (const mode of MODES) {
       const target = (await item.getAttribute('data-id'))!;
       await item.click();
       await expect(app.tid('selected-node')).toHaveText(target);
+      await expectModeLayout(app, mode);
+    });
+
+    test('the mode owns the layout: clicking bottom-bar items (and links) never leaves the mode\'s layout', async ({ app }) => {
+      const s = await app.snap();
+      const types = ['contains', 'depends_on'];
+      const id = s.nodes.map((n) => n.id).find((x) => closure(s.edges, x, types, false).size > 1 && closure(s.edges, x, types, true).size > 1)!;
+      await select(app, id);
+      await expectModeLayout(app, mode);
+      // a held click on a canvas node (root cause of the layout drifting off the rings in radial: it started a drag simulation)
+      const other = (await app.clickable(await app.snap(), 90)).find((n) => n.id !== id)!;
+      await app.page.mouse.move(other.sx, other.sy);
+      await app.page.mouse.down();
+      await app.page.waitForTimeout(300);
+      await app.page.mouse.up();
+      await expectModeLayout(app, mode);
+      await select(app, id);
+      for (const col of ['sandwich-ancestors', 'sandwich-descendants', 'sandwich-ancestors', 'sandwich-descendants']) {
+        const item = app.tid(col).getByTestId('sandwich-item').and(app.page.locator(':not([disabled])')).first();
+        const target = (await item.getAttribute('data-id'))!;
+        await item.click();
+        await expect(app.tid('selected-node')).toHaveText(target);
+        await expectModeLayout(app, mode);
+        // the panel follows the new selection; go back where we were
+        await select(app, id);
+        await expectModeLayout(app, mode);
+      }
     });
 
     test('filter DSL: by type, invalid input, clear', async ({ app }) => {
@@ -754,6 +808,104 @@ test.describe('modes', () => {
     await page.keyboard.press('Escape');
     await expect(app.tid('search-modal')).toBeHidden();
     void mode;
+  });
+
+  test('radial: layouts are deterministic (A -> B -> A -> B identical), nodes exactly on their rings', async ({ app }) => {
+    await app.open(undefined, 'radial');
+    const s = await app.snap();
+    const a = await app.pick(s, 3);
+    const b = s.nodes.find((n) => n.id === app.neighbours(s, a.id)[0])!;
+    const layout = async () => (await app.snap()).nodes.filter((n) => n.visible).map((n) => [n.id, n.x, n.y] as const);
+    const visit = async (id: string) => { await select(app, id); await expectModeLayout(app, 'radial'); return layout(); };
+    const la = await visit(a.id), lb = await visit(b.id);
+    for (let i = 0; i < 2; i++) {
+      for (const [id, want] of [[a.id, la], [b.id, lb]] as const) {
+        const got = await visit(id);
+        expect(got.map((n) => n[0])).toEqual(want.map((n) => n[0]));
+        got.forEach((n, j) => { expect(n[1]).toBeCloseTo(want[j][1], 6); expect(n[2]).toBeCloseTo(want[j][2], 6); });
+      }
+    }
+  });
+
+  test('radial: nodes cannot be dragged (pan still works), layout params panel hidden; inspector keeps both', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    await expect(app.tid('panel-params')).toHaveCount(1);
+    await app.setMode('radial');
+    await expect(app.tid('panel-params')).toHaveCount(0);
+    const n = await app.pick(await app.snap(), 3);
+    await select(app, n.id);
+    await app.waitStable();
+    const before = await app.snap();
+    // press the focused (centre) node and drag: in the inspector this moves the node, here it pans
+    const c = before.nodes.find((x) => x.id === n.id)!;
+    await page.mouse.move(c.sx, c.sy);
+    await page.mouse.down();
+    await page.mouse.move(c.sx + 60, c.sy + 40, { steps: 6 });
+    await page.mouse.up();
+    await app.waitStable();
+    const after = await app.snap();
+    expect(after.selected).toBe(n.id);
+    for (const m of before.nodes) {
+      const q = after.nodes.find((x) => x.id === m.id)!;
+      expect(q.x).toBeCloseTo(m.x, 6);
+      expect(q.y).toBeCloseTo(m.y, 6);
+    }
+    await expectModeLayout(app, 'radial');
+    expect(after.nodes.find((x) => x.id === n.id)!.sx).toBeCloseTo(c.sx + 60, 0);
+    // pressing and dragging another node selects it, then pans: the new layout is the plain one of that selection
+    const t = (await app.clickable(after, 90)).find((x) => x.id !== n.id)!;
+    await page.mouse.move(t.sx, t.sy);
+    await page.mouse.down();
+    await page.waitForTimeout(300); // a held press must not run the force simulation either
+    await page.mouse.move(t.sx - 30, t.sy + 20, { steps: 4 });
+    await page.waitForTimeout(300);
+    await page.mouse.up();
+    await expect(app.tid('selected-node')).toHaveText(t.id);
+    await expectModeLayout(app, 'radial');
+    await app.setMode('inspector');
+    await expect(app.tid('panel-params')).toHaveCount(1);
+  });
+
+  test('arrowheads are visible, scale with param-arrow_size and vanish at 0', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    await app.tid('bundle-toggle').click(); // straight edges: the arrow axis is the line between the nodes
+    await app.expand('params');
+    const s = await app.snap();
+    const box = (await app.tid('canvas').boundingBox())!;
+    // an edge whose target is well inside the canvas, away from other nodes (so only this edge draws there)
+    const inView = (await app.clickable(s, 120)).filter((n) => n.sx > box.x + 120);
+    const cand = s.edges.map(([a, b]) => [inView.find((n) => n.id === a), inView.find((n) => n.id === b)] as const)
+      .filter(([a, b]) => a && b && a.id !== b.id && Math.hypot(a.sx - b.sx, a.sy - b.sy) > 90);
+    expect(cand.length).toBeGreaterThan(0);
+    const dpr = await page.evaluate(() => window.devicePixelRatio);
+    const probe = async (a: any, b: any, d: number) => {
+      // alpha of the canvas at distance d (css px) behind the target boundary, 3 px off the edge line on each side
+      return page.evaluate(([ax, ay, bx, by, rb, d, bx0, by0, dpr]) => {
+        const c = document.querySelector('[data-testid=canvas]') as HTMLCanvasElement;
+        const ctx = c.getContext('2d')!;
+        const ang = Math.atan2(by - ay, bx - ax);
+        const tx = bx - rb * Math.cos(ang) - d * Math.cos(ang), ty = by - rb * Math.sin(ang) - d * Math.sin(ang);
+        return [-1, 1].map((sgn) => {
+          const px = tx - sgn * 3 * Math.sin(ang), py = ty + sgn * 3 * Math.cos(ang);
+          return ctx.getImageData(Math.round((px - bx0) * dpr), Math.round((py - by0) * dpr), 1, 1).data[3];
+        });
+      }, [a.sx, a.sy, b.sx, b.sy, b.r * s.k, d, box.x, box.y, dpr] as const);
+    };
+    // find an edge where the default arrowhead covers both probe points (not hidden by anything else)
+    let found: [any, any] | null = null;
+    for (const [a, b] of cand) {
+      if ((await probe(a, b, 9)).every((v) => v > 0)) { found = [a, b]; break; }
+    }
+    expect(found, 'an arrowhead of the default size 10 is painted 9 px behind the node boundary').toBeTruthy();
+    const [a, b] = found!;
+    // shrink: the old size (7) no longer reaches 9 px; at 0 there is no head at all
+    const setSize = (v: number) => app.tid('param-arrow_size').evaluate((el: HTMLInputElement, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await setSize(5);
+    await expect.poll(async () => (await probe(a, b, 9)).some((v) => v > 0)).toBe(false);
+    await setSize(0);
+    await expect.poll(async () => (await probe(a, b, 9)).some((v) => v > 0)).toBe(false);
+    await setSize(30);
+    await expect.poll(async () => (await probe(a, b, 25)).every((v) => v > 0)).toBe(true);
   });
 
   test('radial: selected node in the centre on rings; leaving restores the force layout', async ({ app }) => {

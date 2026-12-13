@@ -1,6 +1,7 @@
 //! App-level wiring shared by every app built on this library: context, theme, persistence.
 use crate::{ctx::Ctx, settings};
 use leptos::prelude::*;
+use sgui_core::Params;
 use wasm_bindgen::{prelude::*, JsCast};
 
 /// Create and provide the shared `Ctx`, wire system theme, layout params and load the persisted config.
@@ -35,10 +36,17 @@ pub fn init() -> Ctx {
     Effect::new(move |_| {
         let p = ctx.params.get();
         ctx.sim.update_value(|s| {
+            // Cosmetic params (arrow size) only redraw; the rest re-energises the layout.
+            let cosmetic = Params {
+                arrow_size: s.layout.params.arrow_size,
+                ..p.clone()
+            } == s.layout.params;
             s.layout.params = p;
-            s.layout.reheat();
             s.dirty = true;
-            crate::radial::update(s);
+            if !cosmetic {
+                s.layout.reheat();
+                crate::radial::update(s);
+            }
         });
     });
     settings::load(ctx);

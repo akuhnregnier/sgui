@@ -9,7 +9,7 @@ export interface SNode { id: string; type: string; shape: string; x: number; y: 
 export interface Snap {
   ready: boolean; nodes: SNode[]; edges: [string, string, string][]; overlaps: number;
   settled: boolean; selected: string | null; visibleCount: number; k: number;
-  mode: string; depth: number; bundled: boolean; bundleOn: boolean; rings: number; centre: string | null;
+  mode: string; depth: number; bundled: boolean; bundleOn: boolean; rings: number; ringRadii: number[]; centre: string | null;
 }
 
 const ROOT = resolve(__dirname, '..');

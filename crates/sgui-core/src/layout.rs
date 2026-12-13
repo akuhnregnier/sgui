@@ -23,6 +23,8 @@ pub struct Params {
     pub drag_coupling: f64,
     /// Rest length of those springs.
     pub drag_distance: f64,
+    /// Arrowhead length in screen px (cosmetic: does not move the layout).
+    pub arrow_size: f64,
 }
 
 impl Default for Params {
@@ -39,6 +41,7 @@ impl Default for Params {
             collide: true,
             drag_coupling: 0.5,
             drag_distance: 40.0,
+            arrow_size: 10.0,
         }
     }
 }

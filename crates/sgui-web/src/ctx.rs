@@ -74,7 +74,10 @@ pub struct View {
 }
 
 pub struct Press {
+    /// The node being dragged (never set in radial mode, where the layout is fixed and a press pans).
     pub node: Option<usize>,
+    /// The press started on empty canvas (a click without movement deselects).
+    pub on_bg: bool,
     pub last: (f64, f64),
     pub moved: bool,
 }

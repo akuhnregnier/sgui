@@ -16,6 +16,7 @@ fn range(name: &str) -> (f64, f64, f64) {
         "charge" => (-1000.0, 0.0, 5.0),
         "velocity_decay" | "alpha_decay" => (0.0, 0.2, 0.005),
         "node_radius" | "padding" | "drag_distance" => (0.0, 60.0, 1.0),
+        "arrow_size" => (0.0, 40.0, 1.0),
         _ => (0.0, 100.0, 1.0),
     }
 }
