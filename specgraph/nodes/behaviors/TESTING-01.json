@@ -7,7 +7,8 @@
   "verification": "grep -q \"SGUI_CONFIG_HOME\" e2e/fixtures.ts",
   "links": {
     "depends_on": [
-      "DEC-PLAYWRIGHT"
+      "DEC-PLAYWRIGHT",
+      "FND-EXAMPLES"
     ]
   }
 }
