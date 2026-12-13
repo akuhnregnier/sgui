@@ -70,6 +70,16 @@ fn focus_ask() {
     });
 }
 
+/// Reveal the Settings panel (un-collapse sidebar and panel) filtered to `query`.
+fn open_setting(ctx: Ctx, query: &str) {
+    ctx.settings_query.set(query.to_owned());
+    let Some(doc) = web_sys::window().and_then(|w| w.document()) else {
+        return;
+    };
+    click_if(&doc, "sidebar-left", "data-collapsed", "true", "sidebar-toggle-left");
+    click_if(&doc, "panel-settings", "data-open", "false", "panel-toggle-settings");
+}
+
 /// Run a hotkey action. `editing`: the focus is in a text field.
 fn run(ctx: Ctx, fs: ui::Fullscreen, action: Action, editing: bool) {
     match action {
@@ -276,6 +286,17 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                     <SettingsPanel/>
                 </Sidebar>
                 <div class="center">
+                    <div class="warn" data-testid="node-limit-warning" role="alert"
+                        hidden=move || ctx.trim.get().is_none()
+                        data-total=move || ctx.trim.get().map(|t| t.total.to_string())
+                        data-kept=move || ctx.trim.get().map(|t| t.kept.to_string())
+                        data-limit=move || ctx.trim.get().map(|t| t.limit.to_string())>
+                        {move || ctx.trim.get().map(|t| format!(
+                            "{}+ nodes encountered: showing the first {} alphabetically by id; raise view.max_nodes in Settings ({} loaded).",
+                            t.limit, t.kept, t.total))}
+                        " "
+                        <button data-testid="node-limit-open" on:click=move |_| open_setting(ctx, "view max nodes")>"Open setting"</button>
+                    </div>
                     <div class="stage">
                         <GraphCanvas/>
                         <HoverCard/>

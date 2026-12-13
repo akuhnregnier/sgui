@@ -1590,6 +1590,7 @@ for (const gen of [0, 1000, 2500, 5000]) {
       const f = (t: number) => { if (last) w.__frames.push(t - last); last = t; requestAnimationFrame(f); };
       requestAnimationFrame(f);
     });
+    app.backend.maxNodes = 0; // the node cap would trim these graphs
     if (gen) await app.openGenerated(genGraph(gen));
     else await app.open(manifest.slice().sort((a: any, b: any) => b.nodeCount - a.nodeCount)[0].id);
     await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
@@ -1639,3 +1640,66 @@ for (const fixed of ['radial', 'hierarchical'] as const) {
     });
   });
 }
+
+// Node cap (`view.max_nodes`, default 1000): a bigger graph is trimmed once at load to the first N ids (case-insensitive
+// alphabetical), with a warning banner; the setting applies live.
+const alpha = (ids: string[]) => ids.slice().sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : a < b ? -1 : 1));
+for (const mode of MODES) {
+  test(`${mode}: node cap trims to the alphabetically first N ids, warns, and follows the setting live`, async ({ app }) => {
+    test.setTimeout(120_000);
+    const g = genGraph(1200);
+    await app.openGenerated(g);
+    await app.waitStable();
+    await app.setMode(mode);
+    const warn = app.tid('node-limit-warning');
+    await expect(warn).toBeVisible();
+    await expect(warn).toHaveAttribute('data-total', '1200');
+    await expect(warn).toHaveAttribute('data-kept', '1000');
+    await expect(warn).toHaveAttribute('data-limit', '1000');
+    await expect(warn).toContainText('1000+ nodes encountered');
+    await expect(app.tid('node-count')).toHaveAttribute('data-total', '1000');
+    const ids = (await app.snap()).nodes.map((n) => n.id);
+    expect(ids.slice().sort()).toEqual(alpha(g.nodes.map((n) => n.id)).slice(0, 1000).sort());
+    const kept = new Set(ids);
+    for (const [a, b] of (await app.snap()).edges) expect(kept.has(a) && kept.has(b)).toBe(true);
+    // the banner opens the setting
+    await app.tid('node-limit-open').click();
+    await expect(app.tid('panel-settings')).toHaveAttribute('data-open', 'true');
+    await expect(app.tid('setting-view.max_nodes')).toBeVisible();
+    // raising the limit re-trims live; 0 removes the limit and the banner
+    await app.tid('setting-input-view.max_nodes').fill('1100');
+    await expect(warn).toHaveAttribute('data-kept', '1100');
+    await expect(app.tid('node-count')).toHaveAttribute('data-total', '1100');
+    await app.tid('setting-input-view.max_nodes').fill('0');
+    await expect(warn).toBeHidden();
+    await expect(app.tid('node-count')).toHaveAttribute('data-total', '1200');
+    await app.tid('setting-input-view.max_nodes').fill('300');
+    await expect(warn).toHaveAttribute('data-kept', '300');
+    await expect(warn).toHaveAttribute('data-limit', '300');
+  });
+
+  test(`${mode}: no node-limit banner when the graph fits the limit`, async ({ app }) => {
+    await app.open(undefined, mode);
+    await expect(app.tid('node-limit-warning')).toBeHidden();
+    await expect(app.tid('setting-view.max_nodes')).toHaveAttribute('data-origin', 'default');
+  });
+}
+
+test('node cap: hierarchical "all" stays fast on a trimmed 1000-node graph', async ({ app }) => {
+  test.setTimeout(120_000);
+  await app.openGenerated(genGraph(2500));
+  await app.waitStable();
+  await expect(app.tid('node-limit-warning')).toHaveAttribute('data-kept', '1000');
+  await app.setMode('hierarchical');
+  const s = await app.snap();
+  const n = await app.pick(s, 3);
+  await select(app, n.id);
+  const t0 = Date.now();
+  for (const t of ['hier-up', 'hier-down']) await app.tid(t).evaluate((el: HTMLInputElement) => { el.value = '11'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await expect(app.tid('hier-up')).toHaveAttribute('data-unlimited', 'true');
+  await app.waitStable();
+  const ms = Date.now() - t0;
+  console.log(`hier all on trimmed 1000 nodes: ${ms}ms (incl. settle polling)`);
+  expect(ms, 'hier all settle (ms)').toBeLessThan(15_000);
+  expect((await app.snap()).visibleCount).toBeLessThanOrEqual(1000);
+});

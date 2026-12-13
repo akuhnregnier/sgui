@@ -9,10 +9,32 @@ use nucleo_matcher::{
 use serde_json::{json, Value};
 
 /// Fetch the effective config and apply theme/params. Without a backend the list stays empty.
+pub const DEFAULT_MAX_NODES: usize = 1000;
+
+/// `view.max_nodes` follows the settings list; a change re-trims the loaded graph live (0 = no limit).
+fn follow_limit(ctx: Ctx) {
+    Effect::new(move |_| {
+        let l = ctx.settings.with(|l| {
+            l.iter()
+                .find(|s| s.key == "view.max_nodes")
+                .map(|s| s.value.as_f64().map_or(DEFAULT_MAX_NODES, |n| n.max(0.0) as usize))
+        });
+        if l.is_some() && l != ctx.limit.get_untracked() {
+            ctx.limit.set(l);
+            ctx.apply_limit();
+        }
+    });
+}
+
 pub fn load(ctx: Ctx) {
+    follow_limit(ctx);
     leptos::task::spawn_local(async move {
         match api::get_config().await {
-            Err(e) => ctx.settings_status.set(format!("config backend unavailable: {e}")),
+            Err(e) => {
+                ctx.settings_status.set(format!("config backend unavailable: {e}"));
+                ctx.limit.set(Some(DEFAULT_MAX_NODES));
+                ctx.apply_limit();
+            }
             Ok(list) => {
                 if let Some(t) = list.iter().find(|s| s.key == "theme").and_then(|s| s.value.as_str()) {
                     ctx.theme_pref.set(t.to_owned());
@@ -125,7 +147,7 @@ fn Row(key: String) -> impl IntoView {
         .into_any(),
         Value::Number(_) => view! { <input type="number" step="any" data-testid=format!("setting-input-{key}")
             prop:value=move || get(ctx, &k.get_value()).as_f64().unwrap_or(0.0)
-            on:input=move |ev| { if let Ok(n) = event_target_value(&ev).parse::<f64>() { set(ctx, &k.get_value(), json!(n)) } } /> }
+            on:input=move |ev| { if let Ok(n) = event_target_value(&ev).parse::<f64>() { set(ctx, &k.get_value(), if n.fract() == 0.0 && n.abs() < 1e15 { json!(n as i64) } else { json!(n) }) } } /> }
         .into_any(),
         _ if key == "theme" => view! { <select data-testid=format!("setting-input-{key}")
             prop:value=move || get(ctx, &k.get_value()).as_str().unwrap_or("auto").to_owned()
@@ -154,7 +176,7 @@ fn Row(key: String) -> impl IntoView {
 #[component]
 pub fn SettingsPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    let query = RwSignal::new(String::new());
+    let query = ctx.settings_query;
     // Rows are created once per key (keys are fixed after load); only their visibility follows the filter.
     let keys = Memo::new(move |_| {
         ctx.settings

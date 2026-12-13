@@ -10,6 +10,7 @@ use crate::{
 };
 use leptos::prelude::*;
 use serde_json::{json, Value};
+use sgui_core::limit::Trim;
 use sgui_core::{load, Filter, Graph, Layout, Mapping, Origin, Params};
 
 /// App mode: both modes share the renderer, sidebars and bars; they differ in how the graph is laid out.
@@ -454,6 +455,14 @@ pub struct Ctx {
     pub toast: RwSignal<String>,
     /// Node under the pointer (all modes), with its canvas-relative card anchor.
     pub hover: RwSignal<Option<Hover>>,
+    /// `view.max_nodes` (None until the settings arrived; 0 = no limit).
+    pub limit: RwSignal<Option<usize>>,
+    /// Settings-panel filter text (the node-limit banner pre-fills it).
+    pub settings_query: RwSignal<String>,
+    /// Set when the loaded graph was trimmed to the node limit.
+    pub trim: RwSignal<Option<Trim>>,
+    /// The untrimmed graph, kept so a limit change re-trims without a reload.
+    full: StoredValue<Option<(Graph, Mapping)>, LocalStorage>,
 }
 
 /// Selected-node history: `ids[pos]` is the current entry. Selecting a new node truncates the forward part and
@@ -528,6 +537,10 @@ impl Ctx {
             glossary_open: RwSignal::new(false),
             toast: RwSignal::new(String::new()),
             hover: RwSignal::new(None),
+            limit: RwSignal::new(None),
+            settings_query: RwSignal::new(String::new()),
+            trim: RwSignal::new(None),
+            full: StoredValue::new_local(None),
         }
     }
 
@@ -548,6 +561,21 @@ impl Ctx {
             Mapping::generic()
         };
         let g = load(&v, &mapping)?;
+        self.full.set_value(Some((g, mapping)));
+        self.apply_limit();
+        Ok(())
+    }
+
+    /// Build the simulation from the stored full graph, trimmed to `limit` (waits until the limit is known).
+    pub fn apply_limit(&self) {
+        let Some(limit) = self.limit.get_untracked() else {
+            return;
+        };
+        let Some((g, mapping)) = self.full.with_value(Clone::clone) else {
+            return;
+        };
+        let (g, trim) = sgui_core::limit::trim_graph(g, limit);
+        self.trim.set(trim);
         let (dark, canvas, mode, bundle_on) = self.sim.with_value(|s| (s.dark, s.canvas.clone(), s.mode, s.bundle_on));
         let mut sim = Sim::new(g, mapping, self.params.get_untracked());
         sim.dark = dark;
@@ -586,7 +614,6 @@ impl Ctx {
         self.hover.set(None);
         self.select(None);
         self.ready.set(true);
-        Ok(())
     }
 
     /// Constraints on node `id`, resolved to ids/labels for the UI.

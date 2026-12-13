@@ -12,7 +12,7 @@
     }
   ],
   "metadata": {
-    "rationale": "Simulating the whole graph per frame cannot hold 60 fps at 3000+ nodes; the unaffected part need not move."
+    "rationale": "Simulating the whole graph per frame cannot hold 60 fps at 3000+ nodes (reachable only with view.max_nodes raised above its default 1000); the unaffected part need not move."
   },
   "links": {
     "depends_on": [

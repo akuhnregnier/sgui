@@ -1,6 +1,6 @@
 import { test as base, expect, type Page } from '@playwright/test';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -135,6 +135,8 @@ export class Backend {
   root = mkdtempSync(join(tmpdir(), 'sgui-e2e-'));
   globalDir = join(this.root, 'global');
   project = '';
+  /** `view.max_nodes` written to the global config before each start (the supported route; undefined = server default 1000). */
+  maxNodes?: number;
   fake = new FakeProvider();
   url = '';
   private proc?: ChildProcess;
@@ -142,6 +144,10 @@ export class Backend {
   async start(project = this.project || this.newProject()) {
     await this.stop();
     this.project = project;
+    if (this.maxNodes !== undefined) {
+      mkdirSync(this.globalDir, { recursive: true });
+      writeFileSync(join(this.globalDir, 'config.toml'), `[view]\nmax_nodes = ${this.maxNodes}\n`);
+    }
     const bin = resolve(__dirname, '..', 'target', 'debug', 'sgui');
     const p = spawn(bin, ['serve', project, '--addr', '127.0.0.1:0', '--assets', process.env.SGUI_E2E_ASSETS ?? resolve(__dirname, '..', 'target', 'e2e-dist')], {
       env: { ...process.env, HOME: this.root, SGUI_CONFIG_HOME: this.globalDir, XDG_CONFIG_HOME: '' },

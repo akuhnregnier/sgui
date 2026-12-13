@@ -58,6 +58,8 @@ pub struct Entry {
 pub fn defaults() -> Flat {
     let mut f = Flat::new();
     f.insert("theme".into(), "auto".into());
+    // Node cap applied by the viewer at load (0 = no limit).
+    f.insert("view.max_nodes".into(), 1000.into());
     if let Ok(Value::Object(m)) = serde_json::to_value(sgui_core::Params::default()) {
         f.extend(m.into_iter().map(|(k, v)| (format!("params.{k}"), v)));
     }

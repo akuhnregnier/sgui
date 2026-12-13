@@ -2,9 +2,9 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "POL-PERF-01",
   "type": "policy",
-  "title": "At least 60 fps while dragging at 3000+ nodes",
+  "title": "At least 60 fps while dragging at 1000 nodes (the default node cap)",
   "severity": "hard",
-  "statement": "Dragging a node must sustain at least 60 frames per second on graphs of more than 3000 nodes, and graph load must not block the main thread for long. The 60 fps gate is manual with a release build (see PERF-01); the e2e thresholds are loose and run on the debug build.",
+  "statement": "Dragging a node must sustain at least 60 frames per second on graphs of up to view.max_nodes nodes (default 1000; larger graphs are trimmed at load, see LOAD-10; the perf e2e raises the limit to 0 to still exercise 2500 and 5000 nodes), and graph load must not block the main thread for long. The 60 fps gate is manual with a release build (see PERF-01); the e2e thresholds are loose and run on the debug build.",
   "verification": [
     {
       "kind": "command",
