@@ -2,6 +2,8 @@
 
 Interactive viewer for specgraph graphs (Rust/WASM UI + small local server). The graph format follows the open specgraph format published by oco-adam/specgraph; sgui is an independent implementation and shares no code with it. Two modes of one app: **Inspector** (force layout, node details sidebar) and **Radial focus** (selected node in the centre, neighbours on rings). Legend, edge bundling, depth filter, fuzzy search, ancestors/descendants bar, optional LLM-written filters.
 
+![sgui viewer showing the layered-webapp example graph](docs/screenshot.png)
+
 ## Install
 - Rust via [rustup](https://rustup.rs), then `rustup target add wasm32-unknown-unknown`
 - `brew install trunk wasm-bindgen just` (or `cargo install trunk wasm-bindgen-cli just`)
