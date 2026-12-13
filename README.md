@@ -13,7 +13,7 @@ just serve /path/to/specgraph             # a specgraph dir (has graph.json) or 
 ```
 Open http://127.0.0.1:8082. Without a path you get a file picker. Try the bundled examples: `just serve example-graphs/03-layered-webapp`.
 
-Keys: `1` / `2` pick Inspector / Radial (also the segmented control in the header), `Ctrl/Cmd+K` opens the search (id, then title, then description; "filter graph to matches" option), `Esc` closes it. All sidebars, panels, the legend and the bottom bar collapse; their state is remembered.
+Keys: `1` / `2` pick Inspector / Radial (also the segmented control in the header), `Ctrl/Cmd+K` opens the search (id, then title, then description; "filter graph to matches" option), `Esc` closes it. All sidebars, panels, the legend and the bottom bar collapse; their state is remembered. Drag the edge of any sidebar or the bottom bar to resize it (arrow keys on the focused edge, double-click resets); "Reset layout" in the header restores all sizes and collapsed states. In the Ask box `Ctrl/Cmd+Enter` runs the prompt.
 
 ## Configuration
 - User config: `$SGUI_CONFIG_HOME/config.toml` if set, else `$XDG_CONFIG_HOME/sgui/config.toml` if `XDG_CONFIG_HOME` is set, else `~/.config/sgui/config.toml`.
