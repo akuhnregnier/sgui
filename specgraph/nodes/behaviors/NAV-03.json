@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NAV-03",
+  "type": "behavior",
+  "title": "Copy the selected node id with a toast",
+  "expectation": "When a node is selected and the user presses c, its id is copied to the clipboard and a toast confirms it.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"c copies the selected\"",
+  "links": {
+    "depends_on": [
+      "DEC-KEYMAP"
+    ]
+  }
+}

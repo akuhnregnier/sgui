@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NAV-05",
+  "type": "behavior",
+  "title": "Fullscreen hides sidebars and bottom bar and restores them",
+  "expectation": "When the user presses f, all sidebars and the bottom bar collapse; pressing f again restores only those that were open.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"c copies the selected\"",
+  "links": {
+    "depends_on": [
+      "DEC-KEYMAP"
+    ]
+  }
+}

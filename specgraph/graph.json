@@ -771,6 +771,101 @@
       "id": "DEC-OWNSCHEMA",
       "path": "nodes/decisions/DEC-OWNSCHEMA.json",
       "expectedType": "decision"
+    },
+    {
+      "id": "DEC-FIXEDLAYOUT",
+      "path": "nodes/decisions/DEC-FIXEDLAYOUT.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-KEYMAP",
+      "path": "nodes/decisions/DEC-KEYMAP.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "DEC-COLOCTESTS",
+      "path": "nodes/decisions/DEC-COLOCTESTS.json",
+      "expectedType": "decision"
+    },
+    {
+      "id": "NAV",
+      "path": "nodes/features/NAV.json",
+      "expectedType": "feature"
+    },
+    {
+      "id": "MODES-04",
+      "path": "nodes/behaviors/MODES-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-05",
+      "path": "nodes/behaviors/MODES-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-06",
+      "path": "nodes/behaviors/MODES-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-07",
+      "path": "nodes/behaviors/MODES-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-08",
+      "path": "nodes/behaviors/MODES-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "MODES-09",
+      "path": "nodes/behaviors/MODES-09.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-08",
+      "path": "nodes/behaviors/LAYOUT-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-01",
+      "path": "nodes/behaviors/NAV-01.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-02",
+      "path": "nodes/behaviors/NAV-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-03",
+      "path": "nodes/behaviors/NAV-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-04",
+      "path": "nodes/behaviors/NAV-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-05",
+      "path": "nodes/behaviors/NAV-05.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-06",
+      "path": "nodes/behaviors/NAV-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-07",
+      "path": "nodes/behaviors/NAV-07.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DETAILS-03",
+      "path": "nodes/behaviors/DETAILS-03.json",
+      "expectedType": "behavior"
     }
   ]
 }

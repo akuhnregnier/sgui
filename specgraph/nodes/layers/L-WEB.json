@@ -45,7 +45,22 @@
       "LOAD-04",
       "LOAD-08",
       "LOAD-09",
-      "TESTING-05"
+      "TESTING-05",
+      "MODES-04",
+      "MODES-05",
+      "MODES-06",
+      "MODES-07",
+      "MODES-08",
+      "MODES-09",
+      "LAYOUT-08",
+      "NAV-01",
+      "NAV-02",
+      "NAV-03",
+      "NAV-04",
+      "NAV-05",
+      "NAV-06",
+      "NAV-07",
+      "DETAILS-03"
     ],
     "depends_on": [
       "L-CORE"

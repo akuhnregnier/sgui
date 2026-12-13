@@ -17,7 +17,8 @@
       "DEC-GRIDSEP",
       "DEC-LOCALDRAG",
       "DEC-FJADRA",
-      "DEC-FJADRA-COLLIDE"
+      "DEC-FJADRA-COLLIDE",
+      "LAYOUT-08"
     ]
   }
 }

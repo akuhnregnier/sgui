@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-09",
+  "type": "behavior",
+  "title": "Leaving a fixed layout restores the inspector positions exactly",
+  "expectation": "When the user returns from Radial or Hierarchical to Inspector, the node positions are exactly those before the fixed layout took over.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"returning to inspector restores\"",
+  "links": {
+    "depends_on": [
+      "DEC-FIXEDLAYOUT"
+    ]
+  }
+}

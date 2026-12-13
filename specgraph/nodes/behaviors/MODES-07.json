@@ -1,0 +1,14 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-07",
+  "type": "behavior",
+  "title": "Radial layout is deterministic and exactly on its rings",
+  "expectation": "When the selection moves A -> B -> A -> B in Radial mode, the layouts are identical each time and every node sits exactly at its ring radius from the centre.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"radial: layouts are deterministic\"",
+  "links": {
+    "depends_on": [
+      "MODES-03",
+      "DEC-FIXEDLAYOUT"
+    ]
+  }
+}

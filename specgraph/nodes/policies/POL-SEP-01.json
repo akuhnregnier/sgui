@@ -4,15 +4,15 @@
   "type": "policy",
   "title": "Separate runtime from tests, examples and demos",
   "severity": "hard",
-  "statement": "Runtime crates (crates/*/src) contain no tests, examples, demos, sample data or test hooks beyond the opt-in test-hooks cargo feature. Tests live in crates/*/tests and e2e/; example data lives in example-graphs/ and web/example-graphs/.",
+  "statement": "Runtime crates (crates/*/src) contain no examples, demos, sample data or test hooks beyond the opt-in test-hooks cargo feature; unit tests may be co-located as #[cfg(test)] modules. Integration tests live in crates/*/tests and e2e/; example data lives in example-graphs/ and web/example-graphs/.",
   "verification": [
     {
       "kind": "command",
-      "command": "! grep -rn \"cfg(test)\" crates/*/src"
+      "command": "test ! -d demos && ls example-graphs web/example-graphs >/dev/null"
     },
     {
       "kind": "command",
-      "command": "test ! -d demos && ls example-graphs web/example-graphs >/dev/null"
+      "command": "test ! -d crates/sgui-web/examples && test ! -d crates/sgui-core/examples"
     }
   ],
   "links": {
@@ -20,6 +20,7 @@
       "L-CORE",
       "L-WEB",
       "L-SERVER"
-    ]
+    ],
+    "depends_on": []
   }
 }

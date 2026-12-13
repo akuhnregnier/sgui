@@ -1,0 +1,17 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-KEYMAP",
+  "type": "decision",
+  "title": "One keymap table drives hotkeys, overlay and tooltips",
+  "category": "pattern",
+  "statement": "All keyboard shortcuts are rows of the single table in keys.rs (Action, Binding, Chord). The window hotkey listener, the ? overlay, the glossary hint and header tooltips read it; no key is hard-coded elsewhere.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q \"Action\" crates/sgui-web/src/keys.rs && grep -q \"keys::\" crates/sgui-web/src/help.rs"
+    }
+  ],
+  "metadata": {
+    "rationale": "Overlay, tooltips and behaviour cannot drift apart when there is one table."
+  }
+}

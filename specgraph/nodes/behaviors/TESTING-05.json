@@ -3,7 +3,7 @@
   "id": "TESTING-05",
   "type": "behavior",
   "title": "Test hook exposes a layout snapshot",
-  "expectation": "When the viewer is built with test-hooks, window.__sgui.snapshot() returns node positions, visibility, selection, mode and overlaps, and settle() converges the layout.",
+  "expectation": "When the viewer is built with test-hooks, window.__sgui.snapshot() returns node positions, visibility, selection, mode, layout in effect and overlaps, and settle() converges the layout.",
   "verification": "grep -q \"snapshot\" crates/sgui-web/src/render.rs",
   "links": {
     "depends_on": [

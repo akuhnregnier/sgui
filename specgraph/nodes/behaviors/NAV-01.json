@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NAV-01",
+  "type": "behavior",
+  "title": "Selection history with back and forward",
+  "expectation": "When the user selects nodes from any source, the selections are recorded; back and forward (header buttons, [ ], Alt+Left/Right) move through them without recording, skip nodes hidden by filters, and consecutive duplicates are not recorded.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"history\"",
+  "links": {
+    "depends_on": [
+      "DEC-KEYMAP"
+    ]
+  }
+}

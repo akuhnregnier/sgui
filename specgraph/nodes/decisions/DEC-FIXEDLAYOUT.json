@@ -1,0 +1,23 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-FIXEDLAYOUT",
+  "type": "decision",
+  "title": "Fixed layouts share one lifecycle and one mode-to-layout source",
+  "category": "pattern",
+  "statement": "Radial and hierarchical are fixed, deterministic layouts built on the shared Fixed lifecycle (activate on a selection, remember force positions, restore on leave). Mode::layout() is the single mode-to-layout mapping and Sim::apply_layout() the only re-layout entry point; every selection source goes through Ctx::select.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "test -f crates/sgui-web/src/fixed.rs && grep -q \"fn apply_layout\" crates/sgui-web/src/ctx.rs"
+    }
+  ],
+  "metadata": {
+    "rationale": "A single source removes the bug class where a click source left the inspector layout under a selected radial mode, and makes layouts reproducible (A -> B -> A gives identical positions).",
+    "rejected_alternatives": [
+      {
+        "title": "Per-module layout state and per-source re-layout calls",
+        "reason": "Caused the mode/layout mismatch fixed in round 4; each new selection source had to remember to re-layout."
+      }
+    ]
+  }
+}

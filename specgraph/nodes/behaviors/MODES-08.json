@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-08",
+  "type": "behavior",
+  "title": "Every selection source keeps the layout of the mode",
+  "expectation": "When a node is selected from the canvas, search, a details link, the bottom bar, a constraint source or a path filter, the layout in effect is the one of the current mode.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"every selection source keeps the layout\"",
+  "links": {
+    "depends_on": [
+      "DEC-FIXEDLAYOUT"
+    ]
+  }
+}

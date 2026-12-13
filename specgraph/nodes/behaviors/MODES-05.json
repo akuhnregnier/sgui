@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-05",
+  "type": "behavior",
+  "title": "Hierarchical up, down and siblings controls",
+  "expectation": "When Hierarchical mode is active, the View panel offers up and down hop ranges (1..10, default 3) and a siblings toggle (other children of the selection's direct parents join its row, default off) instead of the depth filter; the visible set is exactly the plan, filters and search still apply.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"hierarchical: selection on\"",
+  "links": {
+    "depends_on": [
+      "MODES-04"
+    ]
+  }
+}

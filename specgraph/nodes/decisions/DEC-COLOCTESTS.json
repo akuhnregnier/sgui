@@ -1,0 +1,17 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-COLOCTESTS",
+  "type": "decision",
+  "title": "Unit tests may be co-located in runtime crates",
+  "category": "pattern",
+  "statement": "Unit tests may live next to the code as #[cfg(test)] mod tests (idiomatic Rust). Examples, demos, sample data and test hooks beyond the opt-in test-hooks feature stay out of crates/. Existing tests under crates/*/tests stay where they are.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "test ! -d crates/sgui-web/examples && test ! -d demos"
+    }
+  ],
+  "metadata": {
+    "rationale": "The user relaxed the separation rule on 2026-12-13: co-located unit tests are idiomatic and cost nothing at runtime, while data and demos still must not ship in runtime crates."
+  }
+}

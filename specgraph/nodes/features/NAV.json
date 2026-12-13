@@ -1,0 +1,19 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NAV",
+  "type": "feature",
+  "title": "Navigation, keymap and overlays",
+  "description": "Selection history, reset, copy id, fullscreen, keymap table with ? overlay, glossary, hover card.",
+  "links": {
+    "contains": [
+      "NAV-01",
+      "NAV-02",
+      "NAV-03",
+      "NAV-04",
+      "NAV-05",
+      "NAV-06",
+      "NAV-07",
+      "DEC-KEYMAP"
+    ]
+  }
+}

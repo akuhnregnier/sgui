@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DETAILS-03",
+  "type": "behavior",
+  "title": "Detail links are grouped by edge type with verb labels",
+  "expectation": "When a node has links, the details list them grouped by edge type with verb labels (e.g. depends on / is depended on by); unknown edge types fall back to the type name with an arrow.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"links in the details are clickable\"",
+  "links": {
+    "depends_on": [
+      "DETAILS-01"
+    ]
+  }
+}

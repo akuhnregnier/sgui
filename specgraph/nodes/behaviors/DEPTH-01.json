@@ -3,6 +3,6 @@
   "id": "DEPTH-01",
   "type": "behavior",
   "title": "Depth filter limits hops from the selection",
-  "expectation": "When a node is selected and the depth slider is set to N, only nodes within N hops (undirected, through nodes passing other filters) are visible; the slider is disabled without a selection and 0 means off.",
+  "expectation": "When a node is selected and the depth slider is set to N (1 = leftmost, one hop; rightmost = no limit, data-depth 0), only nodes within N hops (undirected, through nodes passing other filters) are visible; the slider is disabled without a selection and absent in Hierarchical mode, which has its own up/down controls.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"depth filter: disabled\""
 }

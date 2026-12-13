@@ -1,0 +1,14 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "MODES-04",
+  "type": "behavior",
+  "title": "Hierarchical mode lays out ancestors above and descendants below",
+  "expectation": "When Hierarchical mode (key 3) is active with a selection, the selected node is on the middle row, ancestors on rows above and descendants on rows below (one row per hop over the default ancestors/descendants edge types), the layout is deterministic, and without a selection the force layout shows with a hint.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"hierarchical: selection on\"",
+  "links": {
+    "depends_on": [
+      "MODES-01",
+      "DEC-FIXEDLAYOUT"
+    ]
+  }
+}

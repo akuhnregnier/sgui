@@ -13,7 +13,8 @@
       "TESTING-05",
       "DEC-PLAYWRIGHT",
       "DEC-TESTHOOKS",
-      "POL-GOLDEN-01"
+      "POL-GOLDEN-01",
+      "DEC-COLOCTESTS"
     ]
   }
 }
