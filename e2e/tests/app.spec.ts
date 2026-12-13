@@ -130,6 +130,8 @@ for (const mode of MODES) {
       const out = app.neighbours(s, n.id).length;
       expect(out).toBeGreaterThan(0);
       expect(await app.tid('link-item').count()).toBeGreaterThan(0);
+      await expect(app.tid('links-out').or(app.tid('links-in')).getByTestId('link-group').first()).toHaveAttribute('data-edge-type', /.+/);
+      await expect(app.tid('sidebar-right')).not.toContainText(/Links (in|out)/);
       const box = (await app.tid('canvas').boundingBox())!;
       await page.mouse.click(box.x + box.width - 100, box.y + 8);
       await expect(app.tid('selected-node')).toHaveText('');

@@ -61,22 +61,54 @@ fn links(ctx: Ctx, incoming: bool) -> Vec<Link> {
     })
 }
 
-fn link_list(title: &'static str, tid: &'static str, ctx: Ctx, incoming: bool) -> impl IntoView {
+/// Verb labels per edge type: (outgoing, incoming). One place; unknown types fall back to the type name with an arrow.
+const VERBS: [(&str, &str, &str); 7] = [
+    ("contains", "contains", "is contained by"),
+    ("depends_on", "depends on", "is depended on by"),
+    ("constrains", "constrains", "is constrained by"),
+    ("implements", "implements", "is implemented by"),
+    ("derived_from", "is derived from", "is the source of"),
+    ("verified_by", "is verified by", "verifies"),
+    ("supersedes", "supersedes", "is superseded by"),
+];
+
+pub fn link_label(edge_type: &str, incoming: bool) -> String {
+    match VERBS.iter().find(|v| v.0 == edge_type) {
+        Some(v) => (if incoming { v.2 } else { v.1 }).to_string(),
+        None => format!("{} {}", if incoming { "\u{2190}" } else { "\u{2192}" }, edge_type),
+    }
+}
+
+fn link_list(tid: &'static str, ctx: Ctx, incoming: bool) -> impl IntoView {
     move || {
         ctx.selected.track();
         let ls = links(ctx, incoming);
         (!ls.is_empty()).then(|| {
-            let items = ls
+            let mut groups: Vec<(String, Vec<Link>)> = vec![];
+            for l in ls {
+                match groups.iter_mut().find(|g| g.0 == l.1) {
+                    Some(g) => g.1.push(l),
+                    None => groups.push((l.1.clone(), vec![l])),
+                }
+            }
+            let groups = groups
                 .into_iter()
-                .map(|(j, et, label, look, vis)| {
-                    let id = ctx.sim.with_value(|s| s.graph.nodes[j].id.clone());
-                    let shape = look.shape;
-                    view! { <li><button data-testid="link-item" data-id=id disabled=!vis on:click=move |_| { ctx.select(Some(j)); ctx.centre_on(j); }>
-                        <Glyph shape=shape color=Signal::derive(move || look.color(ctx.dark()))/>
-                        <span class="et">{et}</span><span>{label}</span></button></li> }
+                .map(|(et, ls)| {
+                    let title = link_label(&et, incoming);
+                    let items = ls
+                        .into_iter()
+                        .map(|(j, _, label, look, vis)| {
+                            let id = ctx.sim.with_value(|s| s.graph.nodes[j].id.clone());
+                            let shape = look.shape;
+                            view! { <li><button data-testid="link-item" data-id=id disabled=!vis on:click=move |_| { ctx.select(Some(j)); ctx.centre_on(j); }>
+                                <Glyph shape=shape color=Signal::derive(move || look.color(ctx.dark()))/>
+                                <span>{label}</span></button></li> }
+                        })
+                        .collect_view();
+                    view! { <div data-testid="link-group" data-edge-type=et><h4>{title}</h4><ul class="links">{items}</ul></div> }
                 })
                 .collect_view();
-            view! { <div data-testid=tid><h4>{title}</h4><ul class="links">{items}</ul></div> }
+            view! { <div data-testid=tid>{groups}</div> }
         })
     }
 }
@@ -136,8 +168,8 @@ pub fn Details() -> impl IntoView {
                 <div class="insp-id" data-testid="selected-node">{move || ctx.selected.get()}</div>
             </div>
             <dl data-testid="selected-fields">{fields}</dl>
-            {link_list("Links out", "links-out", ctx, false)}
-            {link_list("Links in", "links-in", ctx, true)}
+            {link_list("links-out", ctx, false)}
+            {link_list("links-in", ctx, true)}
         </Panel>
     }
 }
