@@ -58,6 +58,17 @@ pub fn reset_layout() {
 #[derive(Clone, Copy)]
 pub struct Fullscreen(pub RwSignal<bool>);
 
+/// A click in fullscreen leaves it instead of acting; returns whether it did.
+pub fn leave_fullscreen() -> bool {
+    match use_context::<Fullscreen>().filter(|f| f.0.get_untracked()) {
+        Some(f) => {
+            f.0.set(false);
+            true
+        }
+        None => false,
+    }
+}
+
 pub fn fullscreen() -> Signal<bool> {
     let f = use_context::<Fullscreen>().map(|f| f.0);
     Signal::derive(move || f.is_some_and(|f| f.get()))
@@ -279,8 +290,7 @@ pub fn Sidebar(id: &'static str, right: bool, children: Children) -> impl IntoVi
     let width = remembered_size(id, default);
     let toggle = move |_| {
         // A click in fullscreen leaves it (everything that was open comes back) instead of flipping state.
-        if let Some(f) = use_context::<Fullscreen>().filter(|f| f.0.get_untracked()) {
-            f.0.set(false);
+        if leave_fullscreen() {
             return;
         }
         own.update(|o| *o = !*o);

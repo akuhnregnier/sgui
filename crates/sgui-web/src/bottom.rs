@@ -79,8 +79,7 @@ pub fn BottomBar() -> impl IntoView {
     // Fullscreen shows the bar minimised without changing the remembered state.
     let shown = Signal::derive(move || if fs.get() { "min".to_owned() } else { state.get() });
     let set = move |v: &str| {
-        if let Some(f) = use_context::<ui::Fullscreen>().filter(|f| f.0.get_untracked()) {
-            f.0.set(false);
+        if ui::leave_fullscreen() {
             return;
         }
         state.set(v.to_owned());

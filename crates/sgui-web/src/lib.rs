@@ -7,6 +7,7 @@ pub mod bundle;
 pub mod chrome;
 pub mod ctx;
 pub mod details;
+pub mod fixed;
 pub mod glossary;
 pub mod graphops;
 pub mod help;

@@ -141,9 +141,9 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
     let pal = if s.dark { &DARK } else { &LIGHT };
     if part != Part::Live {
         c.clear_rect(0.0, 0.0, w, h);
-        if s.radial.active {
+        if s.radial.fx.active {
             // Focus rings.
-            let (cx, cy) = s.to_screen(s.layout.pos[s.radial.centre]);
+            let (cx, cy) = s.to_screen(s.layout.pos[s.radial.fx.centre]);
             c.set_stroke_style_str(pal.accent);
             c.set_fill_style_str(pal.accent);
             c.set_global_alpha(0.4);
@@ -161,7 +161,7 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
             let _ = c.set_line_dash(&dash(false));
             c.set_global_alpha(1.0);
         }
-        if s.hier.active {
+        if s.hier.fx.active {
             // Row guides: one dashed line per hop level, labelled at the left edge.
             c.set_stroke_style_str(pal.accent);
             c.set_fill_style_str(pal.accent);
@@ -603,8 +603,8 @@ pub fn install_debug_hook(ctx: Ctx) {
                    "ringRadii": s.radial.rings.iter().map(|r| r.1).collect::<Vec<_>>(),
                    "rowYs": s.hier.rows.iter().map(|r| r.1).collect::<Vec<_>>(),
                    "rowLevels": s.hier.rows.iter().map(|r| r.0).collect::<Vec<_>>(),
-                   "centre": if s.radial.active { json!(s.graph.nodes[s.radial.centre].id) }
-                       else if s.hier.active { json!(s.graph.nodes[s.hier.centre].id) } else { json!(null) }})
+                   "centre": if s.radial.fx.active { json!(s.graph.nodes[s.radial.fx.centre].id) }
+                       else if s.hier.fx.active { json!(s.graph.nodes[s.hier.fx.centre].id) } else { json!(null) }})
         });
         js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
     });

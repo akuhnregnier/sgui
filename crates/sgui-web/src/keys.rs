@@ -22,19 +22,20 @@ pub enum Action {
 impl Action {
     /// Stable name (`data-action` in the overlay).
     pub fn name(self) -> String {
-        match self {
-            Action::Mode(m) => format!("mode-{}", m.as_str()),
-            Action::Back => "back".into(),
-            Action::Forward => "forward".into(),
-            Action::Search => "search".into(),
-            Action::Ask => "ask".into(),
-            Action::CopyId => "copy-id".into(),
-            Action::Help => "help".into(),
-            Action::Glossary => "glossary".into(),
-            Action::Fullscreen => "fullscreen".into(),
-            Action::ResetGraph => "reset-graph".into(),
-            Action::Escape => "escape".into(),
-        }
+        let fixed = match self {
+            Action::Mode(m) => return format!("mode-{}", m.as_str()),
+            Action::Back => "back",
+            Action::Forward => "forward",
+            Action::Search => "search",
+            Action::Ask => "ask",
+            Action::CopyId => "copy-id",
+            Action::Help => "help",
+            Action::Glossary => "glossary",
+            Action::Fullscreen => "fullscreen",
+            Action::ResetGraph => "reset-graph",
+            Action::Escape => "escape",
+        };
+        fixed.to_owned()
     }
 }
 

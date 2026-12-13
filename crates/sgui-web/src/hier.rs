@@ -4,15 +4,13 @@
 //! leaving the mode (or deselecting) restores the force layout.
 use crate::{
     ctx::{label_width, Mode, Sim},
+    fixed::{self, Fixed},
     graphops,
 };
 
 #[derive(Default)]
 pub struct Hier {
-    pub active: bool,
-    /// Force-layout positions to restore.
-    saved: Vec<[f64; 2]>,
-    pub centre: usize,
+    pub fx: Fixed,
     /// Rows `(level, world y)`: negative = ancestors (above), 0 = selection (+ siblings), positive = descendants.
     pub rows: Vec<(i32, f64)>,
     /// `(level, nodes)` of the current selection, computed by `recompute` (the visible set follows it).
@@ -20,17 +18,28 @@ pub struct Hier {
     pub up: usize,
     pub down: usize,
     pub siblings: bool,
-    key: (usize, usize, usize, bool),
 }
 
 impl Hier {
+    /// Default rows above / below the selection (also the initial value of the UI signals).
+    pub const DEFAULT_ROWS: usize = 3;
     pub fn new() -> Self {
         Hier {
-            up: 3,
-            down: 3,
+            up: Self::DEFAULT_ROWS,
+            down: Self::DEFAULT_ROWS,
             ..Default::default()
         }
     }
+}
+
+/// Visible set of hierarchical mode for selection `c`: exactly the planned rows (stores the plan in `s.hier`).
+pub fn visible(s: &mut Sim, c: usize, base: &[bool]) -> Vec<bool> {
+    s.hier.plan = plan(s, c, base);
+    let mut mask = vec![false; base.len()];
+    for &i in s.hier.plan.iter().flat_map(|r| &r.1) {
+        mask[i] = true;
+    }
+    mask
 }
 
 /// Rows for selection `c`, restricted to nodes in `base`; deterministic (hop then label).
@@ -62,16 +71,14 @@ pub fn plan(s: &Sim, c: usize, base: &[bool]) -> Vec<(i32, Vec<usize>)> {
         push(d as i32, i, &mut rows);
     }
     if s.hier.siblings {
-        let types = &types;
+        let mut kids: Vec<Vec<usize>> = vec![vec![]; g.nodes.len()];
+        for e in g.edges.iter().filter(|e| types.contains(&e.ty)) {
+            kids[e.from].push(e.to);
+        }
         let mut sib: Vec<usize> = anc
             .iter()
             .filter(|&&(_, d)| d == 1)
-            .flat_map(|&(p, _)| {
-                g.edges
-                    .iter()
-                    .filter(move |e| e.from == p && types.contains(&e.ty))
-                    .map(|e| e.to)
-            })
+            .flat_map(|&(p, _)| kids[p].iter().copied())
             .filter(|&i| base[i])
             .collect();
         sib.sort_by(|&a, &b| g.nodes[a].label.cmp(&g.nodes[b].label).then(a.cmp(&b)));
@@ -90,37 +97,27 @@ pub fn update(s: &mut Sim) {
         .selected
         .filter(|_| s.mode == Mode::Hierarchical && !s.hier.plan.is_empty());
     let Some(c) = c else {
-        if s.hier.active {
-            s.hier.active = false;
+        if let Some(saved) = s.hier.fx.leave() {
             s.hier.rows.clear();
-            let saved = std::mem::take(&mut s.hier.saved);
-            s.restore_force(saved);
-            s.bundle = None;
-            s.bundle_job = None;
-            s.fit_pending = true;
-            s.dirty = true;
+            fixed::finish_leave(s, saved);
         }
         return;
     };
-    if !s.hier.active {
-        s.hier.active = true;
-        s.hier.saved = s.layout.pos.clone();
-    }
+    s.hier.fx.enter(&s.layout.pos, c);
     place(s, c);
-    let key = (c, s.hier.up, s.hier.down, s.hier.siblings);
-    if key != s.hier.key {
-        s.hier.key = key;
+    if s.hier
+        .fx
+        .rekey([c, s.hier.up, s.hier.down, usize::from(s.hier.siblings)])
+    {
         s.fit_pending = true;
     }
-    s.hier.centre = c;
     s.bundle = None;
     s.bundle_job = None;
 }
 
 fn place(s: &mut Sim, c: usize) {
-    let n = s.graph.nodes.len();
     let pad = s.layout.params.padding.max(1.0);
-    let rad: Vec<f64> = (0..n).map(|i| s.radius(i)).collect();
+    let rad = &s.layout.radii;
     let rmax = rad.iter().copied().fold(0.0, f64::max);
     let gap = (s.layout.params.link_distance * 1.2)
         .max(70.0)
@@ -160,11 +157,5 @@ fn place(s: &mut Sim, c: usize) {
     }
     s.layout.pos = pos;
     s.hier.rows = rows;
-    // Make the layout consider itself settled without moving anything (forces off).
-    let saved = s.layout.params.clone();
-    let mut p = saved.clone();
-    (p.charge, p.link_strength, p.center_strength, p.alpha_decay) = (0.0, 0.0, 0.0, 0.3);
-    s.layout.params = p;
-    s.layout.settle(60);
-    s.layout.params = saved;
+    s.layout.calm();
 }

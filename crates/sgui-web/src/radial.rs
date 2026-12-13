@@ -1,17 +1,16 @@
 //! Radial focus mode: the selected node sits in the centre, the visible nodes on concentric rings by hop
 //! distance (unreached nodes on the outermost ring). Leaving the mode (or deselecting) restores the force layout.
-use crate::ctx::{Mode, Sim};
+use crate::{
+    ctx::{Mode, Sim},
+    fixed::{self, Fixed},
+};
 use std::f64::consts::{PI, TAU};
 
 #[derive(Default)]
 pub struct Radial {
-    pub active: bool,
-    /// Force-layout positions to restore.
-    saved: Vec<[f64; 2]>,
-    pub centre: usize,
+    pub fx: Fixed,
     /// `(hop depth, world radius)` per non-empty ring.
     pub rings: Vec<(usize, f64)>,
-    key: (usize, usize),
 }
 
 /// Bring the layout in line with mode/selection/visibility. Called after every visible-set change.
@@ -20,29 +19,17 @@ pub fn update(s: &mut Sim) {
         .selected
         .filter(|_| s.mode == Mode::Radial && s.hop.len() == s.graph.nodes.len());
     let Some(c) = c else {
-        if s.radial.active {
-            s.radial.active = false;
+        if let Some(saved) = s.radial.fx.leave() {
             s.radial.rings.clear();
-            let saved = std::mem::take(&mut s.radial.saved);
-            s.restore_force(saved);
-            s.bundle = None;
-            s.bundle_job = None;
-            s.fit_pending = true;
-            s.dirty = true;
+            fixed::finish_leave(s, saved);
         }
         return;
     };
-    if !s.radial.active {
-        s.radial.active = true;
-        s.radial.saved = s.layout.pos.clone();
-    }
+    s.radial.fx.enter(&s.layout.pos, c);
     place(s, c);
-    let key = (c, s.depth);
-    if key != s.radial.key {
-        s.radial.key = key;
+    if s.radial.fx.rekey([c, s.depth, 0, 0]) {
         s.fit_pending = true;
     }
-    s.radial.centre = c;
     s.bundle = None;
     s.bundle_job = None;
 }
@@ -58,7 +45,7 @@ fn place(s: &mut Sim, c: usize) {
         .max()
         .unwrap_or(0);
     let pad = s.layout.params.padding.max(1.0);
-    let rad: Vec<f64> = (0..n).map(|i| s.radius(i)).collect();
+    let rad = &s.layout.radii;
     let rmax = rad.iter().copied().fold(0.0, f64::max);
     let gap = (s.layout.params.link_distance * 1.2)
         .max(70.0)
@@ -108,11 +95,5 @@ fn place(s: &mut Sim, c: usize) {
     }
     s.layout.pos = pos;
     s.radial.rings = rings;
-    // Make the layout consider itself settled without moving anything (forces off).
-    let saved = s.layout.params.clone();
-    let mut p = saved.clone();
-    (p.charge, p.link_strength, p.center_strength, p.alpha_decay) = (0.0, 0.0, 0.0, 0.3);
-    s.layout.params = p;
-    s.layout.settle(60);
-    s.layout.params = saved;
+    s.layout.calm();
 }

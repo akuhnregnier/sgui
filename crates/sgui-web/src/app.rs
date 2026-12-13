@@ -6,6 +6,7 @@ use crate::{
     details::Details,
     glossary::GlossaryOverlay,
     help::HelpOverlay,
+    hier::Hier,
     hover::HoverCard,
     keys::{self, Action, KeyInput},
     look::Glyph,
@@ -166,7 +167,7 @@ fn ViewPanel() -> impl IntoView {
                 <input type="range" min="1" max="10" step="1" data-testid=id
                     prop:value=move || sig.get()
                     on:input=move |ev| {
-                        let v = event_target_value(&ev).parse().unwrap_or(3);
+                        let v = event_target_value(&ev).parse().unwrap_or(Hier::DEFAULT_ROWS);
                         if up { ctx.set_hier(Some(v), None, None) } else { ctx.set_hier(None, Some(v), None) }
                     } /></label>
         }

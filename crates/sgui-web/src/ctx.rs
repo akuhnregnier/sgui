@@ -29,9 +29,6 @@ impl Mode {
     pub fn key(self) -> usize {
         Mode::ALL.iter().position(|&m| m == self).unwrap_or(0) + 1
     }
-    pub fn from_key(k: usize) -> Option<Mode> {
-        k.checked_sub(1).and_then(|i| Mode::ALL.get(i).copied())
-    }
     /// The layout this mode owns (the ONLY mode -> layout mapping; `Sim::layout_kind` reports what is active).
     pub fn layout(self) -> &'static str {
         match self {
@@ -58,13 +55,9 @@ impl Mode {
             Mode::Hierarchical => "Hierarchical",
         }
     }
-    /// Short name for the header buttons.
+    /// Short name for the header buttons: the first word of the label.
     pub fn short(self) -> &'static str {
-        match self {
-            Mode::Inspector => "Inspector",
-            Mode::Radial => "Radial",
-            Mode::Hierarchical => "Hierarchical",
-        }
+        self.label().split(' ').next().unwrap_or_default()
     }
     pub fn parse(s: &str) -> Option<Mode> {
         match s {
@@ -313,13 +306,17 @@ impl Sim {
         self.dirty = true;
     }
 
+    /// Node `i` passes the DSL filter and the search filter (the base of the visible set, and what history
+    /// navigation may jump to).
+    pub fn passes_filters(&self, i: usize) -> bool {
+        self.filter_mask[i] && self.search_mask.as_ref().is_none_or(|m| m[i])
+    }
+
     /// Recompute the visible set from filter, search and depth; re-layout if it changed. Returns whether the
     /// visible set changed. A selection hidden by filter/search is dropped.
     pub fn recompute(&mut self) -> bool {
         let n = self.graph.nodes.len();
-        let base: Vec<bool> = (0..n)
-            .map(|i| self.filter_mask[i] && self.search_mask.as_ref().is_none_or(|m| m[i]))
-            .collect();
+        let base: Vec<bool> = (0..n).map(|i| self.passes_filters(i)).collect();
         if self.selected.is_some_and(|i| !base[i]) {
             self.selected = None;
         }
@@ -328,11 +325,7 @@ impl Sim {
         self.hier.plan.clear();
         let mut mask = base.clone();
         if let Some(c) = self.selected.filter(|_| self.mode == Mode::Hierarchical) {
-            self.hier.plan = hier::plan(self, c, &base);
-            mask = vec![false; n];
-            for &i in self.hier.plan.iter().flat_map(|r| &r.1) {
-                mask[i] = true;
-            }
+            mask = hier::visible(self, c, &base);
         } else if let Some(c) = self.selected {
             if self.depth > 0 || self.mode == Mode::Radial {
                 let (d, p) = graphops::hops(&self.adj, c, &base);
@@ -381,7 +374,7 @@ impl Sim {
 
     /// The layout currently in effect (`Mode::layout` of the mode, or "force" while nothing is selected).
     pub fn layout_kind(&self) -> &'static str {
-        match (self.radial.active, self.hier.active) {
+        match (self.radial.fx.active, self.hier.fx.active) {
             (true, _) => Mode::Radial.layout(),
             (_, true) => Mode::Hierarchical.layout(),
             _ => Mode::Inspector.layout(),
@@ -390,7 +383,7 @@ impl Sim {
 
     /// A fixed layout is in effect: nodes cannot be dragged, presses pan.
     pub fn fixed(&self) -> bool {
-        self.radial.active || self.hier.active
+        self.radial.fx.active || self.hier.fx.active
     }
 
     /// Radial auto depth: the deepest ring count (1..=4) that keeps the focus view to <= 70 nodes.
@@ -421,7 +414,8 @@ pub struct Ctx {
     pub selected: RwSignal<String>,
     pub mode: RwSignal<Mode>,
     pub depth: RwSignal<usize>,
-    /// Hierarchical mode: rows shown above / below the selection, and whether siblings share its row.
+    /// Hierarchical mode: rows shown above / below the selection, and whether siblings share its row. Mirrors
+    /// `Sim.hier` (the hot-path copy); written only by `set_hier`.
     pub hier_up: RwSignal<usize>,
     pub hier_down: RwSignal<usize>,
     pub hier_siblings: RwSignal<bool>,
@@ -504,8 +498,8 @@ impl Ctx {
             selected: RwSignal::new(String::new()),
             mode: RwSignal::new(mode),
             depth: RwSignal::new(0),
-            hier_up: RwSignal::new(3),
-            hier_down: RwSignal::new(3),
+            hier_up: RwSignal::new(Hier::DEFAULT_ROWS),
+            hier_down: RwSignal::new(Hier::DEFAULT_ROWS),
             hier_siblings: RwSignal::new(false),
             bundle: RwSignal::new(bundle),
             looks: RwSignal::new(vec![]),
@@ -716,11 +710,7 @@ impl Ctx {
         let h = self.history.get_untracked();
         let none_selected = self.selected.get_untracked().is_empty();
         let target = self.sim.with_value(|s| {
-            let ok = |id: &String| {
-                s.graph
-                    .index_of(id)
-                    .filter(|&j| s.filter_mask[j] && s.search_mask.as_ref().is_none_or(|m| m[j]))
-            };
+            let ok = |id: &String| s.graph.index_of(id).filter(|&j| s.passes_filters(j));
             // With the selection cleared, "back" first returns to the current entry.
             let mut p = h.pos as isize + if none_selected && delta < 0 { delta + 1 } else { delta };
             while p >= 0 && (p as usize) < h.ids.len() {
