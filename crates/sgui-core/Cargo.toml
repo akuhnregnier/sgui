@@ -9,7 +9,7 @@ petgraph = { version = "0.8", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Spec-graph model, loader, checks, schemas, constraint propagation: one source of truth.
-ursus-core = { git = "https://github.com/akuhnregnier/ursus", rev = "eef4dea3c19af5402a9ec6d777b43a89e2b6257e" }
+ursus-core = { git = "https://github.com/akuhnregnier/ursus", rev = "e2110c1bac7c8d7d7d32f5c471e7b167a1db404f" }
 
 [dev-dependencies]
 proptest = "1"

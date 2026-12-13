@@ -11,7 +11,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 /// Base URL of the `$schema` references written into every graph and node file.
-const SCHEMA_BASE: &str = sgui_core::schema::LEGACY_BASE;
+const SCHEMA_BASE: &str = sgui_core::schema::BASE;
 
 pub struct Graph {
     pub dir: &'static str,
