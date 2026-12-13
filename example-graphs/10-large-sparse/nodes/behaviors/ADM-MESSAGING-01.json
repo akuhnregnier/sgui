@@ -7,7 +7,11 @@
   "verification": "npm test -- --grep ADM-MESSAGING-01",
   "links": {
     "implements": [
+      "UI-ADM-MESSAGING-01",
       "DOM-ADM-MESSAGING-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

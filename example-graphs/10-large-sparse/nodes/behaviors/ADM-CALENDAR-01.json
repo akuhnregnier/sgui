@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Event",
   "expectation": "When a user submits the new event form with valid data, the system stores the event and shows it in the list.",
-  "verification": "npm test -- --grep ADM-CALENDAR-01"
+  "verification": "npm test -- --grep ADM-CALENDAR-01",
+  "links": {
+    "implements": [
+      "UI-ADM-CALENDAR-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

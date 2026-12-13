@@ -11,7 +11,11 @@
       "PROJECTS-08"
     ],
     "implements": [
+      "UI-TASKS-01",
       "DOM-TASKS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

@@ -9,6 +9,9 @@
     "depends_on": [
       "WEBHOOKS-04"
     ],
+    "implements": [
+      "UI-CONNECT-01"
+    ],
     "verified_by": [
       "PIPE-E2E-01"
     ]

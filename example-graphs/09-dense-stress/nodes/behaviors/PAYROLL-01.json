@@ -11,7 +11,11 @@
       "IDENTITY-10"
     ],
     "implements": [
+      "UI-PAYROLL-01",
       "DOM-PAYROLL-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

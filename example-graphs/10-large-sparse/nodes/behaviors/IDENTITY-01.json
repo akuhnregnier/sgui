@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Identity Provider",
   "expectation": "When a user submits the new identity provider form with valid data, the system stores the identity provider and shows it in the list.",
-  "verification": "npm test -- --grep IDENTITY-01"
+  "verification": "npm test -- --grep IDENTITY-01",
+  "links": {
+    "implements": [
+      "UI-IDENTITY-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

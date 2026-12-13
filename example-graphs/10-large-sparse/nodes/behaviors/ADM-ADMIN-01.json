@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create User Role",
   "expectation": "When a user submits the new user role form with valid data, the system stores the user role and shows it in the list.",
-  "verification": "npm test -- --grep ADM-ADMIN-01"
+  "verification": "npm test -- --grep ADM-ADMIN-01",
+  "links": {
+    "implements": [
+      "UI-ADM-ADMIN-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

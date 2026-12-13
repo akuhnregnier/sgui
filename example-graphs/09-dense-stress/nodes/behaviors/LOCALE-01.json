@@ -11,7 +11,11 @@
       "PAYROLL-08"
     ],
     "implements": [
+      "UI-LOCALE-01",
       "DOM-LOCALE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

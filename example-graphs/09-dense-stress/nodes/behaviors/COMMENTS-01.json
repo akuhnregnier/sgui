@@ -12,9 +12,11 @@
       "CHECKOUT-12"
     ],
     "implements": [
+      "UI-COMMENTS-01",
       "DOM-COMMENTS-01"
     ],
     "verified_by": [
+      "PIPE-E2E-01",
       "PIPE-PROD-01"
     ]
   }

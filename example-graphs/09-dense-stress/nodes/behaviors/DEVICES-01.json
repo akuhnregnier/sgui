@@ -11,7 +11,11 @@
       "TEAMS-05"
     ],
     "implements": [
+      "UI-DEVICES-01",
       "DOM-DEVICES-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

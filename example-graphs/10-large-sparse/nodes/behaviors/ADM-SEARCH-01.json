@@ -6,7 +6,11 @@
   "expectation": "When a user submits the new saved search form with valid data, the system stores the saved search and shows it in the list.",
   "verification": "npm test -- --grep ADM-SEARCH-01",
   "links": {
+    "implements": [
+      "UI-ADM-SEARCH-01"
+    ],
     "verified_by": [
+      "PIPE-E2E-01",
       "PIPE-UNIT-01"
     ]
   }

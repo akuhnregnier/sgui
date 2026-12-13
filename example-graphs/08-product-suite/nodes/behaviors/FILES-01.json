@@ -7,7 +7,11 @@
   "verification": "npm test -- --grep FILES-01",
   "links": {
     "implements": [
+      "UI-FILES-01",
       "DOM-FILES-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

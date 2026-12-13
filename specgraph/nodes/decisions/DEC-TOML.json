@@ -15,7 +15,7 @@
     "rationale": "TOML is human-editable and idiomatic in the Rust ecosystem."
   },
   "links": {
-    "implements": [
+    "constrains": [
       "DOM-SETTINGS"
     ]
   }

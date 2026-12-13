@@ -11,7 +11,7 @@
     }
   ],
   "links": {
-    "implements": [
+    "depends_on": [
       "DOM-GRAPH"
     ]
   }

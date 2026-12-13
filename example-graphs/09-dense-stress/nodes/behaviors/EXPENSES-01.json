@@ -11,8 +11,12 @@
       "PEOPLE-08"
     ],
     "implements": [
+      "UI-EXPENSES-01",
       "DOM-EXPENSES-01",
       "API-EXPENSES-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

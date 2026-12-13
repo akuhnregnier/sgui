@@ -423,12 +423,13 @@ fn product(p: Prod) -> Graph {
             g.add(mk_api(&id, n0));
             if g.has(&format!("DM-{code}-01")) {
                 g.link(&id, "depends_on", [format!("DM-{code}-01")]);
+            } else {
+                g.link(&id, "depends_on", ["DATA"]);
             }
         }
         if r() < rich * 0.8 {
             let id = format!("UI-{code}-01");
             g.add(mk_ui(&id, &an, n0));
-            g.link(&id, "verified_by", [&pipes[3]]);
         }
     }
     // policies constrain layers and a share of features
@@ -455,6 +456,14 @@ fn product(p: Prod) -> Graph {
         let (_, nouns) = &area_of[i];
         let bs = add_behaviors(&mut g, r, code, nouns, count, i, &prev, cross, chain);
         prev.push(bs.clone());
+        // the feature's first behavior realises the UI contract and is verified end to end (ui_contract -> pipeline is not allowed)
+        if let Some((b0, _)) = bs.first() {
+            let ui = format!("UI-{code}-01");
+            if g.has(&ui) {
+                g.link(b0, "implements", [ui]);
+                g.link(b0, "verified_by", [&pipes[3]]);
+            }
+        }
         for (bid, noun) in &bs {
             let dom = nouns
                 .iter()
@@ -569,6 +578,8 @@ fn clinic() -> Graph {
     for (k, t, st) in CLINIC_DOM {
         g.add(con("domain", &format!("DOM-{k}-01"), t, st, o()));
     }
+    // triage urgency is assigned at intake: it governs scheduling
+    g.link("DOM-TRIAGE-01", "constrains", ["SCHED"]);
     for (c, t, d) in CLINIC_FE {
         g.add(grp("feature", c, t, d));
         g.link(c, "depends_on", ["DATA"]);
@@ -735,6 +746,17 @@ fn pipeline() -> Graph {
             o().x("artifact", json!({ "sha256": sha(&id), "source": src, "format": fmt }))
                 .v(vs(&[&format!("specgraph verify-artifacts --id {id}")])),
         ));
+    }
+    // artifacts no stage pins are still owned by the layer that uses them
+    for (k, ..) in PIPE_AR {
+        if !PIPE_ST.iter().any(|s| s.3.contains(k)) {
+            let layer = if ["ALERTS", "DASH", "CHANGELOG", "HELM"].contains(k) {
+                "RELEASE"
+            } else {
+                "BUILD"
+            };
+            g.link(layer, "contains", [format!("ART-{k}")]);
+        }
     }
     for (i, (k, t, deps, arts)) in PIPE_ST.iter().enumerate() {
         let id = format!("PIPE-{k}");

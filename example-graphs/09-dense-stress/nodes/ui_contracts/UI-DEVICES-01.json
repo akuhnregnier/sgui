@@ -9,10 +9,5 @@
       "kind": "observation",
       "description": "The device list shows all four states in Storybook"
     }
-  ],
-  "links": {
-    "verified_by": [
-      "PIPE-E2E-01"
-    ]
-  }
+  ]
 }

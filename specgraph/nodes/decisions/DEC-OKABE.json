@@ -12,7 +12,7 @@
     "rationale": "Shape plus colour keeps types distinguishable without relying on colour alone."
   },
   "links": {
-    "implements": [
+    "constrains": [
       "DOM-NODELOOK"
     ]
   }

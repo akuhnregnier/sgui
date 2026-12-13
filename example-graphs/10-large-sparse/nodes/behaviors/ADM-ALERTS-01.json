@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Alert Rule",
   "expectation": "When a user submits the new alert rule form with valid data, the system stores the alert rule and shows it in the list.",
-  "verification": "npm test -- --grep ADM-ALERTS-01"
+  "verification": "npm test -- --grep ADM-ALERTS-01",
+  "links": {
+    "implements": [
+      "UI-ADM-ALERTS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

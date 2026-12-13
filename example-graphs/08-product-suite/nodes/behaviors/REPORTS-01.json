@@ -8,6 +8,12 @@
   "links": {
     "depends_on": [
       "INVENTORY-01"
+    ],
+    "implements": [
+      "UI-REPORTS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

@@ -11,8 +11,12 @@
       "HELP-10"
     ],
     "implements": [
+      "UI-PEOPLE-01",
       "DOM-PEOPLE-01",
       "API-PEOPLE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

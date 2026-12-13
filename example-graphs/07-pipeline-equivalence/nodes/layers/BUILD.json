@@ -6,6 +6,15 @@
   "description": "Pipeline stages that build and verify a candidate release.",
   "links": {
     "contains": [
+      "ART-DBT",
+      "ART-RUNNER",
+      "ART-SEEDS",
+      "ART-TOOLCHAIN",
+      "ART-TZDATA",
+      "ART-CERTS",
+      "ART-GEOIP",
+      "ART-FXRATES",
+      "ART-MASK",
       "PIPE-CHECKOUT",
       "PIPE-INSTALL",
       "PIPE-LINT",

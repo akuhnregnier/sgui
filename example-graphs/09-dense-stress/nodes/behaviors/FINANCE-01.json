@@ -13,9 +13,13 @@
       "DEC-FINANCE-01"
     ],
     "implements": [
+      "UI-FINANCE-01",
       "DOM-FINANCE-01",
       "API-FINANCE-01",
       "DOM-ADMIN-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

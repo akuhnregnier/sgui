@@ -11,9 +11,13 @@
       "NOTIFY-09"
     ],
     "implements": [
+      "UI-PROJECTS-01",
       "DOM-PROJECTS-01",
       "API-PROJECTS-01",
       "DOM-FINANCE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

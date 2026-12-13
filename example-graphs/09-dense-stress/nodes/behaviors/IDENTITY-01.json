@@ -12,7 +12,11 @@
       "CALENDAR-09"
     ],
     "implements": [
+      "UI-IDENTITY-01",
       "DOM-IDENTITY-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

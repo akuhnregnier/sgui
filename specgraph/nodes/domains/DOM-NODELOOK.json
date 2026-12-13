@@ -8,7 +8,7 @@
     "grep -q \"0072B2\" crates/sgui-web/src/look.rs && grep -q \"pub fn assign\" crates/sgui-web/src/look.rs"
   ],
   "links": {
-    "implements": [
+    "depends_on": [
       "DOM-MAPPING"
     ]
   }

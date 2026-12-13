@@ -11,7 +11,11 @@
       "SEARCH-15"
     ],
     "implements": [
+      "UI-NOTIFY-01",
       "DOM-NOTIFY-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

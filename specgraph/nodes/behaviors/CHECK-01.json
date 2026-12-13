@@ -6,7 +6,7 @@
   "expectation": "When sgui check runs on a specgraph, every document is validated against its schema and the graph integrity rules are checked; errors are listed with a code and the command exits 1, otherwise 0. Integrity (sgui_core::check): unique ids, files, ids/expectedType/sha256 match the index, link shape and targets, no self links, acyclic depends_on, layer/foundation dependency rules, ambiguous layer-propagated decisions, derived_from pins. It works on in-memory Files; check_dir is the file-system entry. sgui_core::validate::validate_dir = schemas + integrity, used by `sgui check [--graph PATH] [--strict]` (exit 0 ok, 1 findings, 2 unreadable) and by `sgui serve --require-graph`.",
   "verification": "cargo test -p sgui-core --test smoke",
   "links": {
-    "implements": [
+    "depends_on": [
       "DEC-OWNSCHEMA"
     ]
   }

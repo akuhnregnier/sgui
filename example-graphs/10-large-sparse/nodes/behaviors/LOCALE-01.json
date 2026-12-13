@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Translation",
   "expectation": "When a user submits the new translation form with valid data, the system stores the translation and shows it in the list.",
-  "verification": "npm test -- --grep LOCALE-01"
+  "verification": "npm test -- --grep LOCALE-01",
+  "links": {
+    "implements": [
+      "UI-LOCALE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

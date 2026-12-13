@@ -11,9 +11,13 @@
       "CHECKOUT-10"
     ],
     "implements": [
+      "UI-ORDERS-01",
       "DOM-ORDERS-01",
       "API-ORDERS-01",
       "DOM-FILES-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

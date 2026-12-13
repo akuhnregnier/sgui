@@ -11,9 +11,11 @@
       "IDENTITY-04"
     ],
     "implements": [
+      "UI-WEBHOOKS-01",
       "DOM-WEBHOOKS-01"
     ],
     "verified_by": [
+      "PIPE-E2E-01",
       "PIPE-BUILD-01"
     ]
   }

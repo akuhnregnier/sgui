@@ -11,7 +11,11 @@
       "CART-06"
     ],
     "implements": [
+      "UI-CALENDAR-01",
       "DOM-CALENDAR-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

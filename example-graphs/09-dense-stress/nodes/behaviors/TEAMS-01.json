@@ -12,8 +12,12 @@
       "DEC-TEAMS-01"
     ],
     "implements": [
+      "UI-TEAMS-01",
       "DOM-TEAMS-01",
       "DOM-MESSAGING-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

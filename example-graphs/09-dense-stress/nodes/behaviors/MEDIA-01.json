@@ -12,7 +12,11 @@
       "DEC-MEDIA-01"
     ],
     "implements": [
+      "UI-MEDIA-01",
       "DOM-MEDIA-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

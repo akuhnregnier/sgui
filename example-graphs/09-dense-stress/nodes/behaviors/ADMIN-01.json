@@ -11,7 +11,11 @@
       "FILES-14"
     ],
     "implements": [
+      "UI-ADMIN-01",
       "DOM-ADMIN-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

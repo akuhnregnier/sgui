@@ -6,6 +6,10 @@
   "description": "Stages that deploy, observe and archive a release.",
   "links": {
     "contains": [
+      "ART-ALERTS",
+      "ART-DASH",
+      "ART-CHANGELOG",
+      "ART-HELM",
       "PIPE-SMOKE",
       "PIPE-CHAOS",
       "PIPE-COST",

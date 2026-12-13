@@ -12,7 +12,7 @@
     "grep -q \"pub fn specgraph\" crates/sgui-core/src/mapping.rs"
   ],
   "links": {
-    "implements": [
+    "depends_on": [
       "DOM-GRAPH"
     ]
   }

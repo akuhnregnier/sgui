@@ -7,8 +7,12 @@
   "verification": "npm test -- --grep ACCOUNTS-01",
   "links": {
     "implements": [
+      "UI-ACCOUNTS-01",
       "DOM-ACCOUNTS-01",
       "API-ACCOUNTS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ],
     "depends_on": [
       "DEC-ACCOUNTS-01"

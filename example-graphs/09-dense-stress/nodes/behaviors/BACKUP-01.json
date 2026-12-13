@@ -11,8 +11,12 @@
       "LOYALTY-02"
     ],
     "implements": [
+      "UI-BACKUP-01",
       "DOM-BACKUP-01",
       "API-BACKUP-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

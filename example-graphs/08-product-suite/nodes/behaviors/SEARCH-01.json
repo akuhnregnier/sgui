@@ -10,7 +10,11 @@
       "CART-05"
     ],
     "implements": [
+      "UI-SEARCH-01",
       "DOM-SEARCH-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

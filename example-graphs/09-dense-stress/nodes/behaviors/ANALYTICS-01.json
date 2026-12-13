@@ -11,7 +11,11 @@
       "PROJECTS-05"
     ],
     "implements": [
+      "UI-ANALYTICS-01",
       "DOM-ANALYTICS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

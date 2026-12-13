@@ -11,8 +11,12 @@
       "SUPPORT-03"
     ],
     "implements": [
+      "UI-SHIPPING-01",
       "DOM-SHIPPING-01",
       "API-SHIPPING-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

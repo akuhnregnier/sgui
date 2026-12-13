@@ -12,7 +12,11 @@
       "DEC-MODERATE-01"
     ],
     "implements": [
+      "UI-MODERATE-01",
       "DOM-MODERATE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

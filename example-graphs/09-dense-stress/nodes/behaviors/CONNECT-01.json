@@ -11,8 +11,12 @@
       "PROJECTS-03"
     ],
     "implements": [
+      "UI-CONNECT-01",
       "DOM-CONNECT-01",
       "API-CONNECT-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

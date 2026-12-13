@@ -7,7 +7,11 @@
   "verification": "npm test -- --grep ORDERS-01",
   "links": {
     "implements": [
+      "UI-ORDERS-01",
       "DOM-ORDERS-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Employee",
   "expectation": "When a user submits the new employee form with valid data, the system stores the employee and shows it in the list.",
-  "verification": "npm test -- --grep PEOPLE-01"
+  "verification": "npm test -- --grep PEOPLE-01",
+  "links": {
+    "implements": [
+      "UI-PEOPLE-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

@@ -4,5 +4,13 @@
   "type": "behavior",
   "title": "Create Ticket",
   "expectation": "When a user submits the new ticket form with valid data, the system stores the ticket and shows it in the list.",
-  "verification": "npm test -- --grep ADM-SUPPORT-01"
+  "verification": "npm test -- --grep ADM-SUPPORT-01",
+  "links": {
+    "implements": [
+      "UI-ADM-SUPPORT-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
+    ]
+  }
 }

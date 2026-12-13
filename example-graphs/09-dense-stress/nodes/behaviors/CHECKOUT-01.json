@@ -11,7 +11,11 @@
       "CART-09"
     ],
     "implements": [
+      "UI-CHECKOUT-01",
       "DOM-CHECKOUT-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

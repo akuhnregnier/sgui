@@ -11,7 +11,11 @@
       "CALENDAR-01"
     ],
     "implements": [
+      "UI-HELP-01",
       "DOM-HELP-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }

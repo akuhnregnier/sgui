@@ -12,7 +12,11 @@
       "DEC-BOOKING-01"
     ],
     "implements": [
+      "UI-BOOKING-01",
       "DOM-BOOKING-01"
+    ],
+    "verified_by": [
+      "PIPE-E2E-01"
     ]
   }
 }
