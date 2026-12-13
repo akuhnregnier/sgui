@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "ART-GOLD2",
   "type": "artifact",
   "title": "Golden Dataset Customers (Pinned)",

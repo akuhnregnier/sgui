@@ -1,10 +1,10 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "DEC-OWNSCHEMA",
   "type": "decision",
   "title": "Own JSON Schemas validated with the jsonschema crate (owned by ursus-core)",
   "category": "stack",
-  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written and embedded in ursus-core (crates/ursus-core/schemas, ids under https://ursus.invalid/schemas/, validated with the jsonschema crate; the legacy https://sgui.invalid/schemas/ ids in $schema are accepted and still written by sgui-gen); nothing foreign is fetched or referenced. sgui re-exports them as sgui_core::schema (see DEC-URSUS); $id values are never fetched.",
+  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written and embedded in ursus-core (crates/ursus-core/schemas, ids under https://ursus.invalid/schemas/, validated with the jsonschema crate; $schema must name one of these ursus ids, no other id is accepted, and sgui-gen writes them); nothing foreign is fetched or referenced. sgui reaches them through ursus-core (see DEC-URSUS); $id values are never fetched.",
   "verification": [
     {
       "kind": "command",

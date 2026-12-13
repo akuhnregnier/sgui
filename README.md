@@ -35,5 +35,5 @@ Presets: ollama, lmstudio, vllm, openai, openrouter, anthropic; custom ones via 
 `just lint` (fmt, clippy, tsc) and `just test` (Rust tests incl. the smoke check of all shipped graphs, then Playwright e2e against `sgui serve` on the bundled example graphs). `just build` makes release artefacts.
 
 ## Validate and generate
-- `sgui check [--graph PATH] [--strict]` (or `just check PATH`) validates a specgraph with sgui's own JSON Schemas plus integrity checks (links, cycles, hashes, pins); `sgui serve PATH --require-graph` refuses to start on an invalid graph.
+- `sgui check [--graph PATH] [--strict]` (or `just check PATH`) validates a specgraph with the ursus JSON Schemas plus integrity checks (links, cycles, hashes, pins); `sgui serve PATH --require-graph` refuses to start on an invalid graph.
 - `just gen` regenerates the bundled example graphs deterministically (`crates/sgui-gen`).

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "DS-LAYOUT-09",
   "type": "behavior",
   "title": "Theme Switch",

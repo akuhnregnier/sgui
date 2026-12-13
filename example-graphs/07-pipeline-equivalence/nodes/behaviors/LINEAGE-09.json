@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "LINEAGE-09",
   "type": "behavior",
   "title": "Duplicate Lineage Edge",

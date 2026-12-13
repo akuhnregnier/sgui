@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/graph.schema.json",
+  "$schema": "https://ursus.invalid/schemas/graph.schema.json",
   "specgraphVersion": "1.0.0",
   "root": "EQ-SYS-01",
   "nodes": [

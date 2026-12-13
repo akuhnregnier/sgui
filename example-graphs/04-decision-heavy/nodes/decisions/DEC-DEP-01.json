@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "DEC-DEP-01",
   "type": "decision",
   "category": "architecture",

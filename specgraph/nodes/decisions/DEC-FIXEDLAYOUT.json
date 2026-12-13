@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
   "id": "DEC-FIXEDLAYOUT",
   "type": "decision",
   "title": "Fixed layouts share one lifecycle and one mode-to-layout source",

@@ -215,7 +215,7 @@ fn main() {
         graph.insert("nodes".into(), Value::Array(entries));
         let graph = Value::Object(graph);
         write(&base.join("graph.json"), &graph, true);
-        // The generated directory must satisfy our own schemas and integrity checks, strictly.
+        // The generated directory must satisfy the ursus schemas and integrity checks, strictly.
         match sgui_core::validate::validate_dir(&base.join("graph.json"), true) {
             Ok(r) => {
                 for i in r.errors.iter().chain(&r.warnings) {
