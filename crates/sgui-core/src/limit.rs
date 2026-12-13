@@ -1,5 +1,5 @@
 //! Node cap: keep the first N nodes by id so every downstream set (modes, filters, paths) is bounded.
-use crate::model::{Edge, Graph, Node};
+use crate::model::Graph;
 use std::cmp::Ordering;
 
 /// What a trim did: nodes in the loaded graph, nodes kept, the limit applied.
@@ -27,35 +27,7 @@ pub fn trim_graph(g: Graph, limit: usize) -> (Graph, Option<Trim>) {
     order.sort_by(|&a, &b| id_order(&g.nodes[a].id, &g.nodes[b].id));
     let mut keep = vec![false; total];
     order[..limit].iter().for_each(|&i| keep[i] = true);
-    let mut remap = vec![usize::MAX; total];
-    let mut nodes: Vec<Node> = Vec::with_capacity(limit);
-    for (i, n) in g.nodes.iter().enumerate() {
-        if keep[i] {
-            remap[i] = nodes.len();
-            nodes.push(n.clone());
-        }
-    }
-    let edges: Vec<Edge> = g
-        .edges
-        .iter()
-        .filter(|e| keep[e.from] && keep[e.to])
-        .map(|e| Edge {
-            from: remap[e.from],
-            to: remap[e.to],
-            ty: e.ty.clone(),
-        })
-        .collect();
-    let rules = g.rules.clone();
-    let kept_ids: std::collections::HashSet<&str> = nodes.iter().map(|n| n.id.as_str()).collect();
-    let dangling = g
-        .dangling
-        .iter()
-        .filter(|(s, _, _)| kept_ids.contains(s.as_str()))
-        .cloned()
-        .collect();
-    let mut out = Graph::new(nodes, edges);
-    out.dangling = dangling;
-    out.rules = rules;
+    let out = g.induced(&keep);
     (
         out,
         Some(Trim {
@@ -69,6 +41,7 @@ pub fn trim_graph(g: Graph, limit: usize) -> (Graph, Option<Trim>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::{Edge, Node};
     use serde_json::json;
 
     fn node(id: &str) -> Node {

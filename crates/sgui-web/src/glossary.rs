@@ -276,11 +276,11 @@ fn node_entries(ctx: Ctx) -> Vec<Entry> {
 }
 
 /// The edge-type text; for `implements` / `verified_by` the allowed source -> target pairs come from ursus' checker
-/// tables (`check::IMPLEMENTS_ALLOWED` / `VERIFIED_BY_ALLOWED`), so the help can never disagree with `check`.
+/// tables (`vocab::IMPLEMENTS_ALLOWED` / `VERIFIED_BY_ALLOWED`), so the help can never disagree with `check`.
 fn edge_about(ty: &str) -> Option<String> {
     let pairs: &[(&str, &str)] = match ty {
-        "implements" => &sgui_core::check::IMPLEMENTS_ALLOWED,
-        "verified_by" => &sgui_core::check::VERIFIED_BY_ALLOWED,
+        "implements" => &sgui_core::vocab::IMPLEMENTS_ALLOWED,
+        "verified_by" => &sgui_core::vocab::VERIFIED_BY_ALLOWED,
         _ => &[],
     };
     let base = EDGE_TYPES.iter().find(|(t, _)| *t == ty).map(|(_, d)| *d)?;
@@ -431,5 +431,22 @@ pub fn GlossaryOverlay() -> impl IntoView {
             <h4>"Edge types"</h4>
             <ul class="gloss">{move || { ctx.looks.track(); list("glossary-edge-type", edge_entries(ctx), &all_looks(ctx), ctx.dark()) }}</ul>
         </Overlay>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sgui_core::vocab;
+
+    #[test]
+    fn glossary_lists_exactly_the_vocabulary() {
+        let mut nodes: Vec<&str> = NODE_TYPES.iter().map(|(t, _)| *t).collect();
+        let mut want: Vec<&str> = vocab::NODE_TYPES.iter().map(|t| t.name).collect();
+        nodes.sort_unstable();
+        want.sort_unstable();
+        assert_eq!(nodes, want);
+        let edges: Vec<&str> = EDGE_TYPES.iter().map(|(t, _)| *t).collect();
+        assert_eq!(edges, vocab::edge_names());
     }
 }

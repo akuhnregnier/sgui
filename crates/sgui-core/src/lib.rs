@@ -8,7 +8,7 @@ pub mod nl_filter;
 pub mod paths;
 
 // Spec-graph logic lives in ursus-core; re-exported so `sgui_core::check`, `::model`, ... keep working.
-pub use ursus_core::{check, constraints, model, query, schema, specdir, validate};
+pub use ursus_core::{check, constraints, model, query, schema, specdir, validate, vocab};
 
 pub use constraints::{
     constraint_edges, effective_constraints, propagated_decisions, ConstraintRules, EffectiveConstraint, Origin,

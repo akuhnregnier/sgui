@@ -21,26 +21,6 @@ pub struct Graph {
     pub g: G,
 }
 
-fn type_dir(ty: &str) -> &'static str {
-    match ty {
-        "feature" => "features",
-        "layer" => "layers",
-        "behavior" => "behaviors",
-        "decision" => "decisions",
-        "domain" => "domains",
-        "policy" => "policies",
-        "foundation" => "foundations",
-        "design_token" => "design_tokens",
-        "ui_contract" => "ui_contracts",
-        "api_contract" => "api_contracts",
-        "data_model" => "data_models",
-        "artifact" => "artifacts",
-        "equivalence_contract" => "equivalence_contracts",
-        "pipeline" => "pipelines",
-        other => panic!("unknown node type {other}"),
-    }
-}
-
 /// Graphs that must carry no constraints at all (no `constraints[]`, no `constrains` edges).
 const NO_CONSTRAINTS: [&str; 4] = ["01-", "05-", "09-", "02-"];
 /// Graphs with `constraints[]` strings on nodes but no `constrains` edges.
@@ -194,7 +174,7 @@ fn main() {
         for n in &g.nodes {
             let id = n["id"].as_str().unwrap();
             let ty = n["type"].as_str().unwrap();
-            let rel = format!("nodes/{}/{id}.json", type_dir(ty));
+            let rel = format!("nodes/{}/{id}.json", sgui_core::vocab::dir_of(ty));
             let mut body = Obj::new();
             body.insert("$schema".into(), json!(format!("{SCHEMA_BASE}node.schema.json")));
             body.extend(n.clone());

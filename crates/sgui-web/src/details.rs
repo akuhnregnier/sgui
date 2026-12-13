@@ -173,3 +173,14 @@ pub fn Details() -> impl IntoView {
         </Panel>
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn verbs_cover_exactly_the_edge_vocabulary() {
+        let verbs: Vec<&str> = VERBS.iter().map(|v| v.0).collect();
+        assert_eq!(verbs, sgui_core::vocab::edge_names());
+    }
+}

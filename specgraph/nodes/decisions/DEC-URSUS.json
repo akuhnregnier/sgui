@@ -4,7 +4,7 @@
   "type": "decision",
   "title": "Depend on ursus-core for spec-graph logic",
   "category": "architecture",
-  "statement": "The spec-graph model, directory loader (specdir), JSON Schemas, integrity checks, validate, constraint propagation (effective constraints, layer-propagated decisions, highlight edges, masks) and queries (reach, group, search) come from the ursus-core crate (git dependency pinned to an exact rev, never a path); sgui-core re-exports them (`sgui_core::{check, constraints, model, query, schema, specdir, validate}`) and keeps only the sgui-only parts: mapping, layout, paths, filter DSL, nl_filter, bundle. ursus-core builds for wasm32 and owns the golden data.",
+  "statement": "The spec-graph model, directory loader (specdir), JSON Schemas, integrity checks, validate, constraint propagation (effective constraints, layer-propagated decisions, highlight edges, masks) and queries (reach, group, search), the node/edge vocabulary (vocab) and Graph::induced come from the ursus-core crate (git dependency pinned to an exact rev, never a path); sgui-core re-exports them (`sgui_core::{check, constraints, model, query, schema, specdir, validate, vocab}`) and keeps only the sgui-only parts: mapping, layout, paths, filter DSL, nl_filter, bundle. ursus-core builds for wasm32 and owns the golden data.",
   "verification": [
     {
       "kind": "command",

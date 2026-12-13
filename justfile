@@ -30,6 +30,7 @@ test: test-core test-e2e
 
 test-core:
     cargo test -p sgui-core -p sgui-server
+    cargo test -p sgui-web --lib
 
 # Validate a specgraph (JSON Schemas + integrity checks): `just check` (this repo's specgraph/), `just check example-graphs/03-layered-webapp`.
 check path="specgraph":
