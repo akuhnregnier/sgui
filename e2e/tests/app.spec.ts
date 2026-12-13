@@ -443,6 +443,152 @@ for (const mode of MODES) {
       await expect(app.tid('filter-error')).toHaveText('');
       await expect(app.tid('node-count')).toHaveAttribute('data-visible', String(s.nodes.length));
     });
+
+    const box = async (app: App, id: string) => (await app.tid(id).boundingBox())!;
+    /** Drag the centre of splitter `id` by (dx, dy) with real pointer events. */
+    async function dragSplitter(app: App, id: string, dx: number, dy: number) {
+      const b = await box(app, `splitter-${id}`);
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
+      await app.page.mouse.move(x, y);
+      await app.page.mouse.down();
+      await app.page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 });
+      await app.page.mouse.move(x + dx, y + dy, { steps: 4 });
+      await app.page.mouse.up();
+    }
+    const canvasMatchesCss = async (app: App) =>
+      app.tid('canvas').evaluate((c: HTMLCanvasElement) => Math.abs(c.width - c.clientWidth * devicePixelRatio) <= 1 && Math.abs(c.height - c.clientHeight * devicePixelRatio) <= 1);
+
+    test('splitters: side bars and bottom bar resize by drag and keys, persist across reload, double-click resets, canvas follows', async ({ app, page }) => {
+      const l0 = (await box(app, 'sidebar-left')).width;
+      const r0 = (await box(app, 'sidebar-right')).width;
+      const c0 = (await box(app, 'canvas')).width;
+      await dragSplitter(app, 'left', 80, 0);
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(l0 + 80, 0);
+      await dragSplitter(app, 'right', -60, 0);
+      expect((await box(app, 'sidebar-right')).width).toBeCloseTo(r0 + 60, 0);
+      await expect.poll(async () => (await box(app, 'canvas')).width).toBeCloseTo(c0 - 140, 0);
+      await expect.poll(() => canvasMatchesCss(app)).toBe(true);
+      const h0 = (await box(app, 'bottom-bar')).height;
+      await dragSplitter(app, 'bottom', 0, -70);
+      expect((await box(app, 'bottom-bar')).height).toBeCloseTo(h0 + 70, 0);
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'mid');
+      await expect.poll(() => canvasMatchesCss(app)).toBe(true);
+      // clamps
+      await dragSplitter(app, 'left', -2000, 0);
+      expect((await box(app, 'sidebar-left')).width).toBe(200);
+      await dragSplitter(app, 'left', 3000, 0);
+      expect((await box(app, 'sidebar-left')).width).toBeLessThanOrEqual(640);
+      await dragSplitter(app, 'left', -2000, 0);
+      // keyboard
+      await app.tid('splitter-left').focus();
+      await page.keyboard.press('ArrowRight');
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(216, 0);
+      await page.keyboard.press('Shift+ArrowLeft');
+      expect((await box(app, 'sidebar-left')).width).toBe(200);
+      // persists
+      await dragSplitter(app, 'left', 100, 0);
+      const l1 = (await box(app, 'sidebar-left')).width;
+      const r1 = (await box(app, 'sidebar-right')).width;
+      const h1 = (await box(app, 'bottom-bar')).height;
+      await page.reload();
+      await app.waitStable();
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(l1, 0);
+      expect((await box(app, 'sidebar-right')).width).toBeCloseTo(r1, 0);
+      expect((await box(app, 'bottom-bar')).height).toBeCloseTo(h1, 0);
+      // double-click resets that item only
+      await app.tid('splitter-left').dblclick();
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(l0, 0);
+      expect((await box(app, 'sidebar-right')).width).toBeCloseTo(r1, 0);
+      // collapse / maximise still work with the splitter
+      await app.tid('bottom-max').click();
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'max');
+      await app.tid('bottom-toggle').click();
+      await app.tid('bottom-toggle').click();
+      await dragSplitter(app, 'bottom', 0, 20);
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'mid');
+    });
+
+    test('Reset layout restores sizes, collapsed sidebars/panels and the bottom bar (also after reload)', async ({ app, page }) => {
+      const l0 = (await box(app, 'sidebar-left')).width;
+      const h0 = (await box(app, 'bottom-bar')).height;
+      await dragSplitter(app, 'left', 90, 0);
+      await dragSplitter(app, 'bottom', 0, -60);
+      await app.tid('sidebar-toggle-right').click();
+      await app.tid('panel-toggle-filter').click();
+      await app.tid('panel-toggle-legend').click();
+      await app.tid('bottom-max').click();
+      await app.tid('layout-reset').click();
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(l0, 0);
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'mid');
+      expect((await box(app, 'bottom-bar')).height).toBeCloseTo(h0, 0);
+      await expect(app.tid('sidebar-right')).toHaveAttribute('data-collapsed', 'false');
+      await expect(app.tid('panel-filter')).toHaveAttribute('data-open', 'true');
+      await expect(app.tid('panel-legend')).toHaveAttribute('data-open', 'true');
+      await expect(app.tid('app')).toHaveAttribute('data-mode', mode);
+      await page.reload();
+      await app.waitStable();
+      expect((await box(app, 'sidebar-left')).width).toBeCloseTo(l0, 0);
+      await expect(app.tid('panel-filter')).toHaveAttribute('data-open', 'true');
+    });
+
+    test('Ask: Ctrl+Enter and Cmd+Enter submit, Enter and Shift+Enter only add lines', async ({ app, mockLlm, page }) => {
+      await app.expand('llm');
+      mockLlm.reply({ op: 'all' });
+      const input = app.tid('llm-input');
+      await input.fill('first');
+      await input.press('Enter');
+      await input.pressSequentially('second');
+      await input.press('Shift+Enter');
+      await expect(input).toHaveValue('first\nsecond\n');
+      expect(mockLlm.requests.length).toBe(0);
+      await input.press('Control+Enter');
+      await expect(app.tid('llm-status')).toHaveAttribute('data-state', 'done');
+      expect(mockLlm.requests.length).toBe(1);
+      await expect(input).toHaveValue('first\nsecond\n'); // not modified by the key
+      await input.press('Meta+Enter');
+      await expect.poll(() => mockLlm.requests.length).toBe(2);
+    });
+
+    test('Ask and Filter boxes: fixed to the sidebar width at any sidebar width, not resizable, grow and shrink with content, placeholders', async ({ app }) => {
+      await app.expand('llm');
+      for (const id of ['llm-input', 'filter-input']) {
+        const ta = app.tid(id);
+        await expect(ta).toHaveAttribute('placeholder', /.+/);
+        expect(await ta.evaluate((e) => getComputedStyle(e).resize)).toBe('none');
+      }
+      await expect(app.tid('llm-input')).toHaveAttribute('placeholder', /\((Ctrl|Cmd)\+Enter to run, Ctrl\+J to focus\)/);
+      await expect(app.tid('filter-input')).toHaveAttribute('placeholder', /applies as you type/);
+      for (const dx of [0, -90, 150]) {
+        if (dx) await dragSplitter(app, 'left', dx, 0);
+        for (const id of ['llm-input', 'filter-input']) {
+          const w = await app.tid(id).evaluate((e) => {
+            const body = e.closest('.panel-body') as HTMLElement;
+            const cs = getComputedStyle(body);
+            return { ta: e.getBoundingClientRect().width, inner: body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), over: body.scrollWidth > body.clientWidth };
+          });
+          expect(w.ta).toBeCloseTo(w.inner, 0);
+          expect(w.over).toBe(false);
+        }
+        const side = await app.tid('sidebar-left').evaluate((e) => e.querySelector('.side-body')!.scrollWidth <= e.querySelector('.side-body')!.clientWidth);
+        expect(side).toBe(true);
+      }
+      for (const id of ['llm-input', 'filter-input']) {
+        const ta = app.tid(id);
+        const h = async () => (await ta.boundingBox())!.height;
+        const h0 = await h();
+        expect(h0).toBeGreaterThan(40);
+        expect(h0).toBeLessThan(90);
+        await ta.fill('a\nb\nc\nd\ne\nf');
+        const h1 = await h();
+        expect(h1).toBeGreaterThan(h0 + 30);
+        await ta.fill(Array(60).fill('x').join('\n'));
+        const h2 = await h();
+        expect(h2).toBeLessThan(260);
+        expect(await ta.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+        await ta.fill('');
+        expect(await h()).toBeCloseTo(h0, 0);
+      }
+    });
   });
 }
 

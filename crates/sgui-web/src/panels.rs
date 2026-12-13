@@ -1,5 +1,9 @@
 //! Reusable side panels. Variants compose these (or write their own) around `GraphCanvas`.
-use crate::{api, ctx::Ctx, ui::Panel};
+use crate::{
+    api,
+    ctx::Ctx,
+    ui::{self, AutoTextarea, Panel},
+};
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use sgui_core::nl_filter::{Session, Step};
@@ -75,8 +79,8 @@ pub fn FilterPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let edits = StoredValue::new(0u32);
     // Hand edits re-apply after a short pause; invalid JSON shows an error and keeps the last good filter.
-    let on_input = move |ev| {
-        ctx.filter_text.set(event_target_value(&ev));
+    let on_input = move |text: String| {
+        ctx.filter_text.set(text);
         let n = edits.get_value() + 1;
         edits.set_value(n);
         set_timeout(
@@ -90,8 +94,8 @@ pub fn FilterPanel() -> impl IntoView {
     };
     view! {
         <Panel id="filter" title="Filter (DSL)">
-            <textarea data-testid="filter-input" placeholder=r#"{"op":"type","types":["behavior"]}"#
-                prop:value=move || ctx.filter_text.get() on:input=on_input></textarea>
+            <AutoTextarea testid="filter-input" placeholder=r#"Filter JSON, e.g. {"op":"type","types":["behavior"]} (applies as you type)"#
+                rows=3 value=Signal::derive(move || ctx.filter_text.get()) on_input=Callback::new(on_input)/>
             <button data-testid="filter-apply" on:click=move |_| ctx.apply_filter(&ctx.filter_text.get_untracked())>"Apply"</button>
             <button data-testid="filter-clear" on:click=move |_| { edits.update_value(|n| *n += 1); ctx.filter_text.set(String::new()); ctx.apply_filter(""); }>"Clear"</button>
             <div class="err" data-testid="filter-error">{move || ctx.filter_error.get()}</div>
@@ -121,7 +125,7 @@ pub fn LlmPanel() -> impl IntoView {
             model.set(if m.is_empty() { get("llm.provider") } else { m });
         }
     });
-    let run = move |_| {
+    let submit = move || {
         let q = ctx.llm_input.get_untracked();
         if q.trim().is_empty() || ctx.llm_busy.get_untracked() {
             return;
@@ -172,6 +176,7 @@ pub fn LlmPanel() -> impl IntoView {
             ctx.llm_busy.set(false);
         });
     };
+    let run = move |_| submit();
     let clear = move |_| {
         ctx.llm_input.set(String::new());
         ctx.llm_error.set(String::new());
@@ -180,8 +185,14 @@ pub fn LlmPanel() -> impl IntoView {
     };
     view! {
         <Panel id="llm" title="Ask (LLM filter)" open=false>
-            <textarea data-testid="llm-input" placeholder="e.g. all behaviors that depend on a decision"
-                prop:value=move || ctx.llm_input.get() on:input=move |ev| ctx.llm_input.set(event_target_value(&ev))></textarea>
+            <AutoTextarea testid="llm-input" placeholder=format!("Ask in plain English\u{2026} ({}+Enter to run, Ctrl+J to focus)", ui::mod_key())
+                rows=3 value=Signal::derive(move || ctx.llm_input.get()) on_input=Callback::new(move |t| ctx.llm_input.set(t))
+                on_keydown=Callback::new(move |ev: web_sys::KeyboardEvent| {
+                    if ev.key() == "Enter" && (ev.ctrl_key() || ev.meta_key()) {
+                        ev.prevent_default();
+                        submit();
+                    }
+                })/>
             <button data-testid="llm-run" on:click=run prop:disabled=move || ctx.llm_busy.get()>"Ask"</button>
             <button data-testid="llm-clear" on:click=clear>"Clear"</button>
             <div class="muted" data-testid="llm-model">{move || model.get()}</div>

@@ -73,6 +73,8 @@ pub fn BottomBar() -> impl IntoView {
             .filter(|s| ["min", "mid", "max"].contains(&s.as_str()))
             .unwrap_or_else(|| "mid".into()),
     );
+    let height = ui::remembered_size("bottom", 230.0);
+    ui::on_reset(move || state.set("mid".into()));
     let set = move |v: &str| {
         state.set(v.to_owned());
         ui::set("bottom", json!(v));
@@ -90,7 +92,10 @@ pub fn BottomBar() -> impl IntoView {
         format!("{a} ancestors, {d} descendants")
     };
     view! {
-        <div class="bottom" data-testid="bottom-bar" data-state=move || state.get()>
+        <div class="bottom" data-testid="bottom-bar" data-state=move || state.get() style=move || format!("--bh:{}px", height.get())>
+            <ui::Splitter id="bottom" vertical=false grow=-1.0 size=height default=230.0 min=80.0
+                max=ui::viewport_max(false, 0.75, 4000.0)
+                on_start=Callback::new(move |_| if state.get_untracked() != "mid" { set("mid") })/>
             <div class="bottom-head">
                 <button class="icon" data-testid="bottom-toggle" title="Collapse / expand"
                     on:click=move |_| set(if state.get_untracked() == "min" { "mid" } else { "min" })>

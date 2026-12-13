@@ -10,7 +10,7 @@ use crate::{
     render::GraphCanvas,
     search::{SearchButton, SearchModal},
     settings::SettingsPanel,
-    ui::{Panel, Sidebar},
+    ui::{self, Panel, Sidebar},
 };
 use leptos::prelude::*;
 use wasm_bindgen::{prelude::*, JsCast};
@@ -148,6 +148,7 @@ fn Legend() -> impl IntoView {
 pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     install_hotkeys(ctx);
+    provide_context(ui::LayoutEpoch(RwSignal::new(0)));
     view! {
         <div class="app" data-testid="app" data-mode=move || ctx.mode.get().as_str()>
             <header class="header">
@@ -165,6 +166,8 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 </div>
                 <button data-testid="bundle-toggle" aria-pressed=move || ctx.bundle.get().to_string() class:on=move || ctx.bundle.get()
                     title="Edge bundling" on:click=move |_| ctx.set_bundle(!ctx.bundle.get_untracked())>"Bundling"</button>
+                <button data-testid="layout-reset" title="Restore default sizes, positions and collapsed states of all panels"
+                    on:click=|_| ui::reset_layout()>"Reset layout"</button>
                 <StatusControls/>
             </header>
             <div class="body">
