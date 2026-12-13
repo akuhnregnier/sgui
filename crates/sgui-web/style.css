@@ -143,3 +143,19 @@ h4 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spac
 .hover-card { position: absolute; z-index: 5; max-width: 300px; pointer-events: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 6px 10px; }
 .hover-card dl { margin: 4px 0 0; }
 .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--panel); color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; box-shadow: var(--shadow); }
+.gloss li .glyph, .gloss li [data-testid=glossary-glyph] { vertical-align: middle; margin-right: 6px; }
+.gloss > li { list-style: none; margin-left: -18px; }
+.gloss .diagram { display: block; margin: 4px 0 8px; }
+.howto { padding: 0; }
+.mock { margin: 0 0 12px; }
+.mock-frame { border: 1px solid var(--border); border-radius: 6px; background: var(--bg); pointer-events: none; font-size: 11px; overflow: hidden; }
+.mock-frame .header { padding: 3px 6px; gap: 6px; }
+.mock-frame button { padding: 0 5px; font-size: 11px; }
+.mock-at { position: relative; display: inline-flex; align-items: center; }
+.mock-body { display: flex; gap: 4px; padding: 4px; }
+.mock-side { width: 90px; display: flex; flex-direction: column; gap: 4px; }
+.mock-panel { border: 1px solid var(--border); border-radius: 4px; background: var(--panel); padding: 2px 6px; }
+.mock-canvas { flex: 1; justify-content: center; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); }
+.mock-bottom { display: flex; margin: 0 4px 4px; border: 1px solid var(--border); border-radius: 4px; background: var(--panel); padding: 2px 6px; }
+.mock-n { position: absolute; top: -6px; right: -6px; z-index: 2; min-width: 15px; height: 15px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font: 700 10px/15px system-ui, sans-serif; text-align: center; }
+.mock figcaption { margin: 4px 0 0; }

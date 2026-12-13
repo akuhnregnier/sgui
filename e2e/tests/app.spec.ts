@@ -27,6 +27,19 @@ function closure(edges: [string, string, string][], start: string, types: string
   seen.delete(start);
   return seen;
 }
+/** Number of BFS layers of `closure` (rows a no-limit slider must produce in that direction). */
+function layers(edges: [string, string, string][], start: string, types: string[], forward: boolean) {
+  let layer = [start], n = 0; const seen = new Set(layer);
+  for (;;) {
+    const next: string[] = [];
+    for (const u of layer) for (const [a, b, t] of edges) {
+      const [x, y] = forward ? [a, b] : [b, a];
+      if (types.includes(t) && x === u && !seen.has(y)) { seen.add(y); next.push(y); }
+    }
+    if (!next.length) return n;
+    n++; layer = next;
+  }
+}
 /** Edge types of the default ancestors/descendants (bottom bar, hierarchical mode) in the example graphs. */
 const HIER_TYPES = ['contains', 'depends_on'];
 
@@ -61,12 +74,15 @@ async function expectModeLayout(app: App, mode: string) {
   for (const n of s.nodes.filter((n) => n.visible)) {
     expect(s.rowYs.some((y) => Math.abs(y - n.y) < 1e-6), `${n.id} at y=${n.y} on a row of ${s.rowYs}`).toBe(true);
   }
-  const up = Number(await app.tid('hier-up').inputValue()), down = Number(await app.tid('hier-down').inputValue());
+  const lim = (v: string) => (Number(v) >= 11 ? Infinity : Number(v)); // slider step 11 = all (no limit)
+  const up = lim(await app.tid('hier-up').inputValue()), down = lim(await app.tid('hier-down').inputValue());
   const sib = await app.tid('hier-siblings').isChecked();
   const anc = new Map<string, number>(), desc = new Map<string, number>();
+  // direct parents (siblings join even with 0 ancestor rows)
+  const parents = new Set<string>(s.edges.filter(([, b, ty]) => b === s.selected && HIER_TYPES.includes(ty)).map(([a]) => a));
   for (const [forward, out, max] of [[false, anc, up], [true, desc, down]] as const) {
     let layer = [s.selected]; const seen = new Set(layer);
-    for (let d = 1; d <= max; d++) {
+    for (let d = 1; d <= max && layer.length; d++) {
       const next: string[] = [];
       for (const u of layer) for (const [a, b, ty] of s.edges) {
         const [x, y] = forward ? [a, b] : [b, a];
@@ -76,7 +92,7 @@ async function expectModeLayout(app: App, mode: string) {
     }
   }
   const expected = new Set<string>([s.selected, ...anc.keys(), ...desc.keys()]);
-  if (sib) for (const p of [...anc].filter(([, d]) => d === 1).map(([i]) => i)) for (const [a, b, ty] of s.edges) if (a === p && HIER_TYPES.includes(ty)) expected.add(b);
+  if (sib) for (const p of parents) for (const [a, b, ty] of s.edges) if (a === p && HIER_TYPES.includes(ty)) expected.add(b);
   expect(new Set(s.nodes.filter((n) => n.visible).map((n) => n.id))).toEqual(expected);
   for (const n of others) {
     if (anc.has(n.id)) expect(n.y, `${n.id} (ancestor) above`).toBeLessThan(0);
@@ -99,6 +115,33 @@ for (const mode of MODES) {
       await expect(app.tid('node-count')).toHaveAttribute('data-total', String(s.nodes.length));
       await expect(app.tid('mode-toggle')).toHaveAttribute('data-mode', mode);
       await expect(app.tid(`mode-${mode}`)).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    test('params panel: physics params only in the inspector; arrow size redraws without moving a node', async ({ app, page }) => {
+      await app.expand('params');
+      const FIXED = ['arrow_size', 'link_distance', 'node_radius', 'padding'];
+      const ALL = [...FIXED, 'alpha_decay', 'center_strength', 'charge', 'collide', 'drag_coupling', 'drag_distance', 'link_strength', 'velocity_decay'];
+      const ids = async () => (await page.locator('[data-testid^=param-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')!.slice(6)))).sort();
+      expect(await ids()).toEqual((mode === 'inspector' ? ALL : FIXED).sort());
+      await expect(app.tid('panel-params')).toHaveCount(1);
+      await expect(app.tid('params-reset')).toBeVisible();
+      if (mode !== 'inspector') {
+        const s0 = await app.snap();
+        await select(app, (await app.pick(s0, 2)).id);
+        await app.waitStable();
+      }
+      const before = await app.snap();
+      const grab = () => app.tid('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL());
+      const img0 = await grab();
+      await app.tid('param-arrow_size').evaluate((el: HTMLInputElement) => { el.value = '40'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+      await expect.poll(grab).not.toBe(img0);
+      await app.waitStable();
+      const after = await app.snap();
+      if (mode !== 'inspector') {
+        expect(after.nodes.map((n) => [n.id, n.x, n.y])).toEqual(before.nodes.map((n) => [n.id, n.x, n.y]));
+      }
+      await app.tid('params-reset').click();
+      await expect(app.tid('param-arrow_size')).toHaveValue('10');
     });
 
     test('theme: auto follows prefers-color-scheme, toggle overrides', async ({ app, page }) => {
@@ -1019,12 +1062,62 @@ for (const mode of MODES) {
       const edgeTypes = await app.tid('glossary-edge-type').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-present')]));
       for (const t of new Set(s.edges.map((e) => e[2]))) expect(edgeTypes).toContainEqual([t, 'true']);
       for (const t of ['contains', 'depends_on', 'constrains', 'implements', 'derived_from', 'verified_by', 'supersedes']) expect(edgeTypes.map((x) => x[0])).toContain(t);
-      await expect(app.tid('glossary-example').first()).not.toHaveText('');
       await app.tid('glossary-close').click();
       await expect(app.tid('glossary')).toBeHidden();
       // the keymap actually drives behaviour (mode keys come from the same table)
       await page.keyboard.press(mode === 'inspector' ? '2' : '1');
       await expect(app.tid('app')).not.toHaveAttribute('data-mode', mode);
+    });
+
+    test('glossary node glyphs, diagrams and how-to mockups match the legend and canvas, light and dark, with AA contrast', async ({ app, page }) => {
+      const s = await app.snap();
+      const shapeOf = new Map(s.nodes.map((n) => [n.type, n.shape]));
+      for (let round = 0; round < 2; round++) {
+        await page.keyboard.press('g');
+        await expect(app.tid('glossary')).toBeVisible();
+        const gl = await app.tid('glossary-node-type').evaluateAll((els) =>
+          els.map((e) => { const g = e.querySelector('[data-testid=glossary-glyph]')!; return [e.getAttribute('data-type'), e.getAttribute('data-present'), g.getAttribute('data-shape'), g.getAttribute('data-color'), g.querySelector('svg')!.getAttribute('data-shape'), g.querySelector('.glyph-shape')!.getAttribute('fill')]; }));
+        const lg = await app.tid('legend-item').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-shape'), e.getAttribute('data-color')]));
+        expect(lg.length).toBeGreaterThan(0);
+        for (const [t, shape, color] of lg) {
+          const row = gl.find((r) => r[0] === t)!;
+          expect(row[1]).toBe('true');
+          expect([row[2], row[3], row[4], row[5]]).toEqual([shape, color, shape, color]);
+          expect(shapeOf.get(t!)).toBe(shape);
+        }
+        // absent types still get a glyph, distinct (colour, shape) from every other
+        const pairs = gl.map((r) => `${r[2]}|${r[3]}`);
+        expect(new Set(pairs).size).toBe(pairs.length);
+        // every node and edge entry has a visual example; diagram glyphs of present types equal the legend's
+        const entries = await app.tid('glossary-example').evaluateAll((els) => els.filter((e) => e.getAttribute('data-kind') !== 'mock').map((e) => [e.getAttribute('data-kind'), e.getAttribute('data-type'), e.querySelectorAll('[data-testid=glossary-diagram-node]').length, e.querySelector('svg')!.getBoundingClientRect().width]));
+        const listed = await app.tid('glossary-node-type').count() + await app.tid('glossary-edge-type').count();
+        expect(entries.length).toBe(listed);
+        for (const e of entries) { expect(e[2]).toBeGreaterThan(0); expect(e[3]).toBeGreaterThan(0); }
+        const dn = await app.tid('glossary-diagram-node').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-shape'), e.getAttribute('data-color'), e.querySelector('.glyph-shape')!.getAttribute('fill')]));
+        for (const [t, shape, color] of lg) {
+          const mine = dn.filter((d) => d[0] === t);
+          expect(mine.length).toBeGreaterThan(0);
+          for (const d of mine) expect(d).toEqual([t, shape, color, color]);
+        }
+        // how-to mockups: all present, callouts unique, nothing duplicates a real test id
+        const mocks = await app.tid('glossary-howto').locator('figure.mock').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+        expect(mocks).toEqual(['select', 'modes', 'search', 'depth', 'history', 'fullscreen', 'keymap'].map((x) => `glossary-mock-${x}`));
+        const ids = await page.locator('[data-testid^=glossary-mock-]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+        expect(new Set(ids).size).toBe(ids.length);
+        for (const id of ['mode-toggle', 'history', 'search-button', 'canvas', 'legend', 'bottom-bar', 'sidebar-left', 'fullscreen-toggle', 'help-open']) await expect(app.tid(id)).toHaveCount(1);
+        // AA contrast of callouts, captions and mockup text against their backgrounds
+        const ratios = await page.evaluate(() => {
+          const lum = (c: string) => { const m = c.match(/[\d.]+/g)!.map(Number); const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
+          const bgOf = (el: Element): string => { for (let e: Element | null = el; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!b.startsWith('rgba(0, 0, 0, 0')) return b; } return 'rgb(255,255,255)'; };
+          const r = (el: Element) => { const a = lum(getComputedStyle(el).color), b = lum(bgOf(el)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+          const sel = ['.mock-n', '.mock figcaption', '.mock-panel', '.mock-bottom', '.mock-head strong', '.mock .seg button.on'];
+          return sel.map((q) => [q, Math.min(...[...document.querySelectorAll(q)].map(r))]);
+        });
+        for (const [q, v] of ratios) expect(v, String(q)).toBeGreaterThanOrEqual(4.5);
+        await page.keyboard.press('Escape');
+        await expect(app.tid('glossary')).toBeHidden();
+        await app.tid('theme-toggle').click();
+      }
     });
 
     test('hover shows a details card in every mode without breaking select, drag or pan', async ({ app, page }) => {
@@ -1261,11 +1354,11 @@ test.describe('modes', () => {
     }
   });
 
-  test('radial: nodes cannot be dragged (pan still works), layout params panel hidden; inspector keeps both', async ({ app, page }) => {
+  test('radial: nodes cannot be dragged (pan still works), params panel shows only non-physics params; inspector keeps all', async ({ app, page }) => {
     await app.open(undefined, 'inspector');
     await expect(app.tid('panel-params')).toHaveCount(1);
     await app.setMode('radial');
-    await expect(app.tid('panel-params')).toHaveCount(0);
+    await expect(app.tid('panel-params')).toHaveCount(1);
     const n = await app.pick(await app.snap(), 3);
     await select(app, n.id);
     await app.waitStable();
@@ -1383,7 +1476,6 @@ test.describe('modes', () => {
     await app.setMode('hierarchical');
     await expect(app.tid('hier-hint')).toBeVisible();
     await expect(app.tid('radial-hint')).toHaveCount(0);
-    await expect(app.tid('panel-params')).toHaveCount(0);
     await expect(app.tid('depth-slider')).toHaveCount(0);
     for (const t of ['hier-up', 'hier-down', 'hier-siblings']) await expect(app.tid(t)).toBeVisible();
     const id = before.nodes.map((n) => n.id).find((x) => closure(before.edges, x, HIER_TYPES, false).size > 1 && closure(before.edges, x, HIER_TYPES, true).size > 1)!;
@@ -1401,6 +1493,26 @@ test.describe('modes', () => {
     await expectModeLayout(app, 'hierarchical');
     expect((await app.snap()).visibleCount).toBeGreaterThanOrEqual(one.visibleCount);
     await app.tid('hier-siblings').uncheck();
+    // 0 = no rows in that direction (siblings still join the selected row), 11 = all (no limit)
+    for (const [u, d] of [[0, 3], [3, 0], [0, 0]] as const) {
+      await set('hier-up', u);
+      await set('hier-down', d);
+      await expectModeLayout(app, 'hierarchical');
+      const z = await app.snap();
+      const ys = z.nodes.filter((n) => n.visible).map((n) => Math.sign(n.y));
+      if (u === 0) expect(ys.every((y) => y >= 0)).toBe(true);
+      if (d === 0) expect(ys.every((y) => y <= 0)).toBe(true);
+      await app.tid('hier-siblings').check();
+      await expectModeLayout(app, 'hierarchical');
+      await app.tid('hier-siblings').uncheck();
+    }
+    await expect(app.tid('hier-up')).toHaveValue('0');
+    await set('hier-up', 11);
+    await set('hier-down', 11);
+    await expect(app.tid('hier-up')).toHaveAttribute('data-unlimited', 'true');
+    await expectModeLayout(app, 'hierarchical');
+    const allRows = await app.snap();
+    expect(allRows.rowYs.length).toBe(1 + layers(allRows.edges, id, HIER_TYPES, false) + layers(allRows.edges, id, HIER_TYPES, true));
     await set('hier-up', 3);
     await set('hier-down', 3);
     await expectModeLayout(app, 'hierarchical');

@@ -3,8 +3,8 @@
   "id": "NAV-06",
   "type": "behavior",
   "title": "Glossary overlay of node and edge types",
-  "expectation": "When the user presses g or the glossary button, an overlay lists the node types and edge types (specgraph's plus any present in the loaded graph) with examples and a short how-to.",
-  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"overlay lists the single keymap\"",
+  "expectation": "When the user presses g or the glossary button, an overlay shows annotated how-to mockups (numbered callouts on a miniature of the real layout, using the keymap table's labels) and lists every node type and edge type (specgraph's plus any present in the loaded graph) with an SVG mini-diagram of typical usage. Node types use exactly the legend's glyph (shape and colour, current theme); types absent from the graph get a deterministic look appended after the present ones (look::extend), so present types never change. Edges are not styled per type: diagrams use the canvas arrow style and emphasise the listed type.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"glossary\"",
   "links": {
     "depends_on": [
       "DEC-KEYMAP"

@@ -108,6 +108,46 @@ pub fn assign(g: &Graph, m: &Mapping) -> (Vec<Look>, Vec<u16>) {
     (looks, idx)
 }
 
+/// Looks for `names` that may include types absent from the graph (glossary). Looks in `present` (the legend's)
+/// are returned unchanged; each absent name, in the order given, takes the next rank after the present ones
+/// (colour `rank % 8`) and its mapping shape if still free, else the first free shape, else the `assign` shift.
+/// Deterministic, and never changes a present type's look.
+pub fn extend(present: &[Look], names: &[String], m: &Mapping) -> Vec<Look> {
+    let mut used = [false; SHAPES.len()];
+    for l in present {
+        if let Some(p) = SHAPES.iter().position(|x| *x == l.shape) {
+            used[p] = true;
+        }
+    }
+    let mut rank = present.len();
+    names
+        .iter()
+        .map(|name| {
+            if let Some(l) = present.iter().find(|l| &l.name == name) {
+                return l.clone();
+            }
+            let pref = m
+                .styles
+                .get(name)
+                .and_then(|s| SHAPES.iter().position(|x| *x == s.shape));
+            let si = pref
+                .filter(|&p| !used[p])
+                .or_else(|| (0..SHAPES.len()).find(|&p| !used[p]))
+                .unwrap_or((rank + rank / 8) % SHAPES.len());
+            used[si] = true;
+            let l = Look {
+                name: name.clone(),
+                light: LIGHT[rank % 8],
+                dark: DARK[rank % 8],
+                shape: SHAPES[si],
+                count: 0,
+            };
+            rank += 1;
+            l
+        })
+        .collect()
+}
+
 fn poly(n: usize, rot: f64, scale: f64) -> Vec<(f64, f64)> {
     (0..n)
         .map(|k| {
@@ -166,10 +206,10 @@ pub fn unit(shape: &str) -> &'static [(f64, f64)] {
     t.get(shape).map(Vec::as_slice).unwrap_or(&[])
 }
 
-/// A legend/inline glyph for a type, drawn with the same geometry as the canvas.
-#[component]
-pub fn Glyph(shape: &'static str, #[prop(into)] color: Signal<&'static str>) -> impl IntoView {
-    let body = match unit(shape) {
+/// The filled shape of a glyph in unit coordinates (centre 0,0, about radius 1): the one drawing used by the
+/// legend, the glossary and its diagrams.
+pub fn glyph_body(shape: &'static str, color: Signal<&'static str>) -> AnyView {
+    match unit(shape) {
         [] => view! { <circle cx="0" cy="0" r="1" fill=move || color.get() class="glyph-shape"/> }.into_any(),
         pts => {
             let p = pts
@@ -179,6 +219,12 @@ pub fn Glyph(shape: &'static str, #[prop(into)] color: Signal<&'static str>) -> 
                 .join(" ");
             view! { <polygon points=p fill=move || color.get() class="glyph-shape"/> }.into_any()
         }
-    };
+    }
+}
+
+/// A legend/inline glyph for a type, drawn with the same geometry as the canvas.
+#[component]
+pub fn Glyph(shape: &'static str, #[prop(into)] color: Signal<&'static str>) -> impl IntoView {
+    let body = glyph_body(shape, color);
     view! { <svg class="glyph" width="16" height="16" viewBox="-1.6 -1.6 3.2 3.2" data-shape=shape aria-hidden="true">{body}</svg> }
 }
