@@ -37,7 +37,7 @@ impl Mode {
             Mode::Hierarchical => "hierarchical",
         }
     }
-    /// Radial and hierarchical lay the selection out themselves (fixed, no drag, no params).
+    /// Radial and hierarchical lay the selection out themselves (fixed, no drag; only non-physics params apply, see `Params::kind`).
     pub fn fixed(self) -> bool {
         self != Mode::Inspector
     }
@@ -838,8 +838,8 @@ impl Ctx {
     /// Hierarchical mode view controls (`None` keeps the current value).
     pub fn set_hier(&self, up: Option<usize>, down: Option<usize>, siblings: Option<bool>) {
         self.sim.update_value(|s| {
-            s.hier.up = up.unwrap_or(s.hier.up).max(1);
-            s.hier.down = down.unwrap_or(s.hier.down).max(1);
+            s.hier.up = up.unwrap_or(s.hier.up).min(Hier::ALL);
+            s.hier.down = down.unwrap_or(s.hier.down).min(Hier::ALL);
             s.hier.siblings = siblings.unwrap_or(s.hier.siblings);
         });
         let (u, d, sb) = self.sim.with_value(|s| (s.hier.up, s.hier.down, s.hier.siblings));

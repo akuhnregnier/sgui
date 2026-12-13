@@ -27,6 +27,35 @@ pub struct Params {
     pub arrow_size: f64,
 }
 
+/// What a `Params` field affects; decides in which modes the params panel shows it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParamKind {
+    /// Only the force simulation or node dragging uses it (hidden in the fixed radial/hierarchical layouts).
+    Physics,
+    /// The fixed layouts place nodes with it (ring/row spacing, node size): shown everywhere, a change re-places them.
+    Layout,
+    /// Only changes drawing: shown everywhere, takes effect live without moving any node.
+    Display,
+}
+
+impl ParamKind {
+    /// Shown in a fixed (radial / hierarchical) layout.
+    pub fn in_fixed(self) -> bool {
+        self != ParamKind::Physics
+    }
+}
+
+impl Params {
+    /// THE classification of every field (one place; the panel and the apply logic read it).
+    pub fn kind(field: &str) -> ParamKind {
+        match field {
+            "node_radius" | "padding" | "link_distance" => ParamKind::Layout,
+            "arrow_size" => ParamKind::Display,
+            _ => ParamKind::Physics,
+        }
+    }
+}
+
 impl Default for Params {
     fn default() -> Self {
         Params {
@@ -134,6 +163,11 @@ impl Layout {
         self.alpha = 1.0;
         self.sep_left = SEP_BUDGET;
         self.live.clear();
+        self.refresh_radii();
+    }
+
+    /// Recompute node radii from `params.node_radius` without touching energy or positions.
+    pub fn refresh_radii(&mut self) {
         let r = self.params.node_radius;
         for (i, a) in self.adj.iter().enumerate() {
             self.radii[i] = r + 1.5 * (a.len() as f64).sqrt();

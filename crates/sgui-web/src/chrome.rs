@@ -43,7 +43,13 @@ pub fn init() -> Ctx {
             } == s.layout.params;
             s.layout.params = p;
             s.dirty = true;
-            if !cosmetic {
+            if s.fixed() {
+                // Fixed layouts: never reheat the force layout; re-place only when a consumed param changed.
+                if !cosmetic {
+                    s.layout.refresh_radii();
+                    s.apply_layout();
+                }
+            } else if !cosmetic {
                 s.layout.reheat();
                 s.apply_layout();
             }

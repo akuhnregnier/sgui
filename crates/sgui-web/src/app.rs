@@ -163,8 +163,9 @@ fn ViewPanel() -> impl IntoView {
     let none = move || ctx.selected.get().is_empty();
     let hier_row = move |label: &'static str, id: &'static str, sig: RwSignal<usize>, up: bool| {
         view! {
-            <label>{label}" ("{move || sig.get()}")"
-                <input type="range" min="1" max="10" step="1" data-testid=id
+            <label>{label}" ("{move || if sig.get() >= Hier::ALL { "all".to_string() } else if sig.get() == 0 { "none".to_string() } else { sig.get().to_string() }}")"
+                <input type="range" min="0" max=Hier::ALL step="1" data-testid=id
+                    data-unlimited=move || (sig.get() >= Hier::ALL).to_string()
                     prop:value=move || sig.get()
                     on:input=move |ev| {
                         let v = event_target_value(&ev).parse().unwrap_or(Hier::DEFAULT_ROWS);
@@ -271,7 +272,7 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                     <FilterPanel/>
                     <PathPanel/>
                     <LlmPanel/>
-                    {move || (!ctx.mode.get().fixed()).then(|| view! { <ParamsPanel/> })}
+                    <ParamsPanel/>
                     <SettingsPanel/>
                 </Sidebar>
                 <div class="center">

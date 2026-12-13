@@ -14,7 +14,7 @@ pub use constraints::{
     PropagatedDecision,
 };
 pub use filter::Filter;
-pub use layout::{Layout, Params};
+pub use layout::{Layout, ParamKind, Params};
 pub use mapping::{load, Mapping, TypeStyle};
 pub use model::{Edge, Graph, Node};
 pub use paths::{find_paths, PathOpts};

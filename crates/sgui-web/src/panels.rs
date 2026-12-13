@@ -7,7 +7,7 @@ use crate::{
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use sgui_core::nl_filter::{Session, Step};
-use sgui_core::{find_paths, Filter, PathOpts};
+use sgui_core::{find_paths, Filter, Params, PathOpts};
 
 fn range(name: &str) -> (f64, f64, f64) {
     match name {
@@ -28,46 +28,54 @@ pub fn ParamsPanel() -> impl IntoView {
         Ok(Value::Object(m)) => m.keys().cloned().collect(),
         _ => vec![],
     };
-    let rows = names
-        .into_iter()
-        .map(|name| {
-            let (lo, hi, step) = range(&name);
-            let n1 = name.clone();
-            let n2 = name.clone();
-            let set = move |v: Value| {
-                ctx.params.update(|p| {
-                    if let Ok(Value::Object(mut m)) = serde_json::to_value(&*p) {
-                        m.insert(n2.clone(), v);
-                        if let Ok(np) = serde_json::from_value(Value::Object(m)) {
-                            *p = np;
-                        }
+    let row = move |name: String| {
+        let (lo, hi, step) = range(&name);
+        let n1 = name.clone();
+        let n2 = name.clone();
+        let set = move |v: Value| {
+            ctx.params.update(|p| {
+                if let Ok(Value::Object(mut m)) = serde_json::to_value(&*p) {
+                    m.insert(n2.clone(), v);
+                    if let Ok(np) = serde_json::from_value(Value::Object(m)) {
+                        *p = np;
                     }
-                })
-            };
-            let cur = move || {
-                serde_json::to_value(ctx.params.get())
-                    .ok()
-                    .and_then(|v| v.get(&n1).cloned())
-                    .unwrap_or(Value::Null)
-            };
-            let tid = format!("param-{name}");
-            let label = name.replace('_', " ");
-            let cur2 = cur.clone();
-            let is_bool = serde_json::to_value(ctx.params.get_untracked())
-                .is_ok_and(|v| v.get(&name).is_some_and(Value::is_boolean));
-            let input = if is_bool {
-                view! { <input type="checkbox" data-testid=tid prop:checked=move || cur().as_bool().unwrap_or(false)
-                on:change=move |ev| set(json!(event_target_checked(&ev))) /> }
-                .into_any()
-            } else {
-                view! { <input type="range" data-testid=tid min=lo max=hi step=step
-                prop:value=move || cur().as_f64().unwrap_or(0.0)
-                on:input=move |ev| set(json!(event_target_value(&ev).parse::<f64>().unwrap_or(0.0))) /> }
-                .into_any()
-            };
-            view! { <label>{label}{input}<span class="pill">{move || cur2().to_string()}</span></label> }
-        })
-        .collect_view();
+                }
+            })
+        };
+        let cur = move || {
+            serde_json::to_value(ctx.params.get())
+                .ok()
+                .and_then(|v| v.get(&n1).cloned())
+                .unwrap_or(Value::Null)
+        };
+        let tid = format!("param-{name}");
+        let label = name.replace('_', " ");
+        let cur2 = cur.clone();
+        let is_bool =
+            serde_json::to_value(ctx.params.get_untracked()).is_ok_and(|v| v.get(&name).is_some_and(Value::is_boolean));
+        let input = if is_bool {
+            view! { <input type="checkbox" data-testid=tid prop:checked=move || cur().as_bool().unwrap_or(false)
+            on:change=move |ev| set(json!(event_target_checked(&ev))) /> }
+            .into_any()
+        } else {
+            view! { <input type="range" data-testid=tid min=lo max=hi step=step
+            prop:value=move || cur().as_f64().unwrap_or(0.0)
+            on:input=move |ev| set(json!(event_target_value(&ev).parse::<f64>().unwrap_or(0.0))) /> }
+            .into_any()
+        };
+        view! { <label>{label}{input}<span class="pill">{move || cur2().to_string()}</span></label> }
+    };
+    // Rendered from `Params::kind`: fixed layouts show only the non-physics fields.
+    let rows = move || {
+        let fixed = ctx.mode.get().fixed();
+        names
+            .iter()
+            .filter(|n| !fixed || Params::kind(n).in_fixed())
+            .cloned()
+            .map(row)
+            .collect_view()
+    };
+    // Reset restores ALL params (also the ones hidden in the current mode).
     view! { <Panel id="params" title="Layout params" open=false><div data-testid="params">{rows}
     <button data-testid="params-reset" on:click=move |_| ctx.params.set(Default::default())>"Reset"</button></div></Panel> }
 }

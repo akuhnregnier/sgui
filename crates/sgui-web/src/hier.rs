@@ -23,6 +23,8 @@ pub struct Hier {
 impl Hier {
     /// Default rows above / below the selection (also the initial value of the UI signals).
     pub const DEFAULT_ROWS: usize = 3;
+    /// Slider step meaning "no limit" (rows bounded only by the graph); 0 = no rows in that direction.
+    pub const ALL: usize = 11;
     pub fn new() -> Self {
         Hier {
             up: Self::DEFAULT_ROWS,
@@ -47,9 +49,12 @@ pub fn plan(s: &Sim, c: usize, base: &[bool]) -> Vec<(i32, Vec<usize>)> {
     let g = &s.graph;
     let types = graphops::default_sandwich_types(g, &s.mapping);
     let within = |v: Vec<(usize, usize)>, max: usize| -> Vec<(usize, usize)> {
-        v.into_iter().filter(|&(i, d)| d <= max && base[i]).collect()
+        v.into_iter()
+            .filter(|&(i, d)| (max >= Hier::ALL || d <= max) && base[i])
+            .collect()
     };
-    let anc = within(graphops::closure(g, c, &types, false), s.hier.up);
+    let all_anc = graphops::closure(g, c, &types, false);
+    let anc = within(all_anc.clone(), s.hier.up);
     let desc = within(graphops::closure(g, c, &types, true), s.hier.down);
     let mut placed = vec![false; g.nodes.len()];
     placed[c] = true;
@@ -75,7 +80,8 @@ pub fn plan(s: &Sim, c: usize, base: &[bool]) -> Vec<(i32, Vec<usize>)> {
         for e in g.edges.iter().filter(|e| types.contains(&e.ty)) {
             kids[e.from].push(e.to);
         }
-        let mut sib: Vec<usize> = anc
+        // Direct parents count even when no ancestor rows are shown.
+        let mut sib: Vec<usize> = within(all_anc, Hier::ALL)
             .iter()
             .filter(|&&(_, d)| d == 1)
             .flat_map(|&(p, _)| kids[p].iter().copied())
