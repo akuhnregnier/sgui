@@ -3,7 +3,7 @@
   "id": "L-CORE",
   "type": "layer",
   "title": "Core layer (sgui-core)",
-  "description": "Pure Rust logic: model, loader, layout, filters, constraints, NL filter.",
+  "description": "Pure Rust logic: model, loader, layout, filters, constraints, NL filter. Modules: model (Graph/Node/Edge), specdir (graph.json + node files -> bundle, strict loader checks), mapping (Mapping config, specgraph/generic presets, load), layout (fjadra force: link/charge/center/collide, hard overlap separation, drag_* with neighbour springs, Params), paths (petgraph: simple paths, shortest, edge-type filter), nl_filter (system_prompt_for builds the prompt from the graph; extract_json and validate check the reply incl. ids; Session repair-loop state machine; resolve), filter (serde DSL -> visibility mask), constraints and query (effective constraints, reach, group, search), bundle (edge bundling), check, schema (feature `schema`), validate.",
   "links": {
     "contains": [
       "LOAD-05",

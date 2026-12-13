@@ -1,0 +1,10 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-TESTIDS-DATA",
+  "type": "domain",
+  "title": "Test ids: legend, details, bottom bar, search, constraints",
+  "statement": "Legend: `legend`, `legend-item` (data-type, data-shape, data-color of the current theme; inner svg.glyph[data-shape]). Details (right sidebar, no schema/raw JSON): `selected-node` (text = id, empty without selection), `selected-title`, `selected-type`, `details-empty`, `selected-fields`, `links-out`, `links-in`, `link-group` (per edge type), `link-item` (data-id, button; disabled when filtered out). Bottom bar: `sandwich-summary`, `sandwich-types` (details menu) with `sandwich-type` checkboxes (data-type), `sandwich-ancestors` / `sandwich-descendants` (+ `-count`), `sandwich-item` (data-id, data-hops). Search: `search-modal`, `search-input`, `search-filter-toggle`, `search-count` (\"N matches\"), `search-results`, `search-result` (data-id). Constraints (panels::ConstraintsPanel): with no constraints only `constraints-none`; otherwise `constraints`, `constraints-empty`, per constraint `constraint-item` (data-inherited, data-source, data-origin own|direct|inherited|layer|direct+layer, data-layer), `constraint-source`, `constraint-path`, `constraint-highlight`, `constraint-filter-by`, `constraint-filter-has`.",
+  "verification": [
+    "grep -c \"data-testid\" crates/sgui-web/src/details.rs"
+  ]
+}

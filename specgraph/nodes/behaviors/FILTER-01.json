@@ -3,7 +3,7 @@
   "id": "FILTER-01",
   "type": "behavior",
   "title": "Apply and clear a DSL filter",
-  "expectation": "When the user enters a filter DSL JSON and applies it, only matching nodes are shown; invalid input shows an error and clear restores all nodes.",
+  "expectation": "When the user enters a filter DSL JSON and applies it, only matching nodes are shown; invalid input shows an error and clear restores all nodes. Hand edits of the filter box re-apply after a 400 ms debounce; invalid JSON keeps the last good filter.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"filter DSL\"",
   "links": {
     "implements": [

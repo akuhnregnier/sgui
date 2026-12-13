@@ -1,0 +1,8 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "PANELS-04",
+  "type": "behavior",
+  "title": "Ask and Filter boxes are auto-growing text areas",
+  "expectation": "The Ask and Filter boxes are one component ui::AutoTextarea: no user resize, 100% of the panel width, 3 rows min, growing and shrinking with content via a hidden CSS replica up to 10 rows, then scrolling. Placeholders are short and never clipped (e2e measures them, also at minimum sidebar width); the shortcut hint is a caption under the box.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"Ask and Filter boxes\""
+}

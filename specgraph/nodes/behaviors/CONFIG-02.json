@@ -3,7 +3,7 @@
   "id": "CONFIG-02",
   "type": "behavior",
   "title": "Set as default writes the global config",
-  "expectation": "When the user clicks Set as default on a setting, the value is written to the global config, project overrides still win, and other projects inherit it.",
+  "expectation": "When the user clicks Set as default on a setting, the value is written to the global config, project overrides still win, and other projects inherit it. Setting edits are live in the UI and persisted only by the per-setting buttons (Set as default = global, project button = project).",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"set as default writes global\"",
   "links": {
     "depends_on": [

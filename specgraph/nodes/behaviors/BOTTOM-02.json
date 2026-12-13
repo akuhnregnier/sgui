@@ -3,7 +3,7 @@
   "id": "BOTTOM-02",
   "type": "behavior",
   "title": "Ancestors and descendants of the selection",
-  "expectation": "When a node is selected, the bottom bar lists its ancestors and descendants (transitive closure over the selected edge types, default contains and depends_on) with hop counts; items are clickable and edge types are selectable.",
+  "expectation": "When a node is selected, the bottom bar lists its ancestors and descendants (transitive closure over the selected edge types, default contains and depends_on) with hop counts; items are clickable and edge types are selectable. The default edge types are the mapped contains and depends_on present in the graph, else all types; `A -> B` makes A an ancestor of B. The closure is graphops::closure.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"bottom bar: ancestors/descendants\"",
   "links": {
     "depends_on": [

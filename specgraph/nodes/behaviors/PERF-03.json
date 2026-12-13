@@ -3,7 +3,7 @@
   "id": "PERF-03",
   "type": "behavior",
   "title": "Batched, culled drawing",
-  "expectation": "When drawing, edges and nodes are batched per style group, culled to the view, and arrows are skipped below zoom 0.3.",
+  "expectation": "When drawing, edges and nodes are batched per style group, culled to the view, and arrows are skipped below zoom 0.3. Edges and nodes are drawn as one path per style group; arrowheads are filled in chunks of 24 because one huge filled path is very slow.",
   "verification": "grep -q \"0.3\" crates/sgui-web/src/render.rs",
   "metadata": {
     "notes": "NO test; code grep only.",

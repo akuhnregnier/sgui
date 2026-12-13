@@ -4,7 +4,7 @@
   "type": "decision",
   "title": "Native sgui-server for config and LLM proxy",
   "category": "architecture",
-  "statement": "A native axum server (`sgui serve`) serves the wasm assets, the specgraph as /api/graph, config as /api/config and LLM calls as /api/llm.",
+  "statement": "A native axum server (`sgui serve`) serves the wasm assets, the specgraph as /api/graph, config as /api/config and LLM calls as /api/llm. Endpoints: GET /api/graph (specgraph dir flattened to the bundle by sgui_core::specdir, re-read per request; 404 if none; --require-graph makes startup fail without one); GET/PUT /api/config (PUT {scope: project|global, values: {key: scalar|null}}, reply {settings:[{key,value,origin}]}); POST /api/llm {system, user} or {system, messages:[{role,content}]} -> {text, model}; everything else = static assets. Static assets and all replies carry Cache-Control: no-cache so a rebuilt viewer is never shadowed by a browser-cached index.html/wasm. CLI: `sgui serve [project-dir] [--assets dir] [--addr a]`, `sgui check`; the lib crate has modules config and llm.",
   "verification": [
     {
       "kind": "command",

@@ -3,7 +3,7 @@
   "id": "LAYOUT-05",
   "type": "behavior",
   "title": "Hidden nodes are frozen and excluded from forces",
-  "expectation": "When the visibility mask hides nodes, they stay at their position and exert no force or separation on visible nodes.",
+  "expectation": "When the visibility mask hides nodes, they stay at their position and exert no force or separation on visible nodes. Hidden nodes are not drawn (unless dim) and not hit-tested (Layout::set_visible); re-separation runs when the mask changes.",
   "verification": "cargo test -p sgui-core --test core -- hidden_nodes_are_frozen_and_excluded",
   "links": {
     "depends_on": [

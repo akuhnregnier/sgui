@@ -3,7 +3,7 @@
   "id": "LOAD-09",
   "type": "behavior",
   "title": "Loading does not block the page",
-  "expectation": "When a graph is loaded, the layout settles incrementally in time slices per frame so the main thread is never blocked for long.",
+  "expectation": "When a graph is loaded, the layout settles incrementally in time slices per frame so the main thread is never blocked for long. Sim::new does not settle; the frame loop time-slices Layout::tick() (budget about 13 ms minus draw time, at least 1 tick per frame).",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"perf: 2500\"",
   "links": {
     "depends_on": [

@@ -60,3 +60,11 @@ fmt:
 setup:
     rustup target add wasm32-unknown-unknown
     cd e2e && npm install && npx playwright install chromium
+
+# Print specgraph node ID (JSON) and the nodes that link to it: `just spec NAV-03`.
+spec id:
+    @f=$(jq -r --arg i "{{id}}" '.nodes[]|select(.id==$i)|.path' specgraph/graph.json); [ -n "$f" ] || { echo "no node {{id}}" >&2; exit 1; }; jq 'del(."$schema")' "specgraph/$f"; echo "--- linked from:"; jq -r --arg i "{{id}}" 'select(any(.links[]?[]?; .==$i))|"\(.id)\t\(.links|to_entries|map(select(.value|index($i))|.key)|join(","))"' specgraph/nodes/*/*.json
+
+# List specgraph nodes whose JSON matches TERM (case-insensitive regex): `just spec-search testid`.
+spec-search term:
+    @jq -r --arg t "{{term}}" 'select(tostring|test($t;"i"))|"\(.id)\t\(.title)"' specgraph/nodes/*/*.json

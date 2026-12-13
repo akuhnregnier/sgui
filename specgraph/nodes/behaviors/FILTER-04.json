@@ -3,7 +3,7 @@
   "id": "FILTER-04",
   "type": "behavior",
   "title": "Visible set combines DSL, search and depth",
-  "expectation": "When a DSL filter, a search filter and a depth filter are active together, a node is visible only if it satisfies all three.",
+  "expectation": "When a DSL filter, a search filter and a depth filter are active together, a node is visible only if it satisfies all three. The combination is computed in Sim::recompute (visible set = DSL filter AND search AND depth).",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"depth filter: disabled\"",
   "links": {
     "depends_on": [

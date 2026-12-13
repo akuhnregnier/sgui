@@ -3,7 +3,7 @@
   "id": "LOAD-07",
   "type": "behavior",
   "title": "Generic bundle loads via mapping",
-  "expectation": "When a {nodes, edges} bundle is loaded with the generic mapping, nodes and typed edges are created from the configured fields.",
+  "expectation": "When a {nodes, edges} bundle is loaded with the generic mapping, nodes and typed edges are created from the configured fields. Bundle forms are {graph, nodes:{ID:node}} (specgraph preset) or {nodes:[], edges:[]} (generic); mapping presets `specgraph` and `generic` are applied by mapping::load.",
   "verification": "cargo test -p sgui-core --test core -- loads_generic",
   "links": {
     "implements": [

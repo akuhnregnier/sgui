@@ -3,7 +3,7 @@
   "id": "L-WEB",
   "type": "layer",
   "title": "Web layer (sgui-web)",
-  "description": "Leptos viewer compiled to wasm: rendering, panels, interaction.",
+  "description": "Leptos viewer compiled to wasm: rendering, panels, interaction. Leptos CSR modules: ctx (signals + non-reactive Sim for the hot path; Mode; Sim::recompute), app (Workbench: header, sidebars, canvas, legend, bottom bar, hotkeys), keys (the one keymap table), render (canvas2D loop, pan/zoom/select/drag/hover, feature-gated __sgui hook), radial, hier, fixed (fixed layouts), bundle (time-sliced bundling job), look (type colour + shape assignment, Glyph), graphops (hops, closure, SearchIndex), search, bottom, details, hover, help, glossary, ui (Panel/Sidebar collapsibles, Splitter, AutoTextarea, Overlay, remembered UI state), panels (params, filter, LLM, path, constraints; the Ask box drives nl_filter::Session), chrome (init() wiring: context, theme, persistence; StatusControls), api (ALL backend access), settings (SettingsPanel), main (viewer: served specgraph, ?graph=<url> or file picker).",
   "links": {
     "contains": [
       "LAYOUT-02",
@@ -60,7 +60,13 @@
       "NAV-05",
       "NAV-06",
       "NAV-07",
-      "DETAILS-03"
+      "DETAILS-03",
+      "NAV-08",
+      "PANELS-02",
+      "PANELS-03",
+      "PANELS-04",
+      "LAYOUT-09",
+      "LAYOUT-10"
     ],
     "depends_on": [
       "L-CORE"

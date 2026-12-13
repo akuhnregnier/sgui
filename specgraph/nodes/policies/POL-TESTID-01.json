@@ -4,7 +4,7 @@
   "type": "policy",
   "title": "Stable data-testid contract",
   "severity": "soft",
-  "statement": "Interactive elements and key states expose stable data-testid attributes documented in CLAUDE.md; the e2e suite depends on them.",
+  "statement": "Interactive elements and key states expose stable data-testid attributes documented in CLAUDE.md; the e2e suite depends on them. The contract itself lives in the DOM-TESTIDS-* nodes (single source of truth, complete): adding, renaming or removing a test id means editing those nodes in the same change.",
   "verification": [
     {
       "kind": "command",
@@ -12,7 +12,7 @@
     },
     {
       "kind": "command",
-      "command": "grep -q \"test-id contract\" CLAUDE.md"
+      "command": "test -f specgraph/nodes/domains/DOM-TESTIDS-APP.json"
     }
   ],
   "links": {

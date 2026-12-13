@@ -3,7 +3,7 @@
   "id": "LOAD-05",
   "type": "behavior",
   "title": "Loader rejects bad specgraph indexes",
-  "expectation": "When a specgraph index has duplicate ids, a node file whose id differs from the index id, or a path escaping the graph directory, loading fails with an error.",
+  "expectation": "When a specgraph index has duplicate ids, a node file whose id differs from the index id, or a path escaping the graph directory, loading fails with an error. A raw graph.json index fed to the bundle loader `load` is rejected, not loaded edgeless; the strict checks live in sgui_core::specdir.",
   "verification": "cargo test -p sgui-core --test core -- loader_rejects_duplicates_and_id_mismatch_and_dedups",
   "links": {
     "implements": [

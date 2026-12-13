@@ -18,7 +18,9 @@
       "DEC-LOCALDRAG",
       "DEC-FJADRA",
       "DEC-FJADRA-COLLIDE",
-      "LAYOUT-08"
+      "LAYOUT-08",
+      "LAYOUT-09",
+      "LAYOUT-10"
     ]
   }
 }

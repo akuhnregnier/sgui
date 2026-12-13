@@ -3,7 +3,7 @@
   "id": "SEARCH-04",
   "type": "behavior",
   "title": "Weighted fuzzy fields",
-  "expectation": "When scoring a node for a query, the score is the maximum of field scores with weights id x4, title x2, description x1.",
+  "expectation": "When scoring a node for a query, the score is the maximum of field scores with weights id x4, title x2, description x1. The index is graphops::SearchIndex (nucleo); closing the search blurs its input.",
   "verification": "grep -q \"SearchIndex\" crates/sgui-web/src/graphops.rs",
   "metadata": {
     "notes": "Weights asserted only through the ranking e2e test."

@@ -3,7 +3,7 @@
   "id": "CONFIG-06",
   "type": "behavior",
   "title": "Global config location",
-  "expectation": "When resolving the global config file, SGUI_CONFIG_HOME wins over XDG_CONFIG_HOME/sgui, which wins over ~/.config/sgui.",
+  "expectation": "When resolving the global config file, SGUI_CONFIG_HOME wins over XDG_CONFIG_HOME/sgui, which wins over ~/.config/sgui. The project config is .sgui/config.toml under the repo root: the given dir, or the parent of a graph dir named `specgraph`; else inside the given dir.",
   "verification": "grep -n \"SGUI_CONFIG_HOME\" crates/sgui-server/src/config.rs",
   "metadata": {
     "notes": "Tested implicitly by the server tests (they use SGUI_CONFIG_HOME); fallbacks have no dedicated test."

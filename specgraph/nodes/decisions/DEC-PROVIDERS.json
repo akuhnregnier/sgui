@@ -4,7 +4,7 @@
   "type": "decision",
   "title": "Two provider adapters plus presets",
   "category": "architecture",
-  "statement": "LLM access has two adapter kinds, openai (OpenAI-compatible: ollama, lmstudio, vllm, openai, openrouter presets) and anthropic (Messages API); user-defined providers are base_url + model + key env var.",
+  "statement": "LLM access has two adapter kinds, openai (OpenAI-compatible: ollama, lmstudio, vllm, openai, openrouter presets) and anthropic (Messages API); user-defined providers are base_url + model + key env var. Presets: ollama, lmstudio, vllm, openai, openrouter (kind openai) and anthropic (kind anthropic); user-defined [providers.NAME] take kind, base_url, model and api_key_env or key; non-empty llm.* settings override the chosen provider.",
   "verification": [
     {
       "kind": "command",

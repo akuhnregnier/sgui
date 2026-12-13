@@ -866,6 +866,61 @@
       "id": "DETAILS-03",
       "path": "nodes/behaviors/DETAILS-03.json",
       "expectedType": "behavior"
+    },
+    {
+      "id": "NAV-08",
+      "path": "nodes/behaviors/NAV-08.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PANELS-02",
+      "path": "nodes/behaviors/PANELS-02.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PANELS-03",
+      "path": "nodes/behaviors/PANELS-03.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "PANELS-04",
+      "path": "nodes/behaviors/PANELS-04.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-09",
+      "path": "nodes/behaviors/LAYOUT-09.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "LAYOUT-10",
+      "path": "nodes/behaviors/LAYOUT-10.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "TESTING-06",
+      "path": "nodes/behaviors/TESTING-06.json",
+      "expectedType": "behavior"
+    },
+    {
+      "id": "DOM-TESTIDS-APP",
+      "path": "nodes/domains/DOM-TESTIDS-APP.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-TESTIDS-VIEW",
+      "path": "nodes/domains/DOM-TESTIDS-VIEW.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-TESTIDS-DATA",
+      "path": "nodes/domains/DOM-TESTIDS-DATA.json",
+      "expectedType": "domain"
+    },
+    {
+      "id": "DOM-TESTIDS-HOOK",
+      "path": "nodes/domains/DOM-TESTIDS-HOOK.json",
+      "expectedType": "domain"
     }
   ]
 }

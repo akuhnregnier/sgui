@@ -4,7 +4,7 @@
   "type": "policy",
   "title": "Separate runtime from tests, examples and demos",
   "severity": "hard",
-  "statement": "Runtime crates (crates/*/src) contain no examples, demos, sample data or test hooks beyond the opt-in test-hooks cargo feature; unit tests may be co-located as #[cfg(test)] modules. Integration tests live in crates/*/tests and e2e/; example data lives in example-graphs/ and web/example-graphs/.",
+  "statement": "Runtime crates (crates/*/src) contain no examples, demos, sample data or test hooks beyond the opt-in test-hooks cargo feature; unit tests may be co-located as #[cfg(test)] modules. Integration tests live in crates/*/tests and e2e/; example data lives in example-graphs/ and web/example-graphs/. Runtime = crates/sgui-core (pure logic), crates/sgui-server (native backend), crates/sgui-web (library plus the viewer bin; the viewer is the product and holds all UI modes). Tests: crates/sgui-core/tests, crates/sgui-server/tests (Rust; fake provider = local axum), e2e/ (Playwright; serves the viewer built with --features test-hooks through the real target/debug/sgui, with example-graphs/<NN>/ as the project). Data: example-graphs/ (specgraph dirs, usable as `just serve project=example-graphs/03-layered-webapp`), web/example-graphs/ (flattened bundles + manifest, used by e2e and the file picker test), crates/sgui-gen (generator). Nothing in the app reads the manifest. window.__sgui exists only with --features test-hooks (off by default; only `just build-e2e` enables it, into target/e2e-dist).",
   "verification": [
     {
       "kind": "command",

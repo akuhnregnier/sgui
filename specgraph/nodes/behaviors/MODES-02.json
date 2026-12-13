@@ -3,7 +3,7 @@
   "id": "MODES-02",
   "type": "behavior",
   "title": "Mode keys ignored while typing",
-  "expectation": "When focus is in an input, textarea, select or contenteditable, or Ctrl/Cmd/Alt is held, keys 1, 2 and 3 do not change the mode.",
+  "expectation": "When focus is in an input, textarea, select or contenteditable, or Ctrl/Cmd/Alt is held, keys 1, 2 and 3 do not change the mode. Digits are also matched on the numpad; keys are NOT ignored with focus on sliders, checkboxes, buttons or the canvas.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"mode switch\"",
   "links": {
     "depends_on": [

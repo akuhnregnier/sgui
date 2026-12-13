@@ -4,7 +4,7 @@
   "type": "policy",
   "title": "Colour is never the only encoding",
   "severity": "soft",
-  "statement": "Node types must be distinguishable by shape as well as colour, and the legend lists every type with both.",
+  "statement": "Node types must be distinguishable by shape as well as colour, and the legend lists every type with both. Muted text and placeholders keep WCAG AA contrast (at least 4.5:1) in both themes (CSS variables --muted, --accent, --on-accent); e2e measures it.",
   "verification": [
     {
       "kind": "command",

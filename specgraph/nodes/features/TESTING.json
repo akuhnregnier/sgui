@@ -14,7 +14,12 @@
       "DEC-PLAYWRIGHT",
       "DEC-TESTHOOKS",
       "POL-GOLDEN-01",
-      "DEC-COLOCTESTS"
+      "DEC-COLOCTESTS",
+      "TESTING-06",
+      "DOM-TESTIDS-APP",
+      "DOM-TESTIDS-VIEW",
+      "DOM-TESTIDS-DATA",
+      "DOM-TESTIDS-HOOK"
     ]
   }
 }

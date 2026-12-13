@@ -1,0 +1,8 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "PANELS-02",
+  "type": "behavior",
+  "title": "Splitters resize sidebars and the bottom bar",
+  "expectation": "When the user drags a splitter on the inner edge of a sidebar or the bottom bar (ui::Splitter: pointer capture, arrow keys when focused with Shift = big step), the item resizes: clamp 200..min(640, 45% width) for sidebars, 80..75% height for the bottom bar (dragging it leaves min/max for mid); double-click resets that item; sizes persist in sgui-ui as size.<id>.",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"splitters\""
+}

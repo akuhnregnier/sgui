@@ -6,7 +6,10 @@
   "description": "Collapsible UI regions with remembered state.",
   "links": {
     "contains": [
-      "PANELS-01"
+      "PANELS-01",
+      "PANELS-02",
+      "PANELS-03",
+      "PANELS-04"
     ]
   }
 }

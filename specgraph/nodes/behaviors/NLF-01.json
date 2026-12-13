@@ -3,7 +3,7 @@
   "id": "NLF-01",
   "type": "behavior",
   "title": "Natural-language query fills and applies the filter",
-  "expectation": "When the user submits a natural-language query in the Ask panel, the LLM reply is parsed and the resulting filter appears in the filter box and is applied immediately; the user can edit it afterwards.",
+  "expectation": "When the user submits a natural-language query in the Ask panel, the LLM reply is parsed and the resulting filter appears in the filter box and is applied immediately; the user can edit it afterwards. Ctrl+Enter / Cmd+Enter in the Ask box submits (Enter and Shift+Enter insert a newline); the hint caption `llm-hint` names the shortcut.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"LLM filter\"",
   "links": {
     "depends_on": [

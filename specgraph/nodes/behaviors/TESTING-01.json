@@ -3,7 +3,7 @@
   "id": "TESTING-01",
   "type": "behavior",
   "title": "Each e2e test runs its own server",
-  "expectation": "When a Playwright test starts, it spawns its own sgui serve on a random port with temporary HOME, config and project directories.",
+  "expectation": "When a Playwright test starts, it spawns its own sgui serve on a random port with temporary HOME, config and project directories. Helpers in e2e/fixtures.ts: `app` page object (app.open(graph, mode) serves example-graphs/<graph> through the real sgui; app.expand(panelId) opens collapsed panels), mockLlm (intercepts /api/llm; reply(dsl), script(rawReplies), fail(msg), requests), backend (spawns sgui on temp HOME/SGUI_CONFIG_HOME/project dirs with a fake OpenAI+Anthropic provider). SGUI_E2E_ASSETS=<dist> overrides the viewer dir. Suites: tests/app.spec.ts (UI), tests/server.spec.ts (backend, settings, viewer), tests/release.spec.ts (see TESTING-06).",
   "verification": "grep -q \"SGUI_CONFIG_HOME\" e2e/fixtures.ts",
   "links": {
     "depends_on": [

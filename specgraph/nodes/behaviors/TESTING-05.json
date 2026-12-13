@@ -3,7 +3,7 @@
   "id": "TESTING-05",
   "type": "behavior",
   "title": "Test hook exposes a layout snapshot",
-  "expectation": "When the viewer is built with test-hooks, window.__sgui.snapshot() returns node positions, visibility, selection, mode, layout in effect and overlaps, and settle() converges the layout.",
+  "expectation": "When the viewer is built with test-hooks, window.__sgui.snapshot() returns node positions, visibility, selection, mode, layout in effect and overlaps, and settle() converges the layout. snapshot() returns {ready, nodes:[{id,type,shape,x,y,r,sx,sy,visible}], edges:[[from,to,type]], overlaps, settled, selected, visibleCount, k, mode, depth, bundled (routes cached and on), bundleOn, rings, centre (radial centre id)}; sx/sy are page coordinates for page.mouse. window.__sgui.state() is the light sampling state {mode, selected, depth, visibleCount, settled, nodes:[{id,x,y}]} (visible nodes, page px) used by the browse-feedback skill.",
   "verification": "grep -q \"snapshot\" crates/sgui-web/src/render.rs",
   "links": {
     "depends_on": [

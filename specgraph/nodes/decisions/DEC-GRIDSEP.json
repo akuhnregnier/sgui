@@ -4,7 +4,7 @@
   "type": "decision",
   "title": "Grid-hash separation for no-overlap",
   "category": "pattern",
-  "statement": "Hard no-overlap is enforced by a grid-hash `separate` pass, converged incrementally after cool-down; fjadra Collide is not used.",
+  "statement": "Hard no-overlap is enforced by a grid-hash `separate` pass, converged incrementally after cool-down; fjadra Collide is not used. It is a grid-hash pass over visible nodes (fjadra Collide is not used).",
   "verification": [
     {
       "kind": "command",

@@ -4,7 +4,7 @@
   "type": "policy",
   "title": "Pin format behaviour with golden data",
   "severity": "soft",
-  "statement": "Checker, schema and query behaviour taken from the specgraph format is pinned by committed golden data under crates/sgui-core/tests/golden; the tests run in plain cargo test and need no node, clone or environment flags.",
+  "statement": "Checker, schema and query behaviour taken from the specgraph format is pinned by committed golden data under crates/sgui-core/tests/golden; the tests run in plain cargo test and need no node, clone or environment flags. Asserted by tests/golden.rs: 47 check cases (+ examples) in both modes, 409 schema verdicts, 23 query graphs (effective constraints, layer-propagated decisions, reach, group, search, edge counts); crates/sgui-core/tests/golden/README documents provenance, formats and error codes. Never regenerate the data; to change behaviour edit it deliberately. Documented divergence from the original tooling: a node file holding a JSON array is `not_object` here.",
   "verification": [
     {
       "kind": "command",

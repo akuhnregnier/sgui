@@ -3,7 +3,7 @@
   "id": "LLMPROV-03",
   "type": "behavior",
   "title": "Multi-turn messages are forwarded",
-  "expectation": "When a request to /api/llm carries a conversation of messages, they are forwarded to the provider in order.",
+  "expectation": "When a request to /api/llm carries a conversation of messages, they are forwarded to the provider in order. Messages must alternate user/assistant; when both are given, `messages` wins over `user`.",
   "verification": "cargo test -p sgui-server --test server -- multi_turn_messages_are_forwarded",
   "metadata": {
     "notes": "Test and server change are uncommitted at spec time."

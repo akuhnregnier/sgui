@@ -1,0 +1,13 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "NAV-08",
+  "type": "behavior",
+  "title": "Ctrl+J focuses the Ask box from any focus state",
+  "expectation": "When the user presses Ctrl+J (Ctrl on every platform; Cmd+J is the browser's downloads key), the Ask input gets focus from any focus state, also inside text fields or with search open, after un-collapsing the left sidebar and the Ask panel first (app::focus_ask, DOM-driven via test ids).",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"Ctrl+J focuses Ask\"",
+  "links": {
+    "depends_on": [
+      "DEC-KEYMAP"
+    ]
+  }
+}

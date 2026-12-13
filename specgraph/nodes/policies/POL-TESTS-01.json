@@ -4,7 +4,7 @@
   "type": "policy",
   "title": "One parametrised e2e suite, minimal duplication",
   "severity": "soft",
-  "statement": "Shared UI behaviour is tested once in a suite looped over both modes (MODES in e2e/fixtures.ts); behaviours are added as a test inside the loop, not per mode; tests read data from the live snapshot.",
+  "statement": "Shared UI behaviour is tested once in a suite looped over both modes (MODES in e2e/fixtures.ts); behaviours are added as a test inside the loop, not per mode; tests read data from the live snapshot. Mode loop: the shared suite in tests/app.spec.ts iterates MODES; mode-specific tests sit beside it. Extending the UI: put shared behaviour in sgui-web as a component in its own module mounted in app::Workbench, keep every mode working, add test ids to the DOM-TESTIDS-* nodes, add the test inside the mode loop.",
   "verification": [
     {
       "kind": "command",

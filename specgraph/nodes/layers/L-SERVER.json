@@ -3,7 +3,7 @@
   "id": "L-SERVER",
   "type": "layer",
   "title": "Server layer (sgui-server)",
-  "description": "Native axum backend: assets, graph, config, LLM proxy.",
+  "description": "Native axum backend: assets, graph, config, LLM proxy. See DEC-SERVER for the endpoints and CONFIG-01/CONFIG-06 for the config layering.",
   "links": {
     "contains": [
       "LOAD-01",

@@ -3,7 +3,7 @@
   "id": "MODES-01",
   "type": "behavior",
   "title": "Switch mode by control or keys",
-  "expectation": "When the user clicks the Inspector/Radial/Hierarchical segmented control or presses 1, 2 or 3, the app switches to that mode and the choice persists across reload.",
+  "expectation": "When the user clicks the Inspector/Radial/Hierarchical segmented control or presses 1, 2 or 3, the app switches to that mode and the choice persists across reload. Modes are `inspector` (force layout), `radial` and `hierarchical`; the choice is remembered. Both modes share every other component.",
   "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"mode switch\"",
   "links": {
     "depends_on": [

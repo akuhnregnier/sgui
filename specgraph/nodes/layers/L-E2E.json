@@ -3,7 +3,7 @@
   "id": "L-E2E",
   "type": "layer",
   "title": "E2E layer (e2e)",
-  "description": "Playwright suites and fixtures driving the real server and viewer.",
+  "description": "Playwright suites and fixtures driving the real server and viewer. Layout: e2e/tests (app.spec.ts, server.spec.ts, release.spec.ts), e2e/fixtures.ts, e2e/graphgen.ts, playwright.config.ts and playwright.release.config.ts.",
   "links": {
     "contains": [
       "LOAD-02",
@@ -13,7 +13,8 @@
       "PERF-01",
       "TESTING-01",
       "TESTING-02",
-      "TESTING-03"
+      "TESTING-03",
+      "TESTING-06"
     ],
     "depends_on": [
       "L-WEB",

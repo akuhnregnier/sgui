@@ -1,0 +1,10 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DOM-TESTIDS-HOOK",
+  "type": "domain",
+  "title": "Test hook window.__sgui",
+  "statement": "With the test-hooks feature: window.__sgui.snapshot(), settle() and state(); fields are listed in TESTING-05. settle() converges the layout; page coordinates sx/sy drive page.mouse. Absent in default builds (POL-HOOKS-01).",
+  "verification": [
+    "grep -q \"__sgui\" crates/sgui-web/src/render.rs"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "LAYOUT-10",
+  "type": "behavior",
+  "title": "Labels use greedy priority placement",
+  "expectation": "When labels are drawn, selected and hovered labels are always placed, then highlighted ones, then by degree, in a 64x16 px spatial grid; a label that would overlap a placed one is skipped.",
+  "verification": "grep -q \"label\" crates/sgui-web/src/render.rs"
+}

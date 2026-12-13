@@ -4,7 +4,7 @@
   "type": "decision",
   "title": "Own JSON Schemas validated with the jsonschema crate",
   "category": "stack",
-  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written in crates/sgui-core/schemas with ids under https://sgui.invalid/schemas/ and validated with the jsonschema crate (opt-in feature schema); nothing foreign is fetched or referenced.",
+  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written in crates/sgui-core/schemas with ids under https://sgui.invalid/schemas/ and validated with the jsonschema crate (opt-in feature schema); nothing foreign is fetched or referenced. The schema module is the cargo feature `schema`, off for the wasm viewer; $id values are never fetched.",
   "verification": [
     {
       "kind": "command",
