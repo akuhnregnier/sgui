@@ -3,7 +3,7 @@
   "id": "CHECK",
   "type": "feature",
   "title": "Validation",
-  "description": "Validating a specgraph with sgui's own JSON Schemas and integrity checks, from the sgui check command and at serve startup.",
+  "description": "Validating a specgraph with the JSON Schemas and integrity checks of ursus-core, from the sgui check command and at serve startup.",
   "links": {
     "contains": [
       "CHECK-01",

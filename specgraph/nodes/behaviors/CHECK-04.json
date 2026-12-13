@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Own specgraph and examples pass strictly",
   "expectation": "When sgui check --strict runs on this repository's specgraph and on every example graph, it reports no errors and no warnings.",
-  "verification": "cargo test -p sgui-core --test golden -- example_graphs_and_own_specgraph_pass",
+  "verification": "cargo test -p sgui-core --test smoke -- own_specgraph_and_example_graphs_pass_strict_check",
   "links": {
     "depends_on": [
       "CHECK-01"

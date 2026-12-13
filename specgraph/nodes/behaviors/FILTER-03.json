@@ -2,9 +2,9 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "FILTER-03",
   "type": "behavior",
-  "title": "Reach, group and search ops match the golden results",
-  "expectation": "When reach, group or search filters are evaluated, they select the same nodes as the recorded golden query results.",
-  "verification": "cargo test -p sgui-core --test golden -- queries_match_golden",
+  "title": "Reach, group and search ops select the expected nodes",
+  "expectation": "When reach, group or search filters are evaluated, they select the nodes the ursus-core queries (reach, group, search_text) return; pinned there by golden query results.",
+  "verification": "cargo test -p sgui-core --test core -- reach_group_search_filters",
   "links": {
     "implements": [
       "DOM-FILTER"

@@ -7,11 +7,7 @@
   "verification": [
     {
       "kind": "command",
-      "command": "cargo test -p sgui-core --test core -- constraints_multi_level_and_multiple"
-    },
-    {
-      "kind": "command",
-      "command": "cargo test -p sgui-core --test core -- layer_propagation_rule"
+      "command": "cargo test -p sgui-core --test core -- constraints_edges_filter_and_empty"
     }
   ],
   "links": {

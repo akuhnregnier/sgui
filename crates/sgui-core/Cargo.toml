@@ -8,13 +8,8 @@ fjadra = "0.2"
 petgraph = { version = "0.8", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
-# Own JSON Schemas (schemas/*.json) are checked with this; opt-in so the wasm viewer does not carry it.
-jsonschema = { version = "0.45", default-features = false, optional = true }
-
-[features]
-schema = ["dep:jsonschema"]
+# Spec-graph model, loader, checks, schemas, constraint propagation: one source of truth.
+ursus-core = { git = "https://github.com/akuhnregnier/ursus", rev = "9f0686a9347fbdedfa58aa40471a6f1842a8f37d" }
 
 [dev-dependencies]
-sgui-core = { path = ".", features = ["schema"] }
 proptest = "1"

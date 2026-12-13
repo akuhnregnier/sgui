@@ -2,16 +2,16 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "DEC-OWNSCHEMA",
   "type": "decision",
-  "title": "Own JSON Schemas validated with the jsonschema crate",
+  "title": "Own JSON Schemas validated with the jsonschema crate (owned by ursus-core)",
   "category": "stack",
-  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written in crates/sgui-core/schemas with ids under https://sgui.invalid/schemas/ and validated with the jsonschema crate (opt-in feature schema); nothing foreign is fetched or referenced. The schema module is the cargo feature `schema`, off for the wasm viewer; $id values are never fetched.",
+  "statement": "The four document schemas (graph, node, graph-index, manifest-lock) are hand-written and embedded in ursus-core (crates/ursus-core/schemas, ids under https://ursus.invalid/schemas/, validated with the jsonschema crate; the legacy https://sgui.invalid/schemas/ ids in $schema are accepted and still written by sgui-gen); nothing foreign is fetched or referenced. sgui re-exports them as sgui_core::schema (see DEC-URSUS); $id values are never fetched.",
   "verification": [
     {
       "kind": "command",
-      "command": "cargo test -p sgui-core --test golden -- schema_verdicts_match_golden"
+      "command": "cargo test -p sgui-core --test smoke"
     }
   ],
   "metadata": {
-    "rationale": "Owning the schemas removes any dependency on third-party files or networks; a mature validator crate keeps the rules declarative and the golden verdicts keep them faithful to the format."
+    "rationale": "Owning the schemas removes any dependency on third-party files or networks; a mature validator crate keeps the rules declarative; ursus-core's golden verdicts keep them faithful to the format."
   }
 }

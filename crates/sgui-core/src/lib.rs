@@ -1,19 +1,13 @@
 //! Pure-Rust core of sgui: graph model, mapping/loader, force layout, path finding, filter DSL.
 pub mod bundle;
-pub mod check;
-pub mod constraints;
 pub mod filter;
 pub mod layout;
 pub mod mapping;
-pub mod model;
 pub mod nl_filter;
 pub mod paths;
-pub mod query;
-#[cfg(feature = "schema")]
-pub mod schema;
-pub mod specdir;
-#[cfg(feature = "schema")]
-pub mod validate;
+
+// Spec-graph logic lives in ursus-core; re-exported so `sgui_core::check`, `::model`, ... keep working.
+pub use ursus_core::{check, constraints, model, query, schema, specdir, validate};
 
 pub use constraints::{
     constraint_edges, effective_constraints, propagated_decisions, ConstraintRules, EffectiveConstraint, Origin,

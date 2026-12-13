@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Serve refuses an invalid graph",
   "expectation": "When sgui serve --require-graph is started on a specgraph that fails the checks, it prints the errors and exits with a failure instead of serving.",
-  "verification": "! cargo run -q -p sgui-server -- serve crates/sgui-core/tests/golden/graphs/dup-id --require-graph",
+  "verification": "! cargo run -q -p sgui-server -- serve crates/sgui-server/tests/fixtures/dup-id --require-graph",
   "links": {
     "depends_on": [
       "CHECK-01"

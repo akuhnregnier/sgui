@@ -2437,13 +2437,11 @@ name = "sgui-core"
 version = "0.1.0"
 dependencies = [
  "fjadra",
- "jsonschema",
  "petgraph",
  "proptest",
  "serde",
  "serde_json",
- "sgui-core",
- "sha2",
+ "ursus-core",
 ]
 
 [[package]]
@@ -2960,6 +2958,17 @@ dependencies = [
  "idna",
  "percent-encoding",
  "serde",
+]
+
+[[package]]
+name = "ursus-core"
+version = "0.1.0"
+source = "git+https://github.com/akuhnregnier/ursus?rev=9f0686a9347fbdedfa58aa40471a6f1842a8f37d#9f0686a9347fbdedfa58aa40471a6f1842a8f37d"
+dependencies = [
+ "jsonschema",
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]

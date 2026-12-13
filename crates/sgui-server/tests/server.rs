@@ -246,10 +246,8 @@ mod check_cli {
     use std::path::{Path, PathBuf};
     use std::process::Command;
 
-    fn golden(case: &str) -> PathBuf {
-        Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../sgui-core/tests/golden/graphs")
-            .join(case)
+    fn fixture(case: &str) -> PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures").join(case)
     }
     fn run(args: &[&str]) -> (i32, String) {
         let o = Command::new(env!("CARGO_BIN_EXE_sgui")).args(args).output().unwrap();
@@ -263,16 +261,16 @@ mod check_cli {
 
     #[test]
     fn valid_graph_exits_zero_and_broken_graph_lists_codes() {
-        let (code, out) = run(&["check", "--graph", golden("valid-all-types").to_str().unwrap()]);
+        let (code, out) = run(&["check", "--graph", fixture("valid-minimal").to_str().unwrap()]);
         assert_eq!((code, out.contains("ok: 0 error")), (0, true), "{out}");
-        let (code, out) = run(&["check", "--graph", golden("cycle-3").to_str().unwrap()]);
+        let (code, out) = run(&["check", "--graph", fixture("cycle-2").to_str().unwrap()]);
         assert_eq!(code, 1);
         assert!(out.contains("[depends_on_cycle]"), "{out}");
     }
 
     #[test]
     fn strict_turns_missing_pins_into_errors() {
-        let g = golden("derived-no-pins");
+        let g = fixture("derived-no-pins");
         let g = g.to_str().unwrap();
         assert_eq!(run(&["check", "--graph", g]).0, 0);
         let (code, out) = run(&["check", "--graph", g, "--strict"]);
@@ -282,7 +280,7 @@ mod check_cli {
 
     #[test]
     fn schema_violations_are_reported_and_unreadable_input_exits_two() {
-        let (code, out) = run(&["check", "--graph", golden("links-edge-not-array").to_str().unwrap()]);
+        let (code, out) = run(&["check", "--graph", fixture("links-edge-not-array").to_str().unwrap()]);
         assert_eq!(code, 1, "{out}");
         assert!(out.contains("[links_not_array]") && out.contains("[schema]"), "{out}");
         assert_eq!(run(&["check", "--graph", "/nonexistent/graph.json"]).0, 2);
@@ -290,7 +288,7 @@ mod check_cli {
 
     #[test]
     fn serve_require_graph_refuses_an_invalid_graph() {
-        let (code, out) = run(&["serve", golden("dup-id").to_str().unwrap(), "--require-graph"]);
+        let (code, out) = run(&["serve", fixture("dup-id").to_str().unwrap(), "--require-graph"]);
         assert_eq!(code, 2, "{out}");
         assert!(out.contains("[duplicate_id]"), "{out}");
     }

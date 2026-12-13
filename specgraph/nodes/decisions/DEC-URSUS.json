@@ -1,0 +1,21 @@
+{
+  "$schema": "https://sgui.invalid/schemas/node.schema.json",
+  "id": "DEC-URSUS",
+  "type": "decision",
+  "title": "Depend on ursus-core for spec-graph logic",
+  "category": "architecture",
+  "statement": "The spec-graph model, directory loader (specdir), JSON Schemas, integrity checks, validate, constraint propagation (effective constraints, layer-propagated decisions, highlight edges, masks) and queries (reach, group, search) come from the ursus-core crate (git dependency pinned to an exact rev, never a path); sgui-core re-exports them (`sgui_core::{check, constraints, model, query, schema, specdir, validate}`) and keeps only the sgui-only parts: mapping, layout, paths, filter DSL, nl_filter, bundle. ursus-core builds for wasm32 and owns the golden data.",
+  "verification": [
+    {
+      "kind": "command",
+      "command": "grep -q 'ursus-core = { git' crates/sgui-core/Cargo.toml"
+    },
+    {
+      "kind": "command",
+      "command": "cargo test -p sgui-core --test smoke"
+    }
+  ],
+  "metadata": {
+    "rationale": "One source of truth for the format: checker, schemas and propagation rules were duplicated between sgui and ursus; the golden data and format fixes now live in one place."
+  }
+}

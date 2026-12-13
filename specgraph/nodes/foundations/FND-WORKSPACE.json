@@ -3,7 +3,7 @@
   "id": "FND-WORKSPACE",
   "type": "foundation",
   "title": "Cargo workspace and formatting",
-  "statement": "Cargo.toml defines the workspace (resolver 2, three members) with a release profile (opt-level 3, lto); rustfmt.toml sets max_width 120.",
+  "statement": "Cargo.toml defines the workspace (resolver 2, four members) with a release profile (opt-level 3, lto); rustfmt.toml sets max_width 120. sgui-core depends on ursus-core as a git dependency pinned to an exact rev (no path dependency: the workspace builds standalone); Cargo.lock is committed.",
   "verification": [
     {
       "kind": "command",
@@ -13,7 +13,8 @@
   ],
   "links": {
     "depends_on": [
-      "DEC-WORKSPACE"
+      "DEC-WORKSPACE",
+      "DEC-URSUS"
     ]
   }
 }

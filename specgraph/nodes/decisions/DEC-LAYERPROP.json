@@ -4,15 +4,15 @@
   "type": "decision",
   "title": "Follow the documented constraint propagation",
   "category": "pattern",
-  "statement": "Effective constraints follow the specgraph rules: constrains flows down contains, plus the layer depends_on rule; the behaviour is pinned by golden data recorded from the original tooling.",
+  "statement": "Effective constraints follow the specgraph rules: constrains flows down contains, plus the layer depends_on rule; the logic and its golden data live in ursus-core (DEC-URSUS), sgui configures it through the Mapping.",
   "verification": [
     {
       "kind": "command",
-      "command": "cargo test -p sgui-core --test golden -- queries_match_golden"
+      "command": "cargo test -p sgui-core --test core -- constraints_configurable_edge_names"
     }
   ],
   "metadata": {
-    "rationale": "Showing the same constraints as the format's reference tooling keeps the viewer trustworthy; golden data replaces a live oracle."
+    "rationale": "Showing the same constraints as the format's reference tooling keeps the viewer trustworthy; ursus-core's golden data replaces a live oracle."
   },
   "links": {
     "depends_on": [

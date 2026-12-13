@@ -2,9 +2,9 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "CONSTR-05",
   "type": "behavior",
-  "title": "Constraints match the golden results on all example graphs",
-  "expectation": "When effective constraints and layer-propagated decisions are computed on the example graphs and the layer test graphs, constrainer sets, origins, distances and layer order equal the recorded golden results.",
-  "verification": "cargo test -p sgui-core --test golden -- queries_match_golden",
+  "title": "Constraints are computed by ursus-core and exposed unchanged",
+  "expectation": "When effective constraints and layer-propagated decisions are computed for a graph loaded through the Mapping, they are the ones ursus-core computes (its golden results pin constrainer sets, origins, distances and layer order); a Mapping with custom edge names changes which edges carry the semantics.",
+  "verification": "cargo test -p sgui-core --test core -- constraints_configurable_edge_names",
   "links": {
     "depends_on": [
       "CONSTR-03"

@@ -2,9 +2,9 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "TESTING-04",
   "type": "behavior",
-  "title": "Integrity checker matches the golden verdicts",
-  "expectation": "When the integrity checker runs on the golden graphs (one per error class) in default and strict mode, it reports the recorded error and warning codes on the recorded nodes, and nothing on the valid graphs.",
-  "verification": "cargo test -p sgui-core --test golden -- integrity_checks_match_golden",
+  "title": "Integrity checker passes the shipped graphs",
+  "expectation": "When the integrity checker (ursus-core, whose golden verdicts cover one graph per error class) runs on this repository's specgraph and every example graph in strict mode, it reports nothing.",
+  "verification": "cargo test -p sgui-core --test smoke",
   "links": {
     "depends_on": [
       "LOAD-06"

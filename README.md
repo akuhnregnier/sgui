@@ -32,7 +32,7 @@ model = "qwen2.5:7b-instruct"
 Presets: ollama, lmstudio, vllm, openai, openrouter, anthropic; custom ones via `[providers.NAME]` (`kind`, `base_url`, `model`, `api_key_env`).
 
 ## Develop
-`just lint` (fmt, clippy, tsc) and `just test` (Rust tests incl. the golden tests, then Playwright e2e against `sgui serve` on the bundled example graphs). `just build` makes release artefacts.
+`just lint` (fmt, clippy, tsc) and `just test` (Rust tests incl. the smoke check of all shipped graphs, then Playwright e2e against `sgui serve` on the bundled example graphs). `just build` makes release artefacts.
 
 ## Validate and generate
 - `sgui check [--graph PATH] [--strict]` (or `just check PATH`) validates a specgraph with sgui's own JSON Schemas plus integrity checks (links, cycles, hashes, pins); `sgui serve PATH --require-graph` refuses to start on an invalid graph.

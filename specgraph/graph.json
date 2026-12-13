@@ -773,6 +773,11 @@
       "expectedType": "decision"
     },
     {
+      "id": "DEC-URSUS",
+      "path": "nodes/decisions/DEC-URSUS.json",
+      "expectedType": "decision"
+    },
+    {
       "id": "DEC-FIXEDLAYOUT",
       "path": "nodes/decisions/DEC-FIXEDLAYOUT.json",
       "expectedType": "decision"

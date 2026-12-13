@@ -3,7 +3,7 @@
 Interactive graph viewer for specgraph-format graphs (not hardcoded to it): Rust core, Leptos/WASM canvas viewer, native axum server. Plan: `~/wiki/sgui-plan.md`; format: `~/wiki/specgraph-format-notes.md`.
 
 ## The specgraph is the source of truth
-`specgraph/` (sgui's own format) specifies behaviour, architecture (layers L-CORE/L-WEB/L-SERVER/L-E2E hold the module maps), UI, the test-id contract (`DOM-TESTIDS-*`), perf design, validation/golden data, the generator and the e2e setup. Read it before changing code; do not grep it blindly or load graph.json.
+`specgraph/` (sgui's own format) specifies behaviour, architecture (layers L-CORE/L-WEB/L-SERVER/L-E2E hold the module maps), UI, the test-id contract (`DOM-TESTIDS-*`), perf design, validation, the generator and the e2e setup. Read it before changing code; do not grep it blindly or load graph.json.
 - `just spec ID` prints one node (JSON) plus the nodes linking to it (e.g. `just spec L-WEB`, `just spec DOM-TESTIDS-APP`, `just spec FND-JUSTFILE`).
 - `just spec-search TERM` lists nodes whose JSON matches a regex (e.g. `just spec-search 'ctrl\+j'`).
 - Feature nodes (all-caps, no number: MODES, NAV, PERF, ...) list their behaviours via `just spec FEATURE`.
@@ -17,4 +17,4 @@ Interactive graph viewer for specgraph-format graphs (not hardcoded to it): Rust
 - Fix root causes: no workarounds, silent fallbacks or skipped checks. (POL-NOWORK-01)
 - Done = `just lint && just test` both pass.
 - Behaviour change = specgraph change in the same commit: edit the existing node (or add one: right type, id, layer, links, no orphans, no near-duplicates), keep the test-id contract nodes complete, then `just check` must exit 0. CLAUDE.md stays short; detail goes into nodes.
-- Golden data (`crates/sgui-core/tests/golden/`) is never regenerated; edit it deliberately.
+- Spec-graph logic (model, loader, schemas, check, constraints, queries) and its golden data live in `ursus-core` (git dep pinned to an exact `rev` in `crates/sgui-core/Cargo.toml`, DEC-URSUS; never a path dep). Change it in the ursus repo, push, then bump the `rev` and `Cargo.lock`. sgui-core only re-exports it.

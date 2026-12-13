@@ -2,13 +2,13 @@
   "$schema": "https://sgui.invalid/schemas/node.schema.json",
   "id": "POL-GOLDEN-01",
   "type": "policy",
-  "title": "Pin format behaviour with golden data",
+  "title": "Pin format behaviour with golden data (in ursus-core)",
   "severity": "soft",
-  "statement": "Checker, schema and query behaviour taken from the specgraph format is pinned by committed golden data under crates/sgui-core/tests/golden; the tests run in plain cargo test and need no node, clone or environment flags. Asserted by tests/golden.rs: 47 check cases (+ examples) in both modes, 409 schema verdicts, 23 query graphs (effective constraints, layer-propagated decisions, reach, group, search, edge counts); crates/sgui-core/tests/golden/README documents provenance, formats and error codes. Never regenerate the data; to change behaviour edit it deliberately. Documented divergence from the original tooling: a node file holding a JSON array is `not_object` here.",
+  "statement": "Checker, schema and query behaviour taken from the specgraph format is pinned by golden data owned by ursus-core (crates/ursus-core/tests/golden there, plain cargo test, no node, clone or environment flags); sgui keeps no duplicate. sgui only asserts that this repository's specgraph and every example graph pass `check --strict` (tests/smoke.rs) and tests its own glue (Mapping, filter DSL, CLI wiring). Never regenerate the data; to change behaviour edit it deliberately in ursus.",
   "verification": [
     {
       "kind": "command",
-      "command": "cargo test -p sgui-core --test golden"
+      "command": "cargo test -p sgui-core --test smoke"
     }
   ],
   "links": {

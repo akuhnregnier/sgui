@@ -8,6 +8,6 @@ name = "sgui-gen"
 path = "src/main.rs"
 
 [dependencies]
-sgui-core = { path = "../sgui-core", features = ["schema"] }
+sgui-core = { path = "../sgui-core" }
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"

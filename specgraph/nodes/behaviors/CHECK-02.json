@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Strict mode turns missing pins into errors",
   "expectation": "When sgui check runs with --strict, a derived_from link without a matching pin is an error, otherwise only a warning.",
-  "verification": "! cargo run -q -p sgui-server -- check --graph crates/sgui-core/tests/golden/graphs/derived-no-pins --strict",
+  "verification": "! cargo run -q -p sgui-server -- check --graph crates/sgui-server/tests/fixtures/derived-no-pins --strict",
   "links": {
     "depends_on": [
       "CHECK-01"
