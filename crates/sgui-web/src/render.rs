@@ -85,26 +85,17 @@ impl Part {
     }
 }
 
-/// Smooth route through bundle control points (quadratic curves through the midpoints).
+/// Smooth route through bundle control points (Catmull-Rom spline as cubic Beziers; the end tangents follow
+/// the last legs, which the arrowheads use too).
 fn bundled_path(c: &CanvasRenderingContext2d, s: &Sim, pts: &[[f32; 2]]) {
-    let sp = |p: &[f32; 2]| s.to_screen([p[0] as f64, p[1] as f64]);
-    let (x, y) = sp(&pts[0]);
+    let sp = |p: [f32; 2]| s.to_screen([p[0] as f64, p[1] as f64]);
+    let (x, y) = sp(pts[0]);
     c.move_to(x, y);
     let m = pts.len();
-    if m == 2 {
-        let (x, y) = sp(&pts[1]);
-        c.line_to(x, y);
-        return;
-    }
-    for i in 1..m - 1 {
-        let (cx, cy) = sp(&pts[i]);
-        let (nx, ny) = sp(&pts[i + 1]);
-        let (mx, my) = if i + 1 == m - 1 {
-            (nx, ny)
-        } else {
-            ((cx + nx) / 2.0, (cy + ny) / 2.0)
-        };
-        c.quadratic_curve_to(cx, cy, mx, my);
+    for i in 0..m - 1 {
+        let (c1, c2) = bundle::cr_controls(pts[i.saturating_sub(1)], pts[i], pts[i + 1], pts[(i + 2).min(m - 1)]);
+        let ((x1, y1), (x2, y2), (x3, y3)) = (sp(c1), sp(c2), sp(pts[i + 1]));
+        c.bezier_curve_to(x1, y1, x2, y2, x3, y3);
     }
 }
 
@@ -413,11 +404,26 @@ fn frame(ctx: Ctx, canvas: &HtmlCanvasElement, c: &CanvasRenderingContext2d) {
         }
         let calm =
             s.layout.is_settled() && s.layout.live().is_empty() && s.press.as_ref().is_none_or(|p| p.node.is_none());
+        if !calm {
+            s.bundle_job = None;
+        }
         if s.bundle_on && s.bundle.is_none() && calm && !s.graph.edges.is_empty() {
-            // Settled: route all edges once (cached until the layout or visible set changes).
-            s.bundle = Some(bundle::build(&s.layout.pos, &s.mask, &s.graph.edges, 0.85));
-            s.dirty = true;
-            s.cache_ok = false;
+            // Settled: route all edges in time slices (cached until the layout or visible set changes).
+            if s.bundle_job.is_none() {
+                s.bundle_job = Some(bundle::Bundler::new(&s.layout.pos, &s.mask, &s.graph.edges, 0.85));
+            }
+            let t0 = now();
+            let mut done = false;
+            if let Some(j) = s.bundle_job.as_mut() {
+                while !done && now() - t0 < 6.0 {
+                    done = j.step(64);
+                }
+            }
+            if done {
+                s.bundle = s.bundle_job.take().map(|j| j.finish());
+                s.dirty = true;
+                s.cache_ok = false;
+            }
         }
         if s.dirty || s.dirty_live {
             if s.dirty {

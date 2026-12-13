@@ -1,4 +1,5 @@
 //! Pure-Rust core of sgui: graph model, mapping/loader, force layout, path finding, filter DSL.
+pub mod bundle;
 pub mod check;
 pub mod constraints;
 pub mod filter;

@@ -27,6 +27,7 @@ pub fn update(s: &mut Sim) {
                 s.layout.pos = std::mem::take(&mut s.radial.saved);
             }
             s.bundle = None;
+            s.bundle_job = None;
             s.fit_pending = true;
             s.dirty = true;
         }
@@ -44,6 +45,7 @@ pub fn update(s: &mut Sim) {
     }
     s.radial.centre = c;
     s.bundle = None;
+    s.bundle_job = None;
 }
 
 fn place(s: &mut Sim, c: usize) {

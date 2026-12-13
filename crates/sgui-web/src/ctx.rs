@@ -1,7 +1,7 @@
 //! Shared app state: reactive signals for UI, and a non-reactive `Sim` for the hot canvas path.
 use crate::{
     api::Setting,
-    bundle::Bundle,
+    bundle::{Bundle, Bundler},
     graphops::{self, SearchIndex},
     look::{self, Look},
     radial::{self, Radial},
@@ -126,6 +126,8 @@ pub struct Sim {
     /// Edge bundling on/off, and the cached routes (`None` = stale, edges are drawn straight meanwhile).
     pub bundle_on: bool,
     pub bundle: Option<Bundle>,
+    /// In-progress (time-sliced) bundling of the current settled layout.
+    pub bundle_job: Option<Bundler>,
     pub index: SearchIndex,
 }
 
@@ -176,11 +178,13 @@ impl Sim {
             cache_epoch: 0,
             bundle_on: true,
             bundle: None,
+            bundle_job: None,
         }
     }
     /// The layout moved: redraw only the live region while a local simulation runs, else everything.
     pub fn mark_moved(&mut self) {
         self.bundle = None;
+        self.bundle_job = None;
         if self.layout.live().is_empty() {
             self.dirty = true;
         } else {
@@ -260,6 +264,7 @@ impl Sim {
         if changed {
             self.layout.set_visible(&self.mask);
             self.bundle = None;
+            self.bundle_job = None;
             self.fit_pending = true;
             self.dirty = true;
         }
@@ -576,6 +581,7 @@ impl Ctx {
         self.sim.update_value(|s| {
             s.bundle_on = on;
             s.bundle = None;
+            s.bundle_job = None;
             s.dirty = true;
         });
         self.bundle.set(on);
