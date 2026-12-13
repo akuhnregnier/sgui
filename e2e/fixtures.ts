@@ -9,16 +9,18 @@ export interface SNode { id: string; type: string; shape: string; x: number; y: 
 export interface Snap {
   ready: boolean; nodes: SNode[]; edges: [string, string, string][]; overlaps: number;
   settled: boolean; selected: string | null; visibleCount: number; k: number;
-  mode: string; depth: number; bundled: boolean; bundleOn: boolean; rings: number; ringRadii: number[]; centre: string | null;
+  mode: string; layout: string; rowYs: number[]; rowLevels: number[]; depth: number; bundled: boolean; bundleOn: boolean; rings: number; ringRadii: number[]; centre: string | null;
 }
 
 const ROOT = resolve(__dirname, '..');
 /** The bundled example graphs double as test projects: `sgui serve example-graphs/<id>`. */
 export const exampleDir = (id: string) => resolve(ROOT, 'example-graphs', id);
 export const manifest: any[] = JSON.parse(readFileSync(resolve(ROOT, 'web', 'example-graphs', 'manifest.json'), 'utf8'));
-export const MODES = ['inspector', 'radial'] as const;
+export const MODES = ['inspector', 'radial', 'hierarchical'] as const;
 export type Mode = (typeof MODES)[number];
 /** Default graph for UI tests: layered web app, with layer-sourced constraints. */
+/** This repo's own specgraph (a real, irregular graph; the project dir for `sgui serve`). */
+export const OWN_SPECGRAPH = resolve(ROOT, 'specgraph');
 export const DEFAULT_GRAPH = '03-layered-webapp';
 
 export class App {
@@ -26,8 +28,8 @@ export class App {
   tid(id: string) { return this.page.getByTestId(id); }
 
   /** Serve example graph `graph` (a project dir) through the real `sgui serve`, open the viewer in `mode`, wait until stable. */
-  async open(graph = DEFAULT_GRAPH, mode?: Mode) {
-    await this.backend.start(exampleDir(graph));
+  async open(graph = DEFAULT_GRAPH, mode?: Mode, dir = exampleDir(graph)) {
+    await this.backend.start(dir);
     await this.page.goto(this.backend.url);
     await this.waitStable();
     if (mode) await this.setMode(mode);

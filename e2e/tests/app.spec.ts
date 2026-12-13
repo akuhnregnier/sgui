@@ -1,7 +1,7 @@
-import { test, expect, MODES, manifest, type App, type Snap } from '../fixtures';
+import { test, expect, MODES, OWN_SPECGRAPH, manifest, type App, type Snap } from '../fixtures';
 import { genGraph } from '../graphgen';
 
-// One suite, run in both modes (inspector, radial): the modes share the whole UI and the data-testid contract
+// One suite, run in every mode (inspector, radial, hierarchical): the modes share the whole UI and the data-testid contract
 // (see CLAUDE.md). Every test serves an example graph as a project through the real `sgui serve`.
 
 /** Select a node by id through the search palette (deterministic, independent of the layout). */
@@ -27,23 +27,61 @@ function closure(edges: [string, string, string][], start: string, types: string
   seen.delete(start);
   return seen;
 }
-/** The layout matches `mode`: inspector has no focus centre; radial centres the selection and puts every visible node exactly on a depth ring. */
+/** Edge types of the default ancestors/descendants (bottom bar, hierarchical mode) in the example graphs. */
+const HIER_TYPES = ['contains', 'depends_on'];
+
+/** The layout matches `mode` (single source: the snapshot `layout` field is `Mode::layout` of the mode, "force" while nothing is selected in a fixed mode).
+ * Radial: selection in the centre, every visible node exactly on a depth ring. Hierarchical: selection at the origin, visible set = the
+ * selection + ancestors above (<= up hops) + descendants below (<= down hops) [+ siblings on its row], every node exactly on a row. */
 async function expectModeLayout(app: App, mode: string) {
   await app.waitStable();
   const s = await app.snap();
   expect(s.mode).toBe(mode);
   await expect(app.tid('app')).toHaveAttribute('data-mode', mode);
-  if (mode !== 'radial' || !s.selected) {
+  if (mode === 'inspector' || !s.selected) {
+    expect(s.layout).toBe('force');
     expect(s.centre).toBeNull();
     expect(s.rings).toBe(0);
+    expect(s.rowYs).toEqual([]);
     return;
   }
+  expect(s.layout).toBe(mode);
   expect(s.centre).toBe(s.selected);
   const c = s.nodes.find((n) => n.id === s.selected)!;
   expect(Math.hypot(c.x, c.y)).toBeLessThan(1e-6);
-  for (const n of s.nodes.filter((n) => n.visible && n.id !== s.selected)) {
-    const d = Math.hypot(n.x, n.y);
-    expect(s.ringRadii.some((r) => Math.abs(r - d) < 1e-6), `${n.id} at ${d} on a ring of ${s.ringRadii}`).toBe(true);
+  const others = s.nodes.filter((n) => n.visible && n.id !== s.selected);
+  if (mode === 'radial') {
+    for (const n of others) {
+      const d = Math.hypot(n.x, n.y);
+      expect(s.ringRadii.some((r) => Math.abs(r - d) < 1e-6), `${n.id} at ${d} on a ring of ${s.ringRadii}`).toBe(true);
+    }
+    return;
+  }
+  expect(s.rings).toBe(0);
+  for (const n of s.nodes.filter((n) => n.visible)) {
+    expect(s.rowYs.some((y) => Math.abs(y - n.y) < 1e-6), `${n.id} at y=${n.y} on a row of ${s.rowYs}`).toBe(true);
+  }
+  const up = Number(await app.tid('hier-up').inputValue()), down = Number(await app.tid('hier-down').inputValue());
+  const sib = await app.tid('hier-siblings').isChecked();
+  const anc = new Map<string, number>(), desc = new Map<string, number>();
+  for (const [forward, out, max] of [[false, anc, up], [true, desc, down]] as const) {
+    let layer = [s.selected]; const seen = new Set(layer);
+    for (let d = 1; d <= max; d++) {
+      const next: string[] = [];
+      for (const u of layer) for (const [a, b, ty] of s.edges) {
+        const [x, y] = forward ? [a, b] : [b, a];
+        if (HIER_TYPES.includes(ty) && x === u && !seen.has(y)) { seen.add(y); out.set(y, d); next.push(y); }
+      }
+      layer = next;
+    }
+  }
+  const expected = new Set<string>([s.selected, ...anc.keys(), ...desc.keys()]);
+  if (sib) for (const p of [...anc].filter(([, d]) => d === 1).map(([i]) => i)) for (const [a, b, ty] of s.edges) if (a === p && HIER_TYPES.includes(ty)) expected.add(b);
+  expect(new Set(s.nodes.filter((n) => n.visible).map((n) => n.id))).toEqual(expected);
+  for (const n of others) {
+    if (anc.has(n.id)) expect(n.y, `${n.id} (ancestor) above`).toBeLessThan(0);
+    else if (desc.has(n.id)) expect(n.y, `${n.id} (descendant) below`).toBeGreaterThan(0);
+    else expect(n.y, `${n.id} (sibling) on the selected row`).toBeCloseTo(0, 6);
   }
 }
 const hood = (app: App, s: Snap, id: string) => new Set([id, ...app.neighbours(s, id)]);
@@ -108,8 +146,8 @@ for (const mode of MODES) {
       await expect(app.tid('selected-node')).toHaveText(target);
     });
 
-    test('drag pulls neighbours along without overlap (inspector only: radial layouts are fixed, see below)', async ({ app, page }) => {
-      test.skip(mode === 'radial');
+    test('drag pulls neighbours along without overlap (inspector only: the other layouts are fixed, see below)', async ({ app, page }) => {
+      test.skip(mode !== 'inspector');
       const s = await app.snap();
       const n = await app.pick(s);
       const nb = app.neighbours(s, n.id);
@@ -165,7 +203,8 @@ for (const mode of MODES) {
       await expect.poll(async () => (await app.snap()).bundled).toBe(true);
     });
 
-    test('depth filter: disabled without selection; limits to N hops AND other filters', async ({ app }) => {
+    test('depth filter: disabled without selection; limits to N hops AND other filters (hierarchical has its own up/down controls instead)', async ({ app }) => {
+      test.skip(mode === 'hierarchical');
       const slider = app.tid('depth-slider');
       await expect(slider).toBeDisabled();
       const s = await app.snap();
@@ -337,6 +376,79 @@ for (const mode of MODES) {
         // the panel follows the new selection; go back where we were
         await select(app, id);
         await expectModeLayout(app, mode);
+      }
+    });
+
+    test('every selection source keeps the layout on the mode (canvas, search, link, bottom bar, constraint source, path filter, background, mode round trip)', async ({ app, page }) => {
+      await app.useGraph('03', mode);
+      const s0 = await app.snap();
+      const id = s0.nodes.map((n) => n.id).find((x) => closure(s0.edges, x, HIER_TYPES, false).size > 1 && closure(s0.edges, x, HIER_TYPES, true).size > 1)!;
+      expect(id).toBeTruthy();
+      const check = () => expectModeLayout(app, mode);
+      // search
+      await select(app, id);
+      await check();
+      // canvas click on a visible node (fresh positions: the click re-lays out)
+      const other = (await app.clickable(await app.snap(), 90)).find((n) => n.id !== id)!;
+      await page.mouse.click(other.sx, other.sy);
+      await expect(app.tid('selected-node')).toHaveText(other.id);
+      await check();
+      // link item in the details
+      await select(app, id);
+      const link = app.tid('link-item').and(page.locator(':not([disabled])')).first();
+      const lt = (await link.getAttribute('data-id'))!;
+      await link.click();
+      await expect(app.tid('selected-node')).toHaveText(lt);
+      await check();
+      // bottom bar, both columns
+      for (const col of ['sandwich-ancestors', 'sandwich-descendants']) {
+        await select(app, id);
+        const item = app.tid(col).getByTestId('sandwich-item').and(page.locator(':not([disabled])')).first();
+        const t = (await item.getAttribute('data-id'))!;
+        await item.click();
+        await expect(app.tid('selected-node')).toHaveText(t);
+        await check();
+      }
+      // constraint source click, with the highlight on
+      let found = false;
+      for (const n of s0.nodes) {
+        await select(app, n.id);
+        const it = app.tid('constraint-item').and(page.locator('[data-inherited=true]')).first();
+        if (!(await it.count())) continue;
+        const src = (await it.getAttribute('data-source'))!;
+        await app.tid('constraint-highlight').check();
+        await it.getByTestId('constraint-source').click();
+        await expect(app.tid('selected-node')).toHaveText(src);
+        await check();
+        await app.tid('constraint-highlight').uncheck();
+        found = true;
+        break;
+      }
+      expect(found, 'a node with an inherited constraint').toBe(true);
+      // path filter with a selection (the selection may be dropped; the layout still follows the mode)
+      await select(app, id);
+      await app.expand('paths');
+      const [a, b] = s0.edges.find(([x, y]) => x !== y && (x === id || y === id))!;
+      await app.tid('path-from').selectOption(a);
+      await app.tid('path-to').selectOption(b);
+      await app.tid('path-apply').click();
+      await app.waitStable();
+      const sp = await app.snap();
+      expect(sp.layout).toBe(mode !== 'inspector' && sp.selected ? mode : 'force');
+      await app.tid('filter-clear').click();
+      await select(app, id);
+      await check();
+      // background click clears the selection: force layout again
+      await app.tid('canvas').click({ position: { x: 4, y: 4 } });
+      await check();
+      expect((await app.snap()).selected).toBeNull();
+      // mode round trip with a selection
+      await select(app, id);
+      for (const m of MODES) {
+        await app.setMode(m);
+        await expectModeLayout(app, m);
+        await app.setMode(mode);
+        await check();
       }
     });
 
@@ -704,6 +816,10 @@ test.describe('modes', () => {
     await expect(app.tid('mode-inspector')).toHaveAttribute('aria-pressed', 'true');
     await expect(app.tid('mode-inspector')).toContainText('1');
     await expect(app.tid('mode-radial')).toContainText('2');
+    await expect(app.tid('mode-hierarchical')).toContainText('3');
+    await page.keyboard.press('3');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'hierarchical');
+    await expect(app.tid('mode-hierarchical')).toHaveAttribute('aria-pressed', 'true');
     await page.keyboard.press('2');
     await expect(app.tid('app')).toHaveAttribute('data-mode', 'radial');
     await expect(app.tid('mode-radial')).toHaveAttribute('aria-pressed', 'true');
@@ -906,6 +1022,104 @@ test.describe('modes', () => {
     await expect.poll(async () => (await probe(a, b, 9)).some((v) => v > 0)).toBe(false);
     await setSize(30);
     await expect.poll(async () => (await probe(a, b, 25)).every((v) => v > 0)).toBe(true);
+  });
+
+  test('arrowheads are painted on an edge into a small node surrounded by others (specgraph SEARCH-01 -> DEC-NUCLEO)', async ({ app, page }) => {
+    await app.open(undefined, 'inspector', OWN_SPECGRAPH);
+    await app.tid('bundle-toggle').click(); // straight edges: the arrow axis is the line between the nodes
+    await app.expand('params');
+    const s = await app.snap();
+    const a = s.nodes.find((n) => n.id === 'SEARCH-01')!, b = s.nodes.find((n) => n.id === 'DEC-NUCLEO')!;
+    expect(a && b && s.edges.some(([f, t]) => f === 'SEARCH-01' && t === 'DEC-NUCLEO'), 'the edge exists in specgraph/').toBeTruthy();
+    const crowd = s.nodes.filter((n) => n.id !== b.id && Math.hypot(n.sx - b.sx, n.sy - b.sy) < 80).length;
+    expect(crowd, 'the target has other nodes around it').toBeGreaterThanOrEqual(2);
+    // zoom in on the target so the head is large enough for a pixel diff, then compare the canvas around the boundary
+    // point of the edge with the head (default size) and without (size 0): only the arrowhead may differ there.
+    await page.mouse.move(b.sx, b.sy);
+    for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -120);
+    await app.waitStable();
+    const z = await app.snap();
+    const [za, zb] = [z.nodes.find((n) => n.id === 'SEARCH-01')!, z.nodes.find((n) => n.id === 'DEC-NUCLEO')!];
+    const box = (await app.tid('canvas').boundingBox())!;
+    const dpr = await page.evaluate(() => window.devicePixelRatio);
+    const grab = () => page.evaluate(([ax, ay, bx, by, rb, bx0, by0, dpr]) => {
+      const ang = Math.atan2(by - ay, bx - ax);
+      const cx = bx - (rb + 8) * Math.cos(ang), cy = by - (rb + 8) * Math.sin(ang); // ~ the middle of a size-10 head
+      const c = document.querySelector('[data-testid=canvas]') as HTMLCanvasElement;
+      const w = 12;
+      return Array.from(c.getContext('2d')!.getImageData(Math.round((cx - w / 2 - bx0) * dpr), Math.round((cy - w / 2 - by0) * dpr), Math.round(w * dpr), Math.round(w * dpr)).data);
+    }, [za.sx, za.sy, zb.sx, zb.sy, zb.r * z.k, box.x, box.y, dpr] as const);
+    const setSize = (v: number) => app.tid('param-arrow_size').evaluate((el: HTMLInputElement, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    const withHead = await grab();
+    await setSize(0);
+    await expect.poll(async () => (await grab()).join() !== withHead.join()).toBe(true);
+    const without = await grab();
+    let differing = 0;
+    for (let i = 3; i < withHead.length; i += 4) if (withHead[i] !== without[i]) differing++;
+    expect(differing, 'pixels painted by the arrowhead near the small target node').toBeGreaterThan(10);
+  });
+
+  test('hierarchical: selection on the middle row, ancestors above, descendants below; up/down/siblings controls; fixed and deterministic', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    const before = await app.snap();
+    await app.setMode('hierarchical');
+    await expect(app.tid('hier-hint')).toBeVisible();
+    await expect(app.tid('radial-hint')).toHaveCount(0);
+    await expect(app.tid('panel-params')).toHaveCount(0);
+    await expect(app.tid('depth-slider')).toHaveCount(0);
+    for (const t of ['hier-up', 'hier-down', 'hier-siblings']) await expect(app.tid(t)).toBeVisible();
+    const id = before.nodes.map((n) => n.id).find((x) => closure(before.edges, x, HIER_TYPES, false).size > 1 && closure(before.edges, x, HIER_TYPES, true).size > 1)!;
+    const set = (tid: string, v: number) => app.tid(tid).evaluate((el: HTMLInputElement, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await select(app, id);
+    await expectModeLayout(app, 'hierarchical');
+    const full = (await app.snap()).visibleCount;
+    await set('hier-up', 1);
+    await set('hier-down', 1);
+    await expectModeLayout(app, 'hierarchical');
+    const one = await app.snap();
+    expect(one.visibleCount).toBeLessThanOrEqual(full);
+    expect(one.rowYs.length).toBeLessThanOrEqual(3);
+    await app.tid('hier-siblings').check();
+    await expectModeLayout(app, 'hierarchical');
+    expect((await app.snap()).visibleCount).toBeGreaterThanOrEqual(one.visibleCount);
+    await app.tid('hier-siblings').uncheck();
+    await set('hier-up', 3);
+    await set('hier-down', 3);
+    await expectModeLayout(app, 'hierarchical');
+    // deterministic: A -> B -> A gives the identical layout
+    const layout = async () => (await app.snap()).nodes.filter((n) => n.visible).map((n) => [n.id, n.x, n.y] as const);
+    const la = await layout();
+    const nb = app.neighbours(before, id)[0];
+    await select(app, nb);
+    await expectModeLayout(app, 'hierarchical');
+    await select(app, id);
+    await expectModeLayout(app, 'hierarchical');
+    const again = await layout();
+    expect(again.map((n) => n[0])).toEqual(la.map((n) => n[0]));
+    again.forEach((n, j) => { expect(n[1]).toBeCloseTo(la[j][1], 6); expect(n[2]).toBeCloseTo(la[j][2], 6); });
+    // fixed: dragging a node pans instead; zoom works
+    const snap = await app.snap();
+    const c = snap.nodes.find((n) => n.id === id)!;
+    await page.mouse.move(c.sx, c.sy);
+    await page.mouse.down();
+    await page.mouse.move(c.sx + 50, c.sy + 30, { steps: 5 });
+    await page.mouse.up();
+    await app.waitStable();
+    const moved = await app.snap();
+    snap.nodes.forEach((n, i) => { expect(moved.nodes[i].x).toBeCloseTo(n.x, 6); expect(moved.nodes[i].y).toBeCloseTo(n.y, 6); });
+    expect(moved.nodes.find((n) => n.id === id)!.sx).toBeCloseTo(c.sx + 50, 0);
+    await page.mouse.move(c.sx + 50, c.sy + 30);
+    await page.mouse.wheel(0, -200);
+    await expect.poll(async () => (await app.snap()).k).toBeGreaterThan(moved.k);
+    // leaving restores the force layout
+    await app.setMode('inspector');
+    await expectModeLayout(app, 'inspector');
+    await expect(app.tid('panel-params')).toHaveCount(1);
+    await expect(app.tid('hier-up')).toHaveCount(0);
+    const back = await app.snap();
+    expect(back.selected).toBe(id);
+    expect(back.overlaps).toBe(0);
+    expect(back.visibleCount).toBe(before.visibleCount);
   });
 
   test('radial: selected node in the centre on rings; leaving restores the force layout', async ({ app }) => {

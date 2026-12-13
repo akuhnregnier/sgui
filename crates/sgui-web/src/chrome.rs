@@ -45,7 +45,7 @@ pub fn init() -> Ctx {
             s.dirty = true;
             if !cosmetic {
                 s.layout.reheat();
-                crate::radial::update(s);
+                s.apply_layout();
             }
         });
     });

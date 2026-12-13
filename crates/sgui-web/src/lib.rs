@@ -8,6 +8,7 @@ pub mod chrome;
 pub mod ctx;
 pub mod details;
 pub mod graphops;
+pub mod hier;
 pub mod look;
 pub mod panels;
 pub mod radial;

@@ -66,7 +66,7 @@ fn focus_ask() {
 }
 
 /// Hotkeys (window, capture phase): `Ctrl+J` focuses the Ask input from any focus state (Ctrl on every platform:
-/// Cmd+J is the browser downloads shortcut), `Ctrl/Cmd+K` search, `1` / `2` pick the mode (also numpad), `Esc` closes search.
+/// Cmd+J is the browser downloads shortcut), `Ctrl/Cmd+K` search, `1` / `2` / `3` pick the mode (also numpad), `Esc` closes search.
 /// Plain digits are ignored only while typing in a text-entry element or with Ctrl/Cmd/Alt.
 fn install_hotkeys(ctx: Ctx) {
     let Some(w) = web_sys::window() else { return };
@@ -83,12 +83,16 @@ fn install_hotkeys(ctx: Ctx) {
             ctx.search_open.set(false);
         } else if !(ev.ctrl_key() || ev.meta_key() || ev.alt_key()) {
             let digit = match (key.as_str(), code.as_str()) {
-                ("1", _) | (_, "Digit1" | "Numpad1") => 1,
-                ("2", _) | (_, "Digit2" | "Numpad2") => 2,
-                _ => return,
+                (k, _) if k.len() == 1 && k.as_bytes()[0].is_ascii_digit() => (k.as_bytes()[0] - b'0') as usize,
+                (_, c) => c
+                    .strip_prefix("Digit")
+                    .or_else(|| c.strip_prefix("Numpad"))
+                    .and_then(|d| d.parse().ok())
+                    .unwrap_or(0),
             };
+            let Some(mode) = Mode::from_key(digit) else { return };
             // Shift+digit gives "!" / "@": only accept it via `key`, not `code`, to keep it a plain press.
-            if ev.shift_key() && !matches!(key.as_str(), "1" | "2") {
+            if ev.shift_key() && !key.starts_with(|c: char| c.is_ascii_digit()) {
                 return;
             }
             let editing = ev
@@ -96,7 +100,7 @@ fn install_hotkeys(ctx: Ctx) {
                 .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
                 .is_some_and(|e| is_text_entry(&e));
             if !editing {
-                ctx.set_mode(if digit == 1 { Mode::Inspector } else { Mode::Radial });
+                ctx.set_mode(mode);
             }
         }
     });
@@ -127,15 +131,38 @@ fn slider_value(depth: usize) -> usize {
 fn ViewPanel() -> impl IntoView {
     let ctx = expect_context::<Ctx>();
     let none = move || ctx.selected.get().is_empty();
+    let hier_row = move |label: &'static str, id: &'static str, sig: RwSignal<usize>, up: bool| {
+        view! {
+            <label>{label}" ("{move || sig.get()}")"
+                <input type="range" min="1" max="10" step="1" data-testid=id
+                    prop:value=move || sig.get()
+                    on:input=move |ev| {
+                        let v = event_target_value(&ev).parse().unwrap_or(3);
+                        if up { ctx.set_hier(Some(v), None, None) } else { ctx.set_hier(None, Some(v), None) }
+                    } /></label>
+        }
+    };
     view! {
         <Panel id="view" title="View">
-            <label>"Depth filter: within N hops of the selection"
-                <input type="range" min="1" max=DEPTH_MAX step="1" data-testid="depth-slider"
-                    prop:disabled=none prop:value=move || slider_value(ctx.depth.get())
-                    on:input=move |ev| ctx.set_depth(depth_from_slider(event_target_value(&ev).parse().unwrap_or(DEPTH_MAX))) /></label>
-            <div class="muted" data-testid="depth-value" data-depth=move || ctx.depth.get()>
-                {move || if none() { "select a node to enable".to_string() } else if ctx.depth.get() == 0 { "no limit (all nodes)".to_string() } else { format!("{} hop(s)", ctx.depth.get()) }}
-            </div>
+            {move || if ctx.mode.get() == Mode::Hierarchical {
+                view! {
+                    {hier_row("Rows above (ancestors)", "hier-up", ctx.hier_up, true)}
+                    {hier_row("Rows below (descendants)", "hier-down", ctx.hier_down, false)}
+                    <label class="row"><input type="checkbox" data-testid="hier-siblings"
+                        prop:checked=move || ctx.hier_siblings.get()
+                        on:change=move |ev| ctx.set_hier(None, None, Some(event_target_checked(&ev))) />" Siblings on the selected row"</label>
+                }.into_any()
+            } else {
+                view! {
+                    <label>"Depth filter: within N hops of the selection"
+                        <input type="range" min="1" max=DEPTH_MAX step="1" data-testid="depth-slider"
+                            prop:disabled=none prop:value=move || slider_value(ctx.depth.get())
+                            on:input=move |ev| ctx.set_depth(depth_from_slider(event_target_value(&ev).parse().unwrap_or(DEPTH_MAX))) /></label>
+                    <div class="muted" data-testid="depth-value" data-depth=move || ctx.depth.get()>
+                        {move || if none() { "select a node to enable".to_string() } else if ctx.depth.get() == 0 { "no limit (all nodes)".to_string() } else { format!("{} hop(s)", ctx.depth.get()) }}
+                    </div>
+                }.into_any()
+            }}
         </Panel>
     }
 }
@@ -175,12 +202,11 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 <span class="grow"></span>
                 <SearchButton/>
                 <div class="seg" role="group" aria-label="Mode" data-testid="mode-toggle" data-mode=move || ctx.mode.get().as_str()>
-                    <button data-testid="mode-inspector" aria-pressed=move || (ctx.mode.get() == Mode::Inspector).to_string()
-                        class:on=move || ctx.mode.get() == Mode::Inspector title="Inspector mode (key 1)"
-                        on:click=move |_| ctx.set_mode(Mode::Inspector)><kbd>"1"</kbd>" Inspector"</button>
-                    <button data-testid="mode-radial" aria-pressed=move || (ctx.mode.get() == Mode::Radial).to_string()
-                        class:on=move || ctx.mode.get() == Mode::Radial title="Radial focus mode (key 2)"
-                        on:click=move |_| ctx.set_mode(Mode::Radial)><kbd>"2"</kbd>" Radial"</button>
+                    {Mode::ALL.map(|m| view! {
+                        <button data-testid=format!("mode-{}", m.as_str()) aria-pressed=move || (ctx.mode.get() == m).to_string()
+                            class:on=move || ctx.mode.get() == m title=format!("{} mode (key {})", m.label(), m.key())
+                            on:click=move |_| ctx.set_mode(m)><kbd>{m.key()}</kbd>" "{m.short()}</button>
+                    }).collect_view()}
                 </div>
                 <button data-testid="bundle-toggle" aria-pressed=move || ctx.bundle.get().to_string() class:on=move || ctx.bundle.get()
                     title="Edge bundling" on:click=move |_| ctx.set_bundle(!ctx.bundle.get_untracked())>"Bundling"</button>
@@ -195,14 +221,14 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                     <FilterPanel/>
                     <PathPanel/>
                     <LlmPanel/>
-                    {move || (ctx.mode.get() != Mode::Radial).then(|| view! { <ParamsPanel/> })}
+                    {move || (!ctx.mode.get().fixed()).then(|| view! { <ParamsPanel/> })}
                     <SettingsPanel/>
                 </Sidebar>
                 <div class="center">
                     <div class="stage">
                         <GraphCanvas/>
-                        <div class="hint" data-testid="radial-hint"
-                            hidden=move || ctx.mode.get() != Mode::Radial || !ctx.selected.get().is_empty()>
+                        <div class="hint" data-testid=move || format!("{}-hint", if ctx.mode.get() == Mode::Hierarchical { "hier" } else { "radial" })
+                            hidden=move || !ctx.mode.get().fixed() || !ctx.selected.get().is_empty()>
                             "Click a node to focus it"</div>
                     </div>
                     <BottomBar/>

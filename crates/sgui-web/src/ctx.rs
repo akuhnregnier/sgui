@@ -3,6 +3,7 @@ use crate::{
     api::Setting,
     bundle::{Bundle, Bundler},
     graphops::{self, SearchIndex},
+    hier::{self, Hier},
     look::{self, Look},
     radial::{self, Radial},
     ui,
@@ -18,32 +19,59 @@ pub enum Mode {
     Inspector,
     /// The selected node in the centre, neighbours on concentric rings by hop distance.
     Radial,
+    /// The selected node on the middle row, ancestors above, descendants below.
+    Hierarchical,
 }
 
 impl Mode {
+    /// Every mode in header order; the digit key of a mode is its position + 1 (`Mode::key`).
+    pub const ALL: [Mode; 3] = [Mode::Inspector, Mode::Radial, Mode::Hierarchical];
+    pub fn key(self) -> usize {
+        Mode::ALL.iter().position(|&m| m == self).unwrap_or(0) + 1
+    }
+    pub fn from_key(k: usize) -> Option<Mode> {
+        k.checked_sub(1).and_then(|i| Mode::ALL.get(i).copied())
+    }
+    /// The layout this mode owns (the ONLY mode -> layout mapping; `Sim::layout_kind` reports what is active).
+    pub fn layout(self) -> &'static str {
+        match self {
+            Mode::Inspector => "force",
+            Mode::Radial => "radial",
+            Mode::Hierarchical => "hierarchical",
+        }
+    }
+    /// Radial and hierarchical lay the selection out themselves (fixed, no drag, no params).
+    pub fn fixed(self) -> bool {
+        self != Mode::Inspector
+    }
     pub fn as_str(self) -> &'static str {
         match self {
             Mode::Inspector => "inspector",
             Mode::Radial => "radial",
+            Mode::Hierarchical => "hierarchical",
         }
     }
     pub fn label(self) -> &'static str {
         match self {
             Mode::Inspector => "Inspector",
             Mode::Radial => "Radial focus",
+            Mode::Hierarchical => "Hierarchical",
+        }
+    }
+    /// Short name for the header buttons.
+    pub fn short(self) -> &'static str {
+        match self {
+            Mode::Inspector => "Inspector",
+            Mode::Radial => "Radial",
+            Mode::Hierarchical => "Hierarchical",
         }
     }
     pub fn parse(s: &str) -> Option<Mode> {
         match s {
             "inspector" => Some(Mode::Inspector),
             "radial" => Some(Mode::Radial),
+            "hierarchical" => Some(Mode::Hierarchical),
             _ => None,
-        }
-    }
-    pub fn other(self) -> Mode {
-        match self {
-            Mode::Inspector => Mode::Radial,
-            Mode::Radial => Mode::Inspector,
         }
     }
 }
@@ -104,6 +132,7 @@ pub struct Sim {
     pub hop_parent: Vec<usize>,
     pub mode: Mode,
     pub radial: Radial,
+    pub hier: Hier,
     pub view: View,
     pub selected: Option<usize>,
     pub hover: Option<usize>,
@@ -161,6 +190,7 @@ impl Sim {
             hop_parent: vec![],
             mode: Mode::Inspector,
             radial: Radial::default(),
+            hier: Hier::new(),
             graph,
             mapping,
             layout,
@@ -291,8 +321,15 @@ impl Sim {
         }
         self.hop.clear();
         self.hop_parent.clear();
+        self.hier.plan.clear();
         let mut mask = base.clone();
-        if let Some(c) = self.selected {
+        if let Some(c) = self.selected.filter(|_| self.mode == Mode::Hierarchical) {
+            self.hier.plan = hier::plan(self, c, &base);
+            mask = vec![false; n];
+            for &i in self.hier.plan.iter().flat_map(|r| &r.1) {
+                mask[i] = true;
+            }
+        } else if let Some(c) = self.selected {
             if self.depth > 0 || self.mode == Mode::Radial {
                 let (d, p) = graphops::hops(&self.adj, c, &base);
                 if self.depth > 0 {
@@ -313,9 +350,30 @@ impl Sim {
             self.fit_pending = true;
             self.dirty = true;
         }
-        radial::update(self);
+        self.apply_layout();
         self.dirty = true;
         changed
+    }
+
+    /// Bring the layout in line with the mode: every layout module checks `self.mode` itself and deactivates when
+    /// it is not its mode, so exactly one layout is active. The single entry point for all re-layouts.
+    pub fn apply_layout(&mut self) {
+        radial::update(self);
+        hier::update(self);
+    }
+
+    /// The layout currently in effect (`Mode::layout` of the mode, or "force" while nothing is selected).
+    pub fn layout_kind(&self) -> &'static str {
+        match (self.radial.active, self.hier.active) {
+            (true, _) => Mode::Radial.layout(),
+            (_, true) => Mode::Hierarchical.layout(),
+            _ => Mode::Inspector.layout(),
+        }
+    }
+
+    /// A fixed layout is in effect: nodes cannot be dragged, presses pan.
+    pub fn fixed(&self) -> bool {
+        self.radial.active || self.hier.active
     }
 
     /// Radial auto depth: the deepest ring count (1..=4) that keeps the focus view to <= 70 nodes.
@@ -346,6 +404,10 @@ pub struct Ctx {
     pub selected: RwSignal<String>,
     pub mode: RwSignal<Mode>,
     pub depth: RwSignal<usize>,
+    /// Hierarchical mode: rows shown above / below the selection, and whether siblings share its row.
+    pub hier_up: RwSignal<usize>,
+    pub hier_down: RwSignal<usize>,
+    pub hier_siblings: RwSignal<bool>,
     pub bundle: RwSignal<bool>,
     pub looks: RwSignal<Vec<Look>>,
     /// Edge types used for ancestors/descendants.
@@ -399,6 +461,9 @@ impl Ctx {
             selected: RwSignal::new(String::new()),
             mode: RwSignal::new(mode),
             depth: RwSignal::new(0),
+            hier_up: RwSignal::new(3),
+            hier_down: RwSignal::new(3),
+            hier_siblings: RwSignal::new(false),
             bundle: RwSignal::new(bundle),
             looks: RwSignal::new(vec![]),
             sandwich_types: RwSignal::new(vec![]),
@@ -596,7 +661,7 @@ impl Ctx {
     pub fn set_mode(&self, m: Mode) {
         self.sim.update_value(|s| {
             s.mode = m;
-            if m == Mode::Inspector && s.depth_auto {
+            if m != Mode::Radial && s.depth_auto {
                 s.depth = 0;
                 s.depth_auto = false;
             }
@@ -604,6 +669,20 @@ impl Ctx {
         });
         self.mode.set(m);
         ui::set("mode", json!(m.as_str()));
+        self.refresh_mask();
+    }
+
+    /// Hierarchical mode view controls (`None` keeps the current value).
+    pub fn set_hier(&self, up: Option<usize>, down: Option<usize>, siblings: Option<bool>) {
+        self.sim.update_value(|s| {
+            s.hier.up = up.unwrap_or(s.hier.up).max(1);
+            s.hier.down = down.unwrap_or(s.hier.down).max(1);
+            s.hier.siblings = siblings.unwrap_or(s.hier.siblings);
+        });
+        let (u, d, sb) = self.sim.with_value(|s| (s.hier.up, s.hier.down, s.hier.siblings));
+        self.hier_up.set(u);
+        self.hier_down.set(d);
+        self.hier_siblings.set(sb);
         self.refresh_mask();
     }
 

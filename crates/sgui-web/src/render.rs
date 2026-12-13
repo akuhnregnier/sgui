@@ -161,6 +161,31 @@ fn draw(s: &Sim, c: &CanvasRenderingContext2d, w: f64, h: f64, part: Part) {
             let _ = c.set_line_dash(&dash(false));
             c.set_global_alpha(1.0);
         }
+        if s.hier.active {
+            // Row guides: one dashed line per hop level, labelled at the left edge.
+            c.set_stroke_style_str(pal.accent);
+            c.set_fill_style_str(pal.accent);
+            c.set_global_alpha(0.4);
+            c.set_line_width(1.2);
+            c.set_font("10px system-ui, sans-serif");
+            c.set_text_align("left");
+            let _ = c.set_line_dash(&dash(true));
+            for (level, y) in &s.hier.rows {
+                let sy = s.to_screen([0.0, *y]).1;
+                c.begin_path();
+                c.move_to(0.0, sy);
+                c.line_to(w, sy);
+                c.stroke();
+                let name = match level.cmp(&0) {
+                    std::cmp::Ordering::Less => format!("UP {}", -level),
+                    std::cmp::Ordering::Equal => "SELECTED".to_owned(),
+                    std::cmp::Ordering::Greater => format!("DOWN {level}"),
+                };
+                let _ = c.fill_text(&name, 6.0, sy - 4.0);
+            }
+            let _ = c.set_line_dash(&dash(false));
+            c.set_global_alpha(1.0);
+        }
     }
     let focus = s.selected.or(s.hover);
     let g = &s.graph;
@@ -573,10 +598,13 @@ pub fn install_debug_hook(ctx: Ctx) {
                    "overlaps": s.layout.overlaps(), "settled": s.layout.is_settled(),
                    "selected": s.selected.map(|i| s.graph.nodes[i].id.clone()),
                    "visibleCount": s.mask.iter().filter(|&&b| b).count(), "k": s.view.k,
-                   "mode": s.mode.as_str(), "depth": s.depth, "bundled": s.bundle.is_some() && s.bundle_on,
+                   "mode": s.mode.as_str(), "layout": s.layout_kind(), "depth": s.depth, "bundled": s.bundle.is_some() && s.bundle_on,
                    "bundleOn": s.bundle_on, "rings": s.radial.rings.len(),
                    "ringRadii": s.radial.rings.iter().map(|r| r.1).collect::<Vec<_>>(),
-                   "centre": if s.radial.active { json!(s.graph.nodes[s.radial.centre].id) } else { json!(null) }})
+                   "rowYs": s.hier.rows.iter().map(|r| r.1).collect::<Vec<_>>(),
+                   "rowLevels": s.hier.rows.iter().map(|r| r.0).collect::<Vec<_>>(),
+                   "centre": if s.radial.active { json!(s.graph.nodes[s.radial.centre].id) }
+                       else if s.hier.active { json!(s.graph.nodes[s.hier.centre].id) } else { json!(null) }})
         });
         js_sys::JSON::parse(&v.to_string()).unwrap_or(JsValue::NULL)
     });
@@ -643,7 +671,7 @@ pub fn GraphCanvas() -> impl IntoView {
         ctx.sim.update_value(|s| {
             s.auto_fit = false;
             // Radial layouts are fixed: pressing a node only selects it, dragging pans like on the background.
-            let node = hit.filter(|_| !s.radial.active);
+            let node = hit.filter(|_| !s.fixed());
             s.press = Some(Press {
                 node,
                 on_bg: hit.is_none(),
