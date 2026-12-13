@@ -23,9 +23,8 @@ pub fn update(s: &mut Sim) {
         if s.radial.active {
             s.radial.active = false;
             s.radial.rings.clear();
-            if s.radial.saved.len() == s.layout.pos.len() {
-                s.layout.pos = std::mem::take(&mut s.radial.saved);
-            }
+            let saved = std::mem::take(&mut s.radial.saved);
+            s.restore_force(saved);
             s.bundle = None;
             s.bundle_job = None;
             s.fit_pending = true;

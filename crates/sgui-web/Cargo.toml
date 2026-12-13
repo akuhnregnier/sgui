@@ -16,7 +16,7 @@ web-sys = { version = "0.3", features = [
   "Window", "Performance", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "CanvasRenderingContext2d",
   "PointerEvent", "MouseEvent", "WheelEvent", "MediaQueryList", "MediaQueryListEvent",
   "Location", "DomRect", "Event", "EventTarget", "File", "FileList", "HtmlInputElement", "Storage",
-  "KeyboardEvent", "Navigator", "HtmlTextAreaElement", "HtmlSelectElement",
+  "KeyboardEvent", "Navigator", "Clipboard", "HtmlTextAreaElement", "HtmlSelectElement",
 ] }
 nucleo-matcher = "0.3.1"
 

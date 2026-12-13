@@ -53,6 +53,16 @@ pub fn reset_layout() {
     }
 }
 
+/// Fullscreen flag (context): while on, every sidebar and the bottom bar render collapsed WITHOUT touching their own
+/// remembered collapsed state, so leaving fullscreen restores exactly the ones that were open.
+#[derive(Clone, Copy)]
+pub struct Fullscreen(pub RwSignal<bool>);
+
+pub fn fullscreen() -> Signal<bool> {
+    let f = use_context::<Fullscreen>().map(|f| f.0);
+    Signal::derive(move || f.is_some_and(|f| f.get()))
+}
+
 /// Run `f` whenever the layout is reset (not on creation).
 pub fn on_reset(f: impl Fn() + 'static) {
     if let Some(e) = use_context::<LayoutEpoch>() {
@@ -261,13 +271,20 @@ pub fn AutoTextarea(
 #[component]
 pub fn Sidebar(id: &'static str, right: bool, children: Children) -> impl IntoView {
     let key = format!("sidebar.{id}");
-    let collapsed = RwSignal::new(get_bool(&key).unwrap_or(false));
-    on_reset(move || collapsed.set(false));
+    let own = RwSignal::new(get_bool(&key).unwrap_or(false));
+    on_reset(move || own.set(false));
+    let fs = fullscreen();
+    let collapsed = Signal::derive(move || own.get() || fs.get());
     let default = if right { 340.0 } else { 290.0 };
     let width = remembered_size(id, default);
     let toggle = move |_| {
-        collapsed.update(|o| *o = !*o);
-        set(&key, json!(collapsed.get_untracked()));
+        // A click in fullscreen leaves it (everything that was open comes back) instead of flipping state.
+        if let Some(f) = use_context::<Fullscreen>().filter(|f| f.0.get_untracked()) {
+            f.0.set(false);
+            return;
+        }
+        own.update(|o| *o = !*o);
+        set(&key, json!(own.get_untracked()));
     };
     let arrow = move || {
         if collapsed.get() == right {
@@ -286,5 +303,20 @@ pub fn Sidebar(id: &'static str, right: bool, children: Children) -> impl IntoVi
                     max=viewport_max(true, 0.45, 640.0)/>
             </Show>
         </aside>
+    }
+}
+
+/// A modal overlay (the `?` keymap and the glossary): `data-testid=<id>`, closes with its `<id>-close` button, a
+/// click on the backdrop, or `Esc` (handled by the hotkeys, which close every overlay first).
+#[component]
+pub fn Overlay(id: &'static str, title: &'static str, open: RwSignal<bool>, children: Children) -> impl IntoView {
+    view! {
+        <div class="modal-back" data-testid=id hidden=move || !open.get() on:mousedown=move |_| open.set(false)>
+            <div class="modal overlay" role="dialog" aria-label=title on:mousedown=|ev| ev.stop_propagation()>
+                <div class="overlay-head"><strong>{title}</strong>
+                    <button class="icon" data-testid=format!("{id}-close") title="Close (Esc)" on:click=move |_| open.set(false)>"\u{2715}"</button></div>
+                <div class="overlay-body">{children()}</div>
+            </div>
+        </div>
     }
 }

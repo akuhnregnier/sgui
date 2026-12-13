@@ -7,7 +7,29 @@ use crate::{
 use leptos::prelude::*;
 use serde_json::Value;
 
-fn scalar(v: &Value) -> String {
+/// The node's data fields that are shown to the user (no `$`-keys, no mapped id/type/label/links fields).
+pub fn shown_fields(data: &Value, skip: &[String]) -> Vec<(String, Value)> {
+    match data {
+        Value::Object(m) => m
+            .iter()
+            .filter(|(k, _)| !k.starts_with('$') && !skip.contains(k))
+            .map(|(k, v)| (k.clone(), v.clone()))
+            .collect(),
+        _ => vec![],
+    }
+}
+
+/// The mapped fields that are not data (id, type, label, links).
+pub fn mapped_fields(m: &sgui_core::Mapping) -> [String; 4] {
+    [
+        m.id_field.clone(),
+        m.type_field.clone(),
+        m.label_field.clone(),
+        m.links_field.clone(),
+    ]
+}
+
+pub fn scalar(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         other => other.to_string(),
@@ -67,12 +89,7 @@ pub fn Details() -> impl IntoView {
         ctx.sim.with_value(|s| {
             s.selected.map(|i| {
                 let n = &s.graph.nodes[i];
-                let skip = [
-                    s.mapping.id_field.clone(),
-                    s.mapping.type_field.clone(),
-                    s.mapping.label_field.clone(),
-                    s.mapping.links_field.clone(),
-                ];
+                let skip = mapped_fields(&s.mapping);
                 (
                     n.label.clone(),
                     n.ty.clone(),
@@ -97,9 +114,8 @@ pub fn Details() -> impl IntoView {
             .into_any(),
     };
     let fields = move || match node() {
-        Some((_, _, _, Value::Object(m), skip)) => m
+        Some((_, _, _, data, skip)) => shown_fields(&data, &skip)
             .into_iter()
-            .filter(|(k, _)| !k.starts_with('$') && !skip.contains(k))
             .map(|(k, v)| {
                 let val = match v {
                     Value::Array(_) | Value::Object(_) => {

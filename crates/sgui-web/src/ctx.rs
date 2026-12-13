@@ -140,6 +140,9 @@ pub struct Sim {
     /// Constraint-propagation highlight (per node / per edge), empty = off.
     pub hl_nodes: Vec<bool>,
     pub hl_edges: Vec<bool>,
+    /// The force layout was settled before a fixed layout (radial / hierarchical) took over, so its saved positions
+    /// are put back as final (`restore_force`). Sampled while no fixed layout is active.
+    pub calm: bool,
     pub dirty: bool,
     pub needs_fit: bool,
     /// A fit is wanted as soon as no pointer is pressed.
@@ -204,6 +207,7 @@ impl Sim {
             dark: false,
             hl_nodes: vec![],
             hl_edges: vec![],
+            calm: false,
             dirty: true,
             needs_fit: true,
             fit_pending: false,
@@ -343,6 +347,9 @@ impl Sim {
         }
         let changed = mask != self.mask;
         self.mask = mask;
+        if !self.fixed() {
+            self.calm = self.layout.is_settled();
+        }
         if changed {
             self.layout.set_visible(&self.mask);
             self.bundle = None;
@@ -360,6 +367,16 @@ impl Sim {
     pub fn apply_layout(&mut self) {
         radial::update(self);
         hier::update(self);
+    }
+
+    /// Leave a fixed layout: put the saved force-layout positions back exactly (as final when they were settled).
+    pub fn restore_force(&mut self, saved: Vec<[f64; 2]>) {
+        if saved.len() == self.layout.pos.len() {
+            self.layout.pos = saved;
+            if self.calm {
+                self.layout.calm();
+            }
+        }
     }
 
     /// The layout currently in effect (`Mode::layout` of the mode, or "force" while nothing is selected).
@@ -434,6 +451,32 @@ pub struct Ctx {
     pub has_constraints: RwSignal<bool>,
     /// Highlight the propagation path of the selected node's constraints on the canvas.
     pub constraint_hl: RwSignal<bool>,
+    /// Back/forward history of the selected node (ids, so it survives nothing but the loaded graph).
+    pub history: RwSignal<History>,
+    /// Keymap (`?`) and glossary (`g`) overlays.
+    pub help_open: RwSignal<bool>,
+    pub glossary_open: RwSignal<bool>,
+    /// Transient message (`toast`), cleared by `Ctx::toast`.
+    pub toast: RwSignal<String>,
+    /// Node under the pointer (all modes), with its canvas-relative card anchor.
+    pub hover: RwSignal<Option<Hover>>,
+}
+
+/// Selected-node history: `ids[pos]` is the current entry. Selecting a new node truncates the forward part and
+/// appends; back/forward only move `pos`.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct History {
+    pub ids: Vec<String>,
+    pub pos: usize,
+}
+
+/// Hover card anchor: node index, canvas-relative pixel position of the node, node radius in px.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Hover {
+    pub node: usize,
+    pub x: f64,
+    pub y: f64,
+    pub r: f64,
 }
 
 impl Default for Ctx {
@@ -486,6 +529,11 @@ impl Ctx {
             path_info: RwSignal::new(String::new()),
             has_constraints: RwSignal::new(false),
             constraint_hl: RwSignal::new(false),
+            history: RwSignal::new(History::default()),
+            help_open: RwSignal::new(false),
+            glossary_open: RwSignal::new(false),
+            toast: RwSignal::new(String::new()),
+            hover: RwSignal::new(None),
         }
     }
 
@@ -540,6 +588,8 @@ impl Ctx {
         self.search_count.set(0);
         self.search_query.set(String::new());
         self.search_filter_on.set(false);
+        self.history.set(History::default());
+        self.hover.set(None);
         self.select(None);
         self.ready.set(true);
         Ok(())
@@ -628,7 +678,12 @@ impl Ctx {
         self.refresh_constraint_hl();
     }
 
+    /// Select `i` (every selection source goes through here) and record it in the history.
     pub fn select(&self, i: Option<usize>) {
+        self.select_inner(i, true);
+    }
+
+    fn select_inner(&self, i: Option<usize>, record: bool) {
         let same = self.sim.with_value(|s| {
             s.selected == i
                 && s.selected.map(|i| s.graph.nodes[i].id.as_str()).unwrap_or_default() == self.selected.get_untracked()
@@ -636,8 +691,123 @@ impl Ctx {
         if same {
             return;
         }
-        self.sim.update_value(|s| s.selected = i);
+        self.sim.update_value(|s| {
+            s.selected = i;
+            s.hover = None;
+        });
+        self.hover.set(None);
         self.refresh_mask();
+        // Only a selection that survived the filters is history (a hidden node is dropped by `refresh_mask`).
+        let id = self.selected.get_untracked();
+        if record && !id.is_empty() {
+            self.history.update(|h| {
+                if h.ids.get(h.pos) != Some(&id) {
+                    h.ids.truncate(h.pos + usize::from(!h.ids.is_empty()));
+                    h.ids.push(id);
+                    h.pos = h.ids.len() - 1;
+                }
+            });
+        }
+    }
+
+    /// Step through the selection history by `delta` (-1 back, +1 forward) without recording. Entries hidden by
+    /// the filter or search are skipped. Returns whether anything changed.
+    pub fn go_history(&self, delta: isize) -> bool {
+        let h = self.history.get_untracked();
+        let none_selected = self.selected.get_untracked().is_empty();
+        let target = self.sim.with_value(|s| {
+            let ok = |id: &String| {
+                s.graph
+                    .index_of(id)
+                    .filter(|&j| s.filter_mask[j] && s.search_mask.as_ref().is_none_or(|m| m[j]))
+            };
+            // With the selection cleared, "back" first returns to the current entry.
+            let mut p = h.pos as isize + if none_selected && delta < 0 { delta + 1 } else { delta };
+            while p >= 0 && (p as usize) < h.ids.len() {
+                if let Some(j) = ok(&h.ids[p as usize]) {
+                    return Some((p as usize, j));
+                }
+                p += delta;
+            }
+            None
+        });
+        let Some((pos, j)) = target else { return false };
+        self.select_inner(Some(j), false);
+        self.history.update(|h| h.pos = pos);
+        self.centre_on(j);
+        true
+    }
+
+    /// Show a transient message for a moment.
+    pub fn toast(&self, msg: &str) {
+        let msg = msg.to_owned();
+        self.toast.set(msg.clone());
+        let t = self.toast;
+        set_timeout(
+            move || {
+                if t.get_untracked() == msg {
+                    t.set(String::new());
+                }
+            },
+            std::time::Duration::from_millis(2500),
+        );
+    }
+
+    /// Copy the selected node's id to the clipboard (toast tells the outcome).
+    pub fn copy_id(&self) {
+        let id = self.selected.get_untracked();
+        if id.is_empty() {
+            self.toast("Select a node to copy its id");
+            return;
+        }
+        let ctx = *self;
+        wasm_bindgen_futures::spawn_local(async move {
+            let ok = match web_sys::window().map(|w| w.navigator().clipboard()) {
+                Some(c) => wasm_bindgen_futures::JsFuture::from(c.write_text(&id)).await.is_ok(),
+                None => false,
+            };
+            ctx.toast(&if ok {
+                format!("Copied {id}")
+            } else {
+                "Copy failed (clipboard not available)".to_owned()
+            });
+        });
+    }
+
+    /// Set (or clear) the hover card for node `i` at its current screen position.
+    pub fn set_hover(&self, i: Option<usize>) {
+        let h = i.map(|node| {
+            self.sim.with_value(|s| {
+                let (x, y) = s.to_screen(s.layout.pos[node]);
+                Hover {
+                    node,
+                    x,
+                    y,
+                    r: s.radius(node) * s.view.k,
+                }
+            })
+        });
+        if self.hover.get_untracked() != h {
+            self.hover.set(h);
+        }
+    }
+
+    /// Clear every filter (DSL, search, depth, paths) so all nodes are shown; the layout and selection stay.
+    pub fn reset_graph(&self) {
+        self.filter_text.set(String::new());
+        self.search_filter_on.set(false);
+        self.search_query.set(String::new());
+        self.path_info.set(String::new());
+        self.sim.update_value(|s| {
+            s.depth = 0;
+            s.depth_manual = false;
+            s.depth_auto = false;
+        });
+        // Also drop a search mask at once (the search effect would do it a tick later).
+        self.sim.update_value(|s| s.search_mask = None);
+        self.search_filter.set(String::new());
+        self.search_count.set(0);
+        self.apply_filter("");
     }
 
     /// Pan so node `i` is in the middle of the canvas (keeps the zoom, at least 0.6).

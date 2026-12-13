@@ -140,6 +140,16 @@ impl Layout {
         }
     }
 
+    /// Mark the current positions as final: no simulation or separation runs until the next `reheat` / `set_visible`.
+    /// Used to put back saved positions exactly (e.g. leaving a fixed layout).
+    pub fn calm(&mut self) {
+        self.dragged = None;
+        self.live.clear();
+        self.live_epoch += 1;
+        self.alpha = 0.0;
+        self.sep_left = 0;
+    }
+
     /// Restrict the simulation to visible nodes; hidden ones are frozen. Re-separates and gently reheats.
     pub fn set_visible(&mut self, mask: &[bool]) {
         if mask.len() != self.visible.len() || mask == self.visible.as_slice() {

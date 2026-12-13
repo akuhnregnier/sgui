@@ -4,6 +4,10 @@ use crate::{
     chrome::StatusControls,
     ctx::{Ctx, Mode},
     details::Details,
+    glossary::GlossaryOverlay,
+    help::HelpOverlay,
+    hover::HoverCard,
+    keys::{self, Action, KeyInput},
     look::Glyph,
     panels::{ConstraintsPanel, FilterPanel, LlmPanel, ParamsPanel, PathPanel},
     render::GraphCanvas,
@@ -65,44 +69,69 @@ fn focus_ask() {
     });
 }
 
-/// Hotkeys (window, capture phase): `Ctrl+J` focuses the Ask input from any focus state (Ctrl on every platform:
-/// Cmd+J is the browser downloads shortcut), `Ctrl/Cmd+K` search, `1` / `2` / `3` pick the mode (also numpad), `Esc` closes search.
-/// Plain digits are ignored only while typing in a text-entry element or with Ctrl/Cmd/Alt.
-fn install_hotkeys(ctx: Ctx) {
-    let Some(w) = web_sys::window() else { return };
-    let cb = Closure::<dyn Fn(web_sys::KeyboardEvent)>::new(move |ev: web_sys::KeyboardEvent| {
-        let (key, code) = (ev.key(), ev.code());
-        if ev.ctrl_key() && !ev.meta_key() && !ev.alt_key() && key.eq_ignore_ascii_case("j") {
-            ev.prevent_default();
+/// Run a hotkey action. `editing`: the focus is in a text field.
+fn run(ctx: Ctx, fs: ui::Fullscreen, action: Action, editing: bool) {
+    match action {
+        Action::Mode(m) => ctx.set_mode(m),
+        Action::Back => {
+            ctx.go_history(-1);
+        }
+        Action::Forward => {
+            ctx.go_history(1);
+        }
+        Action::Search => {
+            ctx.help_open.set(false);
+            ctx.glossary_open.set(false);
+            ctx.search_open.update(|o| *o = !*o);
+        }
+        Action::Ask => {
             ctx.search_open.set(false);
             focus_ask();
-        } else if (ev.ctrl_key() || ev.meta_key()) && key.eq_ignore_ascii_case("k") {
-            ev.prevent_default();
-            ctx.search_open.update(|o| *o = !*o);
-        } else if key == "Escape" {
+        }
+        Action::CopyId => ctx.copy_id(),
+        Action::Help => ctx.help_open.update(|o| *o = !*o),
+        Action::Glossary => ctx.glossary_open.update(|o| *o = !*o),
+        Action::Fullscreen => fs.0.update(|o| *o = !*o),
+        Action::ResetGraph => ctx.reset_graph(),
+        Action::Escape => {
+            let overlay =
+                ctx.search_open.get_untracked() || ctx.help_open.get_untracked() || ctx.glossary_open.get_untracked();
             ctx.search_open.set(false);
-        } else if !(ev.ctrl_key() || ev.meta_key() || ev.alt_key()) {
-            let digit = match (key.as_str(), code.as_str()) {
-                (k, _) if k.len() == 1 && k.as_bytes()[0].is_ascii_digit() => (k.as_bytes()[0] - b'0') as usize,
-                (_, c) => c
-                    .strip_prefix("Digit")
-                    .or_else(|| c.strip_prefix("Numpad"))
-                    .and_then(|d| d.parse().ok())
-                    .unwrap_or(0),
-            };
-            let Some(mode) = Mode::from_key(digit) else { return };
-            // Shift+digit gives "!" / "@": only accept it via `key`, not `code`, to keep it a plain press.
-            if ev.shift_key() && !key.starts_with(|c: char| c.is_ascii_digit()) {
-                return;
-            }
-            let editing = ev
-                .target()
-                .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
-                .is_some_and(|e| is_text_entry(&e));
-            if !editing {
-                ctx.set_mode(mode);
+            ctx.help_open.set(false);
+            ctx.glossary_open.set(false);
+            if !overlay && !editing {
+                ctx.select(None);
             }
         }
+    }
+}
+
+/// Hotkeys (window, capture phase): every key is looked up in the single keymap table (`keys::bindings`), which
+/// also feeds the `?` overlay. Plain keys are ignored while typing in a text-entry element (a chord marked
+/// `in_text` still fires) and with Ctrl/Cmd/Alt.
+fn install_hotkeys(ctx: Ctx, fs: ui::Fullscreen) {
+    let Some(w) = web_sys::window() else { return };
+    let cb = Closure::<dyn Fn(web_sys::KeyboardEvent)>::new(move |ev: web_sys::KeyboardEvent| {
+        let input = KeyInput {
+            key: ev.key(),
+            code: ev.code(),
+            ctrl: ev.ctrl_key(),
+            meta: ev.meta_key(),
+            alt: ev.alt_key(),
+            shift: ev.shift_key(),
+        };
+        let Some((binding, chord)) = keys::find(&input) else {
+            return;
+        };
+        let editing = ev
+            .target()
+            .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+            .is_some_and(|e| is_text_entry(&e));
+        if editing && !chord.in_text {
+            return;
+        }
+        ev.prevent_default();
+        run(ctx, fs, binding.action, editing);
     });
     let _ = w.add_event_listener_with_callback_and_bool("keydown", cb.as_ref().unchecked_ref(), true);
     cb.forget();
@@ -192,14 +221,25 @@ fn Legend() -> impl IntoView {
 #[component]
 pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView {
     let ctx = expect_context::<Ctx>();
-    install_hotkeys(ctx);
+    let fs = ui::Fullscreen(RwSignal::new(false));
+    provide_context(fs);
+    install_hotkeys(ctx, fs);
     provide_context(ui::LayoutEpoch(RwSignal::new(0)));
     view! {
-        <div class="app" data-testid="app" data-mode=move || ctx.mode.get().as_str()>
+        <div class="app" data-testid="app" data-mode=move || ctx.mode.get().as_str() data-fullscreen=move || fs.0.get().to_string()>
             <header class="header">
                 <strong>"sgui"</strong>
                 {children.map(|c| c())}
                 <span class="grow"></span>
+                <div class="seg" role="group" aria-label="History" data-testid="history" data-length=move || ctx.history.get().ids.len()
+                    data-index=move || ctx.history.get().pos>
+                    <button data-testid="history-back" title=format!("Back ({})", keys::label(Action::Back))
+                        prop:disabled=move || { let h = ctx.history.get(); h.ids.is_empty() || (h.pos == 0 && !ctx.selected.get().is_empty()) }
+                        on:click=move |_| { ctx.go_history(-1); }>"\u{25C0}"</button>
+                    <button data-testid="history-forward" title=format!("Forward ({})", keys::label(Action::Forward))
+                        prop:disabled=move || { let h = ctx.history.get(); h.pos + 1 >= h.ids.len() }
+                        on:click=move |_| { ctx.go_history(1); }>"\u{25B6}"</button>
+                </div>
                 <SearchButton/>
                 <div class="seg" role="group" aria-label="Mode" data-testid="mode-toggle" data-mode=move || ctx.mode.get().as_str()>
                     {Mode::ALL.map(|m| view! {
@@ -210,6 +250,15 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 </div>
                 <button data-testid="bundle-toggle" aria-pressed=move || ctx.bundle.get().to_string() class:on=move || ctx.bundle.get()
                     title="Edge bundling" on:click=move |_| ctx.set_bundle(!ctx.bundle.get_untracked())>"Bundling"</button>
+                <button data-testid="reset-graph" title=format!("Clear filter, search, depth and paths ({})", keys::label(Action::ResetGraph))
+                    on:click=move |_| ctx.reset_graph()>"Reset graph"</button>
+                <button data-testid="fullscreen-toggle" aria-pressed=move || fs.0.get().to_string() class:on=move || fs.0.get()
+                    title=format!("Hide / restore sidebars and bottom bar ({})", keys::label(Action::Fullscreen))
+                    on:click=move |_| fs.0.update(|o| *o = !*o)>"Fullscreen"</button>
+                <button data-testid="glossary-open" title=format!("Glossary ({})", keys::label(Action::Glossary))
+                    on:click=move |_| ctx.glossary_open.set(true)>"Glossary"</button>
+                <button data-testid="help-open" title=format!("Keyboard shortcuts ({})", keys::label(Action::Help))
+                    on:click=move |_| ctx.help_open.set(true)>"?"</button>
                 <button data-testid="layout-reset" title="Restore default sizes, positions and collapsed states of all panels"
                     on:click=|_| ui::reset_layout()>"Reset layout"</button>
                 <StatusControls/>
@@ -227,6 +276,7 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 <div class="center">
                     <div class="stage">
                         <GraphCanvas/>
+                        <HoverCard/>
                         <div class="hint" data-testid=move || format!("{}-hint", if ctx.mode.get() == Mode::Hierarchical { "hier" } else { "radial" })
                             hidden=move || !ctx.mode.get().fixed() || !ctx.selected.get().is_empty()>
                             "Click a node to focus it"</div>
@@ -239,6 +289,9 @@ pub fn Workbench(#[prop(optional)] children: Option<Children>) -> impl IntoView 
                 </Sidebar>
             </div>
             <SearchModal/>
+            <HelpOverlay/>
+            <GlossaryOverlay/>
+            <div class="toast" data-testid="toast" role="status" hidden=move || ctx.toast.get().is_empty()>{move || ctx.toast.get()}</div>
         </div>
     }
 }

@@ -806,6 +806,297 @@ for (const mode of MODES) {
         expect(await h()).toBeCloseTo(h0, 0);
       }
     });
+
+    // ---- Slice C: history, keymap, glossary, hover, reset, fullscreen, copy ----
+    /** Current history state from the DOM. */
+    const hist = async (app: App) => ({
+      len: Number(await app.tid('history').getAttribute('data-length')),
+      idx: Number(await app.tid('history').getAttribute('data-index')),
+    });
+    /** A visible, clickable node other than the selection. */
+    const otherNode = async (app: App) => {
+      const s = await app.snap();
+      const n = (await app.clickable(s, 60)).find((x) => x.id !== s.selected);
+      expect(n, 'another clickable node').toBeTruthy();
+      return n!;
+    };
+
+    test('history records selections from every source; back/forward (buttons, [ ], Alt+arrows) never push; each mode', async ({ app, page }) => {
+      const sel = () => app.tid('selected-node');
+      let len = 0;
+      /** One selection source just fired: exactly one entry was appended and it is the current one. */
+      const pushed = async (id: string) => {
+        await expect(sel()).toHaveText(id);
+        len++;
+        expect(await hist(app)).toEqual({ len, idx: len - 1 });
+      };
+      await expect(app.tid('history-back')).toBeDisabled();
+      await expect(app.tid('history-forward')).toBeDisabled();
+      // search
+      const start = await app.pick(await app.snap(), 2);
+      await select(app, start.id);
+      await pushed(start.id);
+      await expect(app.tid('history-back')).toBeDisabled();
+      // link-item in the details
+      const link = app.tid('link-item').and(page.locator(':not([disabled])')).first();
+      const viaLink = (await link.getAttribute('data-id'))!;
+      await link.click();
+      await pushed(viaLink);
+      // canvas click
+      await app.waitStable();
+      const c = await otherNode(app);
+      await page.mouse.click(c.sx, c.sy);
+      await pushed(c.id);
+      // bottom bar
+      const item = app.tid('sandwich-item').and(page.locator(':not([disabled])')).first();
+      expect(await item.count(), 'a selected node with ancestors or descendants').toBeGreaterThan(0);
+      const viaBar = (await item.getAttribute('data-id'))!;
+      await item.click();
+      await pushed(viaBar);
+      // constraints panel (source button): find a node showing one (the default graph has layer constraints)
+      const probe = await app.findNodeWith('[data-testid=constraint-source]');
+      expect(probe, 'a node with a constraint source').toBeTruthy();
+      const h0 = await hist(app);
+      len = h0.len;
+      expect(h0.idx).toBe(len - 1);
+      const src = app.tid('constraint-source').first();
+      const target = (await src.textContent())!;
+      await src.click();
+      if (target !== probe) await pushed(target);
+      else expect((await hist(app)).len).toBe(len);
+      // back: button, Alt+Left, `[`; never pushes; forward becomes available
+      const top = len - 1;
+      expect(top).toBeGreaterThanOrEqual(4);
+      const atTop = (await sel().textContent())!;
+      await app.tid('history-back').click();
+      await expect(app.tid('history')).toHaveAttribute('data-index', String(top - 1));
+      expect(await sel().textContent()).not.toBe(atTop);
+      await expect(app.tid('history-forward')).toBeEnabled();
+      const prev = (await sel().textContent())!;
+      await page.keyboard.press('Alt+ArrowLeft');
+      await expect(app.tid('history')).toHaveAttribute('data-index', String(top - 2));
+      await page.keyboard.press('[');
+      await expect(app.tid('history')).toHaveAttribute('data-index', String(top - 3));
+      expect((await hist(app)).len).toBe(len);
+      // forward: `]`, Alt+Right, button return to the top unchanged
+      await page.keyboard.press(']');
+      await page.keyboard.press('Alt+ArrowRight');
+      await app.tid('history-forward').click();
+      await expect(app.tid('history')).toHaveAttribute('data-index', String(top));
+      expect(await sel().textContent()).toBe(atTop);
+      await expect(app.tid('history-forward')).toBeDisabled();
+      await app.tid('history-back').click();
+      expect(await sel().textContent()).toBe(prev);
+      await page.keyboard.press(']');
+      expect(await sel().textContent()).toBe(atTop);
+      expect(await hist(app)).toEqual({ len, idx: top });
+      // Esc clears the selection but not the history; back then returns to the current entry
+      await page.keyboard.press('Escape');
+      await expect(sel()).toHaveText('');
+      expect(await hist(app)).toEqual({ len, idx: top });
+      await page.keyboard.press('[');
+      await expect(sel()).toHaveText(atTop);
+      expect((await hist(app)).idx).toBe(top);
+      // a new selection after going back drops the forward entries
+      await page.keyboard.press('[');
+      await expect(app.tid('history')).toHaveAttribute('data-index', String(top - 1));
+      await app.waitStable();
+      const n = await otherNode(app);
+      await page.mouse.click(n.sx, n.sy);
+      await expect(sel()).toHaveText(n.id);
+      expect(await hist(app)).toEqual({ len: top + 1, idx: top });
+      await expect(app.tid('history-forward')).toBeDisabled();
+    });
+
+    test('history skips nodes hidden by a filter; hotkeys are ignored while typing in a text field', async ({ app, page }) => {
+      const s = await app.snap();
+      const [a, b] = (() => {
+        const e = s.edges.find(([x, y]) => s.nodes.find((n) => n.id === x)!.type !== s.nodes.find((n) => n.id === y)!.type && x !== y)!;
+        return [e[0], e[1]];
+      })();
+      await select(app, a);
+      await select(app, b);
+      expect(await hist(app)).toEqual({ len: 2, idx: 1 });
+      // typing `[`, `c`, `g`, `?`, `/`, `r` in a text field must not navigate, toast, open overlays or reset
+      await app.expand('filter');
+      await app.tid('filter-input').click();
+      await page.keyboard.type('[cg?/r');
+      await expect(app.tid('selected-node')).toHaveText(b);
+      await expect(app.tid('toast')).toBeHidden();
+      await expect(app.tid('glossary')).toBeHidden();
+      await expect(app.tid('help')).toBeHidden();
+      await expect(app.tid('search-modal')).toBeHidden();
+      await expect(app.tid('filter-input')).toHaveValue('[cg?/r');
+      // hide a (different type than b): back finds nothing to go to
+      const bt = s.nodes.find((n) => n.id === b)!.type;
+      await app.setFilter(JSON.stringify({ op: 'type', types: [bt] }));
+      await app.tid('history-back').focus();
+      await page.keyboard.press('[');
+      await expect(app.tid('selected-node')).toHaveText(b);
+      expect((await hist(app)).idx).toBe(1);
+      // reset graph shows it again, and back works
+      await page.keyboard.press('r');
+      await page.keyboard.press('[');
+      await expect(app.tid('selected-node')).toHaveText(a);
+      expect(await hist(app)).toEqual({ len: 2, idx: 0 });
+    });
+
+    test('reset graph clears filter, search and depth: all nodes shown (button and r key)', async ({ app, page }) => {
+      const total = (await app.snap()).nodes.length;
+      for (const how of ['button', 'key'] as const) {
+        const ty = (await app.snap()).nodes[0].type;
+        await app.setFilter(JSON.stringify({ op: 'type', types: [ty] }));
+        await expect.poll(async () => (await app.snap()).visibleCount).toBeLessThan(total);
+        await page.keyboard.press('Control+k');
+        await app.tid('search-input').fill((await app.snap()).nodes[0].id.slice(0, 3));
+        await app.tid('search-filter-toggle').check();
+        await page.keyboard.press('Escape');
+        await expect(app.tid('search-chip')).toBeVisible();
+        if (mode !== 'hierarchical') {
+          const s = await app.snap();
+          const vis = s.nodes.filter((n) => n.visible);
+          await select(app, vis[0].id);
+          await app.tid('depth-slider').fill('1');
+          await expect(app.tid('depth-value')).toHaveAttribute('data-depth', '1');
+        }
+        if (how === 'button') await app.tid('reset-graph').click();
+        else { await page.locator('body').click({ position: { x: 1, y: 1 } }); await page.keyboard.press('r'); }
+        await expect(app.tid('filter-input')).toHaveValue('');
+        await expect(app.tid('search-chip')).toBeHidden();
+        await expect(app.tid('search-filter-toggle')).not.toBeChecked();
+        if (mode === 'inspector') {
+          await expect(app.tid('depth-value')).toHaveAttribute('data-depth', '0');
+          await expect.poll(async () => (await app.snap()).visibleCount).toBe(total);
+        } else {
+          // fixed modes show the selection's neighbourhood; with no selection it is every node
+          await page.keyboard.press('Escape');
+          await expect.poll(async () => (await app.snap()).visibleCount).toBe(total);
+        }
+        await page.keyboard.press('Escape');
+      }
+    });
+
+    test('? overlay lists the single keymap table; g opens the glossary; Esc closes; tooltips and hint use the same labels', async ({ app, page }) => {
+      await expect(app.tid('help')).toBeHidden();
+      await page.keyboard.press('?');
+      await expect(app.tid('help')).toBeVisible();
+      const rows = app.tid('help-row');
+      const actions = await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-action')));
+      for (const a of ['mode-inspector', 'mode-radial', 'mode-hierarchical', 'back', 'forward', 'search', 'ask', 'copy-id', 'help', 'glossary', 'fullscreen', 'reset-graph', 'escape']) expect(actions).toContain(a);
+      expect(new Set(actions).size).toBe(actions.length);
+      const keysOf = async (a: string) => (await app.tid('help').locator(`[data-action="${a}"]`).getAttribute('data-keys'))!;
+      expect(await keysOf('back')).toContain('Alt+Left');
+      expect(await keysOf('glossary')).toBe('g');
+      // header tooltips come from the same table
+      expect(await app.tid('history-back').getAttribute('title')).toContain(await keysOf('back'));
+      expect(await app.tid('help-open').getAttribute('title')).toContain(await keysOf('help'));
+      expect(await app.tid('reset-graph').getAttribute('title')).toContain(await keysOf('reset-graph'));
+      expect(await app.tid(`mode-${mode}`).getAttribute('title')).toContain('key ');
+      await page.keyboard.press('Escape');
+      await expect(app.tid('help')).toBeHidden();
+      await app.tid('help-open').click();
+      await expect(app.tid('help')).toBeVisible();
+      await app.tid('help-close').click();
+      await expect(app.tid('help')).toBeHidden();
+      // glossary: key and button; its hint quotes the table's keys
+      await page.keyboard.press('g');
+      await expect(app.tid('glossary')).toBeVisible();
+      await expect(app.tid('glossary-hint')).toContainText(await keysOf('help'));
+      await expect(app.tid('glossary-hint')).toContainText(await keysOf('glossary'));
+      await page.keyboard.press('Escape');
+      await expect(app.tid('glossary')).toBeHidden();
+      await app.tid('glossary-open').click();
+      await expect(app.tid('glossary')).toBeVisible();
+      await expect(app.tid('glossary-howto')).toBeVisible();
+      // every node/edge type of the graph is listed with an example; specgraph's own types are always listed
+      const s = await app.snap();
+      const present = new Set(s.nodes.map((n) => n.type));
+      const nodeTypes = await app.tid('glossary-node-type').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-present')]));
+      for (const t of present) expect(nodeTypes).toContainEqual([t, 'true']);
+      for (const t of ['feature', 'layer', 'behavior', 'decision', 'policy']) expect(nodeTypes.map((x) => x[0])).toContain(t);
+      const edgeTypes = await app.tid('glossary-edge-type').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-present')]));
+      for (const t of new Set(s.edges.map((e) => e[2]))) expect(edgeTypes).toContainEqual([t, 'true']);
+      for (const t of ['contains', 'depends_on', 'constrains', 'implements', 'derived_from', 'verified_by', 'supersedes']) expect(edgeTypes.map((x) => x[0])).toContain(t);
+      await expect(app.tid('glossary-example').first()).not.toHaveText('');
+      await app.tid('glossary-close').click();
+      await expect(app.tid('glossary')).toBeHidden();
+      // the keymap actually drives behaviour (mode keys come from the same table)
+      await page.keyboard.press(mode === 'inspector' ? '2' : '1');
+      await expect(app.tid('app')).not.toHaveAttribute('data-mode', mode);
+    });
+
+    test('hover shows a details card in every mode without breaking select, drag or pan', async ({ app, page }) => {
+      const s0 = await app.snap();
+      const n0 = await app.pick(s0, 2);
+      await select(app, n0.id); // fixed modes need a selection to have neighbours; inspector is fine too
+      await app.waitStable();
+      const s = await app.snap();
+      const n = await otherNode(app);
+      await expect(app.tid('hover-card')).toHaveCount(0);
+      await page.mouse.move(n.sx - 80, n.sy - 80);
+      await page.mouse.move(n.sx, n.sy, { steps: 4 });
+      await expect(app.tid('hover-card')).toBeVisible();
+      await expect(app.tid('hover-card')).toHaveAttribute('data-id', n.id);
+      await expect(app.tid('hover-title')).not.toHaveText('');
+      await expect(app.tid('hover-type')).toContainText(n.type);
+      // the card does not take pointer events: pressing still hits the node underneath
+      await page.mouse.down();
+      await expect(app.tid('hover-card')).toHaveCount(0);
+      await expect(app.tid('selected-node')).toHaveText(n.id);
+      // a fixed layout re-centres on the pressed node (synchronously)
+      const pressed = (await app.snap()).nodes.find((x) => x.id === n.id)!;
+      await page.mouse.move(n.sx + 40, n.sy + 25, { steps: 5 });
+      await page.mouse.up();
+      await app.waitStable();
+      const after = await app.snap();
+      const moved = after.nodes.find((x) => x.id === n.id)!;
+      if (mode === 'inspector') expect(Math.hypot(moved.x - pressed.x, moved.y - pressed.y), 'dragged').toBeGreaterThan(1);
+      else { expect(moved.x).toBeCloseTo(pressed.x, 6); expect(moved.y).toBeCloseTo(pressed.y, 6); } // fixed layouts pan instead
+      // the card is gone after pointer leaves the canvas; pan on the background keeps working with hover available
+      const box = (await app.tid('canvas').boundingBox())!;
+      await page.mouse.move(box.x - 20, box.y + 100);
+      await expect(app.tid('hover-card')).toHaveCount(0);
+      const p0 = await app.snap();
+      const sel = p0.nodes.find((x) => x.id === n.id)!;
+      await page.mouse.move(sel.sx, sel.sy);
+      await expect(app.tid('hover-card')).toBeVisible();
+      await page.mouse.wheel(0, -100);
+      await expect.poll(async () => (await app.snap()).k).toBeGreaterThan(p0.k);
+    });
+
+    test('c copies the selected node id and toasts; f toggles fullscreen and restores only what was open', async ({ app, page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.keyboard.press('c');
+      await expect(app.tid('toast')).toBeVisible(); // nothing selected: tells so
+      const n = await app.pick(await app.snap(), 1);
+      await select(app, n.id);
+      await page.locator('body').click({ position: { x: 1, y: 1 } });
+      await page.keyboard.press('c');
+      await expect(app.tid('toast')).toContainText(n.id);
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(n.id);
+      await expect(app.tid('toast')).toBeHidden({ timeout: 6000 });
+      // fullscreen: close the right sidebar first; it must stay closed after the round trip
+      await app.tid('sidebar-toggle-right').click();
+      await expect(app.tid('sidebar-right')).toHaveAttribute('data-collapsed', 'true');
+      await page.keyboard.press('f');
+      await expect(app.tid('app')).toHaveAttribute('data-fullscreen', 'true');
+      await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'true');
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'min');
+      await app.waitStable();
+      await page.keyboard.press('f');
+      await expect(app.tid('app')).toHaveAttribute('data-fullscreen', 'false');
+      await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'false');
+      await expect(app.tid('sidebar-right')).toHaveAttribute('data-collapsed', 'true');
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'mid');
+      // the header button does the same; a bottom bar that was minimised stays minimised
+      await app.tid('bottom-toggle').click();
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'min');
+      await app.tid('fullscreen-toggle').click();
+      await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'true');
+      await app.tid('fullscreen-toggle').click();
+      await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'false');
+      await expect(app.tid('bottom-bar')).toHaveAttribute('data-state', 'min');
+    });
   });
 }
 
@@ -1181,5 +1472,31 @@ for (const gen of [0, 1000, 2500, 5000]) {
     console.log(`perf ${gen || 'largest'}: load block ${Math.round(longest)}ms, drag frame p50 ${p50.toFixed(1)}ms p95 ${p95.toFixed(1)}ms`);
     expect(p50, 'median drag frame (ms)').toBeLessThan(100);
     expect(p95, 'p95 drag frame (ms)').toBeLessThan(400);
+  });
+}
+
+// Leaving a fixed layout restores the exact inspector node positions (not merely a non-overlapping layout).
+for (const fixed of ['radial', 'hierarchical'] as const) {
+  test(`${fixed}: returning to inspector restores the previous inspector node positions exactly`, async ({ app }) => {
+    await app.open(undefined, 'inspector');
+    const before = await app.snap();
+    const pos = (s: Snap) => s.nodes.map((n) => [n.id, n.x, n.y] as const);
+    const n = await app.pick(before, 3);
+    await app.setMode(fixed);
+    await select(app, n.id);
+    await expectModeLayout(app, fixed);
+    expect((await app.snap()).nodes.some((x, i) => Math.abs(x.x - before.nodes[i].x) > 1)).toBe(true); // really moved
+    // another selection inside the fixed mode, then a filter, still restore the ORIGINAL positions
+    await select(app, app.neighbours(before, n.id)[0]);
+    await expectModeLayout(app, fixed);
+    await app.setMode('inspector');
+    await app.waitStable();
+    const after = await app.snap();
+    expect(after.layout).toBe('force');
+    pos(after).forEach(([id, x, y], i) => {
+      expect(id).toBe(before.nodes[i].id);
+      expect(x, `${id}.x`).toBeCloseTo(before.nodes[i].x, 6);
+      expect(y, `${id}.y`).toBeCloseTo(before.nodes[i].y, 6);
+    });
   });
 }

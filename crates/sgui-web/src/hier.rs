@@ -93,9 +93,8 @@ pub fn update(s: &mut Sim) {
         if s.hier.active {
             s.hier.active = false;
             s.hier.rows.clear();
-            if s.hier.saved.len() == s.layout.pos.len() {
-                s.layout.pos = std::mem::take(&mut s.hier.saved);
-            }
+            let saved = std::mem::take(&mut s.hier.saved);
+            s.restore_force(saved);
             s.bundle = None;
             s.bundle_job = None;
             s.fit_pending = true;

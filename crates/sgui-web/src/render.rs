@@ -665,6 +665,7 @@ pub fn GraphCanvas() -> impl IntoView {
             let _ = t.set_pointer_capture(ev.pointer_id());
         }
         let hit = ctx.sim.with_value(|s| s.hit(x, y));
+        ctx.hover.set(None); // no card while pressing (select / drag / pan)
         if hit.is_some() {
             ctx.select(hit); // may re-layout (radial / depth filter), so before the drag starts
         }
@@ -685,33 +686,45 @@ pub fn GraphCanvas() -> impl IntoView {
     };
     let mv = move |ev: web_sys::PointerEvent| {
         let (x, y) = pos(&ev);
-        ctx.sim.update_value(|s| match s.press.as_mut() {
-            Some(p) => {
-                let (dx, dy) = (x - p.last.0, y - p.last.1);
-                p.last = (x, y);
-                p.moved |= dx.abs() + dy.abs() > 0.0;
-                match p.node {
-                    Some(i) => {
-                        let w = s.to_world(x, y);
-                        s.layout.drag_to(i, w[0], w[1]);
-                        s.mark_moved();
-                    }
-                    None => {
-                        s.user_view = true;
-                        s.view.tx += dx;
-                        s.view.ty += dy;
-                        s.dirty = true;
-                    }
-                }
-            }
-            None => {
+        // `Some(hit)` when no button is pressed (plain hover), else the press moves.
+        let hovered = ctx.sim.try_update_value(|s| {
+            let Some(p) = s.press.as_mut() else {
                 let h = s.hit(x, y);
                 if h != s.hover {
                     s.hover = h;
                     s.dirty = true;
                 }
+                return Some(h);
+            };
+            let (dx, dy) = (x - p.last.0, y - p.last.1);
+            p.last = (x, y);
+            p.moved |= dx.abs() + dy.abs() > 0.0;
+            match p.node {
+                Some(i) => {
+                    let w = s.to_world(x, y);
+                    s.layout.drag_to(i, w[0], w[1]);
+                    s.mark_moved();
+                }
+                None => {
+                    s.user_view = true;
+                    s.view.tx += dx;
+                    s.view.ty += dy;
+                    s.dirty = true;
+                }
+            }
+            None
+        });
+        if let Some(Some(h)) = hovered {
+            ctx.set_hover(h);
+        }
+    };
+    let leave = move |_ev: web_sys::PointerEvent| {
+        ctx.sim.update_value(|s| {
+            if s.press.is_none() && s.hover.take().is_some() {
+                s.dirty = true;
             }
         });
+        ctx.hover.set(None);
     };
     let up = move |_ev: web_sys::PointerEvent| {
         let clicked_bg = ctx
@@ -739,9 +752,10 @@ pub fn GraphCanvas() -> impl IntoView {
             s.view.ty = y - w[1] * k;
             s.dirty = true;
         });
+        ctx.set_hover(ctx.sim.with_value(|s| s.hit(x, y)));
     };
     view! {
         <canvas data-testid="canvas" node_ref=node_ref on:pointerdown=down on:pointermove=mv
-            on:pointerup=up on:pointercancel=up on:wheel=wheel></canvas>
+            on:pointerup=up on:pointercancel=up on:pointerleave=leave on:wheel=wheel></canvas>
     }
 }

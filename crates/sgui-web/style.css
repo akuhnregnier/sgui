@@ -130,3 +130,16 @@ h4 { margin: 10px 0 4px; font-size: 11px; text-transform: uppercase; letter-spac
 .side.left > .splitter { right: -3px; }
 .side.right > .splitter { left: -3px; }
 .splitter.h { left: 0; right: 0; top: -3px; height: 6px; cursor: row-resize; }
+
+/* Overlays (? keymap, glossary), hover card, toast. */
+.overlay { max-height: 80vh; display: flex; flex-direction: column; width: min(720px, 92vw); }
+.overlay-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.overlay-body { overflow: auto; }
+.keymap { border-collapse: collapse; width: 100%; }
+.keymap td { padding: 4px 8px 4px 0; vertical-align: top; }
+.keymap td:first-child { white-space: nowrap; }
+.gloss, .howto { margin: 0 0 8px; padding-left: 18px; }
+.gloss li, .howto li { margin: 4px 0; }
+.hover-card { position: absolute; z-index: 5; max-width: 300px; pointer-events: none; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); padding: 6px 10px; }
+.hover-card dl { margin: 4px 0 0; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 60; background: var(--panel); color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 16px; box-shadow: var(--shadow); }

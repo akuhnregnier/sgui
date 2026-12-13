@@ -75,7 +75,14 @@ pub fn BottomBar() -> impl IntoView {
     );
     let height = ui::remembered_size("bottom", 230.0);
     ui::on_reset(move || state.set("mid".into()));
+    let fs = ui::fullscreen();
+    // Fullscreen shows the bar minimised without changing the remembered state.
+    let shown = Signal::derive(move || if fs.get() { "min".to_owned() } else { state.get() });
     let set = move |v: &str| {
+        if let Some(f) = use_context::<ui::Fullscreen>().filter(|f| f.0.get_untracked()) {
+            f.0.set(false);
+            return;
+        }
         state.set(v.to_owned());
         ui::set("bottom", json!(v));
     };
@@ -92,14 +99,14 @@ pub fn BottomBar() -> impl IntoView {
         format!("{a} ancestors, {d} descendants")
     };
     view! {
-        <div class="bottom" data-testid="bottom-bar" data-state=move || state.get() style=move || format!("--bh:{}px", height.get())>
+        <div class="bottom" data-testid="bottom-bar" data-state=move || shown.get() style=move || format!("--bh:{}px", height.get())>
             <ui::Splitter id="bottom" vertical=false grow=-1.0 size=height default=230.0 min=80.0
                 max=ui::viewport_max(false, 0.75, 4000.0)
                 on_start=Callback::new(move |_| if state.get_untracked() != "mid" { set("mid") })/>
             <div class="bottom-head">
                 <button class="icon" data-testid="bottom-toggle" title="Collapse / expand"
                     on:click=move |_| set(if state.get_untracked() == "min" { "mid" } else { "min" })>
-                    {move || if state.get() == "min" { "\u{25B4}" } else { "\u{25BE}" }}</button>
+                    {move || if shown.get() == "min" { "\u{25B4}" } else { "\u{25BE}" }}</button>
                 <strong>"Ancestors / descendants"</strong>
                 <span class="muted" data-testid="sandwich-summary">{move || if ctx.selected.get().is_empty() { String::new() } else { counts() }}</span>
                 <span class="grow"></span>
@@ -119,7 +126,7 @@ pub fn BottomBar() -> impl IntoView {
                     on:click=move |_| set(if state.get_untracked() == "max" { "mid" } else { "max" })>
                     {move || if state.get() == "max" { "\u{2921}" } else { "\u{2922}" }}</button>
             </div>
-            <div class="bottom-body" hidden=move || state.get() == "min">
+            <div class="bottom-body" hidden=move || shown.get() == "min">
                 {move || ctx.selected.get().is_empty().then(|| view! { <div class="empty">"Select a node to see its ancestors and descendants."</div> })}
                 <div class="sw" hidden=move || ctx.selected.get().is_empty()>
                     {column(ctx, "Ancestors", "sandwich-ancestors", false)}

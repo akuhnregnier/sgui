@@ -57,6 +57,24 @@ test.describe('release viewer', () => {
     await expect(page.getByTestId('llm-input')).toBeFocused();
   });
 
+  test('? opens the keymap overlay, Esc closes it; [ and Alt+Left go back (real key events)', async ({ page }) => {
+    await page.keyboard.press('?');
+    await expect(page.getByTestId('help')).toBeVisible();
+    expect(await page.getByTestId('help-row').count()).toBeGreaterThan(8);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('help')).toBeHidden();
+    for (const q of ['a', 'b']) {
+      await page.keyboard.press('Control+k');
+      await page.getByTestId('search-input').fill(q);
+      await page.keyboard.press('Enter');
+    }
+    const sel = (await page.getByTestId('selected-node').textContent())!;
+    await page.keyboard.press('[');
+    await expect(page.getByTestId('history')).toHaveAttribute('data-index', '0');
+    await page.keyboard.press('Alt+ArrowRight');
+    await expect(page.getByTestId('selected-node')).toHaveText(sel);
+  });
+
   test('static assets are served no-cache', async ({ backend, page }) => {
     const r = await page.request.get(backend.url + '/');
     expect(r.headers()['cache-control']).toBe('no-cache');
