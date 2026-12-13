@@ -171,6 +171,14 @@ pub fn Splitter(
             set(&key.get_value(), json!(size.get_untracked()));
         }
     };
+    // Resize to `v` (leaving any collapsed/maximised state first) and remember it.
+    let commit = move |v: f64| {
+        if let Some(cb) = on_start {
+            cb.run(());
+        }
+        size.set(v);
+        set(&key.get_value(), json!(size.get_untracked()));
+    };
     let on_key = move |ev: web_sys::KeyboardEvent| {
         let step = if ev.shift_key() { 64.0 } else { 16.0 };
         let dir = match (vertical, ev.key().as_str()) {
@@ -179,20 +187,9 @@ pub fn Splitter(
             _ => return,
         };
         ev.prevent_default();
-        if let Some(cb) = on_start {
-            cb.run(());
-        }
-        let cur = measure(&ev);
-        size.set(clamp(cur + grow * dir * step));
-        set(&key.get_value(), json!(size.get_untracked()));
+        commit(clamp(measure(&ev) + grow * dir * step));
     };
-    let on_dbl = move |_| {
-        if let Some(cb) = on_start {
-            cb.run(());
-        }
-        size.set(default);
-        set(&key.get_value(), json!(default));
-    };
+    let on_dbl = move |_| commit(default);
     view! {
         <div class=if vertical { "splitter v" } else { "splitter h" } data-testid=format!("splitter-{id}") role="separator"
             tabindex="0" aria-orientation=if vertical { "vertical" } else { "horizontal" }

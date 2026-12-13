@@ -237,9 +237,7 @@ pub fn PathPanel() -> impl IntoView {
             });
         ctx.path_info.set(n.to_string());
         let filter = Filter::Path { from: f, to: t, opts };
-        let text = serde_json::to_string(&filter).unwrap_or_default();
-        ctx.filter_text.set(text.clone());
-        ctx.apply_filter(&text);
+        ctx.set_filter(&filter);
     };
     let ids = move || {
         ctx.node_ids
@@ -276,11 +274,7 @@ pub fn ConstraintsPanel() -> impl IntoView {
         let i = ctx.sim.with_value(|s| s.graph.index_of(id));
         ctx.select(i);
     };
-    let filter = move |f: Filter| {
-        let t = serde_json::to_string(&f).unwrap_or_default();
-        ctx.filter_text.set(t.clone());
-        ctx.apply_filter(&t);
-    };
+    let filter = move |f: Filter| ctx.set_filter(&f);
     view! {
         <Panel id="constraints" title="Constraints">
         {move || if !ctx.has_constraints.get() {

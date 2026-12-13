@@ -10,7 +10,6 @@ use crate::{
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use sgui_core::{load, Filter, Graph, Layout, Mapping, Origin, Params};
-use std::collections::BTreeSet;
 
 /// App mode: both modes share the renderer, sidebars and bars; they differ in how the graph is laid out.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -459,14 +458,7 @@ impl Ctx {
         self.visible.set(sim.graph.nodes.len());
         self.node_ids
             .set(sim.graph.nodes.iter().map(|n| n.id.clone()).collect());
-        self.edge_types.set(
-            sim.graph
-                .edge_types()
-                .into_iter()
-                .collect::<BTreeSet<_>>()
-                .into_iter()
-                .collect(),
-        );
+        self.edge_types.set(sim.graph.edge_types().into_iter().collect());
         self.node_types.set(sim.graph.node_types().into_iter().collect());
         self.sandwich_types
             .set(graphops::default_sandwich_types(&sim.graph, &sim.mapping));
@@ -569,10 +561,10 @@ impl Ctx {
     }
 
     pub fn select(&self, i: Option<usize>) {
-        let same = self.sim.with_value(|s| s.selected == i)
-            && self.sim.with_value(|s| {
-                s.selected.map(|i| s.graph.nodes[i].id.clone()).unwrap_or_default() == self.selected.get_untracked()
-            });
+        let same = self.sim.with_value(|s| {
+            s.selected == i
+                && s.selected.map(|i| s.graph.nodes[i].id.as_str()).unwrap_or_default() == self.selected.get_untracked()
+        });
         if same {
             return;
         }
@@ -643,6 +635,13 @@ impl Ctx {
         });
         self.sim.update_value(|s| s.search_mask = matches);
         self.refresh_mask();
+    }
+
+    /// Show `f` in the filter box and apply it.
+    pub fn set_filter(&self, f: &Filter) {
+        let text = serde_json::to_string(f).unwrap_or_default();
+        self.filter_text.set(text.clone());
+        self.apply_filter(&text);
     }
 
     /// Apply a DSL filter given as JSON text (empty = clear).
