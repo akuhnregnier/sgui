@@ -478,6 +478,30 @@ test.describe('modes', () => {
     await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
   });
 
+  test('Ctrl+J focuses the Ask input from any focus state (search open, text field, collapsed panel/sidebar); Cmd+J untouched', async ({ app, page }) => {
+    await app.open(undefined, 'inspector');
+    await expect(app.tid('panel-llm')).toHaveAttribute('data-open', 'false');
+    await page.keyboard.press('Control+j');
+    await expect(app.tid('panel-llm')).toHaveAttribute('data-open', 'true');
+    await expect(app.tid('llm-input')).toBeFocused();
+    await app.tid('filter-input').focus();
+    await page.keyboard.press('Control+j');
+    await expect(app.tid('llm-input')).toBeFocused();
+    await page.keyboard.press('Control+k');
+    await expect(app.tid('search-input')).toBeFocused();
+    await page.keyboard.press('Control+j');
+    await expect(app.tid('llm-input')).toBeFocused();
+    await expect(app.tid('search-modal')).toBeHidden();
+    await app.tid('sidebar-toggle-left').click();
+    await app.tid('canvas').click({ position: { x: 5, y: 5 } });
+    await page.keyboard.press('Control+j');
+    await expect(app.tid('sidebar-left')).toHaveAttribute('data-collapsed', 'false');
+    await expect(app.tid('llm-input')).toBeFocused();
+    await page.keyboard.press('2'); // typing in the Ask box is not a hotkey
+    await expect(app.tid('llm-input')).toHaveValue('2');
+    await expect(app.tid('app')).toHaveAttribute('data-mode', 'inspector');
+  });
+
   test('hotkeys 1/2 work whatever non-text control has focus (slider, button, checkbox, canvas, after search Esc)', async ({ app, page }) => {
     await app.open(undefined, 'inspector');
     const mode = () => app.tid('app').getAttribute('data-mode');

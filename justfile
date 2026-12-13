@@ -35,8 +35,13 @@ check path="specgraph":
 gen:
     cargo run -q -p sgui-gen
 
-test-e2e: build-e2e build-server
+test-e2e: build-e2e build-server test-e2e-release
     cd e2e && npx playwright test
+
+# Lean e2e of the RELEASE viewer (no test hooks) served by the real `sgui serve`: real key events, as users run `just serve`.
+test-e2e-release: build-server
+    cd crates/sgui-web && trunk build --release --dist ../../target/rel-dist
+    cd e2e && npx playwright test -c playwright.release.config.ts
 
 lint:
     cargo fmt --all --check

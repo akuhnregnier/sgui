@@ -33,13 +33,51 @@ fn is_text_entry(e: &web_sys::Element) -> bool {
     }
 }
 
-/// Hotkeys (window, capture phase): `Ctrl/Cmd+K` search, `1` / `2` pick the mode (also numpad), `Esc` closes search.
+/// Click the element with `data-testid=id` when its `attr` equals `val` (used to un-collapse sidebar / panel).
+fn click_if(doc: &web_sys::Document, id: &str, attr: &str, val: &str, toggle_id: &str) {
+    let hit = doc
+        .query_selector(&format!("[data-testid=\"{id}\"]"))
+        .ok()
+        .flatten()
+        .is_some_and(|e| e.get_attribute(attr).as_deref() == Some(val));
+    if hit {
+        if let Ok(Some(b)) = doc.query_selector(&format!("[data-testid=\"{toggle_id}\"]")) {
+            if let Some(b) = b.dyn_ref::<web_sys::HtmlElement>() {
+                b.click();
+            }
+        }
+    }
+}
+
+/// `Ctrl+J`: reveal the Ask panel (un-collapse its sidebar and the panel) and focus its input.
+fn focus_ask() {
+    let Some(doc) = web_sys::window().and_then(|w| w.document()) else {
+        return;
+    };
+    click_if(&doc, "sidebar-left", "data-collapsed", "true", "sidebar-toggle-left");
+    click_if(&doc, "panel-llm", "data-open", "false", "panel-toggle-llm");
+    // The reveal is applied by the reactive runtime; focus once the textarea is no longer `hidden`.
+    request_animation_frame(move || {
+        if let Ok(Some(i)) = doc.query_selector("[data-testid=\"llm-input\"]") {
+            if let Some(i) = i.dyn_ref::<web_sys::HtmlElement>() {
+                let _ = i.focus();
+            }
+        }
+    });
+}
+
+/// Hotkeys (window, capture phase): `Ctrl+J` focuses the Ask input from any focus state (Ctrl on every platform:
+/// Cmd+J is the browser downloads shortcut), `Ctrl/Cmd+K` search, `1` / `2` pick the mode (also numpad), `Esc` closes search.
 /// Plain digits are ignored only while typing in a text-entry element or with Ctrl/Cmd/Alt.
 fn install_hotkeys(ctx: Ctx) {
     let Some(w) = web_sys::window() else { return };
     let cb = Closure::<dyn Fn(web_sys::KeyboardEvent)>::new(move |ev: web_sys::KeyboardEvent| {
         let (key, code) = (ev.key(), ev.code());
-        if (ev.ctrl_key() || ev.meta_key()) && key.eq_ignore_ascii_case("k") {
+        if ev.ctrl_key() && !ev.meta_key() && !ev.alt_key() && key.eq_ignore_ascii_case("j") {
+            ev.prevent_default();
+            ctx.search_open.set(false);
+            focus_ask();
+        } else if (ev.ctrl_key() || ev.meta_key()) && key.eq_ignore_ascii_case("k") {
             ev.prevent_default();
             ctx.search_open.update(|o| *o = !*o);
         } else if key == "Escape" {

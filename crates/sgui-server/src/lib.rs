@@ -2,6 +2,7 @@
 pub mod config;
 pub mod llm;
 
+use axum::http::{header::CACHE_CONTROL, HeaderValue};
 use axum::{
     extract::State,
     http::StatusCode,
@@ -16,7 +17,7 @@ use std::{
     path::{Path, PathBuf},
     sync::Arc,
 };
-use tower_http::services::ServeDir;
+use tower_http::{services::ServeDir, set_header::SetResponseHeaderLayer};
 
 type Shared = State<Arc<Paths>>;
 type Reply<T> = Result<Json<T>, (StatusCode, Json<Value>)>;
@@ -123,6 +124,11 @@ pub fn router_with_graph(paths: Paths, assets: PathBuf, graph: Option<PathBuf>) 
         .fallback_service(ServeDir::new(assets))
         .with_state(Arc::new(paths))
         .merge(graph_route)
+        // A rebuilt viewer must never be shadowed by a heuristically cached index.html / wasm in the browser.
+        .layer(SetResponseHeaderLayer::overriding(
+            CACHE_CONTROL,
+            HeaderValue::from_static("no-cache"),
+        ))
 }
 
 struct AppState {
