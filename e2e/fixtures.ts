@@ -15,8 +15,7 @@ export interface Snap {
 const ROOT = resolve(__dirname, '..');
 /** The bundled example graphs double as test projects: `sgui serve example-graphs/<id>`. */
 export const exampleDir = (id: string) => resolve(ROOT, 'example-graphs', id);
-const manifestJson = JSON.parse(readFileSync(resolve(ROOT, 'web', 'example-graphs', 'manifest.json'), 'utf8'));
-export const manifest: any[] = Array.isArray(manifestJson) ? manifestJson : manifestJson.graphs;
+export const manifest: any[] = JSON.parse(readFileSync(resolve(ROOT, 'web', 'example-graphs', 'manifest.json'), 'utf8'));
 export const MODES = ['inspector', 'radial'] as const;
 export type Mode = (typeof MODES)[number];
 /** Default graph for UI tests: layered web app, with layer-sourced constraints. */
