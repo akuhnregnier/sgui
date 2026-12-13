@@ -46,13 +46,28 @@ impl ParamKind {
 }
 
 impl Params {
-    /// THE classification of every field (one place; the panel and the apply logic read it).
+    /// THE classification of every field (one table; the panel and the apply logic read it). A unit test checks it
+    /// covers exactly the serialized fields, so a new field cannot silently default to `Physics`.
+    pub const FIELDS: &'static [(&'static str, ParamKind)] = &[
+        ("link_distance", ParamKind::Layout),
+        ("link_strength", ParamKind::Physics),
+        ("charge", ParamKind::Physics),
+        ("center_strength", ParamKind::Physics),
+        ("velocity_decay", ParamKind::Physics),
+        ("alpha_decay", ParamKind::Physics),
+        ("node_radius", ParamKind::Layout),
+        ("padding", ParamKind::Layout),
+        ("collide", ParamKind::Physics),
+        ("drag_coupling", ParamKind::Physics),
+        ("drag_distance", ParamKind::Physics),
+        ("arrow_size", ParamKind::Display),
+    ];
+
     pub fn kind(field: &str) -> ParamKind {
-        match field {
-            "node_radius" | "padding" | "link_distance" => ParamKind::Layout,
-            "arrow_size" => ParamKind::Display,
-            _ => ParamKind::Physics,
-        }
+        Self::FIELDS
+            .iter()
+            .find(|(n, _)| *n == field)
+            .map_or(ParamKind::Physics, |(_, k)| *k)
     }
 }
 
@@ -532,5 +547,20 @@ impl Layout {
             }
         }
         moved
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn fields_table_covers_every_param() {
+        let v = serde_json::to_value(Params::default()).unwrap();
+        let mut have: Vec<&str> = v.as_object().unwrap().keys().map(String::as_str).collect();
+        let mut table: Vec<&str> = Params::FIELDS.iter().map(|(n, _)| *n).collect();
+        have.sort_unstable();
+        table.sort_unstable();
+        assert_eq!(have, table);
     }
 }

@@ -44,18 +44,12 @@ const EDGE_TYPES: &[(&str, &str)] = &[
         "constrains",
         "From restricts to: policy constrains feature. Shows up as a constraint on the target.",
     ),
-    (
-        "implements",
-        "From realises to: a contract or foundation implements a decision.",
-    ),
+    ("implements", "From realises to."),
     (
         "derived_from",
         "From was derived from to (pinned by sha256): a contract derived_from a decision.",
     ),
-    (
-        "verified_by",
-        "From is checked by to: a behavior verified_by an artifact.",
-    ),
+    ("verified_by", "From is checked by to."),
     (
         "supersedes",
         "From replaces to: a newer decision supersedes an older one (the old one is pruned).",
@@ -281,6 +275,22 @@ fn node_entries(ctx: Ctx) -> Vec<Entry> {
     })
 }
 
+/// The edge-type text; for `implements` / `verified_by` the allowed source -> target pairs come from ursus' checker
+/// tables (`check::IMPLEMENTS_ALLOWED` / `VERIFIED_BY_ALLOWED`), so the help can never disagree with `check`.
+fn edge_about(ty: &str) -> Option<String> {
+    let pairs: &[(&str, &str)] = match ty {
+        "implements" => &sgui_core::check::IMPLEMENTS_ALLOWED,
+        "verified_by" => &sgui_core::check::VERIFIED_BY_ALLOWED,
+        _ => &[],
+    };
+    let base = EDGE_TYPES.iter().find(|(t, _)| *t == ty).map(|(_, d)| *d)?;
+    if pairs.is_empty() {
+        return Some(base.to_owned());
+    }
+    let list: Vec<String> = pairs.iter().map(|(a, b)| format!("{a} -> {b}")).collect();
+    Some(format!("{base} Allowed: {}.", list.join(", ")))
+}
+
 fn edge_entries(ctx: Ctx) -> Vec<Entry> {
     ctx.sim.with_value(|s| {
         let mut names: BTreeSet<String> = EDGE_TYPES.iter().map(|(t, _)| (*t).to_owned()).collect();
@@ -288,10 +298,7 @@ fn edge_entries(ctx: Ctx) -> Vec<Entry> {
         names
             .into_iter()
             .map(|ty| Entry {
-                about: EDGE_TYPES
-                    .iter()
-                    .find(|(t, _)| *t == ty)
-                    .map_or_else(|| "An edge type of this graph.".to_owned(), |(_, d)| (*d).to_owned()),
+                about: edge_about(&ty).unwrap_or_else(|| "An edge type of this graph.".to_owned()),
                 present: s.graph.edges.iter().any(|e| e.ty == ty),
                 look: None,
                 kind: "edge",

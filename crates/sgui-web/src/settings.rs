@@ -15,9 +15,12 @@ pub const DEFAULT_MAX_NODES: usize = 1000;
 fn follow_limit(ctx: Ctx) {
     Effect::new(move |_| {
         let l = ctx.settings.with(|l| {
-            l.iter()
-                .find(|s| s.key == "view.max_nodes")
-                .map(|s| s.value.as_f64().map_or(DEFAULT_MAX_NODES, |n| n.max(0.0) as usize))
+            l.iter().find(|s| s.key == "view.max_nodes").map(|s| {
+                s.value
+                    .as_f64()
+                    .filter(|n| n.is_finite())
+                    .map_or(DEFAULT_MAX_NODES, |n| n.max(0.0) as usize)
+            })
         });
         if l.is_some() && l != ctx.limit.get_untracked() {
             ctx.limit.set(l);
@@ -48,7 +51,13 @@ pub fn load(ctx: Ctx) {
                 if let Ok(p) = serde_json::from_value(p) {
                     ctx.params.set(p);
                 }
+                // A backend that does not know `view.max_nodes` (version skew) must not leave the viewer blank.
+                let missing = !list.iter().any(|s| s.key == "view.max_nodes");
                 ctx.settings.set(list);
+                if missing {
+                    ctx.limit.set(Some(DEFAULT_MAX_NODES));
+                    ctx.apply_limit();
+                }
             }
         }
     });
@@ -145,10 +154,25 @@ fn Row(key: String) -> impl IntoView {
             prop:checked=move || get(ctx, &k.get_value()).as_bool().unwrap_or(false)
             on:change=move |ev| set(ctx, &k.get_value(), json!(event_target_checked(&ev))) /> }
         .into_any(),
-        Value::Number(_) => view! { <input type="number" step="any" data-testid=format!("setting-input-{key}")
-            prop:value=move || get(ctx, &k.get_value()).as_f64().unwrap_or(0.0)
-            on:input=move |ev| { if let Ok(n) = event_target_value(&ev).parse::<f64>() { set(ctx, &k.get_value(), if n.fract() == 0.0 && n.abs() < 1e15 { json!(n as i64) } else { json!(n) }) } } /> }
-        .into_any(),
+        Value::Number(_) => {
+            let commit = move |ev: leptos::ev::Event| {
+                if let Ok(n) = event_target_value(&ev).parse::<f64>() {
+                    set(ctx, &k.get_value(), if n.fract() == 0.0 && n.abs() < 1e15 { json!(n as i64) } else { json!(n) })
+                }
+            };
+            // `view.max_nodes` rebuilds the whole graph: commit on Enter/blur (`change`), not on every keystroke.
+            if key == "view.max_nodes" {
+                view! { <input type="number" step="any" data-testid=format!("setting-input-{key}")
+                    prop:value=move || get(ctx, &k.get_value()).as_f64().unwrap_or(0.0)
+                    on:change=commit /> }
+                .into_any()
+            } else {
+                view! { <input type="number" step="any" data-testid=format!("setting-input-{key}")
+                    prop:value=move || get(ctx, &k.get_value()).as_f64().unwrap_or(0.0)
+                    on:input=commit /> }
+                .into_any()
+            }
+        }
         _ if key == "theme" => view! { <select data-testid=format!("setting-input-{key}")
             prop:value=move || get(ctx, &k.get_value()).as_str().unwrap_or("auto").to_owned()
             on:change=move |ev| set(ctx, &k.get_value(), json!(event_target_value(&ev)))>

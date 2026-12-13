@@ -1062,6 +1062,15 @@ for (const mode of MODES) {
       const edgeTypes = await app.tid('glossary-edge-type').evaluateAll((els) => els.map((e) => [e.getAttribute('data-type'), e.getAttribute('data-present')]));
       for (const t of new Set(s.edges.map((e) => e[2]))) expect(edgeTypes).toContainEqual([t, 'true']);
       for (const t of ['contains', 'depends_on', 'constrains', 'implements', 'derived_from', 'verified_by', 'supersedes']) expect(edgeTypes.map((x) => x[0])).toContain(t);
+      // implements / verified_by text lists exactly ursus' allowed pairs (docs/edge-types.md)
+      const allowed: Record<string, string[]> = {
+        implements: ['behavior -> domain', 'api_contract -> domain', 'behavior -> api_contract', 'behavior -> ui_contract'],
+        verified_by: ['behavior -> pipeline', 'behavior -> equivalence_contract', 'equivalence_contract -> pipeline', 'behavior -> policy', 'policy -> decision'],
+      };
+      for (const [t, pairs] of Object.entries(allowed)) {
+        const text = (await app.tid('glossary-edge-type').and(app.page.locator(`[data-type=${t}]`)).textContent())!;
+        expect(text.match(/Allowed: (.*?)\./)![1].split(', ')).toEqual(pairs);
+      }
       await app.tid('glossary-close').click();
       await expect(app.tid('glossary')).toBeHidden();
       // the keymap actually drives behaviour (mode keys come from the same table)
@@ -1667,13 +1676,19 @@ for (const mode of MODES) {
     await expect(app.tid('panel-settings')).toHaveAttribute('data-open', 'true');
     await expect(app.tid('setting-view.max_nodes')).toBeVisible();
     // raising the limit re-trims live; 0 removes the limit and the banner
+    // typing alone does not rebuild the graph; Enter (change) commits
     await app.tid('setting-input-view.max_nodes').fill('1100');
+    await app.page.waitForTimeout(300);
+    await expect(warn).toHaveAttribute('data-kept', '1000');
+    await app.tid('setting-input-view.max_nodes').press('Enter');
     await expect(warn).toHaveAttribute('data-kept', '1100');
     await expect(app.tid('node-count')).toHaveAttribute('data-total', '1100');
     await app.tid('setting-input-view.max_nodes').fill('0');
+    await app.tid('setting-input-view.max_nodes').press('Enter');
     await expect(warn).toBeHidden();
     await expect(app.tid('node-count')).toHaveAttribute('data-total', '1200');
     await app.tid('setting-input-view.max_nodes').fill('300');
+    await app.tid('setting-input-view.max_nodes').press('Enter');
     await expect(warn).toHaveAttribute('data-kept', '300');
     await expect(warn).toHaveAttribute('data-limit', '300');
   });
@@ -1682,6 +1697,28 @@ for (const mode of MODES) {
     await app.open(undefined, mode);
     await expect(app.tid('node-limit-warning')).toBeHidden();
     await expect(app.tid('setting-view.max_nodes')).toHaveAttribute('data-origin', 'default');
+  });
+}
+
+// A missing or unparseable `view.max_nodes` (backend version skew) falls back to 1000, never a blank viewer.
+for (const [name, patch] of [
+  ['missing', (l: any[]) => l.filter((x) => x.key !== 'view.max_nodes')],
+  ['unparseable', (l: any[]) => l.map((x) => (x.key === 'view.max_nodes' ? { ...x, value: 'lots' } : x))],
+] as const) {
+  test(`node cap: ${name} view.max_nodes falls back to the default 1000`, async ({ app }) => {
+    test.setTimeout(120_000);
+    await app.backend.start();
+    await app.page.route((u) => u.pathname === '/gen.json', (r) => r.fulfill({ json: genGraph(1200) }));
+    await app.page.route((u) => u.pathname === '/api/config', async (r) => {
+      if (r.request().method() !== 'GET') return r.continue();
+      const res = await r.fetch();
+      const body = await res.json();
+      await r.fulfill({ response: res, json: { ...body, settings: patch(body.settings) } });
+    });
+    await app.page.goto(`${app.backend.url}/?graph=/gen.json`);
+    await app.waitStable();
+    await expect(app.tid('node-limit-warning')).toHaveAttribute('data-limit', '1000');
+    await expect(app.tid('node-count')).toHaveAttribute('data-total', '1000');
   });
 }
 
