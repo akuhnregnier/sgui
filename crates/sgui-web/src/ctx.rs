@@ -11,7 +11,8 @@ use crate::{
 use leptos::prelude::*;
 use serde_json::{json, Value};
 use sgui_core::limit::Trim;
-use sgui_core::{load, Filter, Graph, Layout, Mapping, Origin, Params};
+use sgui_core::query::ConstraintView;
+use sgui_core::{load, Filter, Graph, Layout, Mapping, Params};
 
 /// App mode: both modes share the renderer, sidebars and bars; they differ in how the graph is laid out.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -68,18 +69,6 @@ impl Mode {
             _ => None,
         }
     }
-}
-
-/// One constraint on a node, with provenance (`origin`: own | direct | inherited | layer | direct+layer).
-#[derive(Clone, Debug)]
-pub struct ConstraintView {
-    pub label: String,
-    pub source: String,
-    pub path: Vec<String>,
-    pub inherited: bool,
-    pub origin: &'static str,
-    pub layer: Option<String>,
-    pub distance: usize,
 }
 
 pub type Ctx2d = web_sys::CanvasRenderingContext2d;
@@ -616,33 +605,12 @@ impl Ctx {
         self.ready.set(true);
     }
 
-    /// Constraints on node `id`, resolved to ids/labels for the UI.
+    /// Constraints on node `id` (ursus' single derivation: origin own|direct|inherited|layer|direct+layer).
     pub fn constraints_of(&self, id: &str) -> Vec<ConstraintView> {
         self.sim.with_value(|s| {
-            let g = &s.graph;
-            let Some(i) = g.index_of(id) else { return vec![] };
-            sgui_core::effective_constraints(g, i)
-                .into_iter()
-                .map(|c| {
-                    let src = &g.nodes[c.source];
-                    let origin = match (c.text.is_some(), c.origin, c.inherited) {
-                        (true, _, _) => "own",
-                        (_, Origin::Layer, _) => "layer",
-                        (_, Origin::DirectAndLayer, _) => "direct+layer",
-                        (_, _, true) => "inherited",
-                        _ => "direct",
-                    };
-                    ConstraintView {
-                        label: c.text.unwrap_or_else(|| src.label.clone()),
-                        source: src.id.clone(),
-                        path: c.path.iter().map(|&p| g.nodes[p].id.clone()).collect(),
-                        inherited: c.inherited,
-                        origin,
-                        layer: c.via_layer.map(|l| g.nodes[l].id.clone()),
-                        distance: c.distance,
-                    }
-                })
-                .collect()
+            s.graph
+                .index_of(id)
+                .map_or_else(Vec::new, |i| sgui_core::query::constraints_of(&s.graph, i))
         })
     }
 
@@ -656,11 +624,11 @@ impl Ctx {
             let Some(i) = s.selected.filter(|_| on) else { return };
             let g = &s.graph;
             let mut nodes = vec![false; g.nodes.len()];
-            for c in sgui_core::effective_constraints(g, i)
+            for c in sgui_core::query::constraints_of(g, i)
                 .iter()
                 .filter(|c| c.text.is_none())
             {
-                for &p in &c.path {
+                for p in c.path.iter().filter_map(|id| g.index_of(id)) {
                     nodes[p] = true;
                 }
             }

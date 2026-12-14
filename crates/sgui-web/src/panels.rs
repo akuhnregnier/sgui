@@ -297,7 +297,8 @@ pub fn ConstraintsPanel() -> impl IntoView {
                 view! { <div class="muted" data-testid="constraints-empty">"No constraints on this node"</div> }.into_any()
             } else {
                 items.into_iter().map(|c| {
-                    let (label, src, inherited) = (c.label, c.source, c.inherited);
+                    let label = c.text.unwrap_or(c.title);
+                    let (src, inherited) = (c.source, c.inherited);
                     let (src2, src3) = (src.clone(), src.clone());
                     let route = (c.path.len() > 1).then(|| c.path.join(" \u{2192} "));
                     let (origin, layer) = (c.origin, c.layer.unwrap_or_default());
