@@ -1608,7 +1608,7 @@ for (const gen of [0, 1000, 2500, 5000]) {
     });
     app.backend.maxNodes = 0; // the node cap would trim these graphs
     if (gen) await app.openGenerated(genGraph(gen));
-    else await app.open(manifest.slice().sort((a: any, b: any) => b.nodeCount - a.nodeCount)[0].id);
+    else await app.openUnsettled(manifest.slice().sort((a: any, b: any) => b.nodeCount - a.nodeCount)[0].id);
     await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
     await page.waitForTimeout(3000); // layout keeps settling in time slices; no snapshot() here (it is heavy)
     const longest = await page.evaluate(() => Math.max(0, ...(window as any).__long));

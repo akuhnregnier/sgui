@@ -29,10 +29,14 @@ export class App {
 
   /** Serve example graph `graph` (a project dir) through the real `sgui serve`, open the viewer in `mode`, wait until stable. */
   async open(graph = DEFAULT_GRAPH, mode?: Mode, dir = exampleDir(graph)) {
-    await this.backend.start(dir);
-    await this.page.goto(this.backend.url);
+    await this.openUnsettled(graph, dir);
     await this.waitStable();
     if (mode) await this.setMode(mode);
+  }
+  /** Like `open` but returns as soon as the page is loaded, without waiting for the layout to settle (perf tests measure that phase). */
+  async openUnsettled(graph = DEFAULT_GRAPH, dir = exampleDir(graph)) {
+    await this.backend.start(dir);
+    await this.page.goto(this.backend.url);
   }
   async setMode(mode: Mode) {
     if ((await this.tid('mode-toggle').getAttribute('data-mode')) !== mode) await this.tid(`mode-${mode}`).click();
