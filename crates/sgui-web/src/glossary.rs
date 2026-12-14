@@ -9,52 +9,8 @@ use crate::{
     ui::Overlay,
 };
 use leptos::prelude::*;
-use sgui_core::Mapping;
+use sgui_core::{vocab, Mapping};
 use std::collections::BTreeSet;
-
-/// What a specgraph node type means, with a typical usage.
-const NODE_TYPES: &[(&str, &str)] = &[
-    ("feature", "A user-visible capability that groups behaviours (it `contains` them). E.g. TODO contains TODO-01."),
-    ("layer", "An architectural layer. Decisions attached to a layer propagate to everything that depends on it."),
-    ("foundation", "Scaffolding the system stands on (tooling, runtime, repo layout). May depend on decisions, policies, foundations."),
-    ("behavior", "One trigger, one behaviour, one outcome, with a verification. E.g. 'Complete Todo Item'."),
-    ("decision", "A technology or design choice where two implementers could diverge. Constrains what it applies to."),
-    ("domain", "A domain concept (glossary term, entity) the other nodes refer to."),
-    ("policy", "A cross-cutting rule. Uses `constrains` edges; constraints flow down through `contains`."),
-    ("data_model", "A schema or entity shape (contract)."),
-    ("api_contract", "An API surface other parts rely on (contract)."),
-    ("ui_contract", "A UI surface or interaction rule (contract)."),
-    ("design_token", "A design value such as a colour or spacing step (contract)."),
-    ("artifact", "A produced file or deliverable the spec must result in."),
-    ("equivalence_contract", "States that two implementations must behave identically."),
-    ("pipeline", "A build, data or release pipeline description."),
-];
-
-/// The seven specgraph edge types: meaning and usage, directed `from -> to`.
-const EDGE_TYPES: &[(&str, &str)] = &[
-    (
-        "contains",
-        "Parent holds child: feature contains behavior. Constraints on the parent propagate down.",
-    ),
-    (
-        "depends_on",
-        "From needs to: behavior depends_on behavior. Must stay acyclic.",
-    ),
-    (
-        "constrains",
-        "From restricts to: policy constrains feature. Shows up as a constraint on the target.",
-    ),
-    ("implements", "From realises to."),
-    (
-        "derived_from",
-        "From was derived from to (pinned by sha256): a contract derived_from a decision.",
-    ),
-    ("verified_by", "From is checked by to."),
-    (
-        "supersedes",
-        "From replaces to: a newer decision supersedes an older one (the old one is pruned).",
-    ),
-];
 
 /// A mini-diagram: nodes `(type, col, row)` and edges `(from, to, edge type)` on a grid.
 struct Spec {
@@ -262,10 +218,7 @@ fn node_entries(ctx: Ctx) -> Vec<Entry> {
         looks
             .into_iter()
             .map(|lk| Entry {
-                about: NODE_TYPES
-                    .iter()
-                    .find(|(t, _)| *t == lk.name)
-                    .map_or_else(|| "A node type of this graph.".to_owned(), |(_, d)| (*d).to_owned()),
+                about: node_about(&lk.name).unwrap_or_else(|| "A node type of this graph.".to_owned()),
                 present: s.graph.nodes.iter().any(|n| n.ty == lk.name),
                 ty: lk.name.clone(),
                 look: Some(lk),
@@ -275,25 +228,27 @@ fn node_entries(ctx: Ctx) -> Vec<Entry> {
     })
 }
 
-/// The edge-type text; for `implements` / `verified_by` the allowed source -> target pairs come from ursus' checker
-/// tables (`vocab::IMPLEMENTS_ALLOWED` / `VERIFIED_BY_ALLOWED`), so the help can never disagree with `check`.
+/// Node-type text: ursus' description and usage note (`vocab::NODE_TYPES`), nothing hand-written here.
+fn node_about(ty: &str) -> Option<String> {
+    let t = vocab::NODE_TYPES.iter().find(|t| t.name == ty)?;
+    Some(format!("{} {}", t.description, t.usage))
+}
+
+/// Edge-type text: description, usage and, where restricted, the allowed source -> target pairs, all from
+/// `vocab::EDGE_TYPES`, so the help can never disagree with `check`.
 fn edge_about(ty: &str) -> Option<String> {
-    let pairs: &[(&str, &str)] = match ty {
-        "implements" => &sgui_core::vocab::IMPLEMENTS_ALLOWED,
-        "verified_by" => &sgui_core::vocab::VERIFIED_BY_ALLOWED,
-        _ => &[],
-    };
-    let base = EDGE_TYPES.iter().find(|(t, _)| *t == ty).map(|(_, d)| *d)?;
-    if pairs.is_empty() {
-        return Some(base.to_owned());
+    let e = vocab::EDGE_TYPES.iter().find(|e| e.name == ty)?;
+    let base = format!("{} {}", e.description, e.usage);
+    if e.allowed.is_empty() {
+        return Some(base);
     }
-    let list: Vec<String> = pairs.iter().map(|(a, b)| format!("{a} -> {b}")).collect();
+    let list: Vec<String> = e.allowed.iter().map(|(a, b)| format!("{a} -> {b}")).collect();
     Some(format!("{base} Allowed: {}.", list.join(", ")))
 }
 
 fn edge_entries(ctx: Ctx) -> Vec<Entry> {
     ctx.sim.with_value(|s| {
-        let mut names: BTreeSet<String> = EDGE_TYPES.iter().map(|(t, _)| (*t).to_owned()).collect();
+        let mut names: BTreeSet<String> = vocab::edge_names().into_iter().map(str::to_owned).collect();
         names.extend(s.graph.edge_types());
         names
             .into_iter()
@@ -437,16 +392,35 @@ pub fn GlossaryOverlay() -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use sgui_core::vocab;
 
     #[test]
-    fn glossary_lists_exactly_the_vocabulary() {
-        let mut nodes: Vec<&str> = NODE_TYPES.iter().map(|(t, _)| *t).collect();
-        let mut want: Vec<&str> = vocab::NODE_TYPES.iter().map(|t| t.name).collect();
-        nodes.sort_unstable();
-        want.sort_unstable();
-        assert_eq!(nodes, want);
-        let edges: Vec<&str> = EDGE_TYPES.iter().map(|(t, _)| *t).collect();
-        assert_eq!(edges, vocab::edge_names());
+    fn glossary_text_comes_from_the_vocabulary() {
+        for t in vocab::NODE_TYPES {
+            let about = node_about(t.name).unwrap();
+            assert!(about.contains(t.description) && about.contains(t.usage), "{}", t.name);
+        }
+        for e in vocab::EDGE_TYPES {
+            let about = edge_about(e.name).unwrap();
+            assert!(about.contains(e.description) && about.contains(e.usage), "{}", e.name);
+            for (a, b) in e.allowed {
+                assert!(about.contains(&format!("{a} -> {b}")), "{}: {a} -> {b}", e.name);
+            }
+            assert_eq!(about.contains("Allowed:"), !e.allowed.is_empty(), "{}", e.name);
+        }
+    }
+
+    #[test]
+    fn diagrams_only_draw_allowed_pairs() {
+        let specs = vocab::NODE_TYPES
+            .iter()
+            .map(|t| node_spec(t.name))
+            .chain(vocab::EDGE_TYPES.iter().map(|e| edge_spec(e.name)));
+        for sp in specs {
+            for &(a, b, et) in &sp.edges {
+                let e = vocab::EDGE_TYPES.iter().find(|e| e.name == et).unwrap();
+                let pair = (sp.nodes[a].0, sp.nodes[b].0);
+                assert!(e.allowed.is_empty() || e.allowed.contains(&pair), "{et}: {pair:?}");
+            }
+        }
     }
 }

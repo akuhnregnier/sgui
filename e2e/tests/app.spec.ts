@@ -1071,6 +1071,10 @@ for (const mode of MODES) {
         const text = (await app.tid('glossary-edge-type').and(app.page.locator(`[data-type=${t}]`)).textContent())!;
         expect(text.match(/Allowed: (.*?)\./)![1].split(', ')).toEqual(pairs);
       }
+      // text is ursus' vocab description + usage note (vocab.rs), rendered not hand-written
+      const textOf = async (kind: string, t: string) => (await app.tid(`glossary-${kind}-type`).and(app.page.locator(`[data-type=${t}]`)).textContent())!;
+      expect(await textOf('node', 'feature')).toContain('A user-visible capability; groups behaviors. Use it to group behaviors; link children with `contains`.');
+      expect(await textOf('edge', 'implements')).toContain('A behavior or contract realises the domain or API contract it names.');
       await app.tid('glossary-close').click();
       await expect(app.tid('glossary')).toBeHidden();
       // the keymap actually drives behaviour (mode keys come from the same table)
