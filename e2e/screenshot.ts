@@ -18,7 +18,7 @@ try {
     proc.on('exit', (c) => bad(new Error(`sgui exited ${c}`)));
   });
   const browser = await chromium.launch();
-  const page = await (await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, colorScheme: 'light' })).newPage();
+  const page = await (await browser.newContext({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark' })).newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
