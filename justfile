@@ -77,3 +77,31 @@ spec id:
 # List specgraph nodes whose JSON matches TERM (case-insensitive regex): `just spec-search testid`.
 spec-search term:
     @jq -r --arg t "{{term}}" 'select(tostring|test($t;"i"))|"\(.id)\t\(.title)"' specgraph/nodes/*/*.json
+
+# Install the real `ursus` CLI (package ursus-cli) into target/ursus-tools at the rev pinned for ursus-core in Cargo.lock (single source of truth); skipped when that rev is already installed.
+ursus-install:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rev=$(sed -n 's|^source = "git+https://github.com/akuhnregnier/ursus?rev=\([0-9a-f]*\)#.*|\1|p' Cargo.lock | head -n1)
+    [ -n "$rev" ] || { echo "no ursus-core rev in Cargo.lock" >&2; exit 1; }
+    root=target/ursus-tools
+    if [ "$(cat "$root/.rev" 2>/dev/null)" = "$rev" ] && [ -x "$root/bin/ursus" ]; then echo "ursus $rev already installed"; exit 0; fi
+    cargo install --git https://github.com/akuhnregnier/ursus --rev "$rev" --locked --root "$root" --force ursus-cli
+    echo "$rev" > "$root/.rev"
+
+# Real ursus CLI on this repo's specgraph and all example graphs. Fails on any finding: `ursus lint --strict` exits 1 on findings (without --strict it always exits 0), and
+# any `ursus check --strict` failure. The lint components report is informational (printed, never fails by itself).
+spec-lint: ursus-install
+    #!/usr/bin/env bash
+    set -euo pipefail
+    u=target/ursus-tools/bin/ursus
+    $u lint --strict -g specgraph
+    $u check --strict -g specgraph
+    for d in example-graphs/*/; do $u check --strict -g "${d%/}"; done
+
+# CI spec job: sgui's own strict check plus the real ursus CLI checks.
+spec-check: check spec-lint gen-check
+
+# Fails if `just gen` changes or adds anything under example-graphs/ or web/example-graphs/ (stale or non-deterministic generator).
+gen-check: gen
+    @[ -z "$(git status --porcelain -- example-graphs web/example-graphs)" ] || { git status --short -- example-graphs web/example-graphs >&2; echo 'generator output is stale or non-deterministic: run `just gen` and commit' >&2; exit 1; }
