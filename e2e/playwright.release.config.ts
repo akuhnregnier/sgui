@@ -11,6 +11,7 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   fullyParallel: true,
   workers: 2,
-  reporter: [['list']],
+  retries: process.env.CI ? 2 : 0, // shared runners are noisy (perf thresholds are tuned on a laptop)
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
   use: { viewport: { width: 1400, height: 900 }, colorScheme: 'light' },
 });

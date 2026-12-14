@@ -1,0 +1,53 @@
+name: setup
+description: Rust (wasm32), pinned build tools, optionally Node + Playwright chromium
+inputs:
+  node:
+    description: Install Node, e2e deps and Playwright chromium
+    default: 'false'
+  wasm:
+    description: Install trunk and wasm-bindgen-cli (versions pinned here; wasm-bindgen must equal the version in Cargo.lock)
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: wasm32-unknown-unknown
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@v2
+    - uses: taiki-e/install-action@v2
+      with:
+        tool: just
+    - uses: taiki-e/install-action@v2
+      if: inputs.wasm == 'true'
+      with:
+        tool: trunk@0.22.2,wasm-bindgen@0.2.130
+    - uses: actions/setup-node@v7
+      if: inputs.node == 'true'
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: e2e/package-lock.json
+    - run: npm ci
+      if: inputs.node == 'true'
+      shell: bash
+      working-directory: e2e
+    - id: pw
+      if: inputs.node == 'true'
+      shell: bash
+      working-directory: e2e
+      run: echo "v=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v6
+      if: inputs.node == 'true'
+      id: pwcache
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ steps.pw.outputs.v }}
+    - run: npx playwright install --with-deps chromium
+      if: inputs.node == 'true' && steps.pwcache.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: e2e
+    - run: npx playwright install-deps chromium
+      if: inputs.node == 'true' && steps.pwcache.outputs.cache-hit == 'true'
+      shell: bash
+      working-directory: e2e

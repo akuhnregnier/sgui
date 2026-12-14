@@ -26,7 +26,7 @@ serve project="": build-viewer
 browse project="example-graphs/03-layered-webapp": build-e2e build-server
     p="{{project}}"; p="${p#project=}"; exec target/debug/sgui serve "$p" --assets target/e2e-dist --addr 127.0.0.1:0 --require-graph
 
-test: test-core test-e2e
+test: test-core test-e2e test-e2e-release
 
 test-core:
     cargo test -p sgui-core -p sgui-server
@@ -40,7 +40,7 @@ check path="specgraph":
 gen:
     cargo run -q -p sgui-gen
 
-test-e2e: build-e2e build-server test-e2e-release
+test-e2e: build-e2e build-server
     cd e2e && npx playwright test
 
 # Lean e2e of the RELEASE viewer (no test hooks) served by the real `sgui serve`: real key events, as users run `just serve`.

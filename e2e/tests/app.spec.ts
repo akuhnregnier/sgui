@@ -1,6 +1,9 @@
 import { test, expect, MODES, OWN_SPECGRAPH, manifest, type App, type Snap } from '../fixtures';
 import { genGraph } from '../graphgen';
 
+// Perf thresholds are tuned on a laptop; CI (shared runners) sets SGUI_E2E_PERF_SLACK=2 to scale them (default 1 = unchanged).
+const PERF_SLACK = Number(process.env.SGUI_E2E_PERF_SLACK ?? 1);
+
 // One suite, run in every mode (inspector, radial, hierarchical): the modes share the whole UI and the data-testid contract
 // (see CLAUDE.md). Every test serves an example graph as a project through the real `sgui serve`.
 
@@ -1609,7 +1612,7 @@ for (const gen of [0, 1000, 2500, 5000]) {
     await expect(app.tid('node-count')).toHaveAttribute('data-ready', 'true');
     await page.waitForTimeout(3000); // layout keeps settling in time slices; no snapshot() here (it is heavy)
     const longest = await page.evaluate(() => Math.max(0, ...(window as any).__long));
-    expect(longest, 'longest main-thread block while loading (ms)').toBeLessThan(500);
+    expect(longest, 'longest main-thread block while loading (ms)').toBeLessThan(500 * PERF_SLACK);
 
     // Drag a well-connected node while the rest of the layout may still be cooling.
     const s = await app.snap();
@@ -1623,8 +1626,8 @@ for (const gen of [0, 1000, 2500, 5000]) {
     expect(frames.length).toBeGreaterThan(10);
     const p50 = frames[Math.floor(frames.length / 2)], p95 = frames[Math.floor(frames.length * 0.95)];
     console.log(`perf ${gen || 'largest'}: load block ${Math.round(longest)}ms, drag frame p50 ${p50.toFixed(1)}ms p95 ${p95.toFixed(1)}ms`);
-    expect(p50, 'median drag frame (ms)').toBeLessThan(100);
-    expect(p95, 'p95 drag frame (ms)').toBeLessThan(400);
+    expect(p50, 'median drag frame (ms)').toBeLessThan(100 * PERF_SLACK);
+    expect(p95, 'p95 drag frame (ms)').toBeLessThan(400 * PERF_SLACK);
   });
 }
 

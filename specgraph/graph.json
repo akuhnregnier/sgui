@@ -188,6 +188,11 @@
       "expectedType": "policy"
     },
     {
+      "id": "POL-CI-01",
+      "path": "nodes/policies/POL-CI-01.json",
+      "expectedType": "policy"
+    },
+    {
       "id": "POL-SCREENSHOT-01",
       "path": "nodes/policies/POL-SCREENSHOT-01.json",
       "expectedType": "policy"
