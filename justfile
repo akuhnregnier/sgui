@@ -48,7 +48,15 @@ test-e2e-release: build-server
     cd crates/sgui-web && trunk build --release --dist ../../target/rel-dist
     cd e2e && npx playwright test -c playwright.release.config.ts
 
-lint:
+# Regenerate docs/screenshot.png + docs/screenshot.stamp (inputs: docs/screenshot.inputs). Run after any UI change and commit both.
+screenshot: build-e2e build-server
+    cd e2e && node screenshot.ts
+
+# Fails if the committed screenshot stamp does not match the current inputs (POSIX tools only; used by CI).
+check-screenshot:
+    @[ "$(scripts/screenshot-hash.sh)" = "$(cat docs/screenshot.stamp)" ] || { echo 'screenshot is stale: run `just screenshot` and commit docs/screenshot.png and docs/screenshot.stamp' >&2; exit 1; }
+
+lint: check-screenshot
     cargo fmt --all --check
     cargo clippy -p sgui-core -p sgui-server -p sgui-gen --all-targets -- -D warnings
     cargo clippy -p sgui-web --target wasm32-unknown-unknown -- -D warnings

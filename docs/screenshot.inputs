@@ -1,0 +1,19 @@
+# Inputs that determine docs/screenshot.png (single source of truth for `just screenshot` and `just check-screenshot`).
+# One entry per line: a file, or a directory (all files below it, recursively). Blank lines and # comments are ignored.
+# Paths are relative to the repo root. Keep conservative: anything that can change pixels belongs here.
+crates/sgui-web/src
+crates/sgui-web/style.css
+crates/sgui-web/index.html
+crates/sgui-web/Trunk.toml
+crates/sgui-web/Cargo.toml
+crates/sgui-core/Cargo.toml
+crates/sgui-core/src/lib.rs
+crates/sgui-core/src/layout.rs
+crates/sgui-core/src/bundle.rs
+crates/sgui-core/src/limit.rs
+crates/sgui-core/src/mapping.rs
+crates/sgui-core/src/filter.rs
+example-graphs/03-layered-webapp
+e2e/screenshot.ts
+e2e/package-lock.json
+scripts/screenshot-hash.sh

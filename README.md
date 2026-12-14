@@ -4,6 +4,8 @@ Interactive viewer for specgraph graphs (Rust/WASM UI + small local server). The
 
 ![sgui viewer showing the layered-webapp example graph](docs/screenshot.png)
 
+The screenshot is generated (`just screenshot`) and checked for freshness in CI (`just check-screenshot`; inputs listed in `docs/screenshot.inputs`).
+
 ## Install
 - Rust via [rustup](https://rustup.rs), then `rustup target add wasm32-unknown-unknown`
 - `brew install trunk wasm-bindgen just` (or `cargo install trunk wasm-bindgen-cli just`)
