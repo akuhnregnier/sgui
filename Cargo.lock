@@ -2963,7 +2963,7 @@ dependencies = [
 [[package]]
 name = "ursus-core"
 version = "0.1.0"
-source = "git+https://github.com/akuhnregnier/ursus?rev=ff16e9c02befc0edc84618543b854cb8acbd6d6f#ff16e9c02befc0edc84618543b854cb8acbd6d6f"
+source = "git+https://github.com/akuhnregnier/ursus?rev=d4455dddeea0a281071bcc6d3d708da3e608a83c#d4455dddeea0a281071bcc6d3d708da3e608a83c"
 dependencies = [
  "jsonschema",
  "serde",
