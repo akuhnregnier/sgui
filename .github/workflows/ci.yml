@@ -49,6 +49,25 @@ jobs:
           key: ursus-tools-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
       - run: just spec-check
 
+  spec-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - uses: actions/cache@v6
+        with:
+          path: target/ursus-tools
+          key: ursus-tools-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Every pushed commit that changes runtime code changes the spec or says why not
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = 0000000000000000000000000000000000000000 ]; then range=HEAD^..HEAD; else range="$BASE..${{ github.event.pull_request.head.sha || github.sha }}"; fi
+          just spec-sync "$range"
+
   test-e2e:
     runs-on: ubuntu-latest
     steps:

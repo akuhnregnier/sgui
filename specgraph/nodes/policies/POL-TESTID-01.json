@@ -8,7 +8,7 @@
   "verification": [
     {
       "kind": "command",
-      "command": "grep -c \"data-testid\" crates/sgui-web/src/app.rs"
+      "command": "cargo test -p sgui-core --test testids"
     },
     {
       "kind": "command",

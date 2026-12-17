@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ursus.invalid/schemas/node.schema.json",
+  "id": "POL-SPEC-SYNC-01",
+  "type": "policy",
+  "title": "Runtime code changes travel with a specgraph change",
+  "statement": "Every commit that changes runtime code (crates/sgui-core/src, crates/sgui-web/src, crates/sgui-server/src) also changes specgraph/, or carries the trailer `Spec: none (<reason>)` (a change that alters no behaviour: refactor, CI, dependency bump, test mechanics) or `Spec: ID[, ID...]` (existing nodes already cover it unedited; every id must exist). `just spec-sync [RANGE]` checks commits (default the last one; `ursus sync` semantics), `just spec-sync-staged MSGFILE` checks the staged change for a commit-msg hook, and the CI job spec-sync runs it over every pushed range. The check only proves the graph was touched; whether the edit is coherent with the code is judged by the ursus-coherence review before pushing. After changing ANY node, `just affected ID` lists what it reaches (what it constrains, decides, and what depends on it): review each listed node and act on it in the same commit; for a rule that reaches many, run its verification once over the code base and review what that flags. A verification must fail if the behavior breaks (no bare grep, file-exists check or filter that can match nothing); the ursus-coherence review judges this.",
+  "severity": "hard",
+  "verification": [
+    "just spec-sync"
+  ],
+  "links": {
+    "constrains": [
+      "L-WEB"
+    ],
+    "depends_on": [
+      "FND-JUSTFILE"
+    ]
+  }
+}

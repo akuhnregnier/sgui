@@ -4,5 +4,5 @@
   "type": "behavior",
   "title": "Canvas fills the free area and the view fits the graph",
   "expectation": "The canvas re-measures (DPR aware) every frame and is exactly the free area between the panels (the legend is a left-sidebar panel, never over the graph). Sim::fit fits nodes + radii + estimated label extents into that area; a canvas resize refits unless the user panned or zoomed (user_view), else keeps the view centred.",
-  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"canvas exactly free area\""
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"canvas is exactly the free area\""
 }

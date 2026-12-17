@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Constraints propagate down contains",
   "expectation": "When A constrains B and B contains C (at any depth, or via several constrainers), A is an effective constraint of C with its provenance.",
-  "verification": "cargo test -p sgui-core --test core -- constraints_multi_level_and_multiple",
+  "verification": "cargo test -p sgui-core --test core -- constraints_edges_filter_and_empty",
   "links": {
     "implements": [
       "DOM-CONSTRAINT"

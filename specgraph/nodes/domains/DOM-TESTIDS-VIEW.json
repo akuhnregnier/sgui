@@ -5,6 +5,6 @@
   "title": "Test ids: view, filter, Ask, paths, params, settings",
   "statement": "View/filters: `depth-slider` (0 = off, disabled without selection), `depth-value` (data-depth), hierarchical controls `hier-up`, `hier-down` (range 0..11: 0 none, 11 all = no limit, data-unlimited) and `hier-siblings` (checkbox), `filter-input`, `filter-apply`, `filter-clear`, `filter-error`, `llm-input`, `llm-run`, `llm-clear`, `llm-model`, `llm-hint`, `llm-status` (data-state idle|thinking|repairing|failed|done), `llm-error`, `path-from`, `path-to`, `path-edge-type`, `path-max-len`, `path-shortest`, `path-apply`, `path-count`, `params`, `params-reset`, `param-<field>` per Params field shown in the current mode (panel `params` is mounted in every mode; fixed layouts hide the physics fields). Settings: `settings-filter`, `settings-count`, `settings-status`, `settings`, and per key K: `setting-K` (data-origin), `setting-input-K`, `setting-origin-K` (default|global|project), `setting-default-K`, `setting-project-K`.",
   "verification": [
-    "grep -c \"data-testid\" crates/sgui-web/src/panels.rs"
+    "cargo test -p sgui-core --test testids"
   ]
 }

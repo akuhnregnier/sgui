@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Constraints union over ancestors and never flow upward",
   "expectation": "When a node has several contains ancestors their constraints are unioned, and a constraint on a child never applies to its parent.",
-  "verification": "cargo test -p sgui-core --test core -- constraints_union_over_ancestors_and_no_upward",
+  "verification": "cargo test -p sgui-core --test core -- constraints_edges_filter_and_empty",
   "links": {
     "implements": [
       "DOM-CONSTRAINT"

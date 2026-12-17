@@ -99,6 +99,21 @@ spec-lint: ursus-install
     $u check --strict -g specgraph
     for d in example-graphs/*/; do $u check --strict -g "${d%/}"; done
 
+# Runtime code whose change must travel with a specgraph change (POL-SPEC-SYNC-01); the paths are sgui's, the rule is ursus'.
+sync_code := "--code crates/sgui-core/src --code crates/sgui-web/src --code crates/sgui-server/src"
+
+# Every commit in RANGE (default: the last one) that touches runtime code must also touch specgraph/ or carry `Spec: none (<reason>)` / `Spec: ID...`.
+spec-sync range="HEAD^..HEAD": ursus-install
+    target/ursus-tools/bin/ursus sync {{range}} {{sync_code}} -g specgraph
+
+# Same rule for the staged change and a commit message file, e.g. as a commit-msg hook: `just spec-sync-staged "$1"`.
+spec-sync-staged msgfile: ursus-install
+    target/ursus-tools/bin/ursus sync --staged {{msgfile}} {{sync_code}} -g specgraph
+
+# Nodes to revisit after changing node ID: what it constrains, decides and what depends on it (`ursus affected`).
+affected id: ursus-install
+    @target/ursus-tools/bin/ursus affected {{id}} -g specgraph
+
 # CI spec job: sgui's own strict check plus the real ursus CLI checks.
 spec-check: check spec-lint gen-check
 

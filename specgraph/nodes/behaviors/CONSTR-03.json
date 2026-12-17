@@ -4,7 +4,7 @@
   "type": "behavior",
   "title": "Layer constraints propagate over depends_on",
   "expectation": "When a node depends (transitively) on a layer that is constrained, the constraint applies with origin Layer or DirectAndLayer and the layers it passed through.",
-  "verification": "cargo test -p sgui-core --test core -- layer_propagation_rule",
+  "verification": "just build-e2e build-server && cd e2e && npx playwright test -g \"constraints: layer-sourced origin\"",
   "links": {
     "implements": [
       "DOM-CONSTRAINT"
